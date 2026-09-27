@@ -15,8 +15,13 @@ if [ -n "$resume" ]; then
   kernels="$kernels oppenheimersith/$resume"
 fi
 files="samam_ext.py train_short.py ablate/__init__.py"
-if [ -f /data/samam/results/r1/eval_list.json ]; then
-  files="$files /data/samam/results/r1/eval_list.json /data/samam/common/metrics.py /data/samam/common/vendor/inception_artfid.py:vendor/inception_artfid.py"
+# A 的评测脚本与评测集：优先本机 common/results/r1（A 目录），否则用 train/ext_a/ 里从 GitHub 取回的副本（12:17Z 沙箱重启后）
+evalList=/data/samam/results/r1/eval_list.json; metricsPy=/data/samam/common/metrics.py; vendorPy=/data/samam/common/vendor/inception_artfid.py
+[ -f "$evalList" ] || evalList=ext_a/eval_list.json
+[ -f "$metricsPy" ] || metricsPy=ext_a/metrics.py
+[ -f "$vendorPy" ] || vendorPy=ext_a/vendor/inception_artfid.py
+if [ -f "$evalList" ] && [ -f "$metricsPy" ] && [ -f "$vendorPy" ]; then
+  files="$files $evalList:eval_list.json $metricsPy:metrics.py $vendorPy:vendor/inception_artfid.py"
   cmd="$cmd --eval-list ext/eval_list.json --metrics-py ext/metrics.py --art-inception art_inception.pth --eval-res 256,512 --eval-nstyles512 4"
 fi
 python3 mkkernel.py --slug "$slug" --files $files --datasets oppenheimersith/st-assets awsaf49/coco-2017-dataset steubk/wikiart --kernels $kernels --pip einops pytorch-lightning lpips scikit-image --cmd "$cmd"

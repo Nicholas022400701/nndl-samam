@@ -1,0 +1,24 @@
+{
+ "slug": "st-r2-speed-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r2-speed-01",
+ "pushedAt": "2026-09-27T08:32:35Z",
+ "timeout": 1800,
+ "status": "CANCEL_ACKNOWLEDGED",
+ "rebuiltAt": "2026-09-27T12:28Z (sandbox restart; pushedAt from coordinator/A records)",
+ "failureMessage": "",
+ "statusAt": "2026-09-27T12:28:20Z",
+ "quotaAfter": {
+  "usedH": 6.732,
+  "remainH": 23.268,
+  "allowedH": 30.0,
+  "reservedH": 0.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "quotaDeltaH": null,
+ "wallH": 0.5,
+ "gpuHoursUsed": 0.5,
+ "accountingNote": "killed by own 1800 s timeout \u2192 wall = timeout 0.5 h (log ends at 118 s; speed.json reconstructed from log)",
+ "fetchedAt": "2026-09-27T12:28:31Z",
+ "files": []
+}

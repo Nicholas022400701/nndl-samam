@@ -1,0 +1,50 @@
+{
+ "mode": "batched_mamba",
+ "mamba": 2,
+ "ckptGrad": true,
+ "hybridCheckMaxAbs": 0.0,
+ "hybridOk": true,
+ "batch": 8,
+ "secPerStep": 3.222,
+ "peakMemGB": 9.986,
+ "iterations": 7500,
+ "trainMaxSec": 25920,
+ "needH": 7.8,
+ "kernelTimeoutSec": 29880,
+ "ablMaxSec": 9360,
+ "ablNeedH": 3.1,
+ "ablKernelTimeoutSec": 12600,
+ "ablExpectedSteps": 2700,
+ "seed": 0,
+ "lr": 0.0001,
+ "crop": 256,
+ "persampleSecPerStep": null,
+ "speedup": null,
+ "env": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "batchedMambaCheck": {
+   "maxAbs": 0.0,
+   "outMeanAbs": 0.02,
+   "note": "batched forward: CUDA scan vs pure torch scan, same weights/inputs, eval mode; maxAbs printed rounded to 6 dp"
+  },
+  "gpu": "Tesla T4",
+  "mambaSsm": true,
+  "size": 256,
+  "model": {
+   "nVSSMs": 2,
+   "nSAVSSMs": 2,
+   "nSAVSSGs": 2,
+   "embed_dim": 256,
+   "patch_size": 8,
+   "representation_dim": 64,
+   "d_state": 16,
+   "expand": 2.0,
+   "compress_ratio": 8,
+   "squeeze_factor": 8
+  },
+  "vgg": "real",
+  "mambaInfo": "mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx1"
+ },
+ "decidedAt": "2026-09-27T12:31:44Z"
+}

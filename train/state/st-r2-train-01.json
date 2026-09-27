@@ -1,0 +1,15 @@
+{
+ "slug": "st-r2-train-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r2-train-01",
+ "pushedAt": "2026-09-27T12:33:40Z",
+ "timeout": 29880,
+ "quotaBefore": {
+  "usedH": 6.81,
+  "remainH": 23.19,
+  "allowedH": 30.0,
+  "reservedH": 0.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "status": "pushed"
+}

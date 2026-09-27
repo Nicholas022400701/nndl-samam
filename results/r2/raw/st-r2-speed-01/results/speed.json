@@ -1,0 +1,132 @@
+{
+ "env": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "batchedMambaCheck": {
+   "maxAbs": 0.0,
+   "outMeanAbs": 0.02,
+   "note": "batched forward: CUDA scan vs pure torch scan, same weights/inputs, eval mode; maxAbs printed rounded to 6 dp"
+  },
+  "gpu": "Tesla T4",
+  "mambaSsm": true,
+  "size": 256,
+  "model": {
+   "nVSSMs": 2,
+   "nSAVSSMs": 2,
+   "nSAVSSGs": 2,
+   "embed_dim": 256,
+   "patch_size": 8,
+   "representation_dim": 64,
+   "d_state": 16,
+   "expand": 2.0,
+   "compress_ratio": 8,
+   "squeeze_factor": 8
+  },
+  "vgg": "real",
+  "mambaInfo": "mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx1"
+ },
+ "runs": [
+  {
+   "mode": "batched_mamba",
+   "batch": 4,
+   "patch": 8,
+   "checkMaxAbs": 0.0,
+   "checkMeanAbs": 0.02,
+   "paramsM": 19.772,
+   "secPerStep": 1.657,
+   "itPerSec": 0.6034,
+   "pairsPerSec": 2.414,
+   "peakMemGB": 5.155,
+   "lossLast": 357.5374,
+   "stepsPer8h": 17378
+  },
+  {
+   "mode": "batched_mamba",
+   "batch": 8,
+   "patch": 8,
+   "paramsM": 19.772,
+   "secPerStep": 3.222,
+   "itPerSec": 0.3103,
+   "pairsPerSec": 2.483,
+   "peakMemGB": 9.986,
+   "lossLast": 357.6647,
+   "stepsPer8h": 8937
+  },
+  {
+   "mode": "batched_mamba_nockpt",
+   "batch": 8,
+   "patch": 8,
+   "paramsM": 19.772,
+   "secPerStep": 3.008,
+   "itPerSec": 0.3325,
+   "pairsPerSec": 2.66,
+   "peakMemGB": 14.768,
+   "lossLast": 357.6646,
+   "stepsPer8h": 9574
+  },
+  {
+   "mode": "mamba",
+   "batch": 4,
+   "patch": 8,
+   "paramsM": 19.772,
+   "secPerStep": 1.821,
+   "itPerSec": 0.5492,
+   "pairsPerSec": 2.197,
+   "peakMemGB": 6.746,
+   "lossLast": 357.5377,
+   "stepsPer8h": 15817
+  },
+  {
+   "mode": "batched",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched",
+   "batch": 8,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_mamba_noid",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_mamba_p4",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "mamba",
+   "batch": 8,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_noid",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_p4",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "persample",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_amp",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  },
+  {
+   "mode": "batched_nockpt",
+   "batch": 4,
+   "skipped": "kernel killed by its own 1800 s timeout before/while running this config (bench budget 900 s did not bound a single slow config)"
+  }
+ ],
+ "totalSec": 117.6,
+ "note": "reconstructed 2026-09-27 12:35Z from the kernel stdout log (kernel CANCEL_ACKNOWLEDGED at its 1800 s timeout, speed.json never written; sandbox restart wiped local copies)"
+}

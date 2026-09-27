@@ -1,0 +1,24 @@
+{
+ "slug": "st-r2-data-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r2-data-01",
+ "pushedAt": "2026-09-27T07:14:57Z",
+ "timeout": 36000,
+ "status": "COMPLETE",
+ "rebuiltAt": "2026-09-27T12:28Z (sandbox restart; pushedAt from coordinator/A records)",
+ "failureMessage": "",
+ "statusAt": "2026-09-27T12:33:29Z",
+ "quotaAfter": {
+  "usedH": 6.807,
+  "remainH": 23.193,
+  "allowedH": 30.0,
+  "reservedH": 0.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "quotaDeltaH": null,
+ "wallH": 0.362,
+ "gpuHoursUsed": 0.0,
+ "accountingNote": "CPU kernel (enable_gpu false): 0 GPU hours; wall 0.362 h",
+ "fetchedAt": "2026-09-27T12:33:30Z",
+ "files": []
+}

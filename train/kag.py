@@ -142,6 +142,8 @@ def kernelWallH(raw, slug, st):
                 best = max(best or 0.0, max(ts))
         except Exception:
             pass
+    if st.get('status') == 'CANCEL_ACKNOWLEDGED' and st.get('timeout'):
+        best = max(best or 0.0, float(st['timeout']))
     if best is not None:
         return round(best / 3600, 3)
     try:
@@ -150,6 +152,20 @@ def kernelWallH(raw, slug, st):
         return round(max(0.0, t1 - t0) / 3600, 3)
     except Exception:
         return None
+def cmdRebuild(a):
+    """沙箱重启后从 Kaggle 重建 state/<slug>.json（重启韧性 §5②）：status 来自 kernels_status，pushedAt 取 kernels_list 的 lastRunTime（可用 --pushedAt 覆盖）。"""
+    k = api()
+    st = loadState(a.slug) if os.path.exists(statePath(a.slug)) else {'slug': a.slug, 'user': 'oppenheimersith', 'url': f'https://www.kaggle.com/code/oppenheimersith/{a.slug}'}
+    if a.pushedAt:
+        st['pushedAt'] = a.pushedAt
+    elif 'pushedAt' not in st:
+        for kn in k.kernels_list(mine=True, page_size=50):
+            if str(getattr(kn, 'ref', '')).endswith('/' + a.slug) and getattr(kn, 'last_run_time', None):
+                st['pushedAt'] = kn.last_run_time.strftime('%Y-%m-%dT%H:%M:%SZ')
+    st['rebuiltAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    saveState(st)
+    s, msg = getStatus(k, st)
+    print(a.slug, s, st.get('pushedAt'), msg[:100])
 def cmdWait(a):
     k = api()
     st = loadState(a.slug)
@@ -250,8 +266,9 @@ def main():
     sub.add_parser('list')
     sub.add_parser('busy')
     sub.add_parser('myhours')
+    r = sub.add_parser('rebuild'); r.add_argument('slug'); r.add_argument('--pushedAt', default=None)
     sub.add_parser('slots')
     a = ap.parse_args()
-    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'slots': cmdSlots, 'myhours': cmdMyHours}[a.cmd](a)
+    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'slots': cmdSlots, 'myhours': cmdMyHours, 'rebuild': cmdRebuild}[a.cmd](a)
 if __name__ == '__main__':
     main()
