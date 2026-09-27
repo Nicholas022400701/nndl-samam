@@ -1,0 +1,20 @@
+{
+ "prefix": "st-",
+ "maxBusy": 2,
+ "maxBusyCpu": 2,
+ "minRemainH": 3,
+ "activeWindowH": 24,
+ "maxTextMB": 20,
+ "maxImgMB": 5,
+ "maxTotalMB": 50,
+ "forbidden": ["nicholas", "022400701", "区梓灏", "ou\\s?zihao", "nicholasu", "bnbu", "\\buic\\b", "hkbu", "beijing normal"],
+ "owners": {
+  "B": {"budgetH": 12, "maxConcurrent": 2, "priority": 0, "resultsDir": "results/r2"},
+  "A": {"budgetH": 4, "maxConcurrent": 1, "priority": 1, "resultsDir": "results/r1"},
+  "C": {"budgetH": 5, "maxConcurrent": 1, "priority": 1, "resultsDir": "results/r3"},
+  "E": {"budgetH": 0.5, "maxConcurrent": 1, "priority": 2, "resultsDir": "results/orch"}
+ },
+ "jobs": [
+  {"id": "st-orch-test-01", "kernelDir": "orch/kernels/st-orch-test-01", "owner": "E", "needH": 0.02, "timeoutSec": 600, "deps": [], "priority": 0, "resume": false}
+ ]
+}

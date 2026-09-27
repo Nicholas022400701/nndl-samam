@@ -1,0 +1,50 @@
+# orch · 稳定编排（agent E）
+
+沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮（也可手动 Run workflow）。调度器只读本目录的 `plan.json`，把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
+
+## 登记一个作业（A/B/C 只改 `plan.json` 的 `jobs` 数组，其余键不动）
+
+1. 把 kernel 目录推到本仓库（任意路径，例如 `train/kernels/st-r2-abl-e-01/`），目录里有 `kernel-metadata.json`（`id` 必须是 `oppenheimersith/<slug>`，`title` = slug）和 `main.py`。Kaggle 只上传 `code_file` 指向的那个文件。
+2. 在 `plan.json` 的 `jobs` 追加一条：
+
+```json
+{"id": "st-r2-abl-e-01", "kernelDir": "train/kernels/st-r2-abl-e-01", "owner": "B",
+ "needH": 2.5, "timeoutSec": 10800, "deps": ["st-r2-train-01"], "priority": 1, "resume": true}
+```
+
+| 字段 | 含义 |
+| --- | --- |
+| `id` | kernel slug，必须 `st-` 开头，且等于 `kernel-metadata.json` 里 `id` 的 slug 部分 |
+| `kernelDir` | 相对本仓库根目录的 kernel 目录 |
+| `owner` | `A` / `B` / `C`（预算 4 / 12 / 5 h，同时在跑上限 1 / 2 / 1，B 最先推） |
+| `needH` | 预计 GPU 墙钟小时；用于预算、配额余量预留和运行中的估算 |
+| `timeoutSec` | 传给 Kaggle 的 kernel 超时秒数（≤ 12 h；训练请 ≤ 9 h） |
+| `deps` | 前置作业 id，全部 `COMPLETE` 后才会推 |
+| `priority` | 同一 owner 内数字小的先推 |
+| `resume` | `true`：作业 `ERROR` / `CANCEL_ACKNOWLEDGED` 后自动生成一次续跑作业 `<id>-r1`（kernel 文件原样复制到 `orch/kernels/<id>-r1/`，把失败的 kernel 加进 `kernel_sources`，其输出挂在 `/kaggle/input/<id>/`）。**main.py 自己负责检测该目录下的 checkpoint 并续训**，调度器不改代码 |
+
+3. 用 MCP `push_files` 推 `plan.json` 与 kernel 目录到 main。下一轮（≤ 15 min）调度器读到就会按规则推。
+
+## 调度器每轮做什么（与 BRIEF §3/§5 一致）
+
+- 只对 `st-` 前缀、24 h 内活跃的 kernel 查 status；1 次 list + 每个活跃 kernel 1 次 status + 1 次 quota。任何 429 / 异常 → 本轮"未知"，不推任何东西。
+- 推的条件（GPU 作业）：账号 `RUNNING+QUEUED` 的 GPU kernel < 2；`quota 余量 − 运行中作业尚未跑完的 needH ≥ max(3 h, needH)`；`owner 已用 + needH ≤ 预算`（已用 = 已结束作业的 kernel 墙钟 + 运行中作业的 max(已跑, needH)）；owner 同时在跑数未达上限。CPU 作业（`enable_gpu: false`）不占 GPU 预算，只要 CPU 槽位 < 2。
+- 推之前对 kernel 目录全部文件做匿名自检（`plan.json` 的 `forbidden` 正则，不分大小写），命中则该作业标 `blocked`，改了文件会自动重查。
+- 已 `COMPLETE` / `ERROR` / `CANCEL_ACKNOWLEDGED` 的作业取回输出到 `results/<owner 目录>/raw/<slug>/`：只取 `.json .md .txt .csv .log`（单个 ≤ 20 MB）和 `.png .jpg .jpeg .webp .gif .svg`（单个 ≤ 5 MB），每个 kernel 总量 ≤ 50 MB，其余列在 `_manifest.json` 的 `skipped`。文本里的用户名替换成 `<u>`。权重、tar 等大文件请在 kernel 里另存 dataset 或留在 Kaggle 输出里手工取。
+- 墙钟记账：取到 kernel 日志（`<slug>.log`）时用其最后一条时间戳；否则 push → 首次看到终态（最多多算 15 min）。
+- **已经在 Kaggle 上存在的 slug 不会再推**（adopt）：你在沙箱手推过的 kernel 也可以登记，调度器只接管查状态、取输出和记账。state.json 丢了也不会重推。
+- 调度器不会取消任何 kernel（API 没有 cancel）。
+
+## 看状态
+
+`orch/state.json`：`jobs.<slug>` 有 `status / pushedAt / endedAt / wallH / fetchedAt / fetched / skipped / failureMessage / blocked / lastPushError`；`runs` 是最近 100 轮的配额、忙碌数与动作。公开仓库 Actions 页面的日志只有 slug、状态、小时数。
+
+## 不要做的事
+
+- 不在 `plan.json` 里写 URL、真名、邮箱；`owners` / 上限键不改（改需经协调者）。
+- 不登记后又在沙箱手推同一 slug（会变成同一 kernel 的新版本，多烧一份配额）。
+- 不把 token、PAT、用户名写进本目录任何文件（`kernel-metadata.json` 的 `id` / `dataset_sources` 除外）。
+
+## 自测作业
+
+`st-orch-test-01`（`orch/kernels/st-orch-test-01/`，CPU 1 分钟，不开 GPU，不联网）：写 `orch_test.json`、`note.md`、`tiny.png` 和一个应被跳过的 `skip.bin`。它的输出取回 `results/orch/raw/st-orch-test-01/`。
