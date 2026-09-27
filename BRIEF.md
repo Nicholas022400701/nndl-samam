@@ -29,6 +29,7 @@
 kernel/dataset 标题与 slug、上传代码与注释、输出中不得出现真实姓名、拼音、GitHub 账号、Kaggle 账号 nicholasooo、邮箱、学号、学校。kernel 前缀 `st-`。GitHub 私有仓库、paper/、Notion 不受限。
 
 ## 5. 其它铁律
+- **基础设施铁律（区梓灏 12:35Z 原话）："沙盒是不稳定的，稳定的只有 GitHub Action 和 Kaggle Notebook；如果要长时间跑 GitHub Action，必须使用公开仓库并加装一系列防泄露加密。"** 执行：① 本机沙箱只当草稿纸——写代码、生成 kernel、临时看结果；任何"等→取→推下一个"的长流程一律不留在沙箱；② 编排迁到 GitHub Actions（公开仓库 + Secrets + 日志掩码 + 只读权限 + 私有源仓库经 PAT 检出，方案由 agent E 负责，见 §9）；③ 能进 Kaggle kernel 里做的（评测、聚合、样例图）都进 kernel；④ 过渡期沙箱链只允许跑到"推出下一个 kernel"为止，且每次 push/fetch 后立即把 state 与结果推 GitHub。
 - token 不 echo、不写日志、不进 GitHub/Notion/notebook 源码。
 - 只在自己目录写：A common/ mech/ results/r1；B train/ results/r2；C app/ results/r3；D paper/。上游 clone 在 /data/samam/upstream/SaMam（已由协调者 12:22Z 重建 @ b0911ac），不改 upstream。
 - 不在会话里长 wait；等待用 nohup 后台链，链起来就结束本轮汇报。
@@ -51,3 +52,8 @@ kernel/dataset 标题与 slug、上传代码与注释、输出中不得出现真
 - A：fetch st-r1-eval-01 输出 → post_eval 聚合 → 填 §8 R1（对照论文 Table 1）→ 推 GitHub（含 raw JSON）。
 - B（最高优先，GPU 空着）：目标 13:00Z 前推出 st-r2-train-01。speed-01 输出若丢，不要再单独跑测速：把 ≤5 min 的路径自选测速并入训练 kernel 开头，或按已知事实（mamba wheel 可用、batched_mamba 需核对 maxAbs<0.02）直接定协议。
 - C：fetch st-r3-bench-01 → 选扫描实现 → gen + push st-r3-video-01（与 B 训练并行，占第 2 槽位）。
+
+## 9. 稳定编排（agent E，12:40Z 立项）
+- 目标：用 GitHub Actions（公开仓库、cron 每 15 min、workflow_dispatch）替代沙箱里的 autopilot/chain：读私有仓库 orch/plan.json（各 agent 登记的作业：kernel 目录、needH、timeoutSec、依赖、所属预算），查 Kaggle 状态（只查 st- 前缀、每次运行 1 轮）、取回已完成 kernel 的文本/JSON 输出、在槽位 <2 且余量 ≥3 h 时推下一个可运行作业，把 orch/state.json 与结果写回私有仓库。
+- 防泄露：token / Kaggle 用户名 / PAT 全在 GitHub Secrets 并 ::add-mask::；公开仓库只放通用调度代码，不放项目代码、不放任何 Kaggle 用户名或 URL；私有仓库经 PAT 检出到不打印的路径，跑完 rm -rf；permissions: contents: read；只 on: schedule/workflow_dispatch（不接 pull_request，杜绝 fork 拿 secrets）；不传 artifacts/cache；actions 按 SHA 钉住；提交前自查 secret 正则；缺任一 secret 直接失败。
+- 需区梓灏一次性手工操作：在公开仓库 Settings → Secrets and variables → Actions 添加 KAGGLE_API_TOKEN、KAGGLE_USER、SRC_REPO_PAT（fine-grained PAT，仅 nndl-samam，Contents 读写，≤90 天）。
