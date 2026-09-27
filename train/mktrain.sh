@@ -7,7 +7,7 @@ resume=""; variant="base"; identity=1
 while [ $# -gt 0 ]; do case "$1" in --resume) resume=$2; shift 2;; --variant) variant=$2; shift 2;; --identity) identity=$2; shift 2;; *) echo "bad arg $1"; exit 1;; esac; done
 read batch iters maxSec ablMaxSec mamba ckpt < <(python3 -c "import json; p=json.load(open('state/protocol.json')); print(p['batch'], p['iterations'], p['trainMaxSec'], p['ablMaxSec'], p.get('mamba', 0), int(bool(p.get('ckptGrad', True))))")
 { [ "$variant" != "base" ] || [ "$identity" != "1" ]; } && maxSec=$ablMaxSec
-cmd="python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations $iters --batch-size $batch --max-seconds $maxSec --seed 0 --num-workers 3 --variant $variant --identity $identity --mamba $mamba"
+cmd="python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations $iters --batch-size $batch --max-seconds $maxSec --seed 0 --num-workers 3 --variant $variant --identity $identity --mamba $mamba --auto-resume 1"
 [ "$ckpt" = "0" ] && cmd="$cmd --no-ckpt-grad"
 kernels="oppenheimersith/st-r2-data-01"
 if [ -n "$resume" ]; then

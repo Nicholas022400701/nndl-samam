@@ -20,6 +20,7 @@ ap.add_argument('--milestone-every', type=int, default=2000)
 ap.add_argument('--sample-every', type=int, default=1000)
 ap.add_argument('--max-seconds', type=float, default=8 * 3600)
 ap.add_argument('--checkpoint', default=None)
+ap.add_argument('--auto-resume', type=int, default=0, help='1: 未给 --checkpoint 时在 /kaggle/input 下找上一版本(同 slug 失败后由 kag-sched 生成的 <slug>-r1 会把旧输出挂进来)的 ckpt/last.ckpt，取 global_step 最大者续训，并接上其 results/losses.json')
 ap.add_argument('--prev-results', default=None, help='续训时上一段的 results 目录（接上 losses.json）')
 ap.add_argument('--variant', default='base', choices=['base', 'raster', 'noloe', 'plainin'])
 ap.add_argument('--patch-size', type=int, default=8)
@@ -153,6 +154,32 @@ class Periodic(pl.Callback):
         if time.time() - T0 > a.max_seconds:
             self.stopReason = 'max_seconds'
             trainer.should_stop = True
+def autoResume():
+    """在 /kaggle/input 各层级找 ckpt/last.ckpt（st-assets 的官方权重不叫 last.ckpt，不会误挂）；返回 (ckptPath, resultsDir) 或 (None, None)。"""
+    kin = os.environ.get('KAGGLE_INPUT', '/kaggle/input')
+    hits = []
+    for depth in range(1, 5):
+        hits += glob.glob(os.path.join(kin, *(['*'] * depth), 'ckpt', 'last.ckpt'))
+    best, bestStep = None, -1
+    for h in sorted(set(hits)):
+        try:
+            step = torch.load(h, map_location='cpu', weights_only=False).get('global_step', 0)
+        except Exception as e:
+            print('auto-resume: cannot read', h, repr(e)[:120], flush=True)
+            continue
+        print('auto-resume candidate', h, 'step', step, flush=True)
+        if step > bestStep:
+            best, bestStep = h, step
+    if best is None:
+        return None, None
+    return best, os.path.join(os.path.dirname(os.path.dirname(best)), 'results')
+if a.auto_resume and not a.checkpoint:
+    ck, rd = autoResume()
+    if ck:
+        a.checkpoint, a.prev_results = ck, (a.prev_results or rd)
+        print('auto-resume from', ck, 'prev results', a.prev_results, flush=True)
+    else:
+        print('auto-resume: no previous last.ckpt under /kaggle/input, fresh start', flush=True)
 prevHist = []
 if a.prev_results:
     pj = os.path.join(a.prev_results, 'losses.json')

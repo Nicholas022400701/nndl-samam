@@ -7,17 +7,95 @@
  "maxTextMB": 20,
  "maxImgMB": 5,
  "maxTotalMB": 50,
- "forbidden": ["nicholas", "022400701", "区梓灏", "ou\\s?zihao", "nicholasu", "bnbu", "\\buic\\b", "hkbu", "beijing normal"],
+ "forbidden": [
+  "nicholas",
+  "022400701",
+  "区梓灏",
+  "ou\\s?zihao",
+  "nicholasu",
+  "bnbu",
+  "\\buic\\b",
+  "hkbu",
+  "beijing normal"
+ ],
  "owners": {
-  "B": {"budgetH": 12, "maxConcurrent": 2, "priority": 0, "resultsDir": "results/r2"},
-  "A": {"budgetH": 4, "maxConcurrent": 1, "priority": 1, "resultsDir": "results/r1"},
-  "C": {"budgetH": 5, "maxConcurrent": 1, "priority": 1, "resultsDir": "results/r3"},
-  "E": {"budgetH": 0.5, "maxConcurrent": 1, "priority": 2, "resultsDir": "results/orch"}
+  "B": {
+   "budgetH": 12,
+   "maxConcurrent": 2,
+   "priority": 0,
+   "resultsDir": "results/r2"
+  },
+  "A": {
+   "budgetH": 4,
+   "maxConcurrent": 1,
+   "priority": 1,
+   "resultsDir": "results/r1"
+  },
+  "C": {
+   "budgetH": 5,
+   "maxConcurrent": 1,
+   "priority": 1,
+   "resultsDir": "results/r3"
+  },
+  "E": {
+   "budgetH": 0.5,
+   "maxConcurrent": 1,
+   "priority": 2,
+   "resultsDir": "results/orch"
+  }
  },
  "jobs": [
-  {"id": "st-orch-test-01", "kernelDir": "orch/kernels/st-orch-test-01", "owner": "E", "needH": 0.02, "timeoutSec": 600, "deps": [], "priority": 0, "resume": false},
-  {"id": "st-r1-env-01", "kernelDir": "common/kernels/st-r1-env-01", "owner": "A", "needH": 0.3, "timeoutSec": 7000, "deps": [], "priority": 9, "resume": false},
-  {"id": "st-r1-conc-01", "kernelDir": "common/kernels/st-r1-conc-01", "owner": "A", "needH": 0.05, "timeoutSec": 900, "deps": [], "priority": 9, "resume": false},
-  {"id": "st-r1-eval-01", "kernelDir": "common/kernels/st-r1-eval-01", "owner": "A", "needH": 0.75, "timeoutSec": 7000, "deps": [], "priority": 9, "resume": false}
+  {
+   "id": "st-orch-test-01",
+   "kernelDir": "orch/kernels/st-orch-test-01",
+   "owner": "E",
+   "needH": 0.02,
+   "timeoutSec": 600,
+   "deps": [],
+   "priority": 0,
+   "resume": false
+  },
+  {
+   "id": "st-r2-train-01",
+   "kernelDir": "train/kernels/st-r2-train-01",
+   "owner": "B",
+   "needH": 7.8,
+   "timeoutSec": 29880,
+   "deps": [],
+   "priority": 0,
+   "resume": true
+  },
+  {
+   "id": "st-r2-abl-e-01",
+   "kernelDir": "train/kernels/st-r2-abl-e-01",
+   "owner": "B",
+   "needH": 3.1,
+   "timeoutSec": 12600,
+   "deps": [
+    "st-r2-train-01"
+   ],
+   "priority": 1,
+   "resume": true
+  },
+  {
+   "id": "st-r2-speed-01",
+   "kernelDir": "train/kernels/st-r2-speed-01",
+   "owner": "B",
+   "needH": 0.5,
+   "timeoutSec": 1800,
+   "deps": [],
+   "priority": 5,
+   "resume": false
+  },
+  {
+   "id": "st-r2-data-01",
+   "kernelDir": "train/kernels/st-r2-data-01",
+   "owner": "B",
+   "needH": 0.4,
+   "timeoutSec": 36000,
+   "deps": [],
+   "priority": 5,
+   "resume": false
+  }
  ]
 }

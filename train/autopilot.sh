@@ -1,7 +1,6 @@
 #!/bin/bash
 # agent B 后台接力链（cd /data/samam/train && nohup bash autopilot.sh >/dev/null 2>&1 &），日志 state/autopilot.log。
-# 阶段: 1) GPU 空闲 → push st-r2-speed-01 → 等结束下载  2) 等 state/TRAIN_READY(本人写好 protocol.py/mktrain.sh) 与 st-r2-data-01 COMPLETE
-#       3) protocol.py 依据 speed.json 定协议并生成训练 kernel → GPU 空闲 → push → 等结束 → 只下载 results/samples  4) 失败且有 ckpt 则续训一次  5) 消融 pilot (e) 去恒等损失（协调者 07:3x 改定，论文空白点）
+# 13:02Z 起：链只推出下一个 kernel 就退出；等待/取回/续跑(<slug>-r1)/消融 st-r2-abl-e-01 全部由 kag-sched 按 orch/plan.json 执行（见 orch/README.md）。
 # 铁律: 每次 push 前账号余量 ≥3 h(kag.py 内)、我的累计(墙钟) + 预计 ≤ capH；push 被 GPU 会话数上限拒绝则每 5 min 重试；Kaggle 状态轮询每链 ≥3 min 一轮、只查 st- 前缀、429 视为未知；token 只进环境变量。
 cd "$(dirname "$0")"
 export KAGGLE_API_TOKEN=$(cat /data/samam/secrets/kaggle_token)
@@ -45,38 +44,19 @@ pushRun(){
     say "push $slug failed"; exit 1
   done
   say "pushed $slug (my used before: $used h)"
+  [ "${handoff:-0}" = "1" ] && return 0
   sleep 180
   waitDone "$slug"
   python3 kag.py fetch "$slug" ${pattern:+--pattern "$pattern"} >> "$log" 2>&1
 }
 say "autopilot start; my used $(python3 kag.py myhours) h"
-if ! grep -q fetchedAt state/st-r2-speed-01.json 2>/dev/null; then
-  pushRun st-r2-speed-01 0.4 1800 ""
-fi
-say "stage1 done: $(cat /data/samam/results/r2/raw/st-r2-speed-01/results/speed.json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(r.get("mode"),r.get("batch"),r.get("secPerStep"),r.get("peakMemGB"),r.get("error","")[:60]) for r in d["runs"]])' 2>&1)"
-while [ ! -f state/TRAIN_READY ]; do sleep 60; done
-waitDone st-r2-data-01
-say "data kernel: $(statusOf st-r2-data-01)"
-python3 kag.py fetch st-r2-data-01 --pattern "^results/" >> "$log" 2>&1
-grep -q "COMPLETE" state/st-r2-data-01.json || { say "data kernel not COMPLETE, stop"; exit 1; }
-if [ ! -f state/protocol.json ]; then
-  python3 protocol.py >> "$log" 2>&1 || { say "protocol.py failed (see log)"; exit 1; }
-  say "protocol: $(python3 -c "import json; p=json.load(open('state/protocol.json')); print({k: p[k] for k in ('mode', 'batch', 'secPerStep', 'peakMemGB', 'iterations', 'needH', 'hybridOk')})")"
-fi
+# 13:02Z 协调者/agent E 新规：沙箱链只负责"推出下一个 kernel"，之后的等/取/推下一个交给 kag-sched（私有仓库 orch/plan.json 登记，GitHub Actions 每 15 min 一轮）。
+# 因此本链现在只做：若 st-r2-train-01 尚未 push → 定协议 → 生成 kernel → push → 退出。绝不在 push 后 wait/fetch/推 abl（会与调度器双推同一 slug）。
+if [ -f state/st-r2-train-01.json ]; then say "st-r2-train-01 already pushed ($(python3 -c "import json; print(json.load(open('state/st-r2-train-01.json')).get('pushedAt'))")); nothing to do, kag-sched owns the rest"; exit 0; fi
+[ -f state/protocol.json ] || { python3 protocol.py --trainH 7.2 >> "$log" 2>&1 || { say "protocol.py failed"; exit 1; }; }
 bash mktrain.sh st-r2-train-01 >> "$log" 2>&1 || { say "mktrain failed"; exit 1; }
 needH=$(python3 -c "import json; print(json.load(open('state/protocol.json'))['needH'])")
 tmo=$(python3 -c "import json; print(json.load(open('state/protocol.json'))['kernelTimeoutSec'])")
-pushRun st-r2-train-01 "$needH" "$tmo" "^results/|^samples/|^eval/"
-if ! grep -q '"COMPLETE"' state/st-r2-train-01.json; then
-  say "train-01 not COMPLETE; trying resume once"
-  bash mktrain.sh st-r2-train-02 --resume st-r2-train-01 >> "$log" 2>&1 && pushRun st-r2-train-02 "$needH" "$tmo" "^results/|^samples/|^eval/"
-fi
-/data/samam/.venv/bin/python aggregate.py >> "$log" 2>&1
-if [ -f state/ABL_READY ]; then
-  bash mktrain.sh st-r2-abl-e-01 --identity 0 >> "$log" 2>&1 || { say "mktrain abl failed"; exit 1; }
-  needH=$(python3 -c "import json; print(json.load(open('state/protocol.json'))['ablNeedH'])")
-  tmo=$(python3 -c "import json; print(json.load(open('state/protocol.json'))['ablKernelTimeoutSec'])")
-  pushRun st-r2-abl-e-01 "$needH" "$tmo" "^results/|^samples/|^eval/"
-  /data/samam/.venv/bin/python aggregate.py >> "$log" 2>&1
-fi
-say "chain done; my used $(python3 kag.py myhours) h"
+handoff=1
+pushRun st-r2-train-01 "$needH" "$tmo" ""
+say "handed over to kag-sched (orch/plan.json); chain exits"
