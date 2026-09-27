@@ -1,0 +1,671 @@
+{
+ "config": {
+  "davis": "data_smoke/DAVIS/JPEGImages/480p",
+  "seqs": "blackswan,camel",
+  "nFrames": 5,
+  "size": 128,
+  "styles": "/data/samam/upstream/SaMam/TEST/test_images/style/style_02.jpg,/data/samam/upstream/SaMam/TEST/test_images/style/style_03.jpg",
+  "styleSize": 128,
+  "methods": "samam,adain,stytr2",
+  "alpha": 0.5,
+  "out": "/data/samam/results/r3/smoke_video",
+  "paths": "/data/samam",
+  "maxSec": 900.0,
+  "saveFrames": 1,
+  "lpips": 1,
+  "fps": 10,
+  "device": ""
+ },
+ "env": {
+  "torch": "2.14.0+cpu",
+  "cuda": null,
+  "gpu": null,
+  "python": "3.13.14",
+  "samamMamba": 0,
+  "params": {
+   "samam": 19772007,
+   "adain": 7010959,
+   "stytr2": 35394115
+  }
+ },
+ "styles": [
+  "style_02",
+  "style_03"
+ ],
+ "seqs": [
+  "blackswan",
+  "camel"
+ ],
+ "alpha": 0.5,
+ "input": {
+  "blackswan": {
+   "nFrames": 5,
+   "warpErr": 0.0008979914806627692,
+   "warpErrPerFrame": [
+    0.0009074635640207129,
+    0.0009317307936513836,
+    0.0008513022583703165,
+    0.0009014693066086643
+   ],
+   "maskRatio": 0.8929181843996048,
+   "flowSec": 5.45
+  },
+  "camel": {
+   "nFrames": 5,
+   "warpErr": 0.0006224804708626311,
+   "warpErrPerFrame": [
+    0.000697477129335477,
+    0.0006547116994443486,
+    0.0005967750942322772,
+    0.0005409579604384216
+   ],
+   "maskRatio": 0.9101824015378952,
+   "flowSec": 4.25
+  }
+ },
+ "runs": [
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "samam",
+   "method": "samam",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.006602795671943018,
+   "warpErrPerFrame": [
+    0.006679829883475787,
+    0.0062564476973814625,
+    0.00630215942246939,
+    0.007172745684445433
+   ],
+   "contentLoss": 1.442838478088379,
+   "styleLoss": 4.450360710918903,
+   "lpips": 0.37959718704223633
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "samam+blend",
+   "method": "samam",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0016670842684457705,
+   "warpErrPerFrame": [
+    0.0016699574708689468,
+    0.0017042440359379956,
+    0.0016339923172032037,
+    0.0016601432497729365
+   ],
+   "contentLoss": 1.4041078805923461,
+   "styleLoss": 4.763791882991791,
+   "lpips": 0.3885436415672302
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "samam+feat",
+   "method": "samam",
+   "variant": "feat",
+   "nFrames": 5,
+   "warpErr": 0.003799793898989887,
+   "warpErrPerFrame": [
+    0.004938267914105359,
+    0.003358630498855257,
+    0.0032744346273473816,
+    0.00362784255565155
+   ],
+   "contentLoss": 1.457790207862854,
+   "styleLoss": 4.801397055387497,
+   "lpips": 0.3922638952732086
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "adain",
+   "method": "adain",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.013340186811370554,
+   "warpErrPerFrame": [
+    0.013285749509167647,
+    0.013294230569100856,
+    0.01125680582154783,
+    0.015523961345665884
+   ],
+   "contentLoss": 2.1101030826568605,
+   "styleLoss": 3.3432599999010564,
+   "lpips": 0.4904567778110504
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "adain+blend",
+   "method": "adain",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.003362126341655198,
+   "warpErrPerFrame": [
+    0.0033214373772919117,
+    0.003386208400853354,
+    0.00308732348918946,
+    0.003653536099286067
+   ],
+   "contentLoss": 2.1305472373962404,
+   "styleLoss": 3.757232327759266,
+   "lpips": 0.5003849029541015
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "stytr2",
+   "method": "stytr2",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.013055164639405321,
+   "warpErrPerFrame": [
+    0.01423325493791634,
+    0.013210888253746432,
+    0.012083316868667338,
+    0.012693198497291178
+   ],
+   "contentLoss": 2.098465156555176,
+   "styleLoss": 3.6848812174052,
+   "lpips": 0.45495821833610534
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_02",
+   "stream": "stytr2+blend",
+   "method": "stytr2",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.003091552609641541,
+   "warpErrPerFrame": [
+    0.003558313734479085,
+    0.003276758215142325,
+    0.0027469221145209276,
+    0.0027842163744238265
+   ],
+   "contentLoss": 1.9919456481933593,
+   "styleLoss": 4.041056864708662,
+   "lpips": 0.4703737020492554
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "samam",
+   "method": "samam",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.0014964061740276422,
+   "warpErrPerFrame": [
+    0.0015927518049377633,
+    0.0015385847881110252,
+    0.0014495935529355317,
+    0.0014046945501262488
+   ],
+   "contentLoss": 1.1775182008743286,
+   "styleLoss": 2.116707956790924,
+   "lpips": 0.3423988699913025
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "samam+blend",
+   "method": "samam",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.00038252504219362103,
+   "warpErrPerFrame": [
+    0.0003981879512344408,
+    0.0004053986824923684,
+    0.0003624439957583184,
+    0.00036406953928935657
+   ],
+   "contentLoss": 1.1903677225112914,
+   "styleLoss": 2.2023209914565087,
+   "lpips": 0.35861359238624574
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "samam+feat",
+   "method": "samam",
+   "variant": "feat",
+   "nFrames": 5,
+   "warpErr": 0.0009415370427196391,
+   "warpErrPerFrame": [
+    0.0014905491094479616,
+    0.0008219862725293867,
+    0.0008088581877217455,
+    0.0006447546011794628
+   ],
+   "contentLoss": 1.2069115877151488,
+   "styleLoss": 2.243963049352169,
+   "lpips": 0.3654946267604828
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "adain",
+   "method": "adain",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.004526970817800737,
+   "warpErrPerFrame": [
+    0.004957618035741984,
+    0.004146271671448818,
+    0.004376993183692219,
+    0.004627000380319924
+   ],
+   "contentLoss": 2.310743522644043,
+   "styleLoss": 0.978308942168951,
+   "lpips": 0.4609839737415314
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "adain+blend",
+   "method": "adain",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0011516364952029326,
+   "warpErrPerFrame": [
+    0.001239404508935496,
+    0.0011058434977290973,
+    0.0011302714465542235,
+    0.0011310265275929145
+   ],
+   "contentLoss": 2.261222171783447,
+   "styleLoss": 1.1645340885967017,
+   "lpips": 0.46590003967285154
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "stytr2",
+   "method": "stytr2",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.0022358717248560714,
+   "warpErrPerFrame": [
+    0.0022010318911561398,
+    0.002372250107784253,
+    0.0020676643263182986,
+    0.002302540574165594
+   ],
+   "contentLoss": 1.9011299848556518,
+   "styleLoss": 1.2007561262696982,
+   "lpips": 0.41054341197013855
+  },
+  {
+   "seq": "blackswan",
+   "style": "style_03",
+   "stream": "stytr2+blend",
+   "method": "stytr2",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0005434263771817627,
+   "warpErrPerFrame": [
+    0.0005502579229627906,
+    0.0006023008453630471,
+    0.0005111752281970736,
+    0.0005099715122041393
+   ],
+   "contentLoss": 1.8199712753295898,
+   "styleLoss": 1.3754865381866694,
+   "lpips": 0.4315041422843933
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "samam",
+   "method": "samam",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.003456419875449512,
+   "warpErrPerFrame": [
+    0.0032415713074561685,
+    0.0034212281851879137,
+    0.0034658815895063206,
+    0.003696998419647644
+   ],
+   "contentLoss": 1.301578426361084,
+   "styleLoss": 4.757146349549293,
+   "lpips": 0.3165131568908691
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "samam+blend",
+   "method": "samam",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.000884920989009668,
+   "warpErrPerFrame": [
+    0.0008103927784474196,
+    0.0008936658490962878,
+    0.0009015190560817049,
+    0.0009341062724132594
+   ],
+   "contentLoss": 1.2515464067459106,
+   "styleLoss": 4.8731121063232425,
+   "lpips": 0.331201446056366
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "samam+feat",
+   "method": "samam",
+   "variant": "feat",
+   "nFrames": 5,
+   "warpErr": 0.00196773482757374,
+   "warpErrPerFrame": [
+    0.0023921944329504674,
+    0.0018799085869545904,
+    0.0018378101060899832,
+    0.0017610261842999188
+   ],
+   "contentLoss": 1.4028300523757935,
+   "styleLoss": 4.912065526843071,
+   "lpips": 0.33995051980018615
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "adain",
+   "method": "adain",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.009567077872088176,
+   "warpErrPerFrame": [
+    0.009312182027511771,
+    0.009459710688992146,
+    0.010639399659594933,
+    0.00885701911225385
+   ],
+   "contentLoss": 1.9021458625793457,
+   "styleLoss": 3.5522939264774323,
+   "lpips": 0.3993307173252106
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "adain+blend",
+   "method": "adain",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0024282490281637282,
+   "warpErrPerFrame": [
+    0.0023280455068779428,
+    0.0024245748682693753,
+    0.00265444027492842,
+    0.0023059354625791745
+   ],
+   "contentLoss": 1.9449269771575928,
+   "styleLoss": 3.955204813182354,
+   "lpips": 0.4183540165424347
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "stytr2",
+   "method": "stytr2",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.008299096254480614,
+   "warpErrPerFrame": [
+    0.008443985224529677,
+    0.008202619961065272,
+    0.008197676664018362,
+    0.008352103168309144
+   ],
+   "contentLoss": 1.6719138383865357,
+   "styleLoss": 3.9141424626111982,
+   "lpips": 0.35857067704200746
+  },
+  {
+   "seq": "camel",
+   "style": "style_02",
+   "stream": "stytr2+blend",
+   "method": "stytr2",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0019130273726609252,
+   "warpErrPerFrame": [
+    0.0021109963061324193,
+    0.0020165886479775186,
+    0.0017618461690998718,
+    0.0017626783674338916
+   ],
+   "contentLoss": 1.568444848060608,
+   "styleLoss": 4.250211847573519,
+   "lpips": 0.37906156182289125
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "samam",
+   "method": "samam",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.0009294804676832237,
+   "warpErrPerFrame": [
+    0.0009402037468770427,
+    0.0009869848744800752,
+    0.001031875366551088,
+    0.0007588578828246892
+   ],
+   "contentLoss": 1.2313878059387207,
+   "styleLoss": 2.196664351224899,
+   "lpips": 0.39789307713508604
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "samam+blend",
+   "method": "samam",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.00025508010811414023,
+   "warpErrPerFrame": [
+    0.00023505093671926066,
+    0.0002793694985226036,
+    0.0003005805323849665,
+    0.00020531946482972997
+   ],
+   "contentLoss": 1.1997662782669067,
+   "styleLoss": 2.2434068620204926,
+   "lpips": 0.40861687660217283
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "samam+feat",
+   "method": "samam",
+   "variant": "feat",
+   "nFrames": 5,
+   "warpErr": 0.0006440412273013168,
+   "warpErrPerFrame": [
+    0.0008570336728452536,
+    0.0006184603774838807,
+    0.0006002310634796083,
+    0.000500439795396525
+   ],
+   "contentLoss": 1.2695154905319215,
+   "styleLoss": 2.2439107432961465,
+   "lpips": 0.4365781247615814
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "adain",
+   "method": "adain",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.0038653280560098585,
+   "warpErrPerFrame": [
+    0.0037890794496911848,
+    0.0038501868569191695,
+    0.00405502017023349,
+    0.00376702574719559
+   ],
+   "contentLoss": 2.2318559646606446,
+   "styleLoss": 1.0342430785298347,
+   "lpips": 0.4269986689090729
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "adain+blend",
+   "method": "adain",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.0009843427115616738,
+   "warpErrPerFrame": [
+    0.0009472698624227962,
+    0.001051753037402104,
+    0.0009926663990275767,
+    0.0009456815473942181
+   ],
+   "contentLoss": 2.251733827590942,
+   "styleLoss": 1.194126895070076,
+   "lpips": 0.4544590592384338
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "stytr2",
+   "method": "stytr2",
+   "variant": "plain",
+   "nFrames": 5,
+   "warpErr": 0.001627591250304512,
+   "warpErrPerFrame": [
+    0.001532849447383052,
+    0.0016837776602868176,
+    0.0016599843804174417,
+    0.0016337535131307364
+   ],
+   "contentLoss": 1.7221345901489258,
+   "styleLoss": 1.2207463212311267,
+   "lpips": 0.430087023973465
+  },
+  {
+   "seq": "camel",
+   "style": "style_03",
+   "stream": "stytr2+blend",
+   "method": "stytr2",
+   "variant": "blend",
+   "nFrames": 5,
+   "warpErr": 0.00038084014469466344,
+   "warpErrPerFrame": [
+    0.0003832123860540742,
+    0.0004058185681894149,
+    0.000394601990365542,
+    0.00033972763416962264
+   ],
+   "contentLoss": 1.6159791946411133,
+   "styleLoss": 1.4011297047138214,
+   "lpips": 0.44917566180229185
+  }
+ ],
+ "timing": {
+  "samam": {
+   "medianSec": 2.5630236480010353,
+   "meanSec": 2.682771581900306,
+   "n": 20
+  },
+  "adain": {
+   "medianSec": 0.2658684159996483,
+   "meanSec": 0.2795447711001543,
+   "n": 20
+  },
+  "stytr2": {
+   "medianSec": 0.28806539850120316,
+   "meanSec": 0.31341103899976586,
+   "n": 20
+  },
+  "samam+blend": {
+   "medianSec": 0.0012763510003424017,
+   "meanSec": 0.001270752000345965,
+   "n": 20
+  },
+  "adain+blend": {
+   "medianSec": 0.0012374195011943812,
+   "meanSec": 0.0012129581498811603,
+   "n": 20
+  },
+  "stytr2+blend": {
+   "medianSec": 0.0012293019990465837,
+   "meanSec": 0.0012613702994713095,
+   "n": 20
+  },
+  "samam+feat": {
+   "medianSec": 0.029108439000992803,
+   "meanSec": 0.03186544545023935,
+   "n": 20
+  }
+ },
+ "truncated": false,
+ "upstream": {
+  "SaMam": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "StyTR-2": "c11ea32913d16dbf2f9a1f82ac077dbf90f143c6",
+  "pytorch-AdaIN": "47950d0e6656a95a80a4b105c4c0f58d38ef785c"
+ },
+ "frameSize": [
+  128,
+  224
+ ],
+ "mp4": {
+  "file": "figs/video_blackswan_style_02.mp4",
+  "tool": "ffmpeg"
+ },
+ "elapsedSec": 183.2,
+ "summary": {
+  "samam": {
+   "warpErr": 0.003121275547275849,
+   "contentLoss": 1.288330727815628,
+   "styleLoss": 3.3802198421210052,
+   "lpips": 0.3591005727648735
+  },
+  "samam+blend": {
+   "warpErr": 0.0007974026019407999,
+   "contentLoss": 1.2614470720291138,
+   "styleLoss": 3.5206579606980086,
+   "lpips": 0.3717438891530037
+  },
+  "samam+feat": {
+   "warpErr": 0.001838276749146146,
+   "contentLoss": 1.3342618346214294,
+   "styleLoss": 3.5503340937197208,
+   "lpips": 0.38357179164886473
+  },
+  "adain": {
+   "warpErr": 0.007824890889317333,
+   "contentLoss": 2.1387121081352234,
+   "styleLoss": 2.2270264867693186,
+   "lpips": 0.44444253444671633
+  },
+  "adain+blend": {
+   "warpErr": 0.001981588644145883,
+   "contentLoss": 2.147107553482056,
+   "styleLoss": 2.5177745311520994,
+   "lpips": 0.4597745046019554
+  },
+  "stytr2": {
+   "warpErr": 0.00630443096726163,
+   "contentLoss": 1.8484108924865723,
+   "styleLoss": 2.505131531879306,
+   "lpips": 0.41353983283042905
+  },
+  "stytr2+blend": {
+   "warpErr": 0.001482211626044723,
+   "contentLoss": 1.7490852415561675,
+   "styleLoss": 2.766971238795668,
+   "lpips": 0.432528766989708
+  },
+  "input": {
+   "warpErr": 0.0007602359757627002
+  }
+ }
+}

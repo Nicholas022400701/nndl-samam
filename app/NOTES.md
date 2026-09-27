@@ -1,0 +1,49 @@
+# R3 应用与效率 · 工作笔记（agent C）— 2026-09-27
+所有条目都是本机或 Kaggle 上实际验证过的事实，带来源链接；未验证的写"未验"。
+
+## 1. 基线权重可得性（07:05 UTC 本机实测下载 + strict 加载）
+| 方法 | 来源 | 文件 / 大小 | 下载方式 | 加载验证 |
+|---|---|---|---|---|
+| AdaIN（Huang & Belongie 2017，非官方 PyTorch 复现 naoto0804/pytorch-AdaIN @ 47950d0e） | https://github.com/naoto0804/pytorch-AdaIN/releases/tag/v0.0.0 | decoder.pth 14,023,458 B；vgg_normalised.pth 80,102,481 B | GitHub release 直链，`curl` 200 OK，无限流 | `net.vgg[:31]` + `net.decoder` strict 加载成功，推理用参数 7,010,959 |
+| StyTR²（Deng et al. CVPR 2022，官方 diyiiyiii/StyTR-2 @ c11ea329） | readme.md 里 4 个 Google Drive 链接：vgg 1BinnwM5AmIcVubr16tPTqxMjUCE8iu5M；vit_embedding 1C3xzTOWx8dUXXybxZwmjijZN8SrC3e4B；decoder 1fIIVMTA_tPuaAAFtqizr6sd1XV7CX6F9；Transformer_module 1dnobsaLeE889T_LncCkAA2RkqzwsfHYy | vgg 80,102,481 B（与 AdaIN 的 md5 相同 bb6e9a222ef3630ff734596f29ad8d20）；embedding 396,481 B；decoder 14,027,089 B；transformer 127,208,897 B | `gdown` 全部成功（127 MB 的那份走了 confirm 重定向），未遇限流 | `PatchEmbed` / `Transformer()` / `decoder` 三个 state_dict strict 加载成功；推理用参数 35,394,115 = 论文 Table 1 的 35.39 M |
+| SaMam x8（官方） | A 的私有 dataset oppenheimersith/st-assets（BRIEF §1） | SaMam_patchsize_x8.ckpt 289,298,344 B | Kaggle 挂载 | 只取 `model.*` 键 strict 加载成功；参数 19,772,007（论文写 18.50 M，差 1.27 M，A 在 R1 核对口径） |
+| RAFT-Large（torchvision，权重 C_T_SKHT_V2） | https://download.pytorch.org/models/raft_large_C_T_SKHT_V2-ff5fadd5.pth | 21,106,607 B | `curl` 200 OK | `raft_large(weights=None)` + load_state_dict 成功，参数 5,257,536；合成平移 4 px 的图对上估计中位数 dx=4.04 |
+
+以上公开权重已打成私有 dataset **oppenheimersith/st-baselines**（6 个文件：adain_decoder.pth、stytr2_{embedding,transformer,decoder}_iter_160000.pth、vgg_normalised.pth、raft_large_C_T_SKHT_V2-ff5fadd5.pth；07:33 UTC 状态 ready），kernel 里不再依赖 Drive。
+
+### 运行 StyTR² 官方代码需要绕开的三处（都在 app/stwrap.py 里以 stub / 复刻调用实现，不改第三方文件）
+1. `util/misc.py` 用 `float(torchvision.__version__[:3]) < 0.7` 判版本，torchvision ≥ 0.10 时 "0.1" < 0.7 为真，去 import 已删除的 `_new_empty_tensor` → ImportError。推理用不到该模块，注入空壳 `util.misc` / `util.box_ops`。
+2. `models/ViT_helper.py` 引用 `torch._six.container_abcs`（torch ≥ 2.0 已删）→ 注入 `torch._six` 空壳，`container_abcs = collections.abc`。
+3. `models/transformer.py` 的 `Transformer.forward`：内容位置编码插值到**风格图**的 token 网格（`size=style.shape[-2:]`），并按 `int(sqrt(N))` 把输出还原成正方形；两处都隐含"内容图与风格图同尺寸且为正方形"（官方 test.py 用 512 中心裁剪）。视频帧是 16:9，因此在 `StyTR2Wrap.stylize` 里复刻同一调用顺序，只把插值目标改成内容自身网格、按真实 (h,w) 还原。权重与数学运算不变；正方形同尺寸输入时与原实现逐位一致（同一路径）。另：该文件 import 时写 `os.environ["CUDA_VISIBLE_DEVICES"]="2, 3"`，须在 CUDA 初始化之后再 import 并恢复环境变量（stwrap 已处理）。
+4. 两个基线仓库都有顶层 `function.py`、`net.py`，导入时用临时 sys.path + 清 sys.modules 隔离。
+
+## 2. 视频帧数据（Kaggle 可挂载，07:03 UTC 用 token 查到并抽样下载验证）
+- **lennelenne/davis2017**（"DAVIS-2017"，832,920,684 B，2022-04-17）：目录 `DAVIS/JPEGImages/480p/<seq>/00000.jpg…`（854×480 JPEG）、`DAVIS/Annotations/480p/…`、`DAVIS/ImageSets/2017/{train,val}.txt`（val 30 段：bike-packing blackswan bmx-trees breakdance camel car-roundabout car-shadow cows dance-twirl dog dogs-jump drift-chicane drift-straight goat gold-fish horsejump-high india judo kite-surf lab-coat libby loading mbike-trick motocross-jump paragliding-launch parkour pigs scooter-black shooting soapbox）。https://www.kaggle.com/datasets/lennelenne/davis2017
+- 同内容备选：kushankarora/davis-2017（同大小）、mrjb166/davis480p（447,934,744 B，DAVIS 2016 目录结构）。
+- Kaggle 上挂载路径按 B 的发现是 `/kaggle/input/datasets/<owner>/<slug>/`，kernel 里用 `glob('/kaggle/input/**/JPEGImages/480p', recursive=True)` 找。
+- 实验用 5 段（val 集）：blackswan、camel、cows、dog、kite-surf，各取前 30 帧（DAVIS 每段 ≥ 40 帧）。帧缩到短边 360（854×480 → 640×360，8 的倍数）。
+
+## 3. 指标定义（写论文照抄；完整定义见 app/flowutil.py / app/vmetrics.py 文件头）
+- 光流：RAFT-Large（torchvision，12 次迭代），前向 F_f = flow(I_{t-1}→I_t)，后向 F_b = flow(I_t→I_{t-1})。
+- warp：W_t(X)(p) = X(p + F_b(p))，双线性；掩码 M_t 按 Ruder et al. 2016 两条准则（前后向一致性 |F_b + F_f∘(p+F_b)|² > 0.01(|F_b|²+|F_f∘|²)+0.5 → 遮挡；|∇F_b|² > 0.01|F_b|²+0.002 → 运动边界）加越界。
+- warping error：E_t = Σ_p M_t(p)‖O_t(p) − W_t(O_{t-1})(p)‖² / (3 Σ_p M_t(p))，非遮挡像素上 RGB 平方差均值（[0,1] 值域）。每段对 t 取平均，再对段×风格取平均。
+- 与 Ruder 2016 的差别：Ruder 的 L_temporal 按全部像素数 D 归一化（被掩掉的位置计 0），我们按掩码内像素数归一化（同 Lai et al. 2018 的 E_warp）；Ruder 用 DeepFlow，我们用 RAFT。与 ReCoNet 2018 的差别：ReCoNet 在 MPI Sintel 上用真值光流与真值遮挡掩码评测，我们在 DAVIS 上没有真值，用估计光流，所以同时报**原始输入帧**的 E_t 作为光流误差下限参考（我们的数字不与 ReCoNet 表里的数字直接比；ReCoNet 的精确归一化形式以 D 收录的原文为准）。
+- 内容/风格：VGG（vgg_normalised.pth）内容损失 = MSE(normal(relu4_1)) + MSE(normal(relu5_1))，风格损失 = 五层 mean/std 的 MSE 之和，与上游 LOSS/losses.py 与 StyTR²/AdaIN 训练损失同定义；LPIPS(O_t, I_t)（AlexNet）作内容保持。论文主指标 ArtFID/CFSD 由 A 的脚本对保存下来的全部帧另算（frames/<stream>/<seq>/<style>/*.jpg 与 frames/input/<seq>/*.jpg）。AdaIN 的一切数字都是自测（论文没有 AdaIN 定量数字）。
+
+## 4. 稳定化变体（推理期改动，不训练、不改权重）
+- 事实：三种方法的风格分支（SaMam 的 style_encoder→global_embedder、AdaIN 的 VGG 风格统计、StyTR² 的风格 token 编码）都只依赖风格图。风格图固定时，"风格嵌入跨帧固定"与逐帧重算**逐位相同**，因此它不是稳定化手段，只是省算力（我们缓存了，`setStyle` 一次）。
+- +blend（三种方法都做）：Õ_t = O_t + α·M_t·(W_t(Õ_{t-1}) − O_t)，α = 0.5，递推（用的是上一帧融合后的结果）。零模型开销。
+- +feat（只 SaMam）：解码器前的 token 特征图 r_t（256 通道，1/8 分辩率）与 warp 到当前帧的 r̃_{t-1} 在缩到 1/8 的掩码内融合：r̃_t = r_t + α·M↓_t·(W↓_t(r̃_{t-1}) − r_t)，再过原解码器。Mamba 主体只算一次，额外只有一次特征 warp + 一次解码（本机 CPU 128×224 上 0.03 s vs 主体 2.6 s）。
+
+## 5. 本机 CPU 冒烟（07:38 UTC，2 段 × 5 帧，帧 128×224，风格 128²，三方法 + 变体；结果 results/r3/smoke_video/）
+数字只证明流程通，分辩率太低不作结论：warpErr samam 0.0031 / +feat 0.0018 / +blend 0.0008；adain 0.0078 / +blend 0.0020；stytr2 0.0063 / +blend 0.0015；输入帧 0.0008。+blend 的风格损失升 4–12%，LPIPS 升 0.01–0.02。产出 JSON、2 张对比图、1 个 mp4（ffmpeg）。
+
+## 6. 纯 torch 选择性扫描的显存问题与分块实现（app/fastscan.py）
+- 上游 ARCHI/selective_scan_torch.py 把 exp(ΔA) 与 ΔBu 整体物化成 (B, K·C, L, N)：2048² 输入、patch 8 时 L = 65536，两张量各 2048×65536×16×4 B ≈ 8.6 GB → T4 必 OOM，与模型本身无关。且 L 步 Python 循环每步只做几个小核。
+- fastscan.selective_scan_chunked：块内闭式（T×T 下三角衰减矩阵 × 输入）+ 块间传末状态，数学等价。本机比对：随机输入 maxAbsDiff 3.3e-4（输出量级 157，相对 2e-6）；同一 SaMam 权重两种实现整图输出 maxAbsDiff ≤ 2.0e-6。CPU 上它更慢（算术量多 T/2 倍），GPU 上是否更快由 st-r3-bench-01 同时跑 `samam:loop` 与 `samam:chunk` 实测决定，视频 kernel 自动选更快者。
+- mamba-ssm：A 查到 v2.3.2.post1 有 torch2.10/cp312 wheel（BRIEF §1），能否在 Kaggle 装由 A 的 st-r1-env-01 实测；装得上就把 `--scan mamba` 加进 bench 复测。
+
+## 7. Kaggle kernel 与链
+- st-r3-bench-01（job bench+hires）：SaMam(loop/chunk)/AdaIN/StyTR² 在 256/512/1024/2048 的延迟（预热 3、取 10 次中位数，每档 ≤150 s 自适应减次数）、峰值显存、MACs（FlopCounterMode/2 与 thop 两口径）、参数量；512 处另测含风格分支的 full 口径对照论文（77.1 G / 0.034 s；1283.5 G / 0.385 s）；随后 autumn.jpg（4032×3024）按长边 1024/2048/3072/4032 出图直到 OOM。
+- st-r3-video-01（job video）：5 段 × 30 帧 × 3 风格（style_02/03/04，512² 中心裁剪）× 7 条流，kernel 内自限 3300 s。
+- 链 app/autopilot.sh（日志 app/state/autopilot.log；kernel 状态 app/state/kag/<slug>.json；下载 results/r3/raw/<slug>/）。并发：账号无 RUNNING/QUEUED 才推（BRIEF §3 出现"允许 2 个并发"则放宽到 1 个在跑）。

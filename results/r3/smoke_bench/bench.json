@@ -1,0 +1,216 @@
+{
+ "config": {
+  "methods": "samam:loop,samam:chunk,adain,stytr2",
+  "res": "64,128",
+  "content": "/data/samam/upstream/SaMam/TEST/test_images/content/content_01.jpg",
+  "style": "/data/samam/upstream/SaMam/TEST/test_images/style/style_02.jpg",
+  "styleSize": 128,
+  "warm": 1,
+  "runs": 2,
+  "maxSecPerRes": 150,
+  "macs": 1,
+  "chunk": 16,
+  "paths": "/data/samam",
+  "out": "/data/samam/results/r3/smoke_bench",
+  "device": ""
+ },
+ "env": {
+  "torch": "2.14.0+cpu",
+  "cuda": null,
+  "gpu": null,
+  "python": "3.13.14"
+ },
+ "paper": {
+  "protocol": "Table 1: 512x512 output, single RTX 3090; MACs by thop-style module hooks (upstream MODEL/SaMam_model.py __main__)",
+  "samam": {
+   "macsG": 77.1,
+   "sec": 0.034,
+   "paramsM": 18.5
+  },
+  "stytr2": {
+   "macsG": 1283.5,
+   "sec": 0.385,
+   "paramsM": 35.39
+  },
+  "adain": null
+ },
+ "methods": {
+  "samam:loop": {
+   "params": 19772007,
+   "paramsM": 19.772007,
+   "res": {
+    "64": {
+     "oom": false,
+     "sec": 0.18901675149936636,
+     "secAll": [
+      0.19058829200002947,
+      0.18744521099870326
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 0.46573568,
+     "macsThopG": 0.402329408
+    },
+    "128": {
+     "oom": false,
+     "sec": 1.389913171000444,
+     "secAll": [
+      1.3891339780020644,
+      1.3906923639988236
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 1.802866688,
+     "macsThopG": 1.549193024,
+     "full": {
+      "note": "style branch + content branch, content and style both 128x128 (paper / upstream __main__ protocol)",
+      "sec": 1.865909575999467,
+      "secAll": [
+       1.8550313619998633,
+       1.8767877899990708
+      ],
+      "runs": 2,
+      "peakMemMB": null,
+      "macsTorchG": 2.274217984,
+      "macsThopG": 1.936750656
+     }
+    }
+   },
+   "scan": "loop"
+  },
+  "samam:chunk": {
+   "params": 19772007,
+   "paramsM": 19.772007,
+   "res": {
+    "64": {
+     "oom": false,
+     "sec": 1.113715764000517,
+     "secAll": [
+      1.124913938001555,
+      1.1025175899994792
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 0.65447936,
+     "macsThopG": 0.402329408
+    },
+    "128": {
+     "oom": false,
+     "sec": 4.3785483589999785,
+     "secAll": [
+      4.343692331000057,
+      4.4134043869999005
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 2.557841408,
+     "macsThopG": 1.549193024,
+     "full": {
+      "note": "style branch + content branch, content and style both 128x128 (paper / upstream __main__ protocol)",
+      "sec": 5.914394978499331,
+      "secAll": [
+       5.9467321099982655,
+       5.882057847000397
+      ],
+      "runs": 2,
+      "peakMemMB": null,
+      "macsTorchG": 3.280850944,
+      "macsThopG": 1.936750656
+     }
+    }
+   },
+   "scan": "chunk"
+  },
+  "adain": {
+   "params": 7010959,
+   "paramsM": 7.010959,
+   "res": {
+    "64": {
+     "oom": false,
+     "sec": 0.04996322700208111,
+     "secAll": [
+      0.05009053300091182,
+      0.049835921003250405
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 1.977126912,
+     "macsThopG": 1.977585664
+    },
+    "128": {
+     "oom": false,
+     "sec": 0.14009753649952472,
+     "secAll": [
+      0.14082610699915676,
+      0.13936896599989268
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 7.908507648,
+     "macsThopG": 7.910342656,
+     "full": {
+      "note": "style branch + content branch, content and style both 128x128 (paper / upstream __main__ protocol)",
+      "sec": 0.2100129239988746,
+      "secAll": [
+       0.21124140399842872,
+       0.2087844439993205
+      ],
+      "runs": 2,
+      "peakMemMB": null,
+      "macsTorchG": 11.8628352,
+      "macsThopG": 11.864670208
+     }
+    }
+   },
+   "scan": null
+  },
+  "stytr2": {
+   "params": 35394115,
+   "paramsM": 35.394115,
+   "res": {
+    "64": {
+     "oom": false,
+     "sec": 0.07155474150022201,
+     "secAll": [
+      0.07123513500118861,
+      0.0718743479992554
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 3.206283264,
+     "macsThopG": 1.887832064
+    },
+    "128": {
+     "oom": false,
+     "sec": 0.2537975449995429,
+     "secAll": [
+      0.2567159589998482,
+      0.25087913099923753
+     ],
+     "runs": 2,
+     "peakMemMB": null,
+     "macsTorchG": 10.305404928,
+     "macsThopG": 7.296026624,
+     "full": {
+      "note": "style branch + content branch, content and style both 128x128 (paper / upstream __main__ protocol)",
+      "sec": 0.324258306000047,
+      "secAll": [
+       0.32297124400065513,
+       0.3255453679994389
+      ],
+      "runs": 2,
+      "peakMemMB": null,
+      "macsTorchG": 12.947816448,
+      "macsThopG": 8.934950912
+     }
+    }
+   },
+   "scan": null
+  }
+ },
+ "upstream": {
+  "SaMam": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "StyTR-2": "c11ea32913d16dbf2f9a1f82ac077dbf90f143c6",
+  "pytorch-AdaIN": "47950d0e6656a95a80a4b105c4c0f58d38ef785c"
+ }
+}

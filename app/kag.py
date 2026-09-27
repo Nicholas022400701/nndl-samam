@@ -1,0 +1,150 @@
+"""Kaggle 操作封装（agent C）。只走 token（/data/samam/secrets/kaggle_token 进环境变量，绝不打印）。用系统 python3（kaggle 包在系统 python）。
+  quota | push <slug> [--timeout S --needH H --force] | status <slug> | wait <slug> [--every 60] | fetch <slug> | list | busy | myhours
+状态文件 app/state/kag/<slug>.json；输出下载到 results/r3/raw/<slug>/。busy 列出账号上 RUNNING/QUEUED 的 kernel（含别的 agent 的）。"""
+import argparse
+import glob
+import json
+import os
+import sys
+import time
+here = os.path.dirname(os.path.abspath(__file__))
+root = os.path.dirname(here)
+stateDir = os.path.join(here, 'state', 'kag')
+resDir = os.path.join(root, 'results', 'r3')
+minRemainH = 3.0
+def loadToken():
+    if 'KAGGLE_API_TOKEN' not in os.environ:
+        with open(os.path.join(root, 'secrets', 'kaggle_token')) as f:
+            os.environ['KAGGLE_API_TOKEN'] = f.read().strip()
+def api():
+    loadToken()
+    from kaggle.api.kaggle_api_extended import KaggleApi
+    a = KaggleApi()
+    a.authenticate()
+    return a
+def hours(td):
+    return td.total_seconds() / 3600 if hasattr(td, 'total_seconds') else float(td) / 3600
+def quota(a=None):
+    a = a or api()
+    r = a.quota_view()
+    g = r.gpu_quota
+    used, allowed = hours(g.time_used), hours(g.total_time_allowed)
+    return {'usedH': round(used, 3), 'remainH': round(allowed - used, 3), 'allowedH': round(allowed, 2), 'refreshAt': str(r.quota_refresh_time)}
+def statePath(slug):
+    return os.path.join(stateDir, slug + '.json')
+def loadState(slug):
+    with open(statePath(slug)) as f:
+        return json.load(f)
+def saveState(st):
+    os.makedirs(stateDir, exist_ok=True)
+    with open(statePath(st['slug']), 'w') as f:
+        json.dump(st, f, indent=1)
+def userOf(kdir):
+    with open(os.path.join(kdir, 'kernel-metadata.json')) as f:
+        return json.load(f)['id'].split('/')[0]
+def cmdQuota(_):
+    print(json.dumps(quota()))
+def cmdPush(a):
+    kdir = os.path.join(here, 'kernels', a.slug)
+    if not os.path.isfile(os.path.join(kdir, 'kernel-metadata.json')):
+        sys.exit(f'{kdir} 不存在，先 gen.py')
+    if os.path.exists(statePath(a.slug)) and not a.force:
+        sys.exit(f'{a.slug} 已经 push 过，slug 必须唯一；确要重推加 --force')
+    k = api()
+    q = quota(k)
+    print('quota before:', json.dumps(q))
+    if q['remainH'] < minRemainH:
+        sys.exit(f"GPU 余量 {q['remainH']} h < {minRemainH} h，铁律：不启动")
+    if a.needH and q['remainH'] < a.needH:
+        sys.exit(f"GPU 余量 {q['remainH']} h < 预计 {a.needH} h，不启动")
+    r = k.kernels_push(kdir, timeout=str(a.timeout) if a.timeout else None)
+    url = getattr(r, 'url', None) or f"https://www.kaggle.com/code/{userOf(kdir)}/{a.slug}"
+    err = getattr(r, 'error', None)
+    if err:
+        sys.exit(f'push 失败: {err}')
+    saveState({'slug': a.slug, 'user': userOf(kdir), 'url': url, 'pushedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'timeout': a.timeout, 'quotaBefore': q, 'status': 'pushed'})
+    print('pushed:', url)
+def getStatus(k, st):
+    r = k.kernels_status(f"{st['user']}/{st['slug']}")
+    s = str(r.status).split('.')[-1]
+    st['status'] = s
+    st['failureMessage'] = getattr(r, 'failure_message', None) or ''
+    st['statusAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    saveState(st)
+    return s, st['failureMessage']
+def cmdStatus(a):
+    st = loadState(a.slug)
+    s, msg = getStatus(api(), st)
+    print(a.slug, s, msg)
+def cmdFetch(a, k=None):
+    k = k or api()
+    st = loadState(a.slug)
+    raw = os.path.join(resDir, 'raw', a.slug)
+    os.makedirs(raw, exist_ok=True)
+    k.kernels_output(f"{st['user']}/{st['slug']}", raw, force=True, quiet=True)
+    q = quota(k)
+    st['quotaAfter'] = q
+    st['gpuHoursUsed'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
+    st['fetchedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    st['files'] = sorted(os.path.relpath(p, raw) for p in glob.glob(os.path.join(raw, '**', '*.json'), recursive=True))
+    saveState(st)
+    print(f"fetched -> {raw}; json files {st['files']}; kernel GPU hours (quota delta) {st['gpuHoursUsed']}")
+def cmdWait(a):
+    k = api()
+    st = loadState(a.slug)
+    t0 = time.time()
+    while True:
+        s, msg = getStatus(k, st)
+        print(time.strftime('%H:%M:%S'), a.slug, s, msg, flush=True)
+        if s in ('COMPLETE', 'ERROR', 'CANCEL_ACKNOWLEDGED', 'CANCEL_REQUESTED') or 'ERROR' in s or 'CANCEL' in s:
+            break
+        if a.maxWait and time.time() - t0 > a.maxWait:
+            print('wait 超时，退出（kernel 仍在跑）')
+            return
+        time.sleep(a.every)
+    cmdFetch(a, k)
+def busyKernels(k):
+    out = []
+    for kn in k.kernels_list(mine=True, page_size=50):
+        if not getattr(kn, 'ref', None):
+            continue
+        try:
+            r = k.kernels_status(kn.ref)
+        except Exception as e:
+            out.append((kn.ref, f'status error {e}'))
+            continue
+        st = str(r.status).split('.')[-1]
+        if st in ('RUNNING', 'QUEUED'):
+            out.append((kn.ref, st))
+    return out
+def cmdBusy(_):
+    b = busyKernels(api())
+    print(' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none')
+def myHours():
+    tot = 0.0
+    for p in glob.glob(os.path.join(stateDir, '*.json')):
+        with open(p) as f:
+            st = json.load(f)
+        if st.get('gpuHoursUsed'):
+            tot += st['gpuHoursUsed']
+    return round(tot, 3)
+def cmdMyHours(_):
+    print(myHours())
+def cmdList(_):
+    for p in sorted(glob.glob(os.path.join(stateDir, '*.json'))):
+        with open(p) as f:
+            st = json.load(f)
+        print(st['slug'], st.get('status'), st.get('pushedAt'), 'gpuH', st.get('gpuHoursUsed'), st.get('url'))
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    sub.add_parser('quota')
+    p = sub.add_parser('push'); p.add_argument('slug'); p.add_argument('--timeout', type=int, default=4200); p.add_argument('--needH', type=float, default=0); p.add_argument('--force', action='store_true')
+    for c in ('status', 'fetch'):
+        sub.add_parser(c).add_argument('slug')
+    p = sub.add_parser('wait'); p.add_argument('slug'); p.add_argument('--every', type=int, default=60); p.add_argument('--maxWait', type=int, default=0)
+    sub.add_parser('list'); sub.add_parser('busy'); sub.add_parser('myhours')
+    a = ap.parse_args()
+    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'myhours': cmdMyHours}[a.cmd](a)
+if __name__ == '__main__':
+    main()
