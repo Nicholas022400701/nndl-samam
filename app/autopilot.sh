@@ -4,7 +4,8 @@
 #     → push st-r3-bench-01（效率基准 + 高分辩率样例，≤ 0.6 h；SaMam 三种扫描实现 mamba-ssm 官方 wheel / chunk / loop 同测）→ 等结束并下载
 #     → 读 bench.json 选 512 处最快的 SaMam 扫描实现（默认 mamba；mamba 则帧短边 480，否则 360）
 #     → gen st-r3-video-01（含匿名自检）→ 等 GPU 空闲 → push（≤ 1.3 h）→ 等结束并下载 → chain done.
-# push 被拒（如 "Maximum batch GPU session count of 2 reached"，A 08:10Z 报告账号上有 API 看不见的隐藏 GPU 会话）→ 每 5 min 重试，最多 30 次；配额铁律拒绝则直接停。
+# push 被拒（如 "Maximum batch GPU session count of 2 reached"）→ 每 5 min 重试，最多 30 次；配额铁律拒绝则直接停。
+# 08:30Z 起 BRIEF §3 允许 2 个并发（allowN=1：账号已有 1 个在跑仍可推），§5 限流铁律见 waitFree/waitDone 注释。
 # 记账：kag.py fetch 用 kernel manifest 的 elapsedSec 墙钟记 gpuHoursUsed（配额差值受隐藏会话干扰会翻倍，仅作 quotaDeltaH 记录）。
 # 每次 push 前：我的累计 GPU 小时 + 预计 ≤ 5 h（BRIEF 预算），账号余量 ≥ 3 h（kag.py push 内）。token 只进环境变量，不打印。
 cd "$(dirname "$0")"
@@ -14,28 +15,40 @@ capH=5.0
 b1=${B1:-st-r3-bench-01}; v1=${V1:-st-r3-video-01}
 say(){ echo "$(date -u +%H:%M:%S) $*" >> "$log"; }
 allowN(){ grep -q "允许 2 个并发" /data/samam/BRIEF.md && echo 1 || echo 0; }
-busyCount(){ local b; b=$(python3 kag.py busy 2>&1 | tail -1); [ "$b" = "none" ] && echo 0 || echo "$b" | wc -w; }
+# BRIEF §5 限流铁律：每轮只调 1 次 kag.py busy（内部 1 次 list + 只查 st- 前缀 24 h 内的 kernel），轮间 ≥ 3 min；
+# 输出不是 none 也不是严格的 "ref:RUNNING|QUEUED ..." 形式（含 429 / unknown / traceback）→ 视为未知，等 3 min 再查，绝不当空闲。
 waitFree(){
-  local n lim
+  local n lim out
   while true; do
-    lim=$(allowN); n=$(busyCount)
-    if [ "$n" -le "$lim" ]; then
-      sleep 120
-      n=$(busyCount); lim=$(allowN)
+    lim=$(allowN); out=$(python3 kag.py busy 2>&1 | tail -1)
+    if [ "$out" = "none" ]; then
+      return 0
+    elif [[ "$out" =~ ^([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+:(RUNNING|QUEUED) ?)+$ ]]; then
+      n=$(echo "$out" | wc -w)
       [ "$n" -le "$lim" ] && return 0
+      say "gpu busy: $out (allow $lim), waiting 4 min"
+      sleep 240
+    else
+      say "busy query unknown (${out:0:200}), waiting 3 min, not treated as free"
+      sleep 180
     fi
-    say "gpu busy: $(python3 kag.py busy 2>&1 | tail -1) (allow $lim), waiting"
-    sleep 240
   done
 }
 waitDone(){
-  local slug=$1 st
+  local slug=$1 st unk=0 i
   while true; do
     st=$(python3 kag.py status "$slug" 2>&1 | tail -1)
-    case "$st" in *RUNNING*|*QUEUED*|*pushed*) sleep 90;; *) break;; esac
+    case "$st" in
+      *RUNNING*|*QUEUED*|*pushed*) unk=0; sleep 180;;
+      *COMPLETE*|*ERROR*|*CANCEL*) break;;
+      *) unk=$((unk+1)); say "$slug status unknown ($unk: ${st:0:160}), retry in 3 min"; [ "$unk" -ge 40 ] && { say "$slug status unknown 40 times (2 h), giving up this kernel"; exit 1; }; sleep 180;;
+    esac
   done
   say "$slug: $st"
-  grep -q fetchedAt "state/kag/$slug.json" || python3 kag.py fetch "$slug" >> "$log" 2>&1
+  for i in 1 2 3 4 5; do
+    grep -q fetchedAt "state/kag/$slug.json" && break
+    python3 kag.py fetch "$slug" >> "$log" 2>&1 || { say "fetch $slug failed (try $i), retry in 3 min"; sleep 180; }
+  done
 }
 pushRun(){
   local slug=$1 needH=$2 tmo=$3 used

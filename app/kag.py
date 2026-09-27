@@ -74,7 +74,11 @@ def getStatus(k, st):
     return s, st['failureMessage']
 def cmdStatus(a):
     st = loadState(a.slug)
-    s, msg = getStatus(api(), st)
+    try:
+        s, msg = getStatus(api(), st)
+    except Exception as e:
+        print(a.slug, 'UNKNOWN', str(e)[:160].replace('\n', ' '))
+        sys.exit(2)
     print(a.slug, s, msg)
 def cmdFetch(a, k=None):
     k = k or api()
@@ -116,21 +120,35 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
+    """BRIEF §5 限流铁律（08:30Z）：1 次 kernels list，只对 st- 前缀且 last_run_time 在 24 h 内（或未知）的 kernel 逐个查 status，
+    optbugs-* 一律不查；任何 429 / 异常 → 返回 (None, 原因) 表示“未知”，调用方绝不能当“空闲”。"""
+    import datetime as dt
+    try:
+        ks = k.kernels_list(mine=True, page_size=50)
+    except Exception as e:
+        return None, f'list error {str(e)[:160]}'
+    now = dt.datetime.utcnow()
     out = []
-    for kn in k.kernels_list(mine=True, page_size=50):
-        if not getattr(kn, 'ref', None):
+    for kn in ks:
+        ref = getattr(kn, 'ref', None) or ''
+        if not ref.split('/')[-1].startswith('st-'):
+            continue
+        lrt = getattr(kn, 'last_run_time', None)
+        if lrt is not None and (now - lrt.replace(tzinfo=None)).total_seconds() > 24 * 3600:
             continue
         try:
-            r = k.kernels_status(kn.ref)
+            r = k.kernels_status(ref)
         except Exception as e:
-            out.append((kn.ref, f'status error {e}'))
-            continue
+            return None, f'status error {ref} {str(e)[:160]}'
         st = str(r.status).split('.')[-1]
         if st in ('RUNNING', 'QUEUED'):
-            out.append((kn.ref, st))
-    return out
+            out.append((ref, st))
+    return out, None
 def cmdBusy(_):
-    b = busyKernels(api())
+    b, err = busyKernels(api())
+    if b is None:
+        print('unknown', err.replace('\n', ' '))
+        sys.exit(2)
     print(' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none')
 def myHours():
     tot = 0.0

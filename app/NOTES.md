@@ -55,3 +55,9 @@
 - 视频 kernel 扫描实现由 bench.json 512 处最快者决定（mamba 时帧短边 480，否则 360；这两个数仍是算力估计，不是实验结论）。
 - 隐藏 GPU 会话（A 08:10Z）：push 可能被 `Maximum batch GPU session count of 2 reached` 拒绝 → autopilot 每 5 min 重试最多 30 次；配额铁律拒绝则停。记账改用 kernel manifest `elapsedSec` 墙钟（`gpuHoursUsed`），配额差值仅记 `quotaDeltaH`。
 - 事故：08:17Z 我用 `pkill -f autopilot.sh` 时把自己的 shell 也杀了（命令行含同名字串），链停了 4 min、修改未落盘；08:21Z 重新打补丁并重启，期间未推送任何 kernel、未花 GPU。
+
+## 08:34Z 更新（协调者 08:32Z：并发放宽 + API 限流铁律 §5）
+- `allowN()` 读到 BRIEF §3 "允许 2 个并发" → 账号已有 1 个 RUNNING/QUEUED 仍可推；我的链 bench → video 串行，同时最多 1 个。
+- `kag.py busy`：1 次 kernels list，只对 `st-` 前缀且 last_run_time 在 24 h 内（或未知）的 kernel 查 status，optbugs-* 不查；任何 429/异常 → 输出 `unknown ...` 并 exit 2。`kag.py status` 异常 → `UNKNOWN` exit 2。
+- `autopilot.sh`：每轮只调 1 次 busy，输出必须严格匹配 `ref:RUNNING|QUEUED ...` 或 `none` 才计数，否则视为未知等 3 min（绝不当空闲）；忙则等 4 min；kernel 状态每 3 min 查 1 次，未知连续 40 次（2 h）放弃；fetch 失败重试 5 次间隔 3 min。08:27–08:31Z 旧版把 15 条 429 报错数成"忙"白等了两轮，没有误推。
+- 教训：改运行中的 bash 脚本必须写新文件再 `mv`（新 inode），不能原地覆盖。
