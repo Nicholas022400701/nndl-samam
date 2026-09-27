@@ -1,0 +1,12 @@
+{
+ "ok": true,
+ "elapsedSec": 61.1,
+ "python": "3.12.13",
+ "gpuDevice": false,
+ "image": true,
+ "files": [
+  "note.md",
+  "skip.bin",
+  "tiny.png"
+ ]
+}

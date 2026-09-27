@@ -1,0 +1,27 @@
+{
+ "fetchedAt": "2026-09-27T13:07:04Z",
+ "got": [
+  [
+   "note.md",
+   60
+  ],
+  [
+   "orch_test.json",
+   151
+  ],
+  [
+   "tiny.png",
+   3164
+  ]
+ ],
+ "kernelSec": 68.240581238,
+ "listed": 4,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "skip.bin",
+   "type"
+  ]
+ ],
+ "totalBytes": 4850
+}

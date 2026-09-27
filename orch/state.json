@@ -3,17 +3,29 @@
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetched": [
+    "note.md",
+    "orch_test.json",
+    "tiny.png"
+   ],
+   "fetchedAt": "2026-09-27T13:07:04Z",
+   "fetchedBytes": 4850,
    "gpu": false,
    "kernelHash": "7cd1b3b8819b",
    "lastRunTime": "2026-09-27T12:48:51Z",
    "needH": 0.02,
    "owner": "E",
    "pushedAt": "2026-09-27T12:48:50Z",
+   "skipped": [
+    "skip.bin"
+   ],
    "status": "COMPLETE",
    "statusAt": "2026-09-27T12:52:53Z",
    "timeoutSec": 600,
    "version": 1,
-   "wallH": 0.068
+   "wallH": 0.019,
+   "wallSource": "kernel log"
   }
  },
  "runs": [
@@ -38,8 +50,60 @@
    "gpuBusy": 1,
    "quotaRemainH": 22.564,
    "unknown": false
+  },
+  {
+   "actions": [
+    "fetched st-orch-test-01 3 files"
+   ],
+   "at": "2026-09-27T13:07:01Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 22.328,
+   "unknown": false
   }
  ],
- "seen": {},
- "updatedAt": "2026-09-27T12:52:53Z"
+ "seen": {
+  "st-r1-conc-01": {
+   "lastRunTime": "2026-09-27T08:25:13Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r1-env-01": {
+   "lastRunTime": "2026-09-27T07:46:31Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r1-eval-01": {
+   "lastRunTime": "2026-09-27T08:05:04Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r2-data-01": {
+   "lastRunTime": "2026-09-27T07:14:57Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r2-speed-01": {
+   "lastRunTime": "2026-09-27T08:32:35Z",
+   "status": "CANCEL_ACKNOWLEDGED",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r2-train-01": {
+   "lastRunTime": "2026-09-27T12:33:41Z",
+   "status": "RUNNING",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r3-bench-01": {
+   "lastRunTime": "2026-09-27T08:55:57Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  },
+  "st-r3-video-01": {
+   "lastRunTime": "2026-09-27T12:29:00Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T13:07:01Z"
+  }
+ },
+ "updatedAt": "2026-09-27T13:07:01Z"
 }
