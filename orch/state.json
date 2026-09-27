@@ -628,7 +628,7 @@
    "owner": "B",
    "pushedAt": "2026-09-27T12:33:41Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-27T19:58:14Z",
+   "statusAt": "2026-09-27T20:13:18Z",
    "timeoutSec": 29880
   },
   "st-r3-bench-01": {
@@ -4681,6 +4681,15 @@
    "gpuBusy": 1,
    "quotaRemainH": 15.475,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-27T20:13:18Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 15.224,
+   "unknown": false
   }
  ],
  "seen": {
@@ -4725,5 +4734,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-27T19:58:14Z"
+ "updatedAt": "2026-09-27T20:13:18Z"
 }
