@@ -46,12 +46,26 @@ def main():
             json.dump(manifest, f, indent=1)
     r = sh([sys.executable, '-m', 'pip', 'install', '-q'] + PIP)
     manifest['steps']['pip'] = {'rc': r.returncode, 'err': r.stderr[-500:]}
+    import torch
+    mambaOk = False
+    if OPTS.get('mamba', 1):
+        abi = 'TRUE' if torch._C._GLIBCXX_USE_CXX11_ABI else 'FALSE'
+        tv = '.'.join(torch.__version__.split('+')[0].split('.')[:2])
+        py = f'cp{sys.version_info.major}{sys.version_info.minor}'
+        cc = f'https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch{tv}cxx11abi{abi}-{py}-{py}-linux_x86_64.whl'
+        ms = f'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch{tv}cxx11abi{abi}-{py}-{py}-linux_x86_64.whl'
+        t = time.time()
+        r = sh([sys.executable, '-m', 'pip', 'install', '-q', cc, ms])
+        r2 = sh([sys.executable, '-c', 'from mamba_ssm.ops.selective_scan_interface import selective_scan_fn; import mamba_ssm; print(mamba_ssm.__version__)'])
+        mambaOk = r2.returncode == 0
+        manifest['steps']['mamba'] = {'rc': r.returncode, 'importRc': r2.returncode, 'version': r2.stdout.strip(), 'sec': round(time.time() - t, 1), 'err': (r.stderr + r2.stderr)[-400:]}
+        print('[mamba-ssm]', 'ok' if mambaOk else 'FAILED', manifest['steps']['mamba'], flush=True)
+    manifest['mambaOk'] = mambaOk
     for url, sha, name in REPOS:
         d = os.path.join(TP, name)
         r = sh(['git', 'clone', '-q', url, d])
         r2 = sh(['git', '-C', d, 'checkout', '-q', sha])
         manifest['steps'][f'clone_{name}'] = {'rc': r.returncode, 'rc2': r2.returncode, 'err': (r.stderr + r2.stderr)[-300:]}
-    import torch
     manifest['torch'] = torch.__version__; manifest['cuda'] = torch.cuda.is_available(); manifest['gpu'] = torch.cuda.get_device_name(0) if manifest['cuda'] else None
     print(f"[kernel] {SLUG} {JOB} torch {manifest['torch']} gpu {manifest['gpu']}", flush=True)
     save()
@@ -64,7 +78,11 @@ def main():
     sys.path.insert(0, APP); sys.path.insert(0, paths['upstream'])
     styleDir = f"{TP}/SaMam/TEST/test_images/style"
     contentDir = f"{TP}/SaMam/TEST/test_images/content"
-    scan = OPTS.get('scan', 'loop')
+    scan = OPTS.get('scan', 'mamba')
+    if scan == 'mamba' and not mambaOk:
+        print('[scan] mamba requested but unavailable -> chunk', flush=True)
+        scan = 'chunk'
+    manifest['scanUsed'] = scan
     os.environ['ST_SAMAM_MAMBA'] = '1' if scan == 'mamba' else '0'
     if scan == 'chunk':
         import fastscan; fastscan.patch(OPTS.get('chunk', 16))
@@ -108,7 +126,8 @@ def main():
     ap.add_argument('--warm', type=int, default=3)
     ap.add_argument('--runs', type=int, default=10)
     ap.add_argument('--maxSecPerRes', type=float, default=150)
-    ap.add_argument('--scan', default='loop', choices=['loop', 'chunk', 'mamba'])
+    ap.add_argument('--scan', default='mamba', choices=['loop', 'chunk', 'mamba'], help='video/hires 用的 SaMam 扫描实现；mamba 装不上自动退到 chunk')
+    ap.add_argument('--mamba', type=int, default=1, help='是否在 kernel 里安装 mamba-ssm 官方 wheel（A 实测 Kaggle 镜像 32 s 装好）')
     ap.add_argument('--chunk', type=int, default=16)
     ap.add_argument('--seqs', default='blackswan,camel,cows,dog,kite-surf')
     ap.add_argument('--nFrames', type=int, default=30)
@@ -122,8 +141,8 @@ def main():
     ap.add_argument('--pip', default='lpips thop')
     ap.add_argument('--datasets', default='oppenheimersith/st-assets,oppenheimersith/st-baselines,lennelenne/davis2017')
     a = ap.parse_args()
-    methods = a.methods or ('samam,adain,stytr2' if 'video' in a.job else 'samam:loop,samam:chunk,adain,stytr2')
-    opts = {'methods': methods, 'hiresMethods': a.hiresMethods, 'res': a.res, 'warm': a.warm, 'runs': a.runs, 'maxSecPerRes': a.maxSecPerRes, 'scan': a.scan, 'chunk': a.chunk, 'seqs': a.seqs, 'nFrames': a.nFrames, 'size': a.size, 'styles': a.styles, 'styleSize': a.styleSize, 'alpha': a.alpha, 'maxSec': a.maxSec, 'sizes': a.sizes}
+    methods = a.methods or ('samam,adain,stytr2' if 'video' in a.job else 'samam:mamba,samam:chunk,samam:loop,adain,stytr2')
+    opts = {'methods': methods, 'hiresMethods': a.hiresMethods, 'mamba': a.mamba, 'res': a.res, 'warm': a.warm, 'runs': a.runs, 'maxSecPerRes': a.maxSecPerRes, 'scan': a.scan, 'chunk': a.chunk, 'seqs': a.seqs, 'nFrames': a.nFrames, 'size': a.size, 'styles': a.styles, 'styleSize': a.styleSize, 'alpha': a.alpha, 'maxSec': a.maxSec, 'sizes': a.sizes}
     files = {}
     for rel in srcFiles:
         p = os.path.join(here, rel)

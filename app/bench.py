@@ -20,6 +20,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 if here not in sys.path:
     sys.path.insert(0, here)
 import stwrap
+T_START = 0.0
 PAPER = {'protocol': 'Table 1: 512x512 output, single RTX 3090; MACs by thop-style module hooks (upstream MODEL/SaMam_model.py __main__)', 'samam': {'macsG': 77.1, 'sec': 0.034, 'paramsM': 18.50}, 'stytr2': {'macsG': 1283.5, 'sec': 0.385, 'paramsM': 35.39}, 'adain': None}
 class Fwd(nn.Module):
     """给 thop 用的壳：把封装对象里推理用到的子模块挂成属性，forward = stylize（风格已缓存）或 full（含风格分支）。"""
@@ -54,7 +55,16 @@ def loadContent(path, R, dev):
     img = Image.open(path).convert('RGB')
     return TF.to_tensor(TF.center_crop(TF.resize(img, R, antialias=True), R)).unsqueeze(0).to(dev)
 def timeIt(fn, dev, warm, runs, maxSec):
-    for _ in range(warm):
+    # 自适应：第一次预热就计时，慢路径（单次 > maxSec/8）只预热 1 次、正式跑 3 次；极慢（> maxSec/2）只跑 1 次并标注
+    s = time.perf_counter(); fn()
+    if dev.type == 'cuda':
+        torch.cuda.synchronize()
+    first = time.perf_counter() - s
+    if first > maxSec / 2:
+        warm, runs = 1, 1
+    elif first > maxSec / 8:
+        warm, runs = 1, 3
+    for _ in range(warm - 1):
         fn()
     if dev.type == 'cuda':
         torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
@@ -70,8 +80,10 @@ def timeIt(fn, dev, warm, runs, maxSec):
         if time.perf_counter() - t0 > maxSec and len(ts) >= 3:
             break
     mem = torch.cuda.max_memory_allocated() / 2 ** 20 if dev.type == 'cuda' else None
-    return {'sec': float(np.median(ts)), 'secAll': ts, 'runs': len(ts), 'peakMemMB': mem}
+    return {'sec': float(np.median(ts)), 'secAll': ts, 'runs': len(ts), 'peakMemMB': mem, 'firstCallSec': first}
 def run(a):
+    global T_START
+    T_START = time.time()
     dev = torch.device(a.device if a.device else ('cuda' if torch.cuda.is_available() else 'cpu'))
     paths = json.load(open(a.paths)) if a.paths.endswith('.json') else stwrap.defaultPaths(a.paths)
     if paths['upstream'] not in sys.path:
@@ -95,14 +107,25 @@ def run(a):
                 kw['mamba'] = 0
             elif scan == 'mamba':
                 kw['mamba'] = 1
-        m = stwrap.build(name, paths, dev, **kw)
         key = spec
+        try:
+            m = stwrap.build(name, paths, dev, **kw)
+        except Exception as e:
+            res['methods'][key] = {'buildError': repr(e)[:300], 'res': {}}
+            print(f'== {key} build FAILED: {repr(e)[:200]}', flush=True)
+            with open(jsonPath, 'w') as f:
+                json.dump(res, f, indent=1)
+            continue
         entry = {'params': m.params(), 'paramsM': m.params() / 1e6, 'res': {}, 'scan': (scan or ('mamba' if getattr(m, 'mamba', 0) else 'loop')) if name == 'samam' else None}
         res['methods'][key] = entry
         print(f'== {key} params {entry["paramsM"]:.2f} M scan {entry["scan"]}', flush=True)
         for R in resList:
             r = {'oom': False}
             entry['res'][str(R)] = r
+            if time.time() - T_START > a.maxTotalSec:
+                r['skipped'] = f'time budget {a.maxTotalSec}s exhausted'
+                print(f'  {R:5d} skipped (time budget)', flush=True)
+                continue
             try:
                 x = loadContent(a.content, R, dev)
                 m.setStyle(style)
@@ -138,7 +161,7 @@ def run(a):
     def get(k, R, f):
         return sm.get(k, {}).get('res', {}).get(str(R), {}).get(f)
     keys = list(sm.keys())
-    sKey = next((k for k in keys if k.startswith('samam')), None)
+    sKey = next((k for k in ['samam:mamba', 'samam', 'samam:chunk', 'samam:loop'] if k in keys and get(k, 512, 'sec')), None)
     tKey = next((k for k in keys if k.startswith('stytr2')), None)
     if sKey and tKey and get(sKey, 512, 'sec') and get(tKey, 512, 'sec'):
         res['ratio'] = {'secSamamOverStytr2At512': get(sKey, 512, 'sec') / get(tKey, 512, 'sec'), 'paperSecRatio': 0.034 / 0.385, 'macsThopSamamOverStytr2At512': (get(sKey, 512, 'macsThopG') / get(tKey, 512, 'macsThopG')) if get(sKey, 512, 'macsThopG') and get(tKey, 512, 'macsThopG') else None, 'paperMacsRatio': 77.1 / 1283.5}
@@ -156,6 +179,7 @@ def parse(argv=None):
     p.add_argument('--warm', type=int, default=3)
     p.add_argument('--runs', type=int, default=10)
     p.add_argument('--maxSecPerRes', type=float, default=150)
+    p.add_argument('--maxTotalSec', type=float, default=1800, help='整个 bench 的软预算，超了以后剩余分辨率标 skipped')
     p.add_argument('--macs', type=int, default=1)
     p.add_argument('--chunk', type=int, default=64)
     p.add_argument('--paths', default='/data/samam')

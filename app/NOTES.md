@@ -47,3 +47,11 @@
 - st-r3-bench-01（job bench+hires）：SaMam(loop/chunk)/AdaIN/StyTR² 在 256/512/1024/2048 的延迟（预热 3、取 10 次中位数，每档 ≤150 s 自适应减次数）、峰值显存、MACs（FlopCounterMode/2 与 thop 两口径）、参数量；512 处另测含风格分支的 full 口径对照论文（77.1 G / 0.034 s；1283.5 G / 0.385 s）；随后 autumn.jpg（4032×3024）按长边 1024/2048/3072/4032 出图直到 OOM。
 - st-r3-video-01（job video）：5 段 × 30 帧 × 3 风格（style_02/03/04，512² 中心裁剪）× 7 条流，kernel 内自限 3300 s。
 - 链 app/autopilot.sh（日志 app/state/autopilot.log；kernel 状态 app/state/kag/<slug>.json；下载 results/r3/raw/<slug>/）。并发：账号无 RUNNING/QUEUED 才推（BRIEF §3 出现"允许 2 个并发"则放宽到 1 个在跑）。
+
+
+## 08:20Z 更新（按 A 的 st-r1-env-01 实测调整链）
+- A 实测：mamba-ssm 官方 wheel（causal-conv1d 1.7.0 + mamba-ssm 2.3.2.post1，cu12torch2.10cxx11abiTRUE-cp312）在 Kaggle 镜像 32 s 装好；selective_scan CUDA vs 仓库 torch 实现 maxAbs 4.6e-5、80× 快；x4 纯 torch 在 640² 即 OOM。→ 效率基准主口径改为 mamba-ssm（论文的部署方式），纯 torch loop / chunk 作对照：`gen.py` 默认 `--mamba 1 --scan mamba`，kernel 内装 wheel、import 失败自动退到 chunk 并在 manifest 记 `mambaOk` / `scanUsed`；bench 默认 methods = samam:mamba,samam:chunk,samam:loop,adain,stytr2，建模失败记 `buildError` 不中断。
+- bench 计时自适应：第一次预热就计时，单次 > maxSecPerRes/8 只预热 1 次正式 3 次，> 1/2 只跑 1 次（n 记在 runs）；bench / hires 各加软预算 `--maxTotalSec`（1800 / 1200 s），超了剩余组合标 `skipped`，保证 55 min 硬超时前落盘。
+- 视频 kernel 扫描实现由 bench.json 512 处最快者决定（mamba 时帧短边 480，否则 360；这两个数仍是算力估计，不是实验结论）。
+- 隐藏 GPU 会话（A 08:10Z）：push 可能被 `Maximum batch GPU session count of 2 reached` 拒绝 → autopilot 每 5 min 重试最多 30 次；配额铁律拒绝则停。记账改用 kernel manifest `elapsedSec` 墙钟（`gpuHoursUsed`），配额差值仅记 `quotaDeltaH`。
+- 事故：08:17Z 我用 `pkill -f autopilot.sh` 时把自己的 shell 也杀了（命令行含同名字串），链停了 4 min、修改未落盘；08:21Z 重新打补丁并重启，期间未推送任何 kernel、未花 GPU。

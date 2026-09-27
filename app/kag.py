@@ -84,8 +84,20 @@ def cmdFetch(a, k=None):
     k.kernels_output(f"{st['user']}/{st['slug']}", raw, force=True, quiet=True)
     q = quota(k)
     st['quotaAfter'] = q
-    st['gpuHoursUsed'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
+    st['quotaDeltaH'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
     st['fetchedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    wall = None
+    for p in glob.glob(os.path.join(raw, '**', 'manifest_*.json'), recursive=True):
+        with open(p) as f:
+            wall = json.load(f).get('elapsedSec')
+    if wall is None:
+        import datetime as dt
+        f = '%Y-%m-%dT%H:%M:%SZ'
+        wall = (dt.datetime.strptime(st['statusAt'], f) - dt.datetime.strptime(st['pushedAt'], f)).total_seconds()
+        st['gpuHoursNote'] = 'wall clock push->finish (includes queue)'
+    else:
+        st['gpuHoursNote'] = 'kernel manifest elapsedSec'
+    st['gpuHoursUsed'] = round(wall / 3600, 3)
     st['files'] = sorted(os.path.relpath(p, raw) for p in glob.glob(os.path.join(raw, '**', '*.json'), recursive=True))
     saveState(st)
     print(f"fetched -> {raw}; json files {st['files']}; kernel GPU hours (quota delta) {st['gpuHoursUsed']}")

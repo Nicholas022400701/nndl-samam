@@ -21,8 +21,14 @@ def run(a):
     W0, H0 = img.size
     res = {'content': a.content, 'contentSize': [W0, H0], 'runs': [], 'env': {'torch': torch.__version__, 'gpu': torch.cuda.get_device_name(0) if dev.type == 'cuda' else None}}
     styles = a.styles.split(',')
+    tStart = time.time()
     for m in a.methods.split(','):
-        mod = stwrap.build(m, paths, dev)
+        try:
+            mod = stwrap.build(m, paths, dev)
+        except Exception as e:
+            res['runs'].append({'method': m, 'buildError': repr(e)[:200]})
+            print(f'{m} build FAILED {repr(e)[:120]}', flush=True)
+            continue
         for sp in styles:
             sname = os.path.splitext(os.path.basename(sp))[0]
             sty = TF.to_tensor(TF.center_crop(TF.resize(Image.open(sp).convert('RGB'), a.styleSize, antialias=True), a.styleSize)).unsqueeze(0).to(dev)
@@ -31,6 +37,11 @@ def run(a):
                 sc = L / max(W0, H0)
                 W, H = max(8, int(round(W0 * sc / 8)) * 8), max(8, int(round(H0 * sc / 8)) * 8)
                 r = {'method': m, 'style': sname, 'long': L, 'size': [W, H], 'oom': False}
+                if time.time() - tStart > a.maxTotalSec:
+                    r['skipped'] = f'time budget {a.maxTotalSec}s exhausted'
+                    res['runs'].append(r)
+                    print(f'{m} {sname} {L} skipped (time budget)', flush=True)
+                    continue
                 try:
                     x = TF.to_tensor(TF.resize(img, [H, W], antialias=True)).unsqueeze(0).to(dev)
                     if dev.type == 'cuda':
@@ -67,6 +78,7 @@ def parse(argv=None):
     p.add_argument('--styles', required=True)
     p.add_argument('--styleSize', type=int, default=512)
     p.add_argument('--sizes', default='1024,2048,3072,4032')
+    p.add_argument('--maxTotalSec', type=float, default=1200, help='软预算，超了以后剩余组合标 skipped')
     p.add_argument('--methods', default='samam,adain,stytr2')
     p.add_argument('--paths', default='/data/samam')
     p.add_argument('--out', required=True)

@@ -1,8 +1,11 @@
 #!/bin/bash
 # agent C 的后台接力链（用法：cd /data/samam/app && nohup bash autopilot.sh > /dev/null 2>&1 &）。日志 app/state/autopilot.log。
 # 链：等 GPU 空闲（账号无 RUNNING/QUEUED kernel，间隔 2 min 两次确认；若 BRIEF 第 3 节出现"允许 2 个并发"则允许账号上已有 1 个在跑）
-#     → push st-r3-bench-01（效率基准 + 高分辩率样例，≤ 0.6 h）→ 等结束并下载 → 读 bench.json 选 SaMam 更快的纯 torch 扫描实现（loop / chunk）
-#     → gen st-r3-video-01（含匿名自检）→ 等 GPU 空闲 → push（≤ 1.3 h）→ 等结束并下载 → chain done。
+#     → push st-r3-bench-01（效率基准 + 高分辩率样例，≤ 0.6 h；SaMam 三种扫描实现 mamba-ssm 官方 wheel / chunk / loop 同测）→ 等结束并下载
+#     → 读 bench.json 选 512 处最快的 SaMam 扫描实现（默认 mamba；mamba 则帧短边 480，否则 360）
+#     → gen st-r3-video-01（含匿名自检）→ 等 GPU 空闲 → push（≤ 1.3 h）→ 等结束并下载 → chain done.
+# push 被拒（如 "Maximum batch GPU session count of 2 reached"，A 08:10Z 报告账号上有 API 看不见的隐藏 GPU 会话）→ 每 5 min 重试，最多 30 次；配额铁律拒绝则直接停。
+# 记账：kag.py fetch 用 kernel manifest 的 elapsedSec 墙钟记 gpuHoursUsed（配额差值受隐藏会话干扰会翻倍，仅作 quotaDeltaH 记录）。
 # 每次 push 前：我的累计 GPU 小时 + 预计 ≤ 5 h（BRIEF 预算），账号余量 ≥ 3 h（kag.py push 内）。token 只进环境变量，不打印。
 cd "$(dirname "$0")"
 export KAGGLE_API_TOKEN=$(cat /data/samam/secrets/kaggle_token)
@@ -38,8 +41,16 @@ pushRun(){
   local slug=$1 needH=$2 tmo=$3 used
   used=$(python3 kag.py myhours)
   python3 -c "import sys; sys.exit(0 if float('$used') + float('$needH') <= $capH else 1)" || { say "my used $used h + need $needH h > cap $capH h, stop"; exit 1; }
-  waitFree
-  python3 kag.py push "$slug" --timeout "$tmo" --needH "$needH" >> "$log" 2>&1 || { say "push $slug failed"; exit 1; }
+  local try=0
+  while true; do
+    waitFree
+    if python3 kag.py push "$slug" --timeout "$tmo" --needH "$needH" >> "$log" 2>&1; then break; fi
+    try=$((try+1))
+    if grep -q "铁律\|余量" <(tail -3 "$log"); then say "push $slug refused by quota rule, stop"; exit 1; fi
+    [ "$try" -ge 30 ] && { say "push $slug failed $try times, stop"; exit 1; }
+    say "push $slug failed (try $try, likely GPU session slots taken), retry in 5 min"
+    sleep 300
+  done
   say "pushed $slug (my used before: $used h)"
   sleep 150
   waitDone "$slug"
@@ -51,19 +62,20 @@ fi
 scan=$(python3 - <<PY
 import json,glob
 p=glob.glob('/data/samam/results/r3/raw/$b1/**/bench.json', recursive=True)
-scan='loop'
+scan='chunk'
 if p:
     d=json.load(open(p[0]))['methods']
     def sec(k):
         r=d.get(k,{}).get('res',{}).get('512',{})
         return None if r.get('oom') or 'sec' not in r else r['sec']
-    l,c=sec('samam:loop'),sec('samam:chunk')
-    if c is not None and (l is None or c<l): scan='chunk'
+    c=[(sec(k),k.split(':')[1]) for k in ('samam:mamba','samam:chunk','samam:loop') if sec(k) is not None]
+    if c: scan=min(c)[1]
 print(scan)
 PY
 )
-say "video scan choice: $scan"
-python3 gen.py --slug "$v1" --job video --scan "$scan" >> "$log" 2>&1 || { say "gen $v1 failed"; exit 1; }
+size=360; [ "$scan" = "mamba" ] && size=480
+say "video scan choice: $scan, frame short side $size"
+python3 gen.py --slug "$v1" --job video --scan "$scan" --size "$size" >> "$log" 2>&1 || { say "gen $v1 failed"; exit 1; }
 rg -q -i "nicholas|022400701|区梓灏|ouzihao" "kernels/$v1/" && { say "anonymity grep failed on kernels/$v1"; exit 1; }
 pushRun "$v1" 1.3 4200
 say "chain done; my used $(python3 kag.py myhours) h; quota $(python3 kag.py quota 2>&1 | tail -1)"
