@@ -1,0 +1,518 @@
+{
+ "config": {
+  "methods": "samam:mamba,samam:chunk,samam:loop,adain,stytr2",
+  "res": "256,512,1024,2048",
+  "content": "/kaggle/working/third_party/SaMam/TEST/test_images/content/content_01.jpg",
+  "style": "/kaggle/working/third_party/SaMam/TEST/test_images/style/style_02.jpg",
+  "styleSize": 512,
+  "warm": 3,
+  "runs": 10,
+  "maxSecPerRes": 150.0,
+  "maxTotalSec": 1800,
+  "macs": 1,
+  "chunk": 16,
+  "paths": "/kaggle/working/app/paths.json",
+  "out": "/kaggle/working/out",
+  "device": ""
+ },
+ "env": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "python": "3.12.13"
+ },
+ "paper": {
+  "protocol": "Table 1: 512x512 output, single RTX 3090; MACs by thop-style module hooks (upstream MODEL/SaMam_model.py __main__)",
+  "samam": {
+   "macsG": 77.1,
+   "sec": 0.034,
+   "paramsM": 18.5
+  },
+  "stytr2": {
+   "macsG": 1283.5,
+   "sec": 0.385,
+   "paramsM": 35.39
+  },
+  "adain": null
+ },
+ "methods": {
+  "samam:mamba": {
+   "params": 19772007,
+   "paramsM": 19.772007,
+   "res": {
+    "256": {
+     "oom": false,
+     "sec": 0.035422020999988035,
+     "secAll": [
+      0.038476506999984394,
+      0.03618718400002763,
+      0.03508534999997437,
+      0.035585384000000886,
+      0.035449561999996604,
+      0.03539447999997947,
+      0.03598086600004535,
+      0.03254907800004503,
+      0.031990879000034056,
+      0.03213404600001013
+     ],
+     "runs": 10,
+     "peakMemMB": 126.82421875,
+     "firstCallSec": 0.11328466799994885,
+     "macsTorchG": 6.950064128,
+     "macsThopG": 6.136647488
+    },
+    "512": {
+     "oom": false,
+     "sec": 0.08467148099998667,
+     "secAll": [
+      0.08568670900001507,
+      0.08496572999996488,
+      0.084542942999974,
+      0.08480001899999934,
+      0.08419472799999994,
+      0.08361851000000797,
+      0.08489317300001176,
+      0.08563825400000269,
+      0.08433183899995811,
+      0.08283827500002872
+     ],
+     "runs": 10,
+     "peakMemMB": 243.34765625,
+     "firstCallSec": 0.09539150299997345,
+     "macsTorchG": 27.74018048,
+     "macsThopG": 24.486465344,
+     "full": {
+      "note": "style branch + content branch, content and style both 512x512 (paper / upstream __main__ protocol)",
+      "sec": 0.10842000599996027,
+      "secAll": [
+       0.10952521799998749,
+       0.1077418200000011,
+       0.10842000599996027,
+       0.1101258660000326,
+       0.10817545600002632
+      ],
+      "runs": 5,
+      "peakMemMB": 243.34765625,
+      "firstCallSec": 0.10863292499999488,
+      "macsTorchG": 34.97773056,
+      "macsThopG": 30.651686976
+     }
+    },
+    "1024": {
+     "oom": false,
+     "sec": 0.3228351049999958,
+     "secAll": [
+      0.3258586060000539,
+      0.34467967400001953,
+      0.3230914920000032,
+      0.31971224400001574,
+      0.3231154079999783,
+      0.3225787179999884,
+      0.3235295890000316,
+      0.3192332570000076,
+      0.3193534570000338,
+      0.3185443500000247
+     ],
+     "runs": 10,
+     "peakMemMB": 703.56640625,
+     "firstCallSec": 0.3276675609999984,
+     "macsTorchG": 110.900645888,
+     "macsThopG": 97.885736768
+    },
+    "2048": {
+     "oom": false,
+     "sec": 1.370465274499992,
+     "secAll": [
+      1.3514470829999823,
+      1.3996218030000023,
+      1.366018930999985,
+      1.3476691280000068,
+      1.3738974170000233,
+      1.3636059579999937,
+      1.3970935269999813,
+      1.4027969510000275,
+      1.38968369600002,
+      1.3670331319999605
+     ],
+     "runs": 10,
+     "peakMemMB": 2551.94140625,
+     "firstCallSec": 1.4036249050000151,
+     "macsTorchG": 443.54250752,
+     "macsThopG": 391.482822464
+    }
+   },
+   "scan": "mamba"
+  },
+  "samam:chunk": {
+   "params": 19772007,
+   "paramsM": 19.772007,
+   "res": {
+    "256": {
+     "oom": false,
+     "sec": 0.678298245499974,
+     "secAll": [
+      0.6764119810000011,
+      0.6772833949999608,
+      0.6770449480000025,
+      0.678831807999984,
+      0.6778474969999593,
+      0.679119978000017,
+      0.6779458199999908,
+      0.6786506709999571,
+      0.6798423230000026,
+      0.6798887290000266
+     ],
+     "runs": 10,
+     "peakMemMB": 532.87255859375,
+     "firstCallSec": 0.6753043399999683,
+     "macsTorchG": 10.1712896,
+     "macsThopG": 6.136647488
+    },
+    "512": {
+     "oom": false,
+     "sec": 2.7863558010000133,
+     "secAll": [
+      2.7412326200000052,
+      2.7441631870000265,
+      2.7530508249999457,
+      2.7670437699999866,
+      2.7784428129999696,
+      2.794268789000057,
+      2.797034874999895,
+      2.8130528619999495,
+      2.823687943999971,
+      2.8342989750000243
+     ],
+     "runs": 10,
+     "peakMemMB": 1446.49755859375,
+     "firstCallSec": 2.712535783000021,
+     "macsTorchG": 40.625082368,
+     "macsThopG": 24.486465344,
+     "full": {
+      "note": "style branch + content branch, content and style both 512x512 (paper / upstream __main__ protocol)",
+      "sec": 3.7117888539999058,
+      "secAll": [
+       3.7402971399999387,
+       3.724951119000025,
+       3.7117888539999058,
+       3.707774928000049,
+       3.686901144999979
+      ],
+      "runs": 5,
+      "peakMemMB": 1446.49755859375,
+      "firstCallSec": 3.7833051090000254,
+      "macsTorchG": 52.157599744,
+      "macsThopG": 30.651686976
+     }
+    },
+    "1024": {
+     "oom": false,
+     "sec": 11.12755166300002,
+     "secAll": [
+      11.171833264000043,
+      11.19779538299997,
+      11.162146800999949,
+      11.126275489000022,
+      11.114227618999962,
+      11.110836412999902,
+      11.119941693999976,
+      11.121198173999915,
+      11.128827837000017,
+      11.135030466999979
+     ],
+     "runs": 10,
+     "peakMemMB": 5268.49755859375,
+     "firstCallSec": 11.031875415000059,
+     "macsTorchG": 162.44025344,
+     "macsThopG": 97.885736768
+    },
+    "2048": {
+     "oom": true,
+     "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 4.20 GiB is free. Including non-PyTorch memory, this process has 10.36 GiB memory in use. Of the allocated memory 10.00 GiB is allocated by PyTorch, and 229.76 MiB is reserved by PyTorch but unallocated."
+    }
+   },
+   "scan": "chunk"
+  },
+  "samam:loop": {
+   "params": 19772007,
+   "paramsM": 19.772007,
+   "res": {
+    "256": {
+     "oom": false,
+     "sec": 0.7265042804999666,
+     "secAll": [
+      0.7013234089999969,
+      0.7344807209999544,
+      0.7078975089999631,
+      0.7075571249999939,
+      0.7185278399999788,
+      0.7603107200000068,
+      0.7700716950000697,
+      0.7401834730000019,
+      0.715225882000027,
+      0.7398424919999798
+     ],
+     "runs": 10,
+     "peakMemMB": 816.9287109375,
+     "firstCallSec": 0.7074441370000386,
+     "macsTorchG": 7.15139072,
+     "macsThopG": 6.136647488
+    },
+    "512": {
+     "oom": false,
+     "sec": 2.848968252499958,
+     "secAll": [
+      2.8714503759999843,
+      2.862754519999953,
+      2.8738407700000153,
+      2.8343756939999594,
+      2.9191370469999356,
+      2.835813691999988,
+      2.8199035049999566,
+      2.862122812999928,
+      2.82849163100002,
+      2.7943522799999982
+     ],
+     "runs": 10,
+     "peakMemMB": 2388.44140625,
+     "firstCallSec": 3.152206738000018,
+     "macsTorchG": 28.545486848,
+     "macsThopG": 24.486465344,
+     "full": {
+      "note": "style branch + content branch, content and style both 512x512 (paper / upstream __main__ protocol)",
+      "sec": 3.8076232099999743,
+      "secAll": [
+       3.753623495999932,
+       3.812382886000023,
+       3.754029844999991,
+       3.8076232099999743,
+       3.8196953189999476
+      ],
+      "runs": 5,
+      "peakMemMB": 2388.44140625,
+      "firstCallSec": 3.7728641480000533,
+      "macsTorchG": 36.051472384,
+      "macsThopG": 30.651686976
+     }
+    },
+    "1024": {
+     "oom": false,
+     "sec": 11.696641575000001,
+     "secAll": [
+      11.66530322799997,
+      11.80269835699994,
+      11.605335284000034,
+      11.777835691000064,
+      11.756289273999982,
+      11.546688510000081,
+      11.727979922000031,
+      11.532948019999935,
+      11.758069462000094,
+      11.580937093999978
+     ],
+     "runs": 10,
+     "peakMemMB": 9281.44140625,
+     "firstCallSec": 11.793640421999953,
+     "macsTorchG": 114.12187136,
+     "macsThopG": 97.885736768
+    },
+    "2048": {
+     "oom": true,
+     "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 4.24 GiB is free. Including non-PyTorch memory, this process has 10.32 GiB memory in use. Of the allocated memory 9.93 GiB is allocated by PyTorch, and 266.69 MiB is reserved by PyTorch but unallocated. "
+    }
+   },
+   "scan": "loop"
+  },
+  "adain": {
+   "params": 7010959,
+   "paramsM": 7.010959,
+   "res": {
+    "256": {
+     "oom": false,
+     "sec": 0.01701094700001704,
+     "secAll": [
+      0.015720848000000842,
+      0.01697045900004923,
+      0.017689913000140223,
+      0.017480769000030705,
+      0.017273839999916163,
+      0.016983179999897402,
+      0.016980982999939442,
+      0.01701468299984299,
+      0.01700721100019109,
+      0.017126138999856266
+     ],
+     "runs": 10,
+     "peakMemMB": 159.94580078125,
+     "firstCallSec": 0.04364390700015974,
+     "macsTorchG": 31.634030592,
+     "macsThopG": 31.641370624
+    },
+    "512": {
+     "oom": false,
+     "sec": 0.06919382100011262,
+     "secAll": [
+      0.06893433000004734,
+      0.06886071300004915,
+      0.06950694600004681,
+      0.07023482399995373,
+      0.06962165799996001,
+      0.06892942900003618,
+      0.06886857399990731,
+      0.069195364000052,
+      0.06919227800017325,
+      0.07042076299990185
+     ],
+     "runs": 10,
+     "peakMemMB": 264.44580078125,
+     "firstCallSec": 0.09630191399992327,
+     "macsTorchG": 126.536122368,
+     "macsThopG": 126.565482496,
+     "full": {
+      "note": "style branch + content branch, content and style both 512x512 (paper / upstream __main__ protocol)",
+      "sec": 0.10604581799998414,
+      "secAll": [
+       0.10570173999985855,
+       0.1046988529999453,
+       0.10604581799998414,
+       0.10641708900016056,
+       0.10612249399991924
+      ],
+      "runs": 5,
+      "peakMemMB": 264.44580078125,
+      "firstCallSec": 0.22142805299995416,
+      "macsTorchG": 189.8053632,
+      "macsThopG": 189.834723328
+     }
+    },
+    "1024": {
+     "oom": false,
+     "sec": 0.2805172240000502,
+     "secAll": [
+      0.2818557049999981,
+      0.2856162509999649,
+      0.2802492710000024,
+      0.2807601720001003,
+      0.28222953699992104,
+      0.2781655440001032,
+      0.2802742760000001,
+      0.2826036799999656,
+      0.2780231270000968,
+      0.27954913400003534
+     ],
+     "runs": 10,
+     "peakMemMB": 682.94482421875,
+     "firstCallSec": 0.3012306959999478,
+     "macsTorchG": 506.144489472,
+     "macsThopG": 506.261929984
+    },
+    "2048": {
+     "oom": false,
+     "sec": 1.075212054499957,
+     "secAll": [
+      1.1021565020000708,
+      1.1228167529998245,
+      1.0912937739999506,
+      1.0670597910000197,
+      1.0862961429997995,
+      1.0519319760001054,
+      1.0522388340000361,
+      1.0592242719999376,
+      1.0563758289999896,
+      1.0833643179998944
+     ],
+     "runs": 10,
+     "peakMemMB": 2350.94580078125,
+     "firstCallSec": 1.1490308670001923,
+     "macsTorchG": 2024.577957888,
+     "macsThopG": 2025.047719936
+    }
+   },
+   "scan": null
+  },
+  "stytr2": {
+   "params": 35394115,
+   "paramsM": 35.394115,
+   "res": {
+    "256": {
+     "oom": false,
+     "sec": 0.07180203499990512,
+     "secAll": [
+      0.07183950600006028,
+      0.07031231699988894,
+      0.0731379899998501,
+      0.07180324299997665,
+      0.07283086799998273,
+      0.07180082699983359,
+      0.07131430100002945,
+      0.07125036599995838,
+      0.0707986349998464,
+      0.0718489790001513
+     ],
+     "runs": 10,
+     "peakMemMB": 530.4501953125,
+     "firstCallSec": 0.16139814899997873,
+     "macsTorchG": 77.205602304,
+     "macsThopG": 28.928804864
+    },
+    "512": {
+     "oom": false,
+     "sec": 0.36347085199997764,
+     "secAll": [
+      0.36283989000003203,
+      0.36535490299979756,
+      0.36462148099985825,
+      0.36383171700003913,
+      0.36310998699991615,
+      0.3557308950000788,
+      0.3546009890001187,
+      0.36476377899998624,
+      0.3645083040000827,
+      0.35590622799986704
+     ],
+     "runs": 10,
+     "peakMemMB": 1487.9501953125,
+     "firstCallSec": 0.4457318560000658,
+     "macsTorchG": 308.567605248,
+     "macsThopG": 115.459917824,
+     "full": {
+      "note": "style branch + content branch, content and style both 512x512 (paper / upstream __main__ protocol)",
+      "sec": 0.47291830499989373,
+      "secAll": [
+       0.47436946300013005,
+       0.4739782159999777,
+       0.4701242309999998,
+       0.47291830499989373,
+       0.4681966430000557
+      ],
+      "runs": 5,
+      "peakMemMB": 1487.9501953125,
+      "firstCallSec": 1.0794688400001178,
+      "macsTorchG": 399.164571648,
+      "macsThopG": 141.682706432
+     }
+    },
+    "1024": {
+     "oom": true,
+     "error": "CUDA out of memory. Tried to allocate 8.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 5.66 GiB is free. Including non-PyTorch memory, this process has 8.90 GiB memory in use. Of the allocated memory 8.46 GiB is allocated by PyTorch, and 315.05 MiB is reserved by PyTorch but unallocated. I"
+    },
+    "2048": {
+     "oom": true,
+     "error": "CUDA out of memory. Tried to allocate 128.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13.13 GiB is free. Including non-PyTorch memory, this process has 1.43 GiB memory in use. Of the allocated memory 1.15 GiB is allocated by PyTorch, and 155.05 MiB is reserved by PyTorch but unallocated"
+    }
+   },
+   "scan": null
+  }
+ },
+ "upstream": {
+  "SaMam": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "StyTR-2": "c11ea32913d16dbf2f9a1f82ac077dbf90f143c6",
+  "pytorch-AdaIN": "47950d0e6656a95a80a4b105c4c0f58d38ef785c"
+ },
+ "ratio": {
+  "secSamamOverStytr2At512": 0.2329526027577911,
+  "paperSecRatio": 0.08831168831168831,
+  "macsThopSamamOverStytr2At512": 0.21207762663858518,
+  "paperMacsRatio": 0.060070120763537196
+ }
+}

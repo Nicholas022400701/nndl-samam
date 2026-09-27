@@ -1,5 +1,6 @@
 """Kaggle 操作封装（agent C）。只走 token（/data/samam/secrets/kaggle_token 进环境变量，绝不打印）。用系统 python3（kaggle 包在系统 python）。
   quota | push <slug> [--timeout S --needH H --force] | status <slug> | wait <slug> [--every 60] | fetch <slug> | list | busy | myhours
+  adopt <slug> --pushedAt ISO [--fetch]   # 沙箱重启后凭 Kaggle 重建 state（重启韧性）
 状态文件 app/state/kag/<slug>.json；输出下载到 results/r3/raw/<slug>/。busy 列出账号上 RUNNING/QUEUED 的 kernel（含别的 agent 的）。"""
 import argparse
 import glob
@@ -165,16 +166,28 @@ def cmdList(_):
         with open(p) as f:
             st = json.load(f)
         print(st['slug'], st.get('status'), st.get('pushedAt'), 'gpuH', st.get('gpuHoursUsed'), st.get('url'))
+def cmdAdopt(a):
+    """重启韧性：本机 state 丢了时，仅凭 Kaggle 上的 kernel 重建 state/kag/<slug>.json（1 次 status；--fetch 再加 1 次 output + 1 次 quota）。"""
+    if os.path.exists(statePath(a.slug)) and not a.force:
+        sys.exit(f'{a.slug} state 已存在，确要覆盖加 --force')
+    st = {'slug': a.slug, 'user': a.user, 'url': f'https://www.kaggle.com/code/{a.user}/{a.slug}', 'pushedAt': a.pushedAt, 'adopted': True,
+          'adoptedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'note': 'state rebuilt from Kaggle after sandbox reset; pushedAt from coordinator/kernel list'}
+    k = api()
+    s, msg = getStatus(k, st)
+    print(a.slug, s, msg)
+    if a.fetch and s == 'COMPLETE':
+        cmdFetch(a, k)
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     sub.add_parser('quota')
+    p = sub.add_parser('adopt'); p.add_argument('slug'); p.add_argument('--pushedAt', required=True, help='ISO UTC 如 2026-09-27T08:56:00Z'); p.add_argument('--user', default='oppenheimersith'); p.add_argument('--fetch', action='store_true'); p.add_argument('--force', action='store_true')
     p = sub.add_parser('push'); p.add_argument('slug'); p.add_argument('--timeout', type=int, default=4200); p.add_argument('--needH', type=float, default=0); p.add_argument('--force', action='store_true')
     for c in ('status', 'fetch'):
         sub.add_parser(c).add_argument('slug')
     p = sub.add_parser('wait'); p.add_argument('slug'); p.add_argument('--every', type=int, default=60); p.add_argument('--maxWait', type=int, default=0)
     sub.add_parser('list'); sub.add_parser('busy'); sub.add_parser('myhours')
     a = ap.parse_args()
-    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'myhours': cmdMyHours}[a.cmd](a)
+    {'adopt': cmdAdopt, 'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'myhours': cmdMyHours}[a.cmd](a)
 if __name__ == '__main__':
     main()

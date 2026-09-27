@@ -61,3 +61,19 @@
 - `kag.py busy`：1 次 kernels list，只对 `st-` 前缀且 last_run_time 在 24 h 内（或未知）的 kernel 查 status，optbugs-* 不查；任何 429/异常 → 输出 `unknown ...` 并 exit 2。`kag.py status` 异常 → `UNKNOWN` exit 2。
 - `autopilot.sh`：每轮只调 1 次 busy，输出必须严格匹配 `ref:RUNNING|QUEUED ...` 或 `none` 才计数，否则视为未知等 3 min（绝不当空闲）；忙则等 4 min；kernel 状态每 3 min 查 1 次，未知连续 40 次（2 h）放弃；fetch 失败重试 5 次间隔 3 min。08:27–08:31Z 旧版把 15 条 429 报错数成"忙"白等了两轮，没有误推。
 - 教训：改运行中的 bash 脚本必须写新文件再 `mv`（新 inode），不能原地覆盖。
+
+## 12:30Z 沙箱重启后的恢复（BRIEF v2 §5 重启韧性）
+- 12:17Z 沙箱重启，/data/samam 全丢。12:25Z 从 GitHub（a281363，app/ 内容 = 0671712）用 raw 直链取回 app/ 11 个文件；`kag.py adopt` 新命令凭 Kaggle 重建 state（1 次 status + 1 次 output + 1 次 quota）。st-r3-bench-01 COMPLETE（08:56Z push，kernel 墙钟 885 s = 0.246 h），输出已 fetch 到 results/r3/raw/st-r3-bench-01/。
+- **若沙箱再重启，恢复命令**（在任意目录，需 python3 + `pip3 install kaggle`，token 在 /data/samam/secrets/kaggle_token 由协调者重建）：
+  1. GitHub MCP `get_file_contents` 列 `app/` 拿 download_url → `curl -fsSL` 逐个下到 /data/samam/app/（或 `git clone` 有 token 时）。
+  2. `cd /data/samam/app && python3 kag.py adopt st-r3-bench-01 --pushedAt 2026-09-27T08:56:00Z --fetch`；`python3 kag.py adopt st-r3-video-01 --pushedAt 2026-09-27T12:28:59Z --fetch`（未跑完时先不加 --fetch，链的 waitDone 会等）。
+  3. `nohup bash autopilot.sh > /dev/null 2>&1 &`（有 state 的 kernel 自动跳过 push，只等/下载）。
+  4. 聚合：`python3 aggregate.py`（待写，输入 results/r3/raw/*/out/*.json）。
+- 本机链无 GitHub 凭据（只有 MCP 有），所以 state/*.json 与 results 文本的 GitHub 推送由我在每次被叫醒时用 MCP 做；链本身只依赖 Kaggle 上的 kernel（adopt 可全量重建）。
+
+## st-r3-bench-01 结果速记（T4，torch 2.10.0+cu128，mamba-ssm 2.3.2.post1 装机 56.7 s）
+- 512²（内容分支，中位数 n=10）：SaMam-mamba 85 ms / 243 MB；SaMam 纯 torch chunk 2786 ms / 1446 MB，loop 2849 ms / 2388 MB（mamba 快 33×）；AdaIN 69 ms / 264 MB；StyTR² 363 ms / 1488 MB。full 口径（含风格分支）：SaMam 108 ms，StyTR² 473 ms，AdaIN 106 ms → SaMam/StyTR² 延迟比 0.233（论文 0.088，RTX 3090）。
+- 分辩率扩展：SaMam-mamba 256/512/1024/2048² = 35/85/323/1370 ms，127/243/704/2552 MB（≈线性）；AdaIN 17/69/281/1075 ms；StyTR² 72/363 ms 后 1024² 起 OOM；纯 torch SaMam 2048² OOM。
+- 高分辩率样例（4032×3024 = 12.2 MP）：SaMam 4.67 s / 7.4 GB，AdaIN 3.15 s / 6.7 GB，StyTR² 2048×1536 即 OOM（申请 72 GiB）。
+- MACs：thop 口径 SaMam 24.5 G / StyTR² 115 G（论文 77.1 / 1283.5，同 thop 口径但绝对值都低很多——thop 不计 mamba CUDA 核与注意力 matmul，需在聚合时核对上游 __main__ 的统计方式）；torch 算子口径（macsTorch）27.7 G / 308.6 G，full 35.0 G / 399.2 G → 比值 0.088（论文 0.060）。参数量 19.77 M / 35.39 M / 7.01 M（论文 SaMam 18.50 M——差 1.27 M，待查是否含风格分支）。
+- 视频 kernel st-r3-video-01：12:28:59Z push，scan=mamba，帧短边 480（= DAVIS 480p 原尺寸）。

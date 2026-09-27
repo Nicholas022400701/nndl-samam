@@ -1,0 +1,397 @@
+{
+ "content": "/kaggle/working/third_party/SaMam/TEST/test_images/content/autumn.jpg",
+ "contentSize": [
+  4032,
+  3024
+ ],
+ "runs": [
+  {
+   "method": "samam",
+   "style": "style_02",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.2427730800000063,
+   "peakMemMB": 721.2666015625,
+   "file": "hires/samam_style_02_1024.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_02",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 1.0298291520000475,
+   "peakMemMB": 2107.5478515625,
+   "file": "hires/samam_style_02_2048.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_02",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 2.6346856380000645,
+   "peakMemMB": 4419.0166015625,
+   "file": "hires/samam_style_02_3072.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_02",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 4.67431472699991,
+   "peakMemMB": 7424.0673828125,
+   "file": "hires/samam_style_02_4032.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_03",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.24431205099995168,
+   "peakMemMB": 722.0166015625,
+   "file": "hires/samam_style_03_1024.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_03",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 1.0341357320000952,
+   "peakMemMB": 2108.2978515625,
+   "file": "hires/samam_style_03_2048.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_03",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 2.6505117950000567,
+   "peakMemMB": 4419.7666015625,
+   "file": "hires/samam_style_03_3072.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_03",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 4.623611527999856,
+   "peakMemMB": 7424.8173828125,
+   "file": "hires/samam_style_03_4032.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_04",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.25128845799986266,
+   "peakMemMB": 721.2666015625,
+   "file": "hires/samam_style_04_1024.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_04",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 1.0346044620000612,
+   "peakMemMB": 2107.5478515625,
+   "file": "hires/samam_style_04_2048.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_04",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 2.677047213999913,
+   "peakMemMB": 4419.0166015625,
+   "file": "hires/samam_style_04_3072.jpg"
+  },
+  {
+   "method": "samam",
+   "style": "style_04",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 4.679258491999917,
+   "peakMemMB": 7424.0673828125,
+   "file": "hires/samam_style_04_4032.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_02",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.18260658300005161,
+   "peakMemMB": 636.12109375,
+   "file": "hires/adain_style_02_1024.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_02",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 0.7680860819998543,
+   "peakMemMB": 1888.2451171875,
+   "file": "hires/adain_style_02_2048.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_02",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 1.8019481490000544,
+   "peakMemMB": 3974.87109375,
+   "file": "hires/adain_style_02_3072.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_02",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 3.1301986010000746,
+   "peakMemMB": 6687.28515625,
+   "file": "hires/adain_style_02_4032.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_03",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.19595197700004974,
+   "peakMemMB": 636.12109375,
+   "file": "hires/adain_style_03_1024.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_03",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 0.7757265279999501,
+   "peakMemMB": 1888.2451171875,
+   "file": "hires/adain_style_03_2048.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_03",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 1.8043192630000249,
+   "peakMemMB": 3974.87109375,
+   "file": "hires/adain_style_03_3072.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_03",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 3.170563608999828,
+   "peakMemMB": 6687.28515625,
+   "file": "hires/adain_style_03_4032.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_04",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 0.19819606499982,
+   "peakMemMB": 636.12109375,
+   "file": "hires/adain_style_04_1024.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_04",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": false,
+   "sec": 0.7897833279998849,
+   "peakMemMB": 1888.2451171875,
+   "file": "hires/adain_style_04_2048.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_04",
+   "long": 3072,
+   "size": [
+    3072,
+    2304
+   ],
+   "oom": false,
+   "sec": 1.814539212999989,
+   "peakMemMB": 3974.87109375,
+   "file": "hires/adain_style_04_3072.jpg"
+  },
+  {
+   "method": "adain",
+   "style": "style_04",
+   "long": 4032,
+   "size": [
+    4032,
+    3024
+   ],
+   "oom": false,
+   "sec": 3.1612297269998635,
+   "peakMemMB": 6687.28515625,
+   "file": "hires/adain_style_04_4032.jpg"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_02",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 1.5996393290001834,
+   "peakMemMB": 9740.00048828125,
+   "file": "hires/stytr2_style_02_1024.jpg"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_02",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": true,
+   "error": "CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13.38 GiB is free. Including non-PyTorch memory, this process has 1.18 GiB memory in use. Of the alloc"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_03",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 1.5841295000000173,
+   "peakMemMB": 9740.00048828125,
+   "file": "hires/stytr2_style_03_1024.jpg"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_03",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": true,
+   "error": "CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13.38 GiB is free. Including non-PyTorch memory, this process has 1.18 GiB memory in use. Of the alloc"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_04",
+   "long": 1024,
+   "size": [
+    1024,
+    768
+   ],
+   "oom": false,
+   "sec": 1.5841991210002107,
+   "peakMemMB": 9740.00048828125,
+   "file": "hires/stytr2_style_04_1024.jpg"
+  },
+  {
+   "method": "stytr2",
+   "style": "style_04",
+   "long": 2048,
+   "size": [
+    2048,
+    1536
+   ],
+   "oom": true,
+   "error": "CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13.36 GiB is free. Including non-PyTorch memory, this process has 1.20 GiB memory in use. Of the alloc"
+  }
+ ],
+ "env": {
+  "torch": "2.10.0+cu128",
+  "gpu": "Tesla T4"
+ }
+}

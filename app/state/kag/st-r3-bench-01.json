@@ -1,0 +1,28 @@
+{
+ "slug": "st-r3-bench-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r3-bench-01",
+ "pushedAt": "2026-09-27T08:56:00Z",
+ "adopted": true,
+ "adoptedAt": "2026-09-27T12:27:02Z",
+ "note": "state rebuilt from Kaggle after sandbox reset; pushedAt from coordinator/kernel list",
+ "status": "COMPLETE",
+ "failureMessage": "",
+ "statusAt": "2026-09-27T12:27:02Z",
+ "quotaAfter": {
+  "usedH": 6.732,
+  "remainH": 23.268,
+  "allowedH": 30.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "quotaDeltaH": null,
+ "fetchedAt": "2026-09-27T12:27:43Z",
+ "gpuHoursNote": "kernel manifest elapsedSec",
+ "gpuHoursUsed": 0.246,
+ "files": [
+  "app/paths.json",
+  "out/bench.json",
+  "out/hires.json",
+  "out/manifest_st-r3-bench-01.json"
+ ]
+}
