@@ -1,0 +1,7 @@
+{
+ "startedAt": "2026-09-27T08:25:20Z",
+ "gpu": "Tesla T4",
+ "nGpu": 2,
+ "torch": "2.10.0+cu128",
+ "finishedAt": "2026-09-27T08:26:21Z"
+}

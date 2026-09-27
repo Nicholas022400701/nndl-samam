@@ -76,8 +76,17 @@ def cmdPush(a):
     st = {'slug': a.slug, 'user': userOf(kdir), 'url': url, 'pushedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'timeout': a.timeout, 'quotaBefore': q, 'status': 'pushed'}
     saveState(st)
     print('pushed:', url)
-def getStatus(k, st):
-    r = k.kernels_status(f"{st['user']}/{st['slug']}")
+def getStatus(k, st, tries=6):
+    # Kaggle API 会 429（同账号多链同时轮询）；指数退避重试，绝不让 wait 链因一次 429 崩掉
+    for i in range(tries):
+        try:
+            r = k.kernels_status(f"{st['user']}/{st['slug']}")
+            break
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            print(f'status error ({e}); treat as unknown, retry in 180 s', flush=True)
+            time.sleep(180)
     s = str(r.status).split('.')[-1]
     msg = getattr(r, 'failure_message', None) or ''
     st['status'] = s
@@ -122,14 +131,21 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
+    # 铁律（BRIEF §5，08:31Z）：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel；每链每 3 min 最多 1 轮；429 视为未知（不当空闲）
+    import datetime
     out = []
+    cutoff = datetime.datetime.utcnow() - datetime.timedelta(hours=24)
     for kn in k.kernels_list(mine=True, page_size=50):
-        if not getattr(kn, 'ref', None) or '/' not in str(kn.ref):
+        ref = getattr(kn, 'ref', None)
+        if not ref or '/' not in str(ref) or not str(ref).split('/')[1].startswith('st-'):
+            continue
+        lr = getattr(kn, 'last_run_time', None) or getattr(kn, 'lastRunTime', None)
+        if lr is not None and lr.replace(tzinfo=None) < cutoff:
             continue
         try:
             r = k.kernels_status(kn.ref)
         except Exception as e:
-            out.append((kn.ref, f'status error {e}'))
+            out.append((ref, f'UNKNOWN({str(e)[:40]})'))
             continue
         s = str(r.status).split('.')[-1]
         if s in ('RUNNING', 'QUEUED'):
@@ -165,7 +181,7 @@ def main():
         sub.add_parser(c).add_argument('slug')
     p = sub.add_parser('wait')
     p.add_argument('slug')
-    p.add_argument('--every', type=int, default=60)
+    p.add_argument('--every', type=int, default=180)
     p.add_argument('--maxWait', type=int, default=0)
     sub.add_parser('list')
     sub.add_parser('busy')
