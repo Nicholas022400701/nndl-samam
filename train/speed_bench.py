@@ -1,5 +1,6 @@
 """测速：一个完整训练 step（3 组前向 Ics/Icc/Iss + VGG 损失 + 反向 + Adam）的耗时与峰值显存。
-configs 名: persample(上游逐样本, 上游 scan) / batched(本方批量 + 梯度检查点) / batched_nockpt / batched_noid(无恒等损失) / batched_amp(fp16 autocast) / batched_p4(patch 4) / mamba(需 mamba_ssm)。
+configs 名: persample(上游逐样本, 上游 torch scan) / mamba(上游逐样本, mamba-ssm CUDA scan) / batched(本方批量 + torch scan + 梯度检查点) / batched_mamba(本方批量 + CUDA scan，batch 折进通道)；
+后缀 _nockpt(关梯度检查点) _noid(无恒等损失) _amp(fp16 autocast) _p4(patch 4) 可叠加，如 batched_mamba_noid。batched_mamba 首次出现时与 batched 纯 torch 前向做一次数值核对（checkMaxAbs）。
 用法: python speed_bench.py --upstream <dir> --out speed.json [--vgg path] [--tiny]"""
 import argparse, json, os, sys, time
 import torch
@@ -11,7 +12,7 @@ ap.add_argument('--size', type=int, default=256)
 ap.add_argument('--warm', type=int, default=2)
 ap.add_argument('--iters', type=int, default=3)
 ap.add_argument('--maxSec', type=float, default=660)
-ap.add_argument('--configs', default='batched:4,batched:8,persample:4,batched_noid:4,batched_nockpt:4,batched_amp:4,batched_p4:4,mamba:4')
+ap.add_argument('--configs', default='batched_mamba:4,batched_mamba:8,batched_mamba_nockpt:8,mamba:4,batched:4,batched:8,batched_mamba_noid:4,batched_mamba_p4:4,mamba:8,batched_noid:4,batched_p4:4,persample:4,batched_amp:4,batched_nockpt:4')
 ap.add_argument('--tiny', action='store_true')
 ap.add_argument('--try-mamba', action='store_true')
 a = ap.parse_args()
@@ -37,12 +38,17 @@ else:
     except Exception as e:
         mambaOk = False
         mambaInfo = {'mamba': repr(e)[:200]}
+def flags(mode):
+    f = set(mode.split('_')[1:])
+    return {'batched': mode.startswith('batched'), 'cuda': 'mamba' in f, 'ckpt': 'nockpt' not in f, 'noid': 'noid' in f, 'amp': 'amp' in f, 'p4': 'p4' in f}
 def build(mode, patch):
     from MODEL.SaMam_model import SaMam
     torch.manual_seed(0)
+    fl = flags(mode)
     kw = dict(mk, patch_size=patch, mamba_from_trion=1 if mode == 'mamba' else 0)
-    if mode.startswith('batched'):
-        samam_ext.install(checkpoint=(mode != 'batched_nockpt'))
+    if fl['batched']:
+        samam_ext.install(checkpoint=fl['ckpt'])
+        samam_ext.setMambaScan(fl['cuda'])
     net = SaMam(**kw).to(dev)
     if mode.startswith('batched'):
         for m in net.modules():
@@ -51,13 +57,13 @@ def build(mode, patch):
     return net
 def runStep(net, lf, opt, c, s, mode):
     opt.zero_grad(set_to_none=True)
-    amp = mode == 'batched_amp'
-    with torch.autocast(device_type='cuda', dtype=torch.float16, enabled=(amp and dev == 'cuda')):
+    fl = flags(mode)
+    with torch.autocast(device_type='cuda', dtype=torch.float16, enabled=(fl['amp'] and dev == 'cuda')):
         if mode in ('persample', 'mamba'):
             Ics = torch.cat([net(c[i:i + 1], s[i:i + 1]) for i in range(len(c))])
             Icc = torch.cat([net(c[i:i + 1], c[i:i + 1]) for i in range(len(c))])
             Iss = torch.cat([net(s[i:i + 1], s[i:i + 1]) for i in range(len(c))])
-        elif mode == 'batched_noid':
+        elif fl['noid']:
             Ics, Icc, Iss = net(c, s), None, None
         else:
             Ics, Icc, Iss = net(c, s), net(c, c), net(s, s)
@@ -69,18 +75,34 @@ def runStep(net, lf, opt, c, s, mode):
 res = {'env': {'torch': torch.__version__, 'cuda': torch.version.cuda, 'gpu': torch.cuda.get_device_name(0) if dev == 'cuda' else 'cpu', 'mambaSsm': mambaOk, 'size': a.size, 'model': mk, 'vgg': 'real' if a.vgg else 'random(timing only)'}, 'runs': []}
 res['env']['mambaInfo'] = mambaInfo
 lf = samam_ext.makeLoss(a.vgg).to(dev)
+checked = False
 for spec in a.configs.split(','):
     mode, bs = spec.split(':')
     bs = int(bs)
     if time.time() - T0 > a.maxSec:
         res['runs'].append({'mode': mode, 'batch': bs, 'skipped': 'time budget'})
         continue
-    if mode == 'mamba' and not mambaOk:
+    if (mode == 'mamba' or flags(mode)['cuda']) and not mambaOk:
         res['runs'].append({'mode': mode, 'batch': bs, 'skipped': 'mamba_ssm not importable'})
         continue
-    r = {'mode': mode, 'batch': bs, 'patch': 4 if mode == 'batched_p4' else mk['patch_size']}
+    r = {'mode': mode, 'batch': bs, 'patch': 4 if flags(mode)['p4'] else mk['patch_size']}
     try:
         net = build(mode, r['patch'])
+        if flags(mode)['cuda'] and not checked and dev == 'cuda':
+            torch.manual_seed(2)
+            c0, s0 = torch.rand(2, 3, a.size, a.size, device=dev), torch.rand(2, 3, a.size, a.size, device=dev)
+            net.eval()
+            with torch.no_grad():
+                y1 = net(c0, s0).float()
+                samam_ext.setMambaScan(False)
+                y0 = net(c0, s0).float()
+                samam_ext.setMambaScan(True)
+            net.train()
+            r['checkMaxAbs'] = round((y1 - y0).abs().max().item(), 6)
+            r['checkMeanAbs'] = round(y0.abs().mean().item(), 4)
+            res['env']['batchedMambaCheck'] = {'maxAbs': r['checkMaxAbs'], 'outMeanAbs': r['checkMeanAbs'], 'note': 'batched forward: CUDA scan vs pure torch scan, same weights/inputs, eval mode'}
+            print('check batched_mamba vs batched', r['checkMaxAbs'], r['checkMeanAbs'], flush=True)
+            checked = True
         r['paramsM'] = round(sum(p.numel() for p in net.parameters()) / 1e6, 3)
         opt = torch.optim.Adam(net.parameters(), lr=1e-4)
         torch.manual_seed(1)

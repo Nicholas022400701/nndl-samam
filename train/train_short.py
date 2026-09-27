@@ -33,7 +33,7 @@ ap.add_argument('--d-state', type=int, default=16)
 ap.add_argument('--no-ckpt-grad', action='store_true', help='关闭 SS2D 梯度检查点')
 ap.add_argument('--tiny', action='store_true', help='CPU 冒烟：小模型小图')
 ap.add_argument('--crop', type=int, default=256)
-ap.add_argument('--mamba', type=int, default=0, help='1: 尝试装 mamba-ssm wheel 走 CUDA scan（逐样本前向，同上游）；失败回退纯 torch 批量路径')
+ap.add_argument('--mamba', type=int, default=0, help='0: 纯 torch 批量路径；1: mamba-ssm CUDA scan + 上游逐样本前向；2: 本方批量前向 + mamba-ssm CUDA scan（samam_ext.scanCuda）。1/2 装 wheel 失败都回退 0')
 ap.add_argument('--eval-list', default=None, help="A 的 results/r1/eval_list.json：{'content':{'files':[...]},'style':{'files':[...]}}")
 ap.add_argument('--eval-res', default='256,512')
 ap.add_argument('--eval-nstyles512', type=int, default=4)
@@ -70,16 +70,17 @@ mambaInfo = {}
 if a.mamba:
     ok, mambaInfo = samam_ext.tryMamba()
     print('mamba', ok, mambaInfo, flush=True)
-    a.mamba = int(ok)
-if not a.mamba:
+    a.mamba = a.mamba if ok else 0
+if a.mamba != 1:
     samam_ext.install(checkpoint=not a.no_ckpt_grad)
+    samam_ext.setMambaScan(a.mamba == 2)
 ablate.applyPre(a.variant)
 class ShortModel(LightningModel):
     def __init__(self, identity=1, variant='base', **kw):
         super().__init__(**kw)
         self.save_hyperparameters()
         self.identity = identity
-        if not a.mamba:
+        if a.mamba != 1:
             for m in self.model.modules():
                 if hasattr(m, 'selective_scan'):
                     m.selective_scan = samam_ext.selectiveScan
@@ -87,7 +88,7 @@ class ShortModel(LightningModel):
         self.hist = []
     def shared_step(self, batch, step):
         c, s = batch['content'], batch['style']
-        if a.mamba:
+        if a.mamba == 1:
             one = lambda x, y: torch.cat([self.model(x[i:i + 1], y[i:i + 1]) for i in range(len(x))])
         else:
             one = self.model
@@ -99,7 +100,7 @@ class ShortModel(LightningModel):
         self.hist.append([self.global_step, round(lc.item(), 5), round(ls.item(), 5), round(l1.item(), 5), round(l2.item(), 5)])
         self.log_dict({'loss_content': lc, 'loss_style': ls, 'id_loss1': l1, 'id_loss2': l2, 'loss': loss}, prog_bar=True)
         return loss
-mk = dict(nVSSMs=2, nSAVSSMs=2, nSAVSSGs=2, embed_dim=a.embed_dim, patch_size=a.patch_size, representation_dim=64, d_state=a.d_state, expand=2., compress_ratio=8, squeeze_factor=8, mamba_from_trion=a.mamba, style_weight=a.style_weight, content_weight=a.content_weight, lambda1=a.lambda1, lambda2=a.lambda2, lr=a.lr, identity=a.identity, variant=a.variant)
+mk = dict(nVSSMs=2, nSAVSSMs=2, nSAVSSGs=2, embed_dim=a.embed_dim, patch_size=a.patch_size, representation_dim=64, d_state=a.d_state, expand=2., compress_ratio=8, squeeze_factor=8, mamba_from_trion=int(a.mamba == 1), style_weight=a.style_weight, content_weight=a.content_weight, lambda1=a.lambda1, lambda2=a.lambda2, lr=a.lr, identity=a.identity, variant=a.variant)
 if a.tiny:
     mk.update(embed_dim=32, representation_dim=16, d_state=4)
 import LOSS.losses as LL

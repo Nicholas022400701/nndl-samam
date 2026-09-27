@@ -9,7 +9,7 @@
   busy                       列出账号上 RUNNING/QUEUED 的 kernel（含别的 agent 的），空则打印 none；用于"同时只跑 1 个"检查
   myhours                    我（runner/state）已消耗的 GPU 小时合计
 """
-import argparse
+import re, argparse
 import glob
 import json
 import os
@@ -39,6 +39,18 @@ def quota(a=None):
     g = r.gpu_quota
     used, allowed = hours(g.time_used), hours(g.total_time_allowed)
     return {'usedH': round(used, 3), 'remainH': round(allowed - used, 3), 'allowedH': round(allowed, 2), 'reservedH': round(hours(g.time_reserved), 3), 'refreshAt': str(r.quota_refresh_time)}
+def hiddenBurnH(needH):
+    """state/hidden_gpu_until 里写一个 UTC 时间（如 2026-09-27T09:56:00Z）：到该时刻前账号上有个 API 看不见的 GPU 会话按 1×墙钟额外烧配额（A 07:46–08:17Z 实测总速率 2.0×）。返回本 kernel 运行期间它还会多吃的小时数。"""
+    p = os.path.join(stateDir, 'hidden_gpu_until')
+    if not os.path.isfile(p):
+        return 0.0
+    with open(p) as f:
+        until = f.read().strip()
+    try:
+        t = time.mktime(time.strptime(until, '%Y-%m-%dT%H:%M:%SZ')) - time.timezone
+    except ValueError:
+        return 0.0
+    return round(max(0.0, min(float(needH), (t - time.time()) / 3600)), 3)
 def statePath(slug):
     return os.path.join(stateDir, slug + '.json')
 def loadState(slug):
@@ -65,9 +77,13 @@ def cmdPush(a):
     print('quota before:', json.dumps(q))
     if q['remainH'] < minRemainH:
         sys.exit(f"GPU 余量 {q['remainH']} h < {minRemainH} h，铁律：不启动")
-    if a.needH and q['remainH'] < a.needH:
-        sys.exit(f"GPU 余量 {q['remainH']} h < 本 kernel 预计需要 {a.needH} h，不启动")
-    r = k.kernels_push(kdir, timeout=str(a.timeout) if a.timeout else None)
+    extraH = hiddenBurnH(a.needH or 0)
+    if a.needH and q['remainH'] - extraH < a.needH + minRemainH:
+        sys.exit(f"GPU 余量 {q['remainH']} h − 隐藏会话额外消耗 {extraH} h < 本 kernel 预计需要 {a.needH} h + 保底 {minRemainH} h，不启动")
+    try:
+        r = k.kernels_push(kdir, timeout=str(a.timeout) if a.timeout else None)
+    except Exception as e:
+        sys.exit(f'push 失败: {repr(e)[:400]}')
     url = getattr(r, 'url', None) or f"https://www.kaggle.com/code/{userOf(kdir)}/{a.slug}"
     err = getattr(r, 'error', None)
     if err:
@@ -106,12 +122,34 @@ def cmdFetch(a, k=None):
     st['quotaAfter'] = q
     metaP = os.path.join(here, 'kernels', a.slug, 'kernel-metadata.json')
     gpuKernel = json.load(open(metaP)).get('enable_gpu', True) if os.path.isfile(metaP) else True
-    st['gpuHoursUsed'] = (round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None) if gpuKernel else 0.0
-    st['quotaDeltaNote'] = None if gpuKernel else 'CPU kernel: quota delta ignored (belongs to concurrent GPU kernels of other agents)'
+    st['quotaDeltaH'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
+    wall = kernelWallH(raw, a.slug, st)
+    st['wallH'] = wall
+    st['gpuHoursUsed'] = wall if gpuKernel else 0.0
+    st['accountingNote'] = 'GPU hours = kernel wall clock (log last timestamp, else push→terminal); quota delta kept separately because other sessions on the account also burn quota' if gpuKernel else 'CPU kernel: 0 GPU hours'
     st['fetchedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     st['files'] = copied
     saveState(st)
     print(f"fetched {len(copied)} json -> {runsDir}; log/raw -> {raw}; kernel GPU hours (quota delta) {st['gpuHoursUsed']}")
+def kernelWallH(raw, slug, st):
+    """kernel 墙钟小时：优先取下载日志里最后一条的 time（秒，从 kernel 启动起算）；没有日志就用 pushedAt→statusAt（含排队，偏保守）。"""
+    best = None
+    for p in glob.glob(os.path.join(raw, '*.log')):
+        try:
+            with open(p) as f:
+                ts = [float(x) for x in re.findall(r'"time":\s*([0-9.]+)', f.read())]
+            if ts:
+                best = max(best or 0.0, max(ts))
+        except Exception:
+            pass
+    if best is not None:
+        return round(best / 3600, 3)
+    try:
+        t0 = time.mktime(time.strptime(st['pushedAt'], '%Y-%m-%dT%H:%M:%SZ'))
+        t1 = time.mktime(time.strptime(st.get('statusAt') or st['pushedAt'], '%Y-%m-%dT%H:%M:%SZ'))
+        return round(max(0.0, t1 - t0) / 3600, 3)
+    except Exception:
+        return None
 def cmdWait(a):
     k = api()
     st = loadState(a.slug)
@@ -127,20 +165,54 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
-    out = []
-    for kn in k.kernels_list(mine=True, page_size=50):
+    """账号上 RUNNING/QUEUED 的 GPU kernel → (list[(ref, status)], unknown)。铁律（BRIEF §5，协调者 08:32Z）：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel（optbugs-* 一律不查）；
+    已记为终态的 (ref@lastRunTime) 缓存在 state/status_cache.json 不再查；任何一次 429 立即结束本轮并返回 unknown=True（调用方等 3 min 再查，绝不当空闲）。"""
+    import datetime
+    out, unknown = [], False
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    cacheP = os.path.join(stateDir, 'status_cache.json')
+    cache = json.load(open(cacheP)) if os.path.isfile(cacheP) else {}
+    try:
+        kernels = k.kernels_list(mine=True, page_size=50)
+    except Exception as e:
+        return [('list', 'error ' + str(e)[:60].replace(' ', '_'))], True
+    for kn in kernels:
+        ref = str(getattr(kn, 'ref', '') or '')
+        if '/' not in ref or not ref.split('/')[-1].startswith('st-'):
+            continue
+        lr = getattr(kn, 'last_run_time', None)
+        if lr is not None and (now - lr.replace(tzinfo=None)).total_seconds() > 24 * 3600:
+            continue
+        key = f'{ref}@{lr}'
+        if cache.get(key) in ('COMPLETE', 'ERROR', 'CANCEL_ACKNOWLEDGED'):
+            continue
         try:
-            r = k.kernels_status(kn.ref)
+            r = k.kernels_status(ref)
         except Exception as e:
-            out.append((kn.ref, f'status error {e}'))
+            err = str(e)
+            out.append((ref, 'status_error_' + ('429' if '429' in err else err[:40].replace(' ', '_'))))
+            unknown = True
+            if '429' in err:
+                break
             continue
         st = str(r.status).split('.')[-1]
         if st in ('RUNNING', 'QUEUED'):
-            out.append((kn.ref, st))
-    return out
+            out.append((ref, st))
+        elif st in ('COMPLETE', 'ERROR', 'CANCEL_ACKNOWLEDGED'):
+            cache[key] = st
+        time.sleep(1.0)
+    os.makedirs(stateDir, exist_ok=True)
+    with open(cacheP, 'w') as f:
+        json.dump(cache, f, indent=1)
+    return out, unknown
 def cmdBusy(_):
-    b = busyKernels(api())
-    print(' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none')
+    b, unknown = busyKernels(api())
+    print((' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none') + (' UNKNOWN' if unknown else ''))
+def cmdSlots(_):
+    """打印一行：<占用槽位数 或 -1(有 429/未知)> <明细>。autopilot 用第一个字段：<2 才 push。"""
+    b, unknown = busyKernels(api())
+    n = sum(1 for _, st in b if st in ('RUNNING', 'QUEUED'))
+    print(-1 if unknown else n, ' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none')
 def myHours():
     tot = 0.0
     for p in glob.glob(os.path.join(stateDir, '*.json')):
@@ -178,7 +250,8 @@ def main():
     sub.add_parser('list')
     sub.add_parser('busy')
     sub.add_parser('myhours')
+    sub.add_parser('slots')
     a = ap.parse_args()
-    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'myhours': cmdMyHours}[a.cmd](a)
+    {'quota': cmdQuota, 'push': cmdPush, 'status': cmdStatus, 'fetch': cmdFetch, 'wait': cmdWait, 'list': cmdList, 'busy': cmdBusy, 'slots': cmdSlots, 'myhours': cmdMyHours}[a.cmd](a)
 if __name__ == '__main__':
     main()

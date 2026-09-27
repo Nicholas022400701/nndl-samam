@@ -5,8 +5,31 @@ import torch
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint as ckptFn
 useCkpt = False
+mambaScan = None
+def setMambaScan(on):
+    """on=True：selectiveScan 在 CUDA 上改走 mamba-ssm 的 CUDA selective_scan_fn（batch 折进通道维，见 scanCuda）；需要 mamba_ssm 可导入。返回是否已启用。"""
+    global mambaScan
+    if not on:
+        mambaScan = None
+        return False
+    from mamba_ssm.ops.selective_scan_interface import selective_scan_fn
+    mambaScan = selective_scan_fn
+    return True
+def scanCuda(u, delta, A, Bm, Cm, D=None, delta_bias=None, delta_softplus=True):
+    """mamba-ssm 的 CUDA scan 要求 A/D 无 batch 维，但支持分组 B/C（B:(b,G,N,L)，dim%G==0）。把 batch 折进通道：u→(1,B·KC,L)，A→(B·KC,N)，B/C→(1,B·K,N,L)，D/bias→(B·KC)；
+    通道 b·KC+k·Cd+j 落在组 b·K+k，恰好对应样本 b 的第 k 个扫描方向，所以一次 CUDA 调用就算完整个 batch，且 per-batch A/D 天然支持。fwd+bwd 都是 mamba 的 CUDA 实现。"""
+    Bn, K, N, L = Bm.shape
+    KC = u.shape[1]
+    A2 = (A if A.dim() == 3 else A.unsqueeze(0).expand(Bn, KC, N)).reshape(Bn * KC, N)
+    D2 = None if D is None else (D if D.dim() == 2 else D.unsqueeze(0).expand(Bn, KC)).reshape(Bn * KC)
+    bias2 = None if delta_bias is None else delta_bias.reshape(-1).repeat(Bn)
+    y = mambaScan(u.reshape(1, Bn * KC, L).float().contiguous(), delta.reshape(1, Bn * KC, L).float().contiguous(), A2.float().contiguous(), Bm.reshape(1, Bn * K, N, L).float().contiguous(), Cm.reshape(1, Bn * K, N, L).float().contiguous(), None if D2 is None else D2.float().contiguous(), None, None if bias2 is None else bias2.float().contiguous(), delta_softplus, False)
+    return y.view(Bn, KC, L)
 def selectiveScan(u, delta, A, Bm, Cm, D=None, z=None, delta_bias=None, delta_softplus=True, return_last_state=False, **_):
-    """u,delta:(B,KC,L)  A:(KC,N) 或 (B,KC,N)  Bm,Cm:(B,K,N,L)  D:(KC) 或 (B,KC)。与 ARCHI/selective_scan_torch.py 同算法（顺序循环，fp32），只是允许 A、D 带 batch 维。"""
+    """u,delta:(B,KC,L)  A:(KC,N) 或 (B,KC,N)  Bm,Cm:(B,K,N,L)  D:(KC) 或 (B,KC)。与 ARCHI/selective_scan_torch.py 同算法（顺序循环，fp32），只是允许 A、D 带 batch 维。
+    mambaScan 已启用且输入在 CUDA 上时走 scanCuda（同一数学，CUDA 核）。"""
+    if mambaScan is not None and u.is_cuda:
+        return scanCuda(u, delta, A, Bm, Cm, D, delta_bias, delta_softplus)
     Bn, K, N, L = Bm.shape
     KC = u.shape[1]
     Cd = KC // K
@@ -135,7 +158,7 @@ def findInput(name, root='/kaggle/input'):
     hits = sorted(glob.glob(os.path.join(root, '**', base), recursive=True))
     return hits[0] if hits else None
 def tryMamba(timeout=900):
-    """按官方 release 命名尝试装 mamba-ssm 2.3.2.post1 + causal-conv1d 1.7.0 的预编译 wheel（--no-deps），返回 (ok, info)。装不上或导入失败即 False，不编译源码。"""
+    """按官方 release 命名尝试装 mamba-ssm 2.3.2.post1 + causal-conv1d 1.7.0 的预编译 wheel（与 A 的 common/gen_eval.py 同一 URL 模板，A 实测 Kaggle 上 32 s 装好），返回 (ok, info)。装不上或导入失败即 False，不编译源码。"""
     import subprocess, sys, time
     t = time.time()
     try:
@@ -149,7 +172,7 @@ def tryMamba(timeout=900):
     cc = f'https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch{tv}cxx11abi{abi}-{py}-{py}-linux_x86_64.whl'
     ms = f'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch{tv}cxx11abi{abi}-{py}-{py}-linux_x86_64.whl'
     try:
-        r = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--no-deps', cc, ms], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', cc, ms], capture_output=True, text=True, timeout=timeout)
         tail = (r.stdout + r.stderr).strip().splitlines()[-2:]
     except subprocess.TimeoutExpired:
         return False, {'mamba': 'pip timeout', 'sec': round(time.time() - t)}

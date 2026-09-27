@@ -35,6 +35,7 @@
 - 批量化：SS2D 解码器 `forward_core_S7` 里 `As`/`Ds` 的 `.view(-1)` 隐含 B=1；改为 (B, K·d_inner, N)/(B, K·d_inner)，并给纯 torch `selective_scan_fn` 加 per-batch A/D 支持。其余模块（SConv 用 groups=b·c、SCM、SRAdaIN、GlobalStyleEncoder）本来就支持 batch。这样一步只需 3 次 batch=B 前向而不是 3B 次 batch=1，数学上与上游逐样本完全等价（无 BatchNorm，IN/池化都是逐样本）；CPU 上用随机输入对比上游逐样本结果验证等价。
 - 显存：`(B, 2048, L, N)` fp32 中间量每个 B×134 MB，8 个 SS2D 叠加会超 T4 15 GB；对每个 SS2D 核心做 `torch.utils.checkpoint`。实测数字见 PROTOCOL.md。
 - 恒等损失开关：关掉时不算 Icc/Iss（每步前向量减 2/3），lambda1=lambda2=0。
+- 批量 + CUDA scan（`samam_ext.scanCuda`，A 08:17Z 证实 mamba-ssm 官方 wheel 在 Kaggle 可装后加）：mamba-ssm 的 `selective_scan_fn` 要求 A/D 无 batch 维，但支持分组 B/C（B:(b,G,N,L)，dim%G==0，组号 = 通道号 // (dim/G)）。把 batch 折进通道：u→(1,B·KC,L)，A→(B·KC,N)，B/C→(1,B·K,N,L)，D/bias→(B·KC)，通道 b·KC+k·Cd+j 正好落在组 b·K+k = 样本 b 的第 k 个方向，于是一次 CUDA 调用算完整个 batch 且 per-batch A/D 天然成立，fwd/bwd 都是 mamba 的 CUDA 核。CPU 上用按 mamba 语义写的参考实现核对折叠逻辑：与本方 torch 版 maxAbs 1e-6。测速 kernel 里以 `batched_mamba` 模式与纯 torch 批量前向做整网输出核对（checkMaxAbs），protocol.py 只在 maxAbs < 0.02 时才允许选它。
 
 ## 6. 论文 vs 代码（来源 paper/paper_facts.md §9，D 从 CVF PDF 核实；短程训练一律按代码默认，差异表在 PROTOCOL.md）
 - 损失权重：论文 λs=10、λid1=1、λid2=50；代码 7/7/70/1。迭代：论文 1M（每 0.25M 减半），代码 200k（1/(1+2e-5·it)）。裁剪：论文 rescale 256，代码 Resize 512→RandomCrop 256。patch：论文记号 4×，代码默认 8。
