@@ -1,6 +1,6 @@
 """生成 Kaggle script kernel 目录 train/kernels/<slug>/{kernel-metadata.json, main.py}：main.py 先 clone 上游到固定 commit、pip 装依赖、把内联文件写到 /kaggle/working/ext/，再执行 --cmd。
 用法: python mkkernel.py --slug st-r2-speed-01 --files samam_ext.py speed_bench.py --cmd "python ext/speed_bench.py ..." [--datasets a/b c/d] [--kernels a/b] [--pip einops pytorch-lightning] [--nogpu] [--internet 1]
-内联文件路径相对 train/ 或绝对路径；写入 ext/ 时保留相对 train/ 的子路径（ablate/x.py → ext/ablate/x.py）。匿名自检：内联内容与 cmd 不得含姓名/账号。"""
+内联文件路径相对 train/ 或绝对路径（可写 src:dest 指定 ext/ 内目标路径）；写入 ext/ 时保留相对 train/ 的子路径（ablate/x.py → ext/ablate/x.py）。匿名自检：内联内容与 cmd 不得含姓名/账号。"""
 import argparse, base64, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 COMMIT = 'b0911ac655c208e8bcedff8d5a5c4e335c0f6577'
@@ -43,8 +43,9 @@ def main():
     a = ap.parse_args()
     files = {}
     for f in a.files:
+        f, dest = f.split(':', 1) if ':' in f else (f, None)
         p = f if os.path.isabs(f) else os.path.join(here, f)
-        rel = os.path.relpath(p, here) if not os.path.isabs(f) else os.path.basename(f)
+        rel = dest or (os.path.relpath(p, here) if not os.path.isabs(f) else os.path.basename(f))
         data = open(p, 'rb').read()
         for i, line in enumerate(data.decode('utf-8', 'replace').splitlines(), 1):
             if forbidden.search(line):

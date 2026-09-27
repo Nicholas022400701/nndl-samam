@@ -1,0 +1,37 @@
+{
+ "seed": 0,
+ "nContentPool": 118287,
+ "nStylePool": 81444,
+ "nContent": 10000,
+ "nStyle": 10000,
+ "side": 512,
+ "resize": "PIL BILINEAR to (512,512), aspect not kept (matches upstream Resize((512,512)))",
+ "jpegQuality": 95,
+ "fails": [],
+ "nFail": 0,
+ "throughputMounted": {
+  "content": {
+   "files": 100,
+   "MB": 16.8,
+   "sec": 2.18,
+   "imgPerSec": 45.83,
+   "MBps": 7.72
+  },
+  "style": {
+   "files": 100,
+   "MB": 41.4,
+   "sec": 5.04,
+   "imgPerSec": 19.83,
+   "MBps": 8.21
+  }
+ },
+ "resizeSec": 284.8,
+ "tarGB": 2.18,
+ "totalSec": 1295.6,
+ "origSizeStats": {
+  "minW": 152,
+  "maxW": 11094,
+  "minH": 120,
+  "maxH": 14206
+ }
+}

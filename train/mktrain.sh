@@ -15,8 +15,8 @@ if [ -n "$resume" ]; then
 fi
 files="samam_ext.py train_short.py ablate/__init__.py"
 if [ -f /data/samam/results/r1/eval_list.json ]; then
-  files="$files /data/samam/results/r1/eval_list.json /data/samam/common/metrics.py"
-  cmd="$cmd --eval-list ext/eval_list.json --metrics-py ext/metrics.py --eval-res 256,512 --eval-nstyles512 4"
+  files="$files /data/samam/results/r1/eval_list.json /data/samam/common/metrics.py /data/samam/common/vendor/inception_artfid.py:vendor/inception_artfid.py"
+  cmd="$cmd --eval-list ext/eval_list.json --metrics-py ext/metrics.py --art-inception art_inception.pth --eval-res 256,512 --eval-nstyles512 4"
 fi
 python3 mkkernel.py --slug "$slug" --files $files --datasets oppenheimersith/st-assets awsaf49/coco-2017-dataset steubk/wikiart --kernels $kernels --pip einops pytorch-lightning lpips scikit-image --cmd "$cmd"
 rg -n -i "nicholas|022400701|区梓灏" "kernels/$slug/" && { echo "anonymity grep failed"; exit 1; }

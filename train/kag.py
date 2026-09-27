@@ -104,7 +104,10 @@ def cmdFetch(a, k=None):
         copied.append(os.path.basename(p))
     q = quota(k)
     st['quotaAfter'] = q
-    st['gpuHoursUsed'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
+    metaP = os.path.join(here, 'kernels', a.slug, 'kernel-metadata.json')
+    gpuKernel = json.load(open(metaP)).get('enable_gpu', True) if os.path.isfile(metaP) else True
+    st['gpuHoursUsed'] = (round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None) if gpuKernel else 0.0
+    st['quotaDeltaNote'] = None if gpuKernel else 'CPU kernel: quota delta ignored (belongs to concurrent GPU kernels of other agents)'
     st['fetchedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     st['files'] = copied
     saveState(st)

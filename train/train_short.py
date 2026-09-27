@@ -40,6 +40,7 @@ ap.add_argument('--eval-nstyles512', type=int, default=4)
 ap.add_argument('--eval-content-dir', default=None)
 ap.add_argument('--eval-style-dir', default=None)
 ap.add_argument('--metrics-py', default=None)
+ap.add_argument('--art-inception', default='art_inception.pth', help='ArtFID Inception 权重（在 /kaggle/input 下找；找不到就不算 FID/ArtFID）')
 a = ap.parse_args()
 sys.path.insert(0, a.upstream)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -232,7 +233,9 @@ def evalR1():
         print('eval', tag, report[tag], flush=True)
         if a.metrics_py and os.path.isfile(a.metrics_py) and n:
             import subprocess
-            r = subprocess.run([sys.executable, a.metrics_py, '--outDir', od, '--contentDir', cDir, '--styleDir', sDir, '--vgg', a.vgg, '--res', str(res), '--save', os.path.join(resDir, f'metrics_{tag}.json'), '--list', a.eval_list], capture_output=True, text=True)
+            artInc = samam_ext.findInput(a.art_inception) if a.art_inception else None
+            r = subprocess.run([sys.executable, a.metrics_py, '--outDir', od, '--contentDir', cDir, '--styleDir', sDir, '--vgg', a.vgg, '--res', str(res), '--save', os.path.join(resDir, f'metrics_{tag}.json'), '--list', a.eval_list] + (['--artInception', artInc] if artInc else []), capture_output=True, text=True)
+            report[tag]['artInception'] = artInc
             report[tag]['metricsRc'] = r.returncode
             report[tag]['metricsTail'] = (r.stdout + r.stderr).strip().splitlines()[-3:]
             print('metrics', tag, r.returncode, report[tag]['metricsTail'], flush=True)

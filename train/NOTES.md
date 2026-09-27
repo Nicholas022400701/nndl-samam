@@ -40,3 +40,8 @@
 - 损失权重：论文 λs=10、λid1=1、λid2=50；代码 7/7/70/1。迭代：论文 1M（每 0.25M 减半），代码 200k（1/(1+2e-5·it)）。裁剪：论文 rescale 256，代码 Resize 512→RandomCrop 256。patch：论文记号 4×，代码默认 8。
 - A 读官方 x4 ckpt 的 hyper_parameters：style_weight 10、batch 4、400k iters、2 GPU（与 README 默认不同；x8 ckpt 的 hparams 待 A 报）。说明官方两份权重本身协议就不一致，对比时按各 ckpt 自带 hparams 写。
 - 上游 `--if-identity-loss` 从未被读取（§1），因此"去 identity loss"消融在上游代码里无法直接做，本方 ShortModel 用 identity=0 实现（跳过 Icc/Iss 前向，λ1=λ2=0）。
+
+## 7. 训练数据子集（st-r2-data-01，CPU kernel，COMPLETE 2026-09-27 07:37Z，21.6 min）
+- 池：COCO train2017 118,287 张、WikiArt（steubk/wikiart）81,444 张；`random.Random(0)` 各抽 10,000 张，列表 `train/subset_content.txt`（`train2017/<id>.jpg`）、`train/subset_style.txt`（`<genre>/<file>.jpg`），md5 7f68fede… / a4fc26df…；0 张读取失败。
+- 挂载直读吞吐（100 张抽样）：COCO 45.8 img/s（7.7 MB/s）、WikiArt 19.8 img/s（8.2 MB/s，原图最大 11094×14206）。若训练时直接从挂载读原图并 Resize(512)，3 个 worker 供不上 GPU（batch 8 × 3 张/对 ≈ 需要 ≥15 img/s 且要解码巨图），故预先压成 512×512 JPEG q95（PIL BILINEAR，与上游 `Resize((512,512))` 同样不保比例），打成 `data512.tar` 2.18 GB 留在该 kernel 输出里，训练 kernel 用 kernel_sources 挂载后解到 /kaggle/tmp 再 RandomCrop 256。
+- 与上游区别：上游 Resize 在训练时对原图做（等价，但插值为 torchvision 默认 bilinear + antialias），我方离线做一次，JPEG 二次压缩 q95 引入的差异可忽略。
