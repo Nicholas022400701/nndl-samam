@@ -56,6 +56,56 @@
    "resume": false
   },
   {
+   "id": "st-r3-bench-01",
+   "kernelDir": "app/kernels/st-r3-bench-01",
+   "owner": "C",
+   "needH": 0.6,
+   "timeoutSec": 3300,
+   "deps": [],
+   "priority": 0,
+   "resume": false
+  },
+  {
+   "id": "st-r3-video-01",
+   "kernelDir": "app/kernels/st-r3-video-01",
+   "owner": "C",
+   "needH": 1.3,
+   "timeoutSec": 4200,
+   "deps": [],
+   "priority": 0,
+   "resume": false
+  },
+  {
+   "id": "st-r1-env-01",
+   "kernelDir": "common/kernels/st-r1-env-01",
+   "owner": "A",
+   "needH": 0.3,
+   "timeoutSec": 7000,
+   "deps": [],
+   "priority": 9,
+   "resume": false
+  },
+  {
+   "id": "st-r1-conc-01",
+   "kernelDir": "common/kernels/st-r1-conc-01",
+   "owner": "A",
+   "needH": 0.05,
+   "timeoutSec": 900,
+   "deps": [],
+   "priority": 9,
+   "resume": false
+  },
+  {
+   "id": "st-r1-eval-01",
+   "kernelDir": "common/kernels/st-r1-eval-01",
+   "owner": "A",
+   "needH": 0.75,
+   "timeoutSec": 7000,
+   "deps": [],
+   "priority": 9,
+   "resume": false
+  },
+  {
    "id": "st-r2-train-01",
    "kernelDir": "train/kernels/st-r2-train-01",
    "owner": "B",
