@@ -83,4 +83,4 @@
 - 已登记（adopt，均 COMPLETE）：st-r3-bench-01（needH 0.6）、st-r3-video-01（needH 1.3），commit dbdc343。
 - st-r3-video-01：12:29Z push → 12:52Z COMPLETE，kernel 墙钟 0.381 h（kernel 内 1191 s 计算 + 建环境）；105 条流（5 段 × 3 风格 × 7 流），856×480，未截断。本机 fetch 452 MB（含 frames/ 与 mp4，不进 GitHub）。
 - `aggregate.py`（纯本机，无 torch）→ results/r3/summary.json、REPORT.md、fig_bench_scaling.{png,svg}、fig_video_stability.{png,svg}。GitHub MCP 只能推文本，所以图以 svg 进仓库。
-- 13:30Z 规则更新（E）：**以后新登记一律写 `orch/jobs/C.json`**（JSON 数组，元素格式同 plan.json 的 job；只我一人碰），不再动 plan.json；调度器（kag-sched ef006b1）合并 plan.json.jobs + orch/jobs/*.json，同 id 先读到的为准，不要写两处。改任何共享文件前先 list_commits 看 HEAD 再读最新内容。13:12–13:15Z 三人整文件 push_files 互相覆盖 plan.json 的事故由 B 在 1a8eab9 合并修复，我的 2 条完整。
+- 13:30Z 规则更新（协调者 13:25Z 定，E 654a96d 已搬）：**以后新登记一律追加到 `orch/plan/C.json`**（JSON 数组，元素格式同原 plan.json 的 job；只我一人碰），plan.json 只剩 owners/上限/forbidden、jobs 为空；调度器（kag-sched 06ffd1f）合并 orch/plan/*.json（兼容读 orch/jobs/*.json），同 id 先读到的为准，一个 slug 只写一处。追加前先取 main 最新版，推前 list_commits 校 HEAD。改任何共享文件前先 list_commits 看 HEAD 再读最新内容。13:12–13:15Z 三人整文件 push_files 互相覆盖 plan.json 的事故由 B 在 1a8eab9 合并修复，我的 2 条完整。
