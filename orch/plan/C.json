@@ -1,0 +1,22 @@
+[
+ {
+  "id": "st-r3-bench-01",
+  "kernelDir": "app/kernels/st-r3-bench-01",
+  "owner": "C",
+  "needH": 0.6,
+  "timeoutSec": 3300,
+  "deps": [],
+  "priority": 0,
+  "resume": false
+ },
+ {
+  "id": "st-r3-video-01",
+  "kernelDir": "app/kernels/st-r3-video-01",
+  "owner": "C",
+  "needH": 1.3,
+  "timeoutSec": 4200,
+  "deps": [],
+  "priority": 0,
+  "resume": false
+ }
+]

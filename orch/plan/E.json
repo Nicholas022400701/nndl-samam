@@ -1,0 +1,12 @@
+[
+ {
+  "id": "st-orch-test-01",
+  "kernelDir": "orch/kernels/st-orch-test-01",
+  "owner": "E",
+  "needH": 0.02,
+  "timeoutSec": 600,
+  "deps": [],
+  "priority": 0,
+  "resume": false
+ }
+]

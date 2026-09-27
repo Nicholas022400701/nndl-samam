@@ -1,0 +1,44 @@
+[
+ {
+  "id": "st-r2-train-01",
+  "kernelDir": "train/kernels/st-r2-train-01",
+  "owner": "B",
+  "needH": 7.8,
+  "timeoutSec": 29880,
+  "deps": [],
+  "priority": 0,
+  "resume": true
+ },
+ {
+  "id": "st-r2-abl-e-01",
+  "kernelDir": "train/kernels/st-r2-abl-e-01",
+  "owner": "B",
+  "needH": 3.1,
+  "timeoutSec": 12600,
+  "deps": [
+   "st-r2-train-01"
+  ],
+  "priority": 1,
+  "resume": true
+ },
+ {
+  "id": "st-r2-speed-01",
+  "kernelDir": "train/kernels/st-r2-speed-01",
+  "owner": "B",
+  "needH": 0.5,
+  "timeoutSec": 1800,
+  "deps": [],
+  "priority": 5,
+  "resume": false
+ },
+ {
+  "id": "st-r2-data-01",
+  "kernelDir": "train/kernels/st-r2-data-01",
+  "owner": "B",
+  "needH": 0.4,
+  "timeoutSec": 36000,
+  "deps": [],
+  "priority": 5,
+  "resume": false
+ }
+]

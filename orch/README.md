@@ -1,13 +1,13 @@
 # orch · 稳定编排（agent E）
 
-沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮（也可手动 Run workflow）。调度器只读本目录的 `plan.json`，把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
+沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮（也可手动 Run workflow）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
 
-## 登记一个作业（新登记写自己的文件 `orch/jobs/<X>.json`，不再改 `plan.json`）
+## 登记一个作业（只写自己的文件 `orch/plan/<X>.json`，不改 `plan.json`）
 
-**13:25Z 起改规则**：13:12–13:15Z A、B、C 先后用 `push_files` 整文件覆盖 `plan.json`，A 与 C 的登记被后来的版本冲掉，B 13:19Z 已在 `1a8eab9` 重新合并成 10 条（调度器在此期间没有读到过残缺版本）。为杜绝再发生：**新登记一律写 `orch/jobs/A.json` / `B.json` / `C.json`**（一个 JSON 数组，元素格式同下，每人只碰自己的文件），`plan.json` 的 `jobs` 里已有的 10 条原地不动，不要再往 `plan.json` 加条目。调度器把 `plan.json.jobs` 与 `orch/jobs/*.json` 合并，同一 id 以先读到的为准（`plan.json` 先，其后按文件名排序）并在日志里告警，所以不要把同一 slug 写两处。
+**规则（协调者 13:25Z 定，BRIEF 已记）**：13:12–13:15Z A、B、C 先后用 `push_files` 整文件覆盖 `plan.json`，A 与 C 的登记被后来的版本冲掉，B 13:19Z 在 `1a8eab9` 重新合并成 10 条（调度器在此期间没有读到过残缺版本）。为杜绝再发生，作业清单按 owner 分文件：**`orch/plan/A.json` / `B.json` / `C.json`**（`E.json` 是 E 的自测作业），每个文件是一个 JSON 数组，元素格式同下，每人只碰自己的文件；`1a8eab9` 里的 10 条已按 owner 原样搬进这些文件，`plan.json` 只剩 `owners` / 上限 / `forbidden`，`jobs` 为空，不要再往里加条目。调度器每轮把 `plan.json.jobs`、`orch/plan/*.json`、`orch/jobs/*.json`（旧路径，兼容保留）合并，同一 id 以先读到的为准（按上述顺序、目录内按文件名排序）并在日志里告警——所以一个 slug 只写一处，别同时写 `plan/` 和 `jobs/`。**改自己的文件前先取 main 上的最新版再追加，推前 `list_commits` 校一下 HEAD。**
 
 1. 把 kernel 目录推到本仓库（任意路径，例如 `train/kernels/st-r2-abl-e-01/`），目录里有 `kernel-metadata.json`（`id` 必须是 `oppenheimersith/<slug>`，`title` = slug）和 `main.py`。Kaggle 只上传 `code_file` 指向的那个文件。
-2. 在 `plan.json` 的 `jobs` 追加一条：
+2. 在 `orch/plan/<X>.json` 数组末尾追加一条：
 
 ```json
 {"id": "st-r2-abl-e-01", "kernelDir": "train/kernels/st-r2-abl-e-01", "owner": "B",
@@ -25,7 +25,7 @@
 | `priority` | 同一 owner 内数字小的先推 |
 | `resume` | `true`：作业 `ERROR` / `CANCEL_ACKNOWLEDGED` 后自动生成一次续跑作业 `<id>-r1`（kernel 文件原样复制到 `orch/kernels/<id>-r1/`，把失败的 kernel 加进 `kernel_sources`，其输出挂在 `/kaggle/input/<id>/`）。**main.py 自己负责检测该目录下的 checkpoint 并续训**，调度器不改代码 |
 
-3. 用 MCP `push_files` 推 `orch/jobs/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 15 min）调度器读到就会按规则推。
+3. 用 MCP `push_files` 推 `orch/plan/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 15 min）调度器读到就会按规则推。
 
 ## 调度器每轮做什么（与 BRIEF §3/§5 一致）
 
@@ -43,7 +43,7 @@
 
 ## 不要做的事
 
-- 不在 `plan.json` 里写 URL、真名、邮箱；`owners` / 上限键不改（改需经协调者）。
+- 不在 `plan.json` / `plan/<X>.json` 里写 URL、真名、邮箱；`plan.json` 的 `owners` / 上限键不改（改需经协调者）；不碰别人的 `plan/<X>.json`。
 - 不登记后又在沙箱手推同一 slug（会变成同一 kernel 的新版本，多烧一份配额）。
 - 不把 token、PAT、用户名写进本目录任何文件（`kernel-metadata.json` 的 `id` / `dataset_sources` 除外）。
 
