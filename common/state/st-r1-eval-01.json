@@ -1,0 +1,24 @@
+{
+ "slug": "st-r1-eval-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r1-eval-01",
+ "pushedAt": "2026-09-27T08:05:00Z",
+ "timeout": 7000,
+ "status": "COMPLETE",
+ "note": "state rebuilt after sandbox reset; pushedAt approx 08:05Z (chain log), endedAt = manifest finishedAt; wallH = push->finish upper bound",
+ "failureMessage": "",
+ "statusAt": "2026-09-27T12:28:26Z",
+ "endedAt": "2026-09-27T08:48:30Z",
+ "quotaAfter": {
+  "usedH": 6.732,
+  "remainH": 23.268,
+  "allowedH": 30.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "fetchedAt": "2026-09-27T12:28:53Z",
+ "quotaDeltaH": null,
+ "wallH": 0.725,
+ "gpuHoursUsed": 0.725,
+ "kernelStartedAt": "2026-09-27T08:12:28Z",
+ "kernelElapsedSec": 2162.5
+}

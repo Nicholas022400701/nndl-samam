@@ -1,6 +1,351 @@
 {
  "slug": "st-r1-eval-01",
- "manifest": {},
- "runs": null,
- "table": []
+ "manifest": {
+  "slug": "st-r1-eval-01",
+  "mamba": 1,
+  "startedAt": "2026-09-27T08:12:28Z",
+  "mambaUsed": 1,
+  "elapsedSec": 2162.5,
+  "finishedAt": "2026-09-27T08:48:30Z"
+ },
+ "runs": {
+  "x8_r256_mamba": {
+   "rc": 0,
+   "stylizeSec": 106.8,
+   "metricsSec": 99.5,
+   "nOut": 800,
+   "err": ""
+  },
+  "x8_r512_mamba": {
+   "rc": 0,
+   "stylizeSec": 244.0,
+   "metricsSec": 311.2,
+   "nOut": 800,
+   "err": ""
+  },
+  "x4_r256_mamba": {
+   "rc": 0,
+   "stylizeSec": 158.8,
+   "metricsSec": 91.4,
+   "nOut": 800,
+   "err": ""
+  },
+  "x4_r512_mamba": {
+   "rc": 0,
+   "stylizeSec": 463.1,
+   "metricsSec": 312.5,
+   "nOut": 800,
+   "err": ""
+  },
+  "erf_256": {
+   "rc": 0,
+   "sec": 31.2,
+   "err": ""
+  },
+  "erf_512": {
+   "rc": 0,
+   "sec": 66.1,
+   "err": ""
+  },
+  "complexity_x8": {
+   "rc": 0,
+   "sec": 41.4,
+   "err": ""
+  },
+  "complexity_x4": {
+   "rc": 0,
+   "sec": 124.7,
+   "err": ""
+  }
+ },
+ "paperTable1": {
+  "lpips": 0.3884,
+  "fid": 17.946,
+  "artFid": 26.305,
+  "cfsd": 0.2703,
+  "sec": 0.034,
+  "paramsM": 18.5,
+  "gmacs": 77.1,
+  "note": "CVPR 2025 Table 1 / \u6548\u7387\u8868\uff1a20 \u5185\u5bb9 \u00d7 40 \u98ce\u683c = 800 \u5f20\uff08\u56fe\u6e90\u672a\u5199\uff09\uff0c512\u00d7512\uff0cRTX 3090\uff1b\u89c1 paper/paper_facts.md"
+ },
+ "table": [
+  {
+   "tag": "x4_r256_mamba",
+   "n": 800,
+   "nStyle": 40,
+   "fid": 22.45297259274715,
+   "artFid": 35.140783045506595,
+   "fidNote": "ArtFID Inception3 (art_inception.pth) 2048-d, Resize(512)+ToTensor, plain FID (StyleID art_fid_inf degenerates to FID for N<5000)",
+   "contentUp": 1.5068446471169592,
+   "contentUpStd": 0.4354616283527975,
+   "content41": 0.6225334062054754,
+   "content41Std": 0.2055812939882382,
+   "content51": 0.8843112409114837,
+   "content51Std": 0.23496679438258464,
+   "styleUp": 1.256992288051988,
+   "styleUpStd": 0.42910274661377373,
+   "style14": 0.3096187465329422,
+   "style14Std": 0.21472538995825388,
+   "lpipsAlex": 0.49835091933608056,
+   "lpipsAlexStd": 0.11649064614308934,
+   "ssim": 0.5035829759389162,
+   "ssimStd": 0.12082391941257616,
+   "cfsd": 0.08903185361530631,
+   "cfsdStd": 0.08331810996848132,
+   "sec": 0.1208162858412507,
+   "secStd": 0.0037359221066051015,
+   "peakMemMB": 248.75345703125,
+   "peakMemMBStd": 0.02649992629706732
+  },
+  {
+   "tag": "x4_r512_mamba",
+   "n": 800,
+   "nStyle": 40,
+   "fid": 21.281858423632848,
+   "artFid": 34.15071213250137,
+   "fidNote": "ArtFID Inception3 (art_inception.pth) 2048-d, Resize(512)+ToTensor, plain FID (StyleID art_fid_inf degenerates to FID for N<5000)",
+   "contentUp": 1.3408282504417002,
+   "contentUpStd": 0.3842804965313954,
+   "content41": 0.5749818521551788,
+   "content41Std": 0.18018553337476312,
+   "content51": 0.7658463982865215,
+   "content51Std": 0.20878346933028005,
+   "styleUp": 1.1740543557400815,
+   "styleUpStd": 0.5067890387570325,
+   "style14": 0.6970541568729095,
+   "style14Std": 0.4528116621235584,
+   "lpipsAlex": 0.5326689310744405,
+   "lpipsAlexStd": 0.12478504744341916,
+   "ssim": 0.49879545729607344,
+   "ssimStd": 0.11742800259461865,
+   "cfsd": 0.18263772980310022,
+   "cfsdStd": 0.1607702845027794,
+   "sec": 0.4115851234324958,
+   "secStd": 0.017704312908132028,
+   "peakMemMB": 732.05314453125,
+   "peakMemMBStd": 0.4859012245302537
+  },
+  {
+   "tag": "x8_r256_mamba",
+   "n": 800,
+   "nStyle": 40,
+   "fid": 21.644897027316045,
+   "artFid": 32.501906342982565,
+   "fidNote": "ArtFID Inception3 (art_inception.pth) 2048-d, Resize(512)+ToTensor, plain FID (StyleID art_fid_inf degenerates to FID for N<5000)",
+   "contentUp": 1.3217712304368616,
+   "contentUpStd": 0.4340822425120092,
+   "content41": 0.5613949748128653,
+   "content41Std": 0.2057024173278446,
+   "content51": 0.7603762556239962,
+   "content51Std": 0.2327003950075845,
+   "styleUp": 1.8630778940825257,
+   "styleUpStd": 0.6100806500269738,
+   "style14": 0.5769565091340337,
+   "style14Std": 0.4283211128686204,
+   "lpipsAlex": 0.4352861178293824,
+   "lpipsAlexStd": 0.11979499158869596,
+   "ssim": 0.5593590901046991,
+   "ssimStd": 0.12557106336917292,
+   "cfsd": 0.0684474402689375,
+   "cfsdStd": 0.04208314225721425,
+   "sec": 0.050189883507497514,
+   "secStd": 0.0017983538780862714,
+   "peakMemMB": 126.57328125,
+   "peakMemMBStd": 0.02649992629706732
+  },
+  {
+   "tag": "x8_r512_mamba",
+   "n": 800,
+   "nStyle": 40,
+   "fid": 24.105880341633842,
+   "artFid": 36.894075296231584,
+   "fidNote": "ArtFID Inception3 (art_inception.pth) 2048-d, Resize(512)+ToTensor, plain FID (StyleID art_fid_inf degenerates to FID for N<5000)",
+   "contentUp": 1.1564037399366498,
+   "contentUpStd": 0.40902923363024074,
+   "content41": 0.5113795905001461,
+   "content41Std": 0.19383923814039847,
+   "content51": 0.6450241494365037,
+   "content51Std": 0.21865934701665396,
+   "styleUp": 1.1500668986164966,
+   "styleUpStd": 0.4301471861794594,
+   "style14": 0.4530216676578857,
+   "style14Std": 0.3271665514369254,
+   "lpipsAlex": 0.4695391993504018,
+   "lpipsAlexStd": 0.12595160897064694,
+   "ssim": 0.5800887504033745,
+   "ssimStd": 0.12256272636895085,
+   "cfsd": 0.13410798178054392,
+   "cfsdStd": 0.10006976355487113,
+   "sec": 0.13291534394875357,
+   "secStd": 0.004089415073094875,
+   "peakMemMB": 255.5509375,
+   "peakMemMBStd": 0.7735274411088707
+  }
+ ],
+ "complexity": [
+  {
+   "patch": 8,
+   "contentRes": 512,
+   "styleRes": 512,
+   "mambaPath": 0,
+   "paramsTotal": 19772007,
+   "paramsM": 19.772,
+   "paramsPerModule": {
+    "content_encoder": 1084224,
+    "style_encoder": 1084224,
+    "global_embedder": 4130112,
+    "SAVSSGs": 12596356,
+    "decoder": 877091
+   },
+   "env": {
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "python": "3.12.13",
+    "upstreamCommit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+    "mambaSsm": "2.3.2.post1"
+   },
+   "thopMACs": 30651686976.0,
+   "thopGMACs": 30.65,
+   "counterFLOPs": 72102944768,
+   "counterGMACs": 36.05,
+   "counterGMACsByOp": {
+    "convolution": 22.09,
+    "mm": 8.59,
+    "bmm": 5.37,
+    "addmm": 0.0
+   }
+  },
+  {
+   "patch": 4,
+   "contentRes": 512,
+   "styleRes": 512,
+   "mambaPath": 0,
+   "paramsTotal": 20140775,
+   "paramsM": 20.141,
+   "paramsPerModule": {
+    "content_encoder": 1047360,
+    "style_encoder": 1047360,
+    "global_embedder": 4720192,
+    "SAVSSGs": 12596356,
+    "decoder": 729507
+   },
+   "env": {
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "python": "3.12.13",
+    "upstreamCommit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+    "mambaSsm": "2.3.2.post1"
+   },
+   "thopMACs": 103858020416.0,
+   "thopGMACs": 103.86,
+   "counterFLOPs": 250981621760,
+   "counterGMACs": 125.49,
+   "counterGMACsByOp": {
+    "convolution": 69.65,
+    "mm": 34.36,
+    "bmm": 21.47,
+    "addmm": 0.0
+   }
+  }
+ ],
+ "erf": {
+  "256": {
+   "n": 20,
+   "mambaPath": 1,
+   "models": {
+    "samam_x8_enc": {
+     "r50": 0.08203125,
+     "r99": 0.96484375,
+     "side50": 21,
+     "side99": 247,
+     "centerFrac": 0.11707883328199387
+    },
+    "samam_x8_full": {
+     "r50": 0.26171875,
+     "r99": 0.98828125,
+     "side50": 67,
+     "side99": 253,
+     "centerFrac": 0.07485964149236679
+    },
+    "samam_x4_enc": {
+     "r50": 0.04296875,
+     "r99": 0.94140625,
+     "side50": 11,
+     "side99": 241,
+     "centerFrac": 0.3640730381011963
+    },
+    "samam_x4_full": {
+     "r50": 0.43359375,
+     "r99": 0.98046875,
+     "side50": 111,
+     "side99": 251,
+     "centerFrac": 0.07197311520576477
+    },
+    "vgg19_relu4_1_adain": {
+     "r50": 0.08984375,
+     "r99": 0.22265625,
+     "side50": 23,
+     "side99": 57,
+     "centerFrac": 0.090079665184021
+    },
+    "vgg19_relu4_1_torchvision": {
+     "r50": 0.09765625,
+     "r99": 0.22265625,
+     "side50": 25,
+     "side99": 57,
+     "centerFrac": 0.0799998864531517
+    }
+   }
+  },
+  "512": {
+   "n": 20,
+   "mambaPath": 1,
+   "models": {
+    "samam_x8_enc": {
+     "r50": 0.044921875,
+     "r99": 0.958984375,
+     "side50": 23,
+     "side99": 491,
+     "centerFrac": 0.1081947609782219
+    },
+    "samam_x8_full": {
+     "r50": 0.228515625,
+     "r99": 0.986328125,
+     "side50": 117,
+     "side99": 505,
+     "centerFrac": 0.04674816504120827
+    },
+    "samam_x4_enc": {
+     "r50": 0.025390625,
+     "r99": 0.939453125,
+     "side50": 13,
+     "side99": 481,
+     "centerFrac": 0.35326579213142395
+    },
+    "samam_x4_full": {
+     "r50": 0.435546875,
+     "r99": 0.982421875,
+     "side50": 223,
+     "side99": 503,
+     "centerFrac": 0.06777628511190414
+    },
+    "vgg19_relu4_1_adain": {
+     "r50": 0.044921875,
+     "r99": 0.111328125,
+     "side50": 23,
+     "side99": 57,
+     "centerFrac": 0.09299971908330917
+    },
+    "vgg19_relu4_1_torchvision": {
+     "r50": 0.048828125,
+     "r99": 0.115234375,
+     "side50": 25,
+     "side99": 59,
+     "centerFrac": 0.06854885816574097
+    }
+   }
+  }
+ }
 }

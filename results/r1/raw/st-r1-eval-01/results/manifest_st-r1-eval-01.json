@@ -1,0 +1,58 @@
+{
+ "slug": "st-r1-eval-01",
+ "mamba": 1,
+ "startedAt": "2026-09-27T08:12:28Z",
+ "runs": {
+  "x8_r256_mamba": {
+   "rc": 0,
+   "stylizeSec": 106.8,
+   "metricsSec": 99.5,
+   "nOut": 800,
+   "err": ""
+  },
+  "x8_r512_mamba": {
+   "rc": 0,
+   "stylizeSec": 244.0,
+   "metricsSec": 311.2,
+   "nOut": 800,
+   "err": ""
+  },
+  "x4_r256_mamba": {
+   "rc": 0,
+   "stylizeSec": 158.8,
+   "metricsSec": 91.4,
+   "nOut": 800,
+   "err": ""
+  },
+  "x4_r512_mamba": {
+   "rc": 0,
+   "stylizeSec": 463.1,
+   "metricsSec": 312.5,
+   "nOut": 800,
+   "err": ""
+  },
+  "erf_256": {
+   "rc": 0,
+   "sec": 31.2,
+   "err": ""
+  },
+  "erf_512": {
+   "rc": 0,
+   "sec": 66.1,
+   "err": ""
+  },
+  "complexity_x8": {
+   "rc": 0,
+   "sec": 41.4,
+   "err": ""
+  },
+  "complexity_x4": {
+   "rc": 0,
+   "sec": 124.7,
+   "err": ""
+  }
+ },
+ "mambaUsed": 1,
+ "elapsedSec": 2162.5,
+ "finishedAt": "2026-09-27T08:48:30Z"
+}
