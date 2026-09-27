@@ -10,5 +10,22 @@
   "allowedH": 30.0,
   "refreshAt": "2026-10-03 00:00:00"
  },
- "status": "pushed"
+ "status": "COMPLETE",
+ "failureMessage": "",
+ "statusAt": "2026-09-27T12:52:33Z",
+ "quotaAfter": {
+  "usedH": 7.577,
+  "remainH": 22.423,
+  "allowedH": 30.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "quotaDeltaH": 0.845,
+ "fetchedAt": "2026-09-27T13:01:20Z",
+ "gpuHoursNote": "kernel manifest elapsedSec",
+ "gpuHoursUsed": 0.381,
+ "files": [
+  "app/paths.json",
+  "out/manifest_st-r3-video-01.json",
+  "out/video_metrics.json"
+ ]
 }

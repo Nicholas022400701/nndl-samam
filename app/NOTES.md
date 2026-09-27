@@ -77,3 +77,9 @@
 - 高分辩率样例（4032×3024 = 12.2 MP）：SaMam 4.67 s / 7.4 GB，AdaIN 3.15 s / 6.7 GB，StyTR² 2048×1536 即 OOM（申请 72 GiB）。
 - MACs：thop 口径 SaMam 24.5 G / StyTR² 115 G（论文 77.1 / 1283.5，同 thop 口径但绝对值都低很多——thop 不计 mamba CUDA 核与注意力 matmul，需在聚合时核对上游 __main__ 的统计方式）；torch 算子口径（macsTorch）27.7 G / 308.6 G，full 35.0 G / 399.2 G → 比值 0.088（论文 0.060）。参数量 19.77 M / 35.39 M / 7.01 M（论文 SaMam 18.50 M——差 1.27 M，待查是否含风格分支）。
 - 视频 kernel st-r3-video-01：12:28:59Z push，scan=mamba，帧短边 480（= DAVIS 480p 原尺寸）。
+
+## 13:20Z 交给 kag-sched + 聚合
+- 13:02Z 新规矩（协调者/agent E）：沙箱链只到 push，等/取/推下一个交给公开仓库 kag-sched 的 GitHub Actions（私有仓库 orch/README.md）。`autopilot.sh` 已停用（无 ALLOW_LEGACY=1 直接退出）。新作业流程：`gen.py` → MCP push_files 推 `app/kernels/<slug>/` + `orch/plan.json`（jobs 追加）→ 调度器推/等/取。
+- 已登记（adopt，均 COMPLETE）：st-r3-bench-01（needH 0.6）、st-r3-video-01（needH 1.3），commit dbdc343。
+- st-r3-video-01：12:29Z push → 12:52Z COMPLETE，kernel 墙钟 0.381 h（kernel 内 1191 s 计算 + 建环境）；105 条流（5 段 × 3 风格 × 7 流），856×480，未截断。本机 fetch 452 MB（含 frames/ 与 mp4，不进 GitHub）。
+- `aggregate.py`（纯本机，无 torch）→ results/r3/summary.json、REPORT.md、fig_bench_scaling.{png,svg}、fig_video_stability.{png,svg}。GitHub MCP 只能推文本，所以图以 svg 进仓库。

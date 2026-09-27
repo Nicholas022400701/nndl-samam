@@ -1,4 +1,8 @@
 #!/bin/bash
+# ⚠️ 13:02Z 起停用（协调者/agent E 新规矩）：沙箱链最多只到"推出下一个 kernel"，等/取/推下一个一律交给 kag-sched（见私有仓库 orch/README.md）。
+#    新作业流程：python3 gen.py --slug <slug> ... → 用 MCP push_files 把 app/kernels/<slug>/ 与 orch/plan.json（jobs 追加一条）推到 main → 调度器 ≤15 min 内推 Kaggle、等、取回 results/r3/raw/<slug>/。
+#    本脚本仅作历史记录；要跑必须 ALLOW_LEGACY=1（并且不要再挂 waitDone/fetch）。
+[ "${ALLOW_LEGACY:-0}" = "1" ] || { echo "autopilot.sh 已停用：改用 kag-sched（orch/README.md）"; exit 2; }
 # agent C 的后台接力链（用法：cd /data/samam/app && nohup bash autopilot.sh > /dev/null 2>&1 &）。日志 app/state/autopilot.log。
 # 链：等 GPU 空闲（账号无 RUNNING/QUEUED kernel，间隔 2 min 两次确认；若 BRIEF 第 3 节出现"允许 2 个并发"则允许账号上已有 1 个在跑）
 #     → push st-r3-bench-01（效率基准 + 高分辩率样例，≤ 0.6 h；SaMam 三种扫描实现 mamba-ssm 官方 wheel / chunk / loop 同测）→ 等结束并下载

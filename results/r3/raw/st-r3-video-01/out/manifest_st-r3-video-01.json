@@ -1,0 +1,74 @@
+{
+ "slug": "st-r3-video-01",
+ "job": "video",
+ "opts": {
+  "methods": "samam,adain,stytr2",
+  "hiresMethods": "samam,adain,stytr2",
+  "mamba": 1,
+  "res": "256,512,1024,2048",
+  "warm": 3,
+  "runs": 10,
+  "maxSecPerRes": 150,
+  "scan": "mamba",
+  "chunk": 16,
+  "seqs": "blackswan,camel,cows,dog,kite-surf",
+  "nFrames": 30,
+  "size": 480,
+  "styles": "style_02,style_03,style_04",
+  "styleSize": 512,
+  "alpha": 0.5,
+  "maxSec": 3300,
+  "sizes": "1024,2048,3072,4032"
+ },
+ "startedAt": "2026-09-27T12:29:03Z",
+ "steps": {
+  "pip": {
+   "rc": 0,
+   "err": ""
+  },
+  "mamba": {
+   "rc": 0,
+   "importRc": 0,
+   "version": "2.3.2.post1",
+   "sec": 68.6,
+   "err": ""
+  },
+  "clone_SaMam": {
+   "rc": 0,
+   "rc2": 0,
+   "err": ""
+  },
+  "clone_StyTR-2": {
+   "rc": 0,
+   "rc2": 0,
+   "err": ""
+  },
+  "clone_pytorch-AdaIN": {
+   "rc": 0,
+   "rc2": 0,
+   "err": ""
+  }
+ },
+ "mambaOk": true,
+ "torch": "2.10.0+cu128",
+ "cuda": true,
+ "gpu": "Tesla T4",
+ "elapsedSec": 1372.8,
+ "paths": {
+  "upstream": "/kaggle/working/third_party/SaMam",
+  "samamCkpt": "/kaggle/input/datasets/oppenheimersith/st-assets/SaMam_patchsize_x8.ckpt",
+  "vgg": "/kaggle/input/datasets/oppenheimersith/st-baselines/vgg_normalised.pth",
+  "adainDir": "/kaggle/working/third_party/pytorch-AdaIN",
+  "adainDecoder": "/kaggle/input/datasets/oppenheimersith/st-baselines/adain_decoder.pth",
+  "stytrDir": "/kaggle/working/third_party/StyTR-2",
+  "stytrDecoder": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_decoder_iter_160000.pth",
+  "stytrTrans": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_transformer_iter_160000.pth",
+  "stytrEmbed": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_embedding_iter_160000.pth",
+  "raft": "/kaggle/input/datasets/oppenheimersith/st-baselines/raft_large_C_T_SKHT_V2-ff5fadd5.pth"
+ },
+ "scanUsed": "mamba",
+ "davis": [
+  "/kaggle/input/datasets/lennelenne/davis2017/DAVIS/JPEGImages/480p"
+ ],
+ "done": true
+}
