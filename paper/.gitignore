@@ -1,0 +1,11 @@
+# paper/: keep PDFs and the upstream paper/code snapshot local
+upstream/
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

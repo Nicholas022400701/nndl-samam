@@ -1,0 +1,171 @@
+% =====================================================================
+% nndl-samam · AI3003 NNDL course project · PROGRESS REPORT (Week 9) · SKELETON
+% ---------------------------------------------------------------------
+% RULE (course requirement, applies to the final report and is followed here
+% too): AI-generated content <= 30%, similarity <= 20%. This file is a
+% SKELETON produced by agent D: the six sections the course asks for in the
+% progress report (a Abstract, b Introduction, c Related works, d Methodology,
+% e Progress/Current Status, f Next Steps and Plan), bullet cues, table
+% templates, figure placeholders and the bibliography. Running text is to be
+% written by team members; do not paste the bullets into prose.
+%
+% Numbers: every number from OUR experiments is \todo{}; fill from
+% results/r1, results/r2, results/r3 and the 作战室 page section 8. Values
+% copied from the SaMam paper are wrapped in \pv{} and come from
+% paper/paper_facts.md (page-cited; checked against the CVF PDF 2026-09-27).
+%
+% Build: cd paper/progress && latexmk -xelatex -bibtex main.tex   (XeLaTeX for xeCJK)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlist{nosep}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\pv}[1]{\textcolor{gray}{#1}}
+\newcommand{\figfile}[2]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox[c][0.25\textheight][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{\centering\todo{figure not yet produced}\\[2pt]\texttt{\detokenize{#1}}}}}}
+\newcommand{\samam}{SaMam}
+\newcommand{\stytr}{StyTr$^2$}
+
+\title{\todo{working title, edit freely:} Reproducing \samam{}: Component Contributions, Video Application and Linear-time Claims of a Mamba Style Transfer Model\\[4pt]
+\normalsize Progress Report --- AI3003 Neural Networks and Deep Learning}
+\author{\todo{Member 1} \and \todo{Member 2} \and \todo{Member 3} \and \todo{Member 4} \and \todo{Member 5 (optional)}\\[4pt]
+\normalsize \todo{affiliation / student IDs}}
+\date{\todo{submission date, Week 9}}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+% (a) Abstract
+\begin{abstract}
+\begin{itemize}
+  \item Object: \samam{}~\citep{liu2025samam}, CVPR 2025, Mamba-based arbitrary style transfer with a claimed global receptive field at linear cost.
+  \item Plan: reproduce inference metrics with official weights; equal-budget component ablations and ERF analysis; apply to video (temporal consistency); benchmark latency/memory vs.\ resolution against AdaIN and \stytr{}.
+  \item Status at Week 9: reproduction metrics on a fixed COCO/WikiArt set \todo{ArtFID ours vs.\ paper \pv{26.305}}; ERF visualised; short training pilot \todo{K iterations} and \todo{one} ablation pilot done; video and efficiency pipelines \todo{status}.
+  \item Remaining: full ablation grid, video benchmark, scaling benchmark, report (plan in Table~\ref{tab:plan}).
+\end{itemize}
+\end{abstract}
+
+% =====================================================================
+% (b) Introduction
+\section{Introduction}
+\begin{itemize}
+  \item Style transfer background~\citep{gatys2016image,huang2017adain,deng2022stytr2}; the receptive-field vs.\ cost trade-off the \samam{} paper starts from.
+  \item State space models~\citep{gu2021s4,gu2023mamba} in vision~\citep{liu2024vmamba,zhu2024vim,guo2024mambair}; what \samam{} adds (S7 block, SAIN/SConv/SCM, zigzag scan, LoE).
+  \item Why reproduce it: unreleased evaluation set, paper/code protocol differences, ablations only under the full schedule, complexity measured at one resolution.
+  \item Research questions RQ1--RQ4 (reproducibility; component contributions; video temporal consistency; empirical complexity) and how they map to the course's ``analyse each component'' and ``apply to another application'' suggestions.
+\end{itemize}
+
+% =====================================================================
+% (c) Related works and existing techniques
+\section{Related works}
+\begin{itemize}
+  \item Neural style transfer: optimisation~\citep{gatys2015neural,gatys2016image}; feature statistics~\citep{huang2017adain,li2017wct}; attention~\citep{park2019sanet,liu2021adaattn}; Transformers~\citep{deng2022stytr2}; style-predicted convolutions~\citep{chandran2021adaconv}; reversible flows~\citep{an2021artflow}; contrastive style~\citep{zhang2022cast}; diffusion-era protocol~\citep{chung2024styleid}; concurrent Mamba-ST~\citep{botti2025mambast}.
+  \item SSMs: S4~\citep{gu2021s4}, Mamba~\citep{gu2023mamba}, Mamba-2~\citep{dao2024mamba2}; vision scans~\citep{liu2024vmamba,zhu2024vim}; local enhancement in MambaIR~\citep{guo2024mambair}.
+  \item Video style transfer and temporal consistency~\citep{ruder2016video,chen2017coherent,gao2018reconet,wang2020rerevst,deng2021mccnet}; optical flow with RAFT~\citep{teed2020raft}.
+  \item Metrics: LPIPS~\citep{zhang2018lpips}, FID~\citep{heusel2017fid}, ArtFID~\citep{wright2022artfid}, CFSD~\citep{chung2024styleid}; effective receptive field~\citep{luo2016erf}.
+\end{itemize}
+
+% =====================================================================
+% (d) Methodology
+\section{Methodology}
+\subsection{\samam{} in brief}
+\begin{itemize}
+  \item Pipeline (paper Fig.~2a; our Fig.~\ref{fig:method}): content/style Mamba encoders (2 VSSM + LoE) $\rightarrow$ style-aware decoder (2 SAVSSG $\times$ 2 SAVSSM, LoE per group) $\rightarrow$ light decoder; $C=256$, $E=512$, $N=16$.
+  \item S7 block: $B,C,\Delta$ from the token sequence as in S6~\citep{gu2023mamba}; $A,D=\mathrm{Embedder}(E_s)$ predicted from the style embedding (paper Eq.~5).
+  \item SAIN, SConv (after AdaConv~\citep{chandran2021adaconv}), SCM, zigzag scan, LoE (after MambaIR~\citep{guo2024mambair}) --- one sentence each.
+  \item Loss: content + $\lambda_s$ style (VGG-19 mean/std~\citep{simonyan2015vgg,huang2017adain}) + identity terms~\citep{deng2022stytr2}; paper weights $10/1/50$ vs.\ code $7/7/70/1$.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/method_overview.pdf}{0.95\textwidth}
+\caption{\samam{} architecture with the components we ablate. \todo{redraw; do not copy the paper's figure}}
+\label{fig:method}
+\end{figure}
+\subsection{Experimental design}
+\begin{itemize}
+  \item R1 reproduction: upstream commit \texttt{b0911ac}, official x8/x4 checkpoints; fixed evaluation list (COCO val2017~\citep{lin2014coco} $\times$ WikiArt~\citep{kagglepbn}); LPIPS/FID/ArtFID/CFSD + VGG losses + SSIM; MACs/latency/memory at $512^2$; ERF~\citep{luo2016erf}.
+  \item R2 short-schedule training and ablations: COCO/WikiArt subsets, code's input pipeline and optimiser, equal budget \todo{K} iterations; variants zigzag$\to$\todo{raster/cross}, no LoE, SAIN$\to$IN, patch 8 vs.\ 4, no identity loss.
+  \item R3 video: DAVIS 2017~\citep{ponttuset2017davis} sequences, frame-wise \samam{} vs.\ AdaIN vs.\ \stytr{}; warping error~\citep{ruder2016video} with RAFT~\citep{teed2020raft}; a simple stabilised variant.
+  \item R4 efficiency: $256\to2048$ px latency/memory/MACs, log--log slope.
+  \item Protocol differences vs.\ the paper (loss weights, iterations/schedule, input pipeline, patch size, evaluation images, hardware) --- three sentences; details in the final report.
+\end{itemize}
+
+% =====================================================================
+% (e) Progress / Current Status
+\section{Progress and current status}
+\begin{table}[t]
+\centering\small
+\caption{Reproduction status at Week 9. Grey: \samam{} Table~1 (p.~6; 800 images, RTX~3090, $512^2$). Ours: \todo{N} images, \todo{GPU}.}
+\label{tab:repro}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Method & Source & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & MACs (G)$\downarrow$ & Time (s)$\downarrow$ \\
+\midrule
+\samam{} & paper Tab.~1 & \pv{0.3884} & \pv{17.946} & \pv{26.305} & \pv{0.2703} & \pv{77.1} & \pv{0.034} \\
+\samam{} x8 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} x4 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\stytr{} & paper Tab.~1 & \pv{0.4992} & \pv{25.204} & \pv{39.285} & \pv{0.4226} & \pv{1283.5} & \pv{0.385} \\
+\stytr{} & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+AdaIN & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Done: environment and pinned upstream; official inference reproduced (Table~\ref{tab:repro}); evaluation list and metric code released; ERF figure (Fig.~\ref{fig:erf}).
+  \item Training pilot: \todo{K} iterations in \todo{h} GPU-h with the \todo{pure PyTorch / mamba-ssm} scan; loss curves (Fig.~\ref{fig:curves}); metrics vs.\ official weights \todo{}.
+  \item Ablation pilot: variant \todo{ID}, $\Delta$ArtFID \todo{} at equal budget.
+  \item Video/efficiency pipelines: \todo{status: implemented / first numbers}.
+  \item Problems met and how they were solved: \todo{mamba-ssm on Kaggle image; Google Drive rate limit; T4 memory} --- facts only.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r1_erf.pdf}{0.95\textwidth}
+\caption{Effective receptive field of the centre feature: \samam{} encoder vs.\ VGG-19 (AdaIN) vs.\ \stytr{}. \todo{agent A}}
+\label{fig:erf}
+\end{figure}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_pilot_curves.pdf}{0.9\textwidth}
+\caption{Short-schedule training pilot: content/style/identity losses vs.\ iteration. \todo{agent B}}
+\label{fig:curves}
+\end{figure}
+
+% =====================================================================
+% (f) Next Steps and Plan for Completion
+\section{Next steps and plan for completion}
+\begin{table}[h]
+\centering\small
+\caption{Plan to Week 14. Owners are team members (decided by the team).}
+\label{tab:plan}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+Week & Owner & Deliverable \\
+\midrule
+10 & \todo{} & full ablation grid (\todo{6} variants) at equal budget; qualitative panels \\
+10--11 & \todo{} & video benchmark on \todo{n} DAVIS sequences; stabilised variant; warping-error table \\
+11 & \todo{} & resolution-scaling benchmark $256\to2048$; slope fit; high-res samples \\
+12 & \todo{} & final tables/figures frozen; report writing (each member own sections) \\
+13 & \todo{} & presentation rehearsal, demo recording; similarity and AI-content self-check \\
+14 & \todo{} & final report, code ZIP, submission \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Risks and fall-backs: GPU quota (reduce ablation iterations, keep variants); \texttt{mamba-ssm} unavailable (pure-PyTorch scan, state it in the efficiency section); \stytr{} weights unavailable (drop to AdaIN-only baseline).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{../refs}
+
+\end{document}

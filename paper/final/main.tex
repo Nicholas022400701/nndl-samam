@@ -1,0 +1,377 @@
+% =====================================================================
+% nndl-samam · AI3003 NNDL course project · FINAL REPORT (Week 14) · SKELETON
+% ---------------------------------------------------------------------
+% RULE (course requirement): the final report may contain at most 30%
+% AI-generated content and must pass a similarity check at <= 20%.
+% This file was produced by agent D as a SKELETON ONLY: section headers
+% (a--h as required by the course), bullet-point cues, table templates,
+% figure placeholders, equations transcribed from the SaMam paper and the
+% bibliography. Every paragraph of running text must be written by a team
+% member. Do not paste the bullets into prose.
+%
+% Length: 9--12 pages (course requirement). Suggested budget (comment only):
+%   abstract 0.3 | intro 1.2 | related 1.3 | method 2.5 | experiments 4.0
+%   | conclusion 0.5 | references 1.0 | contributions 0.4  ~= 11 pages
+%
+% Numbers: every number produced by OUR experiments is a \todo{} placeholder;
+% fill them from results/r1 (agent A), results/r2 (agent B), results/r3
+% (agent C) and the 作战室 page section 8. Numbers copied from the SaMam
+% paper are wrapped in \pv{} and were transcribed from paper/paper_facts.md
+% (page-cited, checked against the CVF PDF on 2026-09-27); do not edit them.
+%
+% Build (not compiled on the shared machine, no TeX there):
+%   cd paper/final && latexmk -xelatex -bibtex main.tex
+%   or: xelatex main && bibtex main && xelatex main && xelatex main
+% XeLaTeX is required for the Chinese author names (xeCJK).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}   % alternatives: FandolSong-Regular.otf (ships with TeX Live), SimSun (Windows)
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\setlist{nosep}
+% ---- placeholder macros -------------------------------------------------
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\pv}[1]{\textcolor{gray}{#1}}   % value transcribed from the SaMam paper (see paper_facts.md)
+\newcommand{\figfile}[2]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox[c][0.25\textheight][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{\centering\todo{figure not yet produced}\\[2pt]\texttt{\detokenize{#1}}}}}}
+\newcommand{\pms}{\ensuremath{\,\pm\,}}
+\newcommand{\samam}{SaMam}
+\newcommand{\stytr}{StyTr$^2$}
+\newcommand{\Ic}{I_c}\newcommand{\Is}{I_s}\newcommand{\Ics}{I_{cs}}
+\newcommand{\Ec}{E_c}\newcommand{\Es}{E_s}
+
+\title{\todo{working title, edit freely:} Reproducing \samam{}: What Each Style-aware Component Contributes, and Whether Linear-time Style Transfer Holds Up on Video and at High Resolution\\[4pt]
+\normalsize Final Report --- AI3003 Neural Networks and Deep Learning}
+\author{\todo{Member 1} \and \todo{Member 2} \and \todo{Member 3} \and \todo{Member 4} \and \todo{Member 5 (optional)}\\[4pt]
+\normalsize \todo{affiliation / student IDs}}
+\date{\todo{submission date, Week 14}}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+% (a) Abstract
+\begin{abstract}
+% 150--250 words, one sentence per cue; numbers only from the filled tables.
+\begin{itemize}
+  \item Object: \samam{}~\citep{liu2025samam} (Sec.~\ref{sec:method}), a CVPR 2025 Mamba-based arbitrary style transfer model that claims a global effective receptive field at linear cost.
+  \item What we did: (i) reproduced its inference results with the official weights on a fixed COCO/WikiArt evaluation set; (ii) trained short schedules and ran component ablations under one protocol; (iii) measured effective receptive fields; (iv) applied the image model to video and measured temporal consistency against AdaIN and \stytr{}; (v) benchmarked latency/memory from 256 to \todo{max} px.
+  \item Headline numbers: reproduction gap to the paper's Table~1 \todo{ArtFID ours vs.\ \pv{26.305}}; largest ablation effect \todo{component, $\Delta$ArtFID}; warping error \samam{} vs.\ baselines \todo{}; measured scaling exponent of latency vs.\ pixels \todo{}.
+  \item Take-away: one sentence on which claims of the paper hold under our protocol and which do not \todo{}.
+\end{itemize}
+\end{abstract}
+
+% =====================================================================
+% (b) Introduction: problem statement, motivation, background
+\section{Introduction}
+\begin{itemize}
+  \item Background: style transfer since Gatys et al.~\citep{gatys2015neural,gatys2016image}; feed-forward arbitrary style transfer with CNNs~\citep{huang2017adain,li2017wct}, attention~\citep{park2019sanet,liu2021adaattn}, Transformers~\citep{deng2022stytr2}. Larger receptive fields help stylization but cost quadratic compute in Transformers (the paper's own framing, p.~1).
+  \item State space models~\citep{gu2021s4,gu2023mamba,dao2024mamba2} and their vision variants~\citep{liu2024vmamba,zhu2024vim,guo2024mambair} promise long-range modelling at linear cost; \samam{}~\citep{liu2025samam} brings this to style transfer with a style-aware decoder (S7 block, SAIN, SConv, SCM), zigzag scanning and local enhancement.
+  \item Problem statement: the paper reports strong numbers (ArtFID \pv{26.305}, \pv{77.1}~G MACs at $512^2$) but (i) its evaluation set is not released, (ii) the released code differs from the paper in several training details (Sec.~\ref{sec:protocol-diff}), (iii) the ablations are reported only on the authors' full 1M-iteration schedule, and (iv) linear complexity is asserted but only measured at one resolution.
+  \item Course framing: reproduce, then go beyond replication in the two directions the course suggests --- analyse how each component contributes, and apply the technique to another application (video).
+  \item Research questions: RQ1 reproducibility of inference metrics with official weights; RQ2 component contributions under a short, equal-budget training protocol; RQ3 temporal consistency of frame-wise \samam{} on video and whether a simple stabilisation helps; RQ4 empirical complexity of latency/memory vs.\ resolution against AdaIN and \stytr{}.
+  \item Contributions C1--C5: fixed public evaluation list and metric code; reproduction table; equal-budget ablations plus ERF analysis; video temporal-consistency benchmark with a stabilised variant; resolution-scaling benchmark. Code and logs at \todo{repository URL}.
+  \item Paper outline: one sentence.
+\end{itemize}
+
+% =====================================================================
+% (c) Related works and existing techniques
+\section{Related works}
+\subsection{Neural style transfer}
+\begin{itemize}
+  \item Optimisation-based~\citep{gatys2015neural,gatys2016image}; feed-forward arbitrary transfer by feature statistics: AdaIN~\citep{huang2017adain}, WCT~\citep{li2017wct}.
+  \item Attention-based fusion: SANet~\citep{park2019sanet}, AdaAttN~\citep{liu2021adaattn}; Transformer backbones: \stytr{}~\citep{deng2022stytr2}; style-predicted convolutions: AdaConv~\citep{chandran2021adaconv}; reversible flows: ArtFlow~\citep{an2021artflow}; contrastive style representation: CAST~\citep{zhang2022cast}; diffusion-based protocol source: StyleID~\citep{chung2024styleid}.
+  \item Position \samam{} and the concurrent Mamba-ST~\citep{botti2025mambast}: both use Mamba encoders/decoders; \samam{} argues a ``global convolution'' view vs.\ Mamba-ST's ``attention'' view (paper Supp.~\S2).
+\end{itemize}
+\subsection{State space models in vision}
+\begin{itemize}
+  \item S4~\citep{gu2021s4} $\rightarrow$ Mamba/S6 (input-dependent $B,C,\Delta$)~\citep{gu2023mamba} $\rightarrow$ Mamba-2/SSD~\citep{dao2024mamba2}.
+  \item 2-D scanning for images: VMamba cross scan~\citep{liu2024vmamba}, Vim bidirectional scan~\citep{zhu2024vim}; MambaIR's local-enhancement argument (pixel forgetting, channel redundancy)~\citep{guo2024mambair} that \samam{}'s LoE follows.
+\end{itemize}
+\subsection{Video style transfer and temporal consistency}
+\begin{itemize}
+  \item Flow-warped temporal loss from Ruder et al.~\citep{ruder2016video}; feed-forward coherent transfer~\citep{chen2017coherent,gao2018reconet}; training-free stabilisation of single-image models~\citep{wang2020rerevst}; arbitrary video transfer~\citep{deng2021mccnet}. Optical flow from RAFT~\citep{teed2020raft}.
+\end{itemize}
+\subsection{Evaluation metrics}
+\begin{itemize}
+  \item LPIPS~\citep{zhang2018lpips} (content fidelity), FID~\citep{heusel2017fid} (style similarity), ArtFID~\citep{wright2022artfid} $=(1+\mathrm{LPIPS})(1+\mathrm{FID})$, CFSD as defined in StyleID~\citep{chung2024styleid}; effective receptive field~\citep{luo2016erf}.
+\end{itemize}
+
+% =====================================================================
+% (d) Methodology
+\section{Methodology}
+\subsection{\samam{} in brief}\label{sec:method}
+% Write in the team's own words; the cues below follow paper_facts.md Sec. 2.
+\begin{itemize}
+  \item Pipeline (paper Fig.~2a; our Fig.~\ref{fig:method}): content and style Mamba encoders (patch embedding, 2 VSSM blocks with the VMamba SS2D flow Linear$\to$DWConv$\to$SS2D$\to$Linear, one LoE) $\rightarrow$ style-aware Mamba decoder (2 SAVSSG $\times$ 2 SAVSSM, LoE after each group) $\rightarrow$ light decoder. $\Ic\in\mathbb{R}^{3\times 4H\times 4W}\mapsto\Ec\in\mathbb{R}^{C\times H\times W}$, $\Is\mapsto\Es$, output $\Ics$. Defaults $C=256$, $E=512$, $N=16$ (paper p.~6; code \texttt{embed-dim 256, expand 2, d-state 16}).
+  \item SSM recap (paper Eq.~1--4): continuous $h'(t)=Ah(t)+Bx(t)$, $y=Ch+Dx$; ZOH discretisation $\bar A=\exp(\Delta A)$, $\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\Delta B$; recurrence $h_t=\bar A h_{t-1}+\bar B x_t$; equivalently a global convolution with kernel $K=(C\bar B, C\bar A\bar B,\dots,C\bar A^{L-1}\bar B)$.
+  \item S7 block (paper Eq.~5, Alg.~1): as in S6, $B,C,\Delta$ are linear functions of the token sequence, but
+  \begin{equation}
+    A,\;D=\mathrm{Embedder}(\Es),\qquad A\in\mathbb{R}^{E\times N},\; D\in\mathbb{R}^{E},
+  \end{equation}
+  i.e.\ the decay matrix and skip scale are predicted from the style embedding, so the hidden-state update depends on style (``style selectivity'') and $A$ unfolds into a style-conditioned global convolution kernel (``efficiency'').
+  \item Additional style-aware modules: SConv (style-predicted depthwise kernels, after AdaConv), SCM (sigmoid channel gates on the residual branch), SAIN (style-predicted affine after instance norm, zero-initialised so the block starts as identity). Zigzag scan: four-direction snake order to keep spatially adjacent tokens adjacent in the sequence. LoE: conv + channel attention.
+  \item Training loss (paper Eq.~6--9):
+  \begin{equation}
+    \mathcal{L}=\mathcal{L}_c+\lambda_s\mathcal{L}_s+\lambda_{id1}\mathcal{L}_{id1}+\lambda_{id2}\mathcal{L}_{id2},
+  \end{equation}
+  with VGG-19~\citep{simonyan2015vgg} feature content loss, AdaIN-style mean/std style loss over relu1\_1--relu5\_1, and pixel/feature identity losses. Weights: paper $\lambda_s{=}10,\lambda_{id1}{=}1,\lambda_{id2}{=}50$ vs.\ code \texttt{content 7, style 7, lambda1 70, lambda2 1} (Sec.~\ref{sec:protocol-diff}).
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/method_overview.pdf}{0.95\textwidth}
+\caption{\samam{} architecture and the components ablated in this work (redrawn by the team, not copied from the paper). \todo{produce figure; mark S7/SAIN/SConv/SCM/LoE/zigzag}}
+\label{fig:method}
+\end{figure}
+
+\subsection{Reproduction protocol (RQ1)}\label{sec:repro-protocol}
+\begin{itemize}
+  \item Upstream code pinned at commit \texttt{b0911ac}; official checkpoints \texttt{SaMam\_patchsize\_x8} and \texttt{x4}; PyTorch \todo{version}, GPU \todo{Kaggle T4}.
+  \item Evaluation set: \todo{20} content images from COCO val2017~\citep{lin2014coco} and \todo{20/40} style images from WikiArt / Painter by Numbers~\citep{kagglepbn}, fixed in \texttt{results/r1/eval\_list.json}; all pairs $\Rightarrow$ \todo{N} stylised images. The paper used 20 content $\times$ 40 style $=800$ images whose identities are not released (p.~7), so absolute numbers are comparable only in order of magnitude.
+  \item Metrics: LPIPS (content), FID (style), ArtFID, CFSD --- computed with \todo{StyleID's evaluation code / our reimplementation}; plus VGG content/style loss and SSIM as supplementary metrics. Efficiency: MACs (\todo{fvcore/thop}), latency and peak memory at $512^2$ (paper: RTX~3090; ours: \todo{GPU}).
+\end{itemize}
+
+\subsection{Short-schedule training and ablations (RQ2)}
+\begin{itemize}
+  \item Data: COCO train2017 subset (\todo{10k}) and WikiArt subset (\todo{10k}); $512\to$ random crop $256$ as in the code; batch \todo{4--8}; Adam, lr $10^{-4}$ with the code's $1/(1+2\times10^{-5}\,t)$ decay; \todo{K} iterations ($\approx$\todo{h} GPU-h), same for every variant; \todo{1} seed (state the limitation).
+  \item Variants (Table~\ref{tab:ablation-config}): full model; zigzag$\to$raster/cross scan; without LoE; SAIN$\to$IN; patch 8 vs.\ 4; without identity loss. The last two are not in the paper's Table~2.
+  \item Read-out: all metrics of Sec.~\ref{sec:repro-protocol} on the same evaluation set; loss curves; qualitative panels.
+\end{itemize}
+\begin{table}[t]
+\centering\small
+\caption{Ablation configurations. ``Paper'' marks variants that also appear in the paper's Table~2 (with the paper's 1M-iteration schedule); ours use an equal short budget.}
+\label{tab:ablation-config}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ID & Change w.r.t.\ full model & In paper Tab.~2 & Our budget (iters) \\
+\midrule
+A & none (full \samam{}) & yes (A) & \todo{} \\
+B & zigzag scan $\to$ \todo{raster / cross} scan & yes (B: cross) & \todo{} \\
+C & remove LoE & yes (C) & \todo{} \\
+G & SAIN-zero $\to$ IN & yes (G) & \todo{} \\
+P & patch size 8 $\to$ 4 & no & \todo{} \\
+I & remove identity losses & no & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Component analysis: effective receptive field}
+\begin{itemize}
+  \item ERF~\citep{luo2016erf}: gradient magnitude of the centre output feature w.r.t.\ the input image, averaged over \todo{n} content and style images at $256^2$ (paper Supp.~\S3.1 used 50$\times$50). Compare the \samam{} encoder with the VGG-19 encoder used by AdaIN and with \stytr{}; before vs.\ after training if the short-trained model is available.
+\end{itemize}
+
+\subsection{Application: video style transfer (RQ3)}
+\begin{itemize}
+  \item Data: \todo{$\geq5$} DAVIS 2017~\citep{ponttuset2017davis} sequences, \todo{$\geq30$} frames each, resized to \todo{}; \todo{k} styles.
+  \item Frame-wise stylisation with \samam{} (official weights), AdaIN and \stytr{} (official weights). Temporal consistency by flow-warping error~\citep{ruder2016video} with RAFT~\citep{teed2020raft} flow and an occlusion mask $M_t$:
+  \begin{equation}
+    E_{\mathrm{warp}}=\frac{1}{T-1}\sum_{t=2}^{T}\frac{\sum_{p} M_t(p)\,\lVert O_t(p)-\mathcal{W}_{t-1\to t}(O_{t-1})(p)\rVert_2^2}{\sum_{p} M_t(p)},
+    \label{eq:warp}
+  \end{equation}
+  where $O_t$ is the stylised frame and $\mathcal{W}$ warps with the backward flow. Also report the same error on the raw input frames as a floor, plus LPIPS/style loss per frame.
+  \item Stabilised variant (ours): \todo{fix the style embedding $\Es$ across frames / blend decoder features with the warped previous frame, weight $\alpha$}; describe exactly what is fixed and what is blended.
+\end{itemize}
+
+\subsection{Efficiency: resolution scaling (RQ4)}
+\begin{itemize}
+  \item Square inputs $256, 512, 1024, 2048$ (stop at OOM); latency (median of \todo{n} runs after warm-up), peak memory, MACs; \samam{} vs.\ AdaIN vs.\ \stytr{}; fit $\log(\text{latency})$ vs.\ $\log(\text{pixels})$ and report the slope (1 = linear in pixels).
+\end{itemize}
+
+\subsection{Differences from the original protocol}\label{sec:protocol-diff}
+% Keep to <= 10 lines. Facts from paper_facts.md Sec. 9.
+\begin{itemize}
+  \item Paper vs.\ released code: loss weights ($\lambda_s{=}10,\lambda_{id1}{=}1,\lambda_{id2}{=}50$ vs.\ 7/7/70/1), iterations (1M with halving every 0.25M vs.\ 200k with $1/(1+2\times10^{-5}t)$), input pipeline (rescale to $256^2$ vs.\ resize $512^2$ + random crop $256^2$), downsampling (paper notation $4\times$ vs.\ default \texttt{patch-size 8}). We follow the code because the official weights were produced by it.
+  \item Paper vs.\ ours: evaluation images (unreleased 20$\times$40 vs.\ our fixed list), hardware (RTX~3090 vs.\ \todo{T4}), training budget (1M vs.\ \todo{K} iterations), seeds (\todo{1}). Consequences for each table are stated in its caption.
+\end{itemize}
+
+% =====================================================================
+% (e) Experimental study and result analysis
+\section{Experimental study and result analysis}
+\subsection{Reproduction with official weights (RQ1)}\label{sec:r1}
+\begin{table}[t]
+\centering\small
+\caption{Reproduction. Paper values (grey) are transcribed from \samam{} Table~1 (p.~6; 800 images, RTX~3090, $512^2$). Our rows use the evaluation set of Sec.~\ref{sec:repro-protocol} (\todo{N} images) on \todo{GPU}; MACs/latency at $512^2$. AdaIN has no numbers in the paper.}
+\label{tab:repro}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Method & Source & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & MACs (G)$\downarrow$ & Time (s)$\downarrow$ \\
+\midrule
+\samam{} & paper Tab.~1 & \pv{0.3884} & \pv{17.946} & \pv{26.305} & \pv{0.2703} & \pv{77.1} & \pv{0.034} \\
+\samam{} x8 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} x4 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} & ours, short training (\todo{K} it) & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\midrule
+\stytr{} & paper Tab.~1 & \pv{0.4992} & \pv{25.204} & \pv{39.285} & \pv{0.4226} & \pv{1283.5} & \pv{0.385} \\
+\stytr{} & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+AdaIN & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Table~\ref{tab:repro}: does the ranking \samam{} $<$ \stytr{} on ArtFID/LPIPS hold on our set? Size of the absolute gap to the paper and its likely causes (image set, LPIPS backbone, resolution).
+  \item Parameter count of the loaded checkpoints (\todo{19.77M x8 / 20.14M x4 measured on CPU by agent A} vs.\ paper \pv{18.50}M) --- which configuration matches the paper's \pv{77.1}~G MACs.
+  \item Short-trained model vs.\ official weights: how much of the metric is reached at \todo{K} iterations; loss curves in Fig.~\ref{fig:curves}; qualitative panels in Fig.~\ref{fig:qual}.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r1_qualitative.pdf}{0.95\textwidth}
+\caption{Qualitative comparison on our evaluation set: content, style, \samam{} (official), \samam{} (short training), \stytr{}, AdaIN. \todo{agent A/B}}
+\label{fig:qual}
+\end{figure}
+
+\subsection{Component ablations (RQ2)}\label{sec:r2}
+\begin{table}[t]
+\centering\small
+\caption{Ablations under one short training budget (\todo{K} iterations, \todo{1} seed). Grey: the paper's Table~2 values for the corresponding variant (1M-iteration schedule, not directly comparable; ``--'' = not ablated in the paper).}
+\label{tab:ablation}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ID & Variant & ArtFID$\downarrow$ ours / \pv{paper} & FID$\downarrow$ ours / \pv{paper} & LPIPS$\downarrow$ ours / \pv{paper} & CFSD$\downarrow$ ours / \pv{paper} \\
+\midrule
+A & full & \todo{} / \pv{26.305} & \todo{} / \pv{17.946} & \todo{} / \pv{0.3884} & \todo{} / \pv{0.2703} \\
+B & scan $\to$ \todo{raster/cross} & \todo{} / \pv{26.808} & \todo{} / \pv{18.293} & \todo{} / \pv{0.3895} & \todo{} / \pv{0.2955} \\
+C & no LoE & \todo{} / \pv{28.607} & \todo{} / \pv{19.257} & \todo{} / \pv{0.4122} & \todo{} / \pv{0.2970} \\
+G & SAIN $\to$ IN & \todo{} / \pv{30.112} & \todo{} / \pv{20.435} & \todo{} / \pv{0.4048} & \todo{} / \pv{0.3110} \\
+P & patch 4 & \todo{} / -- & \todo{} / -- & \todo{} / -- & \todo{} / -- \\
+I & no identity loss & \todo{} / -- & \todo{} / -- & \todo{} / -- & \todo{} / -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Table~\ref{tab:ablation}: rank the components by $\Delta$ArtFID relative to A; compare the ranking with the paper's (paper: SConv $>$ S7 $>$ SAIN $>$ SCM $>$ LoE $>$ zigzag by ArtFID). Agreements and disagreements, with the caveat of one seed and a short schedule.
+  \item Which metric each component moves most (content metrics LPIPS/CFSD vs.\ style metric FID) and whether that matches the paper's qualitative claims (zigzag $\to$ fewer artefacts; LoE $\to$ less noise; SAIN $\to$ colour edges).
+  \item Identity loss and patch size (not in the paper): effect on metrics and on training stability.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_loss_curves.pdf}{0.95\textwidth}
+\caption{Training curves of the full model and ablations (content, style, identity losses vs.\ iteration). \todo{agent B}}
+\label{fig:curves}
+\end{figure}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r1_erf.pdf}{0.95\textwidth}
+\caption{Effective receptive field of the centre feature: \samam{} encoder (official weights; \todo{and short-trained}), VGG-19 (AdaIN encoder), \stytr{}. \todo{agent A}}
+\label{fig:erf}
+\end{figure}
+\begin{itemize}
+  \item ERF (Fig.~\ref{fig:erf}): is \samam{}'s ERF global as claimed (paper Fig.~6 / Supp.~Fig.~III)? Quantify with the radius containing \todo{50\%/90\%} of gradient mass rather than by eye.
+\end{itemize}
+
+\subsection{Video style transfer (RQ3)}\label{sec:r3}
+\begin{table}[t]
+\centering\small
+\caption{Temporal consistency on \todo{n} DAVIS 2017 sequences $\times$ \todo{k} styles. $E_{\mathrm{warp}}$ per Eq.~\eqref{eq:warp}, lower is better; ``input'' is the warping error of the unstylised frames.}
+\label{tab:video}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & $E_{\mathrm{warp}}\downarrow$ & LPIPS (to content)$\downarrow$ & Style loss$\downarrow$ & Time / frame (s)$\downarrow$ \\
+\midrule
+Input frames (floor) & \todo{} & -- & -- & -- \\
+AdaIN & \todo{} & \todo{} & \todo{} & \todo{} \\
+\stytr{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} (frame-wise) & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} + \todo{stabilisation} (ours) & \todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Table~\ref{tab:video}: is frame-wise \samam{} more or less flicker-prone than AdaIN/\stytr{}? Relate to the global-ERF argument (a global receptive field means small content changes can move the whole output).
+  \item Effect of the stabilised variant: consistency gained vs.\ style/content lost; qualitative frame strips in Fig.~\ref{fig:video}.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r3_video_frames.pdf}{0.95\textwidth}
+\caption{Consecutive stylised frames and their warped differences for each method. \todo{agent C}}
+\label{fig:video}
+\end{figure}
+
+\subsection{Efficiency at increasing resolution (RQ4)}\label{sec:eff}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r3_efficiency.pdf}{0.95\textwidth}
+\caption{Latency (left) and peak GPU memory (right) vs.\ number of pixels, log--log, on \todo{GPU}; dashed lines mark slopes 1 (linear) and 2 (quadratic). \todo{agent C}}
+\label{fig:eff}
+\end{figure}
+\begin{table}[t]
+\centering\small
+\caption{Resolution scaling on \todo{GPU}: latency (s) / peak memory (GB); ``OOM'' where the run failed. Fitted slope of $\log$ latency vs.\ $\log$ pixels in the last column.}
+\label{tab:eff}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & $256^2$ & $512^2$ & $1024^2$ & $2048^2$ & slope \\
+\midrule
+AdaIN & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\stytr{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} x8 & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} x4 & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Fig.~\ref{fig:eff} and Table~\ref{tab:eff}: does latency grow linearly in pixels for \samam{} and quadratically for \stytr{}? Where does the pure-PyTorch selective scan (no \texttt{mamba-ssm} kernel) change the picture? State which implementation path was measured.
+  \item Highest resolution achieved per method on \todo{GPU}; a high-resolution sample in Fig.~\ref{fig:highres}.
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r3_highres.pdf}{0.95\textwidth}
+\caption{High-resolution stylisation (\todo{$2048^2$}) with \samam{}, with zoomed patches. \todo{agent C}}
+\label{fig:highres}
+\end{figure}
+
+\subsection{Threats to validity}
+\begin{itemize}
+  \item Different evaluation images from the paper; one seed; short schedule; T4 vs.\ RTX~3090; pure-PyTorch vs.\ CUDA scan kernels; LPIPS/FID implementation choices (backbone, image count $\Rightarrow$ FID bias); our stabilised variant is tuned on the same sequences it is evaluated on unless \todo{held-out split}.
+\end{itemize}
+
+% =====================================================================
+% (f) Future work and conclusion
+\section{Future work and conclusion}
+\begin{itemize}
+  \item Answer RQ1--RQ4 in one sentence each, numbers from Secs.~\ref{sec:r1}--\ref{sec:eff}.
+  \item What the paper's claims look like under an independent protocol; which component the evidence supports most and least.
+  \item Future work: longer schedules and more seeds for the ablations; video-specific training (temporal loss) instead of inference-time stabilisation; CUDA scan kernels on a newer GPU for the scaling benchmark; ablating S7/SConv/SCM (not run here for budget reasons).
+\end{itemize}
+
+\section*{Datasets and code}
+% Course submission item 3: link and description of the dataset and the implementation code.
+\begin{itemize}
+  \item Code, pinned upstream commit, evaluation list, per-run JSON logs and figures: \todo{repository URL} (\todo{public/private status at submission}).
+  \item Upstream: \url{https://github.com/Chernobyllight/SaMam} (commit \texttt{b0911ac}); baselines: \url{https://github.com/diyiiyiii/StyTR-2}, AdaIN \todo{implementation used}.
+  \item Datasets: MS-COCO 2017~\citep{lin2014coco} (\url{https://cocodataset.org}); WikiArt via Kaggle Painter by Numbers~\citep{kagglepbn}; DAVIS 2017~\citep{ponttuset2017davis} (\url{https://davischallenge.org}).
+\end{itemize}
+
+% =====================================================================
+% (g) References
+\bibliographystyle{plainnat}
+\bibliography{../refs}
+
+% =====================================================================
+% (h) Contribution of each team member
+\section*{Contribution of each team member}
+% 4--5 members. Roles, sections and shares are decided by the team, not by the agents.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{2.6cm}p{4.2cm}p{3.2cm}p{3.2cm}c@{}}
+\toprule
+Member & Work done (experiments, code, analysis) & Sections written & Presentation part & Share (\%) \\
+\midrule
+\todo{Member 1} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\todo{Member 2} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\todo{Member 3} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\todo{Member 4} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\todo{Member 5 (optional)} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

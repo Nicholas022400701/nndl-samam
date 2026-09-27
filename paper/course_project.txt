@@ -1,0 +1,109 @@
+                    AI 3003: Neural Networks and Deep Learning
+                                  Course Project
+
+Description:
+This is a GROUP project (each group should have 4-5 students), which aims at applying deep
+neural networks (including but not limited to those covered in our lectures) to solve real-world
+tasks using Python and PyTorch.
+
+ Project Topics (students can choose from the following or propose their own):
+ ➢    Image Classification: Identify and classify objects in images.
+ ➢    Sentiment Analysis: Analyze sentiment in textual reviews or comments.
+ ➢    Time Series Forecasting: Predict stock prices, weather or other time-series data.
+ ➢    Object Detection: Detect and label multiple objects in images.
+ ➢    Image Segmentation: semantic segmentation or instance segmentation.
+ ➢    Anomaly Detection: Detect abnormal events or patterns in a given dataset.
+ ➢    Style Transfer: Apply artistic styles to images or videos.
+ ➢    Generation based on Deep Generative Models: Generate images, videos, cartoons,
+      music or simulate realistic data.
+ You are suggested to pick something that you are interested and passionate about, e.g., either
+ an application area that you're interested in, or pick some subfield of machine learning that
+ you want to explore more.
+
+
+To undertake the project, the following steps are essential:
+1. Form your project group.
+2. Select one topic.
+3. Survey on existing research on relevant topics by searching related keywords on an
+   academic search engine such as: http://scholar.google.com.
+4. Collect, read, and analyze relevant materials /data.
+   • An important aspect of designing your project is to identify one or several datasets
+       suitable for your topic of interest. Get the benchmark datasets and validate your
+       learning algorithms on the benchmark datasets is preferred. We don't want you to spend
+       much time collecting raw data.
+   • If you choose to use prepared datasets (e.g. from Kaggle or iDataScience), we
+       encourage you to do some data exploration and analysis to get familiar with the
+       problem.
+5. Design and implement learning algorithms and validate the proposed algorithms on
+   benchmark/collected dataset.
+   • We expect a solid methodology, comprehensive validation and detail discussion of the
+       experimental results.
+   • Replicating the results in a paper can be a good way to learn. However, instead of just
+       replicating a paper, also try using the technique on another application, or do some
+       analysis of how each component of the model contributes to final performance.
+6. Produce a progress report that includes abstract, introduction, related works and techniques,
+   and methodology.
+7. Produce a report and give the presentation.
+   • A very good project report will be a publishable or nearly-publishable piece of written
+       work. You may read some recent papers and follow the writing styles.
+
+Submission Requirement:
+Upon completion, each group must submit the following materials:
+1. Progress report
+   a) Abstract
+   b) Introduction: problem statement, motivation and background of the topic
+   c) Related works and existing techniques of the topic
+   d) Methodology
+   e) Progress/Current Status
+   f) Next Steps and Plan for Completion
+2. Final project report, your report should contain but not limited to the following content:
+    a) Abstract
+    b) Introduction: problem statement, motivation and background of the topic
+    c) Related works and existing techniques of the topic
+    d) Methodology
+    e) Experimental study and result analysis
+    f) Future work and conclusion
+    g) References
+    h) Contribution of each team member
+3. Link and description to the Dataset and the implementation code.
+4. Your report should be a minimum of 9 pages and a maximum of 12 pages.
+5. For the final report, the similarity check Must Not exceed 20%, and the AI generation
+   content check Must Not exceed 30%.
+6. Put all files (including: source code, presentation ppt and project report) into a ZIP file, then
+   submit it on iSpace.
+
+Deadline:
+     Team Information should be submitted by the end of Week 3.
+     The progress report should be submitted by the end of Week 9.
+     The presentation will be arranged on Weeks 13 &14 of this semester.
+     Final Project Report should be submitted on or before the end of Week 14.
+
+Assessment:
+In general, projects will be evaluated based on:
+    • Significance. (Did you choose an interesting or a “real" problem to work on, or only a
+        small “toy" problem? Is this work likely to be useful and/or have impact?)
+    • The technical quality of the work. (i.e., Does the technical material make sense? Are
+       the things tried reasonable? Are the proposed algorithms or applications clever and
+       interesting? Do the student convey novel insight about the problem and/or algorithms?)
+   •   The novelty of the work. (Do you have any novel contributions, e.g., new model, new
+       technique, new method, etc.? Is this project applying a common technique to a well-
+       studied problem, or is the problem or method relatively unexplored?)
+   •   The workload of the project. (The workload of your project may depend on but not
+       limit to the following aspects: the complexity of the problem; the complexity of your
+       method; the complexity of the dataset; do you test your model on one or multiple
+       datasets? do you conduct a thorough experimental analysis on your model?)
+
+Evaluation Percentage:
+   • Progress Report: 5%
+   • Final Report: 40%
+   • Presentation: 40% (Each group will have 12-15 minutes for presentation, and
+        each student must present no less than 2 minutes)
+   • Demonstration: 10%
+   • Code: 5%
+
+It is YOUR responsibility to make sure:
+      • Your submitted files can be correctly opened
+      • Your code can be compiled and run
+
+Late submission = 0; Plagiarism (cheating) = F
+
