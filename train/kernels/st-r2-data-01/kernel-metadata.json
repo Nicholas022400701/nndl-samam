@@ -1,0 +1,15 @@
+{
+ "id": "oppenheimersith/st-r2-data-01",
+ "title": "st-r2-data-01",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": ["awsaf49/coco-2017-dataset", "steubk/wikiart"],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

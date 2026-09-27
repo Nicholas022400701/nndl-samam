@@ -1,0 +1,42 @@
+# train/NOTES.md — 上游训练管线读码笔记（agent B）
+来源：Chernobyllight/SaMam @ b0911ac655c208e8bcedff8d5a5c4e335c0f6577，文件 TRAIN/train_SaMam.py、TRAIN/lightning_module/{lightningmodel,datamodule,dataset}.py、LOSS/{losses,loss_util}.py、MODEL/SaMam_model.py、ARCHI/*。只写代码里能核实的事实。
+
+## 1. 损失定义（LOSS/losses.py `Integration_loss`，与 StyTR² 同配方）
+- 特征网：AdaIN 版 `vgg_normalised.pth`（VGG-19，首层 1×1 conv 3→3 做归一化，ReflectionPad），冻结，截到 relu5_1；分 5 段 enc_1..enc_5 = relu1_1, relu2_1, relu3_1, relu4_1, relu5_1。
+- 记 Ics = G(c,s)，Icc = G(c,c)，Iss = G(s,s)，φ_i(·) 为第 i 段特征，`normal(f) = (f-mean)/std`（每通道空间均值方差，eps 1e-5），`calc_mean_std` 同上。
+- 内容损失 L_c = MSE(normal(φ5(Ics)), normal(φ5(c))) + MSE(normal(φ4(Ics)), normal(φ4(c)))（只用 relu4_1、relu5_1，且先做通道归一化）。
+- 风格损失 L_s = Σ_{i=1..5} [MSE(mean φ_i(Ics), mean φ_i(s)) + MSE(std φ_i(Ics), std φ_i(s))]（AdaIN 式均值/方差匹配，5 层）。
+- 恒等损失 1 L_id1 = MSE(Icc, c) + MSE(Iss, s)（像素级）。
+- 恒等损失 2 L_id2 = Σ_{i=1..5} [MSE(φ_i(Icc), φ_i(c)) + MSE(φ_i(Iss), φ_i(s))]（特征级，不做归一化）。
+- 总损失（lightningmodel.py `loss`/`shared_step`）= 7·L_c + 7·L_s + 70·L_id1 + 1·L_id2（content_weight 7、style_weight 7、lambda1 70、lambda2 1）。
+- ⚠️ `--if-identity-loss` 只在 parse_args 里存在，LightningModel 用 `**_` 吞掉，从未读取：上游恒等损失永远开着。消融 (e) 的开关必须自己写。
+- 每个 training step 模型跑 3B 次 batch=1 前向（B 次 Ics、B 次 Icc、B 次 Iss），代码注释说明原因：mamba-ssm 的 CUDA `selective_scan_fn` 要求 A、D 在 batch 内共享，而 SaMam 解码器的 A、D 由风格向量生成（每样本不同），只能逐样本算。纯 torch 路径没有这个限制（我方批量化改写见 §5）。
+- 优化器 Adam(lr 1e-4，无 weight decay)，LambdaLR 每步 lr = 1e-4 / (1 + 2e-5·step)（200k 步末 lr = 2e-5）。梯度裁剪：无。精度：fp32（scan 内部强制 `.float()`）。
+
+## 2. 数据增强（datamodule.py `train_transforms`）
+- 内容与风格完全相同：`Resize((512, 512))`（不保长宽比，直接压成正方形）→ `RandomCrop(256)` → `ToTensor()`（[0,1]，无 mean/std 归一化，无翻转、无色彩抖动）。
+- 采样：`EndlessDataset` 无限迭代，每次 `random.randrange(nContent × nStyle)`，content_idx = idx % nContent，style_idx = idx // nContent；用的是 python `random`，上游没设种子 → 官方训练不可复现到样本级；我方训练固定 seed。
+- DataLoader 未设 num_workers（=0，主进程解码 JPEG）→ 数据加载与 GPU 串行。我方设 num_workers=3（Kaggle 4 CPU）。
+- 验证集（`val_check_interval` 1000）：TRAIN/test_images 5 内容 × 4 风格 = 20 对，batch 1；内容 `CenterCrop(256)`+ToTensor（无 Resize，要求原图 ≥256），风格 `Resize(256)`(保比例)+`CenterCrop(256)`+ToTensor。验证也算 Icc、Iss 与完整损失，输出网格图存 `log_dir/logs/version_x/images/val_img_*.jpg`。
+
+## 3. 每步实际分辨率与序列长度
+- 输入 256×256（crop）。PatchEmbedNN = Conv(3→256, k=patch, stride=patch)，无位置编码。
+- patch 8：token 图 32×32，L = 1024，通道 256；SS2D 内 d_inner = 512，K = 4 个扫描方向，d_state 16，dt_rank = ceil(256/16) = 16。风格嵌入：风格特征 32×32 → 3 次(conv+LeakyReLU+AvgPool2) → 4×4 → fc(256·16 → 64·9) → 表示向量 (B,64,3,3)。解码器 Decoder_NN 三次 ×2 nearest 上采样回 256。
+- patch 4：token 图 64×64，L = 4096（scan 串行步数 ×4，显存 ×4），风格嵌入多一次下采样（downscale2），解码器 Decoder_NN_x4 两次上采样。
+- 每次前向经过的 SS2D 数：内容编码器 2 个 VSSM + 风格编码器 2 个 VSSM + 解码 2 SAVSSG × 2 SAVSSM = 8 个 SS2D，每个含 4 方向扫描；纯 torch `selective_scan_fn` 是 L 步 python 循环（L=1024 → 每个前向 8×1024 次小核启动，反向再走一遍），这就是 README "very very very slow" 的来源。
+- 训练默认 200k step × batch 8 = 1.6M 内容-风格对；我方短程协议见 PROTOCOL.md。
+
+## 4. 检查点与续训
+- 上游 `--checkpoint` 用 `LightningModel.load_from_checkpoint` 只恢复权重+超参，再 `trainer.fit` 从头建优化器与调度器，global_step 归零 → lr 调度重置，不是真续训。我方用 `trainer.fit(..., ckpt_path=...)` 恢复优化器、调度器、global_step。
+- 上游只在训练末尾 `save_checkpoint('./final_model.ckpt')`（无限 IterableDataset 使默认 ModelCheckpoint 到 max_steps 才落盘）；我方按步数存 ckpt。
+- 官方 ckpt 是 Lightning 格式：`state_dict` 键 `model.*` 与 `loss_func.*`（VGG 权重也在 ckpt 里），`hyper_parameters` 含模型超参；TEST/test_image.py 纯 torch 路径下先删 `loss_func.*` 再去掉 `model.` 前缀载入 `SaMam`。我方子类保持 `self.model` 命名，键完全兼容。
+
+## 5. 我方改写（不改 upstream，全部在 train/ 以子类/猴子补丁实现）
+- 批量化：SS2D 解码器 `forward_core_S7` 里 `As`/`Ds` 的 `.view(-1)` 隐含 B=1；改为 (B, K·d_inner, N)/(B, K·d_inner)，并给纯 torch `selective_scan_fn` 加 per-batch A/D 支持。其余模块（SConv 用 groups=b·c、SCM、SRAdaIN、GlobalStyleEncoder）本来就支持 batch。这样一步只需 3 次 batch=B 前向而不是 3B 次 batch=1，数学上与上游逐样本完全等价（无 BatchNorm，IN/池化都是逐样本）；CPU 上用随机输入对比上游逐样本结果验证等价。
+- 显存：`(B, 2048, L, N)` fp32 中间量每个 B×134 MB，8 个 SS2D 叠加会超 T4 15 GB；对每个 SS2D 核心做 `torch.utils.checkpoint`。实测数字见 PROTOCOL.md。
+- 恒等损失开关：关掉时不算 Icc/Iss（每步前向量减 2/3），lambda1=lambda2=0。
+
+## 6. 论文 vs 代码（来源 paper/paper_facts.md §9，D 从 CVF PDF 核实；短程训练一律按代码默认，差异表在 PROTOCOL.md）
+- 损失权重：论文 λs=10、λid1=1、λid2=50；代码 7/7/70/1。迭代：论文 1M（每 0.25M 减半），代码 200k（1/(1+2e-5·it)）。裁剪：论文 rescale 256，代码 Resize 512→RandomCrop 256。patch：论文记号 4×，代码默认 8。
+- A 读官方 x4 ckpt 的 hyper_parameters：style_weight 10、batch 4、400k iters、2 GPU（与 README 默认不同；x8 ckpt 的 hparams 待 A 报）。说明官方两份权重本身协议就不一致，对比时按各 ckpt 自带 hparams 写。
+- 上游 `--if-identity-loss` 从未被读取（§1），因此"去 identity loss"消融在上游代码里无法直接做，本方 ShortModel 用 identity=0 实现（跳过 Icc/Iss 前向，λ1=λ2=0）。
