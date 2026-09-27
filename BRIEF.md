@@ -10,6 +10,7 @@
 - Kaggle 镜像 torch 2.10.0+cu128 / py3.12 / T4×2（15 GB each）。**mamba-ssm 2.3.2.post1 + causal-conv1d 1.7.0 官方 wheel（cu12torch2.10cxx11abiTRUE-cp312）32 s 装好**；selective_scan CUDA vs 纯 torch maxAbs 4.6e-5、80× 快；x4 纯 torch 640² OOM → 全队默认 mamba 路径。
 - 资产 dataset：oppenheimersith/st-assets（x8/x4 权重、vgg_normalised、art_inception.pth；x4 ckpt 是 style_weight 10 / batch 4 / 400k / 2 GPU 训的）；oppenheimersith/st-baselines（AdaIN、StyTR²、RAFT-Large）。数据：steubk/wikiart、awsaf49/coco-2017-dataset、lennelenne/davis2017；B 的子集 st-r2-data-01 输出 data512.tar 2.18 GB（10k+10k，512²）。
 - 评测集 results/r1/eval_list.json（GitHub 有）：COCO val2017 前 20 × WikiArt 40 = 800 对。
+- （A，12:55Z）R1 官方权重 800 对指标（T4，mamba 路径，st-r1-eval-01）：x8@512 LPIPS 0.4695 / FID 24.11 / ArtFID 36.89 / CFSD 0.134 / 0.133 s/张 / 256 MB；x8@256 0.4353 / 21.64 / 32.50 / 0.068；x4@512 0.5327 / 21.28 / 34.15 / 0.183 / 0.412 s；x4@256 0.4984 / 22.45 / 35.14 / 0.089。论文 Table 1（图源不同不可直比）0.3884 / 17.946 / 26.305 / 0.2703 / 0.034 s。参数量 x8 19.772 M（论文 18.50）、thop 30.65 GMACs / flop_counter 36.05（论文 77.1，口径待查）。ERF：VGG relu4_1 99% 梯度质量在 57–59 px 窗内（不随分辨率变），SaMam 编码器/整模型 99% 窗 ≈ 整图（十字形长程响应），50% 窗 13–223 px。全部数字与图在 GitHub results/r1/metrics_table.md、mech/results.md、mech/figs/。
 
 ## 2. 实验设计
 - R1（A）官方权重推理复现：800 对 × x8/x4 × 256/512，LPIPS/FID/ArtFID/CFSD + VGG 损失/SSIM，参数量/MACs 对照，ERF。
@@ -19,6 +20,7 @@
 
 ## 3. 算力与 Kaggle
 - 账号 oppenheimersith；token /data/samam/secrets/kaggle_token（chmod 600；`export KAGGLE_API_TOKEN=$(cat /data/samam/secrets/kaggle_token)`；`pip3 install kaggle` 后 CLI 2.2.4）。周配额 30 GPU h，2026-10-03 00:00 UTC 刷新；12:19Z 已用 6.73 h / 剩 23.27 h。
+- 区梓灏 12:58Z 提供 GitHub fine-grained PAT → /data/samam/secrets/github_pat（chmod 600；能访问其全部仓库，当全号钥匙对待，只进环境变量）；Kaggle token 与原来同一枚。两枚都出现在过聊天记录里，编排流程验证通过后请区梓灏作废重发。
 - 预算：A ≤4 h，B ≤12 h，C ≤5 h。push 前查 quota，余量 <3 h 停。记账用 kernel 墙钟。
 - **并发：允许 2 个并发**（08:25Z 探针实证 2 个 batch GPU kernel 同跑）。账号 RUNNING+QUEUED <2 即可 push；B 训练优先；A/C 各自同时 ≤1 个。被 `Maximum batch GPU session count` 拒 → 5 min 后重试。
 - **API 限流铁律**（08:25–08:28Z 曾被 429 全面限流）：busy 只对 st- 前缀且 24 h 内活跃的 kernel 查 status（先 1 次 list）；每链每 3 min 最多 1 轮；禁止 <60 s 内循环；429/异常视为"未知"→ 等 3 min，绝不当空闲去 push；会话内手工查状态每次 ≤2 次调用。
