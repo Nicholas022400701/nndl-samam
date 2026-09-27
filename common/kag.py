@@ -83,6 +83,8 @@ def getStatus(k, st):
     st['status'] = s
     st['failureMessage'] = msg
     st['statusAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    if (s in ('COMPLETE', 'ERROR') or 'CANCEL' in s) and 'endedAt' not in st:
+        st['endedAt'] = st['statusAt']
     saveState(st)
     return s, msg
 def cmdStatus(a):
@@ -97,10 +99,14 @@ def cmdFetch(a, k=None):
     k.kernels_output(f"{st['user']}/{st['slug']}", raw, force=True, quiet=True)
     q = quota(k)
     st['quotaAfter'] = q
-    st['gpuHoursUsed'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
     st['fetchedAt'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    st['quotaDeltaH'] = round(q['usedH'] - st['quotaBefore']['usedH'], 3) if 'quotaBefore' in st else None
+    # 归属按 wall（push→终态）算：账号上可能有别人的/隐藏的 GPU 会话同时在烧配额，quota delta 会翻倍（2026-09-27 实测 2.0×）
+    end = st.get('endedAt') or st.get('statusAt') or st['fetchedAt']
+    st['wallH'] = round((time.mktime(time.strptime(end, '%Y-%m-%dT%H:%M:%SZ')) - time.mktime(time.strptime(st['pushedAt'], '%Y-%m-%dT%H:%M:%SZ'))) / 3600, 3)
+    st['gpuHoursUsed'] = st['wallH']
     saveState(st)
-    print(f"fetched -> {raw}; kernel GPU hours (quota delta) {st['gpuHoursUsed']}")
+    print(f"fetched -> {raw}; wall {st['wallH']} h (quota delta {st['quotaDeltaH']} h)")
 def cmdWait(a):
     k = api()
     st = loadState(a.slug)
@@ -118,6 +124,8 @@ def cmdWait(a):
 def busyKernels(k):
     out = []
     for kn in k.kernels_list(mine=True, page_size=50):
+        if not getattr(kn, 'ref', None) or '/' not in str(kn.ref):
+            continue
         try:
             r = k.kernels_status(kn.ref)
         except Exception as e:

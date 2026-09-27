@@ -1,0 +1,606 @@
+{
+ "slug": "st-r1-env-01",
+ "startedAt": "2026-09-27T07:47:04Z",
+ "commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+ "steps": {
+  "clone": {
+   "rc": 0,
+   "sec": 1.5,
+   "head": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577"
+  },
+  "pipBase": {
+   "rc": 0,
+   "sec": 3.7
+  }
+ },
+ "env": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "python": "3.12.13",
+  "gpu": "Tesla T4",
+  "nGpu": 2,
+  "cxx11abi": true,
+  "sysInfo": "Tesla T4, 15360 MiB, 580.159.04\nTesla T4, 15360 MiB, 580.159.04\nBuild cuda_12.8.r12.8/compiler.35583870_0\n/usr/local/cuda/bin/nvcc\ngcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n4\n               total        used        free      shared  buff/cache   available\nMem:              31           0          25           0           4          30\neinops                                   0.8.2\nnumpy                                    2.0.2\npytorch-lightning                        2.6.5\nscipy                                    1.16.3\ntorch                                    2.10.0+cu128\ntorchvision                              0.25.0+cu128\ntransformers                             5.0.0\ntriton                                   3.6.0"
+ },
+ "elapsedSec": 960.2,
+ "mamba": {
+  "ok": true,
+  "version": "2.3.2.post1 1.7.0",
+  "totalSec": 84.0,
+  "attempts": [
+   {
+    "method": "release wheel (torch-matched url)",
+    "urls": [
+     "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+     "https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+    ],
+    "rc": 0,
+    "sec": 32.2,
+    "importOk": true,
+    "version": "2.3.2.post1 1.7.0",
+    "tail": "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 3.1/3.1 MB 56.9 MB/s eta 0:00:00\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 91.7/91.7 MB 20.2 MB/s eta 0:00:00\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 1.6/1.6 MB 57.8 MB/s eta 0:00:00\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 29.3/29.3 MB 57.2 MB/s eta 0:00:00\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 897.8/897.8 kB 34.3 MB/s eta 0:00:00"
+   }
+  ]
+ },
+ "scanEquiv": {
+  "shape": [
+   1,
+   2048,
+   1024
+  ],
+  "maxAbs": 4.57763671875e-05,
+  "meanAbs": 4.964825848219334e-07,
+  "refAbsMean": 3.1997971534729004,
+  "cudaMsPerCall_L1024": 1.38,
+  "torchMsPerCall_L1024": 111.51
+ },
+ "contentPrep": {
+  "autumn.jpg": {
+   "orig": [
+    4032,
+    3024
+   ],
+   "resized": [
+    512,
+    384
+   ]
+  },
+  "content_01.jpg": {
+   "orig": [
+    512,
+    512
+   ]
+  },
+  "content_02.jpg": {
+   "orig": [
+    729,
+    512
+   ]
+  },
+  "content_03.jpg": {
+   "orig": [
+    640,
+    640
+   ]
+  },
+  "content_04.jpg": {
+   "orig": [
+    512,
+    512
+   ]
+  },
+  "content_05.jpg": {
+   "orig": [
+    512,
+    512
+   ]
+  },
+  "girl.jpg": {
+   "orig": [
+    1702,
+    1276
+   ],
+   "resized": [
+    512,
+    384
+   ]
+  }
+ },
+ "official": {
+  "x8_torch": {
+   "autumn": {
+    "rc": 0,
+    "sec": 29.9,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_01": {
+    "rc": 0,
+    "sec": 24.7,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_02": {
+    "rc": 0,
+    "sec": 29.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_03": {
+    "rc": 0,
+    "sec": 31.0,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_04": {
+    "rc": 0,
+    "sec": 25.4,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_05": {
+    "rc": 0,
+    "sec": 24.8,
+    "nOut": 4,
+    "err": ""
+   },
+   "girl": {
+    "rc": 0,
+    "sec": 21.8,
+    "nOut": 4,
+    "err": ""
+   }
+  },
+  "x8_mamba": {
+   "autumn": {
+    "rc": 0,
+    "sec": 16.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_01": {
+    "rc": 0,
+    "sec": 16.7,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_02": {
+    "rc": 0,
+    "sec": 17.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_03": {
+    "rc": 0,
+    "sec": 17.1,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_04": {
+    "rc": 0,
+    "sec": 16.8,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_05": {
+    "rc": 0,
+    "sec": 16.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "girl": {
+    "rc": 0,
+    "sec": 16.4,
+    "nOut": 4,
+    "err": ""
+   }
+  },
+  "x4_torch": {
+   "autumn": {
+    "rc": 0,
+    "sec": 56.5,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_01": {
+    "rc": 0,
+    "sec": 63.1,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_02": {
+    "rc": 0,
+    "sec": 97.4,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_03": {
+    "rc": 1,
+    "sec": 11.5,
+    "nOut": 0,
+    "err": "a total capacity of 14.56 GiB of which 68.81 MiB is free. Process 7 has 750.00 MiB memory in use. Including non-PyTorch memory, this process has 13.76 GiB memory in use. Of the allocated memory 10.65 GiB is allocated by PyTorch, and 2.99 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n\n  0%|                                                    | 0/4 [00:01<?, ?it/s]"
+   },
+   "content_04": {
+    "rc": 0,
+    "sec": 64.1,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_05": {
+    "rc": 0,
+    "sec": 64.4,
+    "nOut": 4,
+    "err": ""
+   },
+   "girl": {
+    "rc": 0,
+    "sec": 53.4,
+    "nOut": 4,
+    "err": ""
+   }
+  },
+  "x4_mamba": {
+   "autumn": {
+    "rc": 0,
+    "sec": 17.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_01": {
+    "rc": 0,
+    "sec": 17.5,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_02": {
+    "rc": 0,
+    "sec": 18.2,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_03": {
+    "rc": 0,
+    "sec": 18.5,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_04": {
+    "rc": 0,
+    "sec": 17.6,
+    "nOut": 4,
+    "err": ""
+   },
+   "content_05": {
+    "rc": 0,
+    "sec": 17.7,
+    "nOut": 4,
+    "err": ""
+   },
+   "girl": {
+    "rc": 0,
+    "sec": 17.4,
+    "nOut": 4,
+    "err": ""
+   }
+  }
+ },
+ "torchVsMamba": {
+  "x8": [
+   {
+    "file": "x8_torch/autumn/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 6.316275289464102e-07,
+    "psnr": 86.06079065292232
+   },
+   {
+    "file": "x8_torch/autumn/00--01.png",
+    "maxAbs": 0.003921568393707275,
+    "meanAbs": 2.925432056599675e-07,
+    "psnr": 89.40350185656698
+   },
+   {
+    "file": "x8_torch/autumn/00--02.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 6.78168362355791e-07,
+    "psnr": 85.75202623629698
+   },
+   {
+    "file": "x8_torch/autumn/00--03.png",
+    "maxAbs": 0.003921575844287872,
+    "meanAbs": 8.909270832191396e-07,
+    "psnr": 84.56698050604942
+   },
+   {
+    "file": "x8_torch/content_01/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.2067408761140541e-06,
+    "psnr": 83.2492615253438
+   },
+   {
+    "file": "x8_torch/content_01/00--01.png",
+    "maxAbs": 0.003921568393707275,
+    "meanAbs": 4.48787886853097e-07,
+    "psnr": 87.54499103944033
+   },
+   {
+    "file": "x8_torch/content_01/00--02.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 1.1518890232764534e-06,
+    "psnr": 83.45129575496222
+   },
+   {
+    "file": "x8_torch/content_01/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.510919332758931e-06,
+    "psnr": 82.27298784426183
+   },
+   {
+    "file": "x8_torch/content_02/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.3326648513611872e-06,
+    "psnr": 82.81818926377966
+   },
+   {
+    "file": "x8_torch/content_02/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 7.154304171308468e-07,
+    "psnr": 85.51972738719415
+   },
+   {
+    "file": "x8_torch/content_02/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.3046085314272204e-06,
+    "psnr": 82.91059619223248
+   },
+   {
+    "file": "x8_torch/content_02/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.8762510762826423e-06,
+    "psnr": 81.33248500235362
+   },
+   {
+    "file": "x8_torch/content_03/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.0818778264365392e-06,
+    "psnr": 83.72361315807126
+   },
+   {
+    "file": "x8_torch/content_03/00--01.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 7.180606758083741e-07,
+    "psnr": 85.50379011702486
+   },
+   {
+    "file": "x8_torch/content_03/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 9.989020099965273e-07,
+    "psnr": 84.07016880228616
+   },
+   {
+    "file": "x8_torch/content_03/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.4520777540383278e-06,
+    "psnr": 82.44549518243416
+   },
+   {
+    "file": "x8_torch/content_04/00--00.png",
+    "maxAbs": 0.003921568393707275,
+    "meanAbs": 1.0870639925997239e-06,
+    "psnr": 83.70285101933388
+   },
+   {
+    "file": "x8_torch/content_04/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 5.435320531432808e-07,
+    "psnr": 86.71315007113827
+   },
+   {
+    "file": "x8_torch/content_04/00--02.png",
+    "maxAbs": 0.003921570256352425,
+    "meanAbs": 9.075488378584851e-07,
+    "psnr": 84.48670225699344
+   },
+   {
+    "file": "x8_torch/content_04/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.5857173139011138e-06,
+    "psnr": 82.06314272676968
+   },
+   {
+    "file": "x8_torch/content_05/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 9.873334647636511e-07,
+    "psnr": 84.12076301083295
+   },
+   {
+    "file": "x8_torch/content_05/00--01.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 4.3382837588978873e-07,
+    "psnr": 87.692222464556
+   },
+   {
+    "file": "x8_torch/content_05/00--02.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 1.0421852039144142e-06,
+    "psnr": 83.88595307478727
+   },
+   {
+    "file": "x8_torch/content_05/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.361323484161403e-06,
+    "psnr": 82.72578776976255
+   },
+   {
+    "file": "x8_torch/girl/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 7.180606758083741e-07,
+    "psnr": 85.5037904594799
+   },
+   {
+    "file": "x8_torch/girl/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 4.454635416095698e-07,
+    "psnr": 87.5772799106721
+   },
+   {
+    "file": "x8_torch/girl/00--02.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 6.449247962336813e-07,
+    "psnr": 85.97031055518161
+   },
+   {
+    "file": "x8_torch/girl/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.0504961664992152e-06,
+    "psnr": 83.85145629950479
+   }
+  ],
+  "x4": [
+   {
+    "file": "x4_torch/autumn/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.0916501145838993e-06,
+    "psnr": 79.16349664944927
+   },
+   {
+    "file": "x4_torch/autumn/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 4.321661037920421e-07,
+    "psnr": 87.70889433728152
+   },
+   {
+    "file": "x4_torch/autumn/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 2.80575591204979e-06,
+    "psnr": 79.58490102639749
+   },
+   {
+    "file": "x4_torch/autumn/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 2.1342357285902835e-06,
+    "psnr": 80.77297687416956
+   },
+   {
+    "file": "x4_torch/content_01/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.510519263727474e-06,
+    "psnr": 78.6116853333298
+   },
+   {
+    "file": "x4_torch/content_01/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 9.17521958854195e-07,
+    "psnr": 84.43923710566898
+   },
+   {
+    "file": "x4_torch/content_01/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.2412463042419404e-06,
+    "psnr": 78.9582785928201
+   },
+   {
+    "file": "x4_torch/content_01/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 2.7874723400600487e-06,
+    "psnr": 79.61329480023795
+   },
+   {
+    "file": "x4_torch/content_02/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.35270351570216e-06,
+    "psnr": 78.81144792540437
+   },
+   {
+    "file": "x4_torch/content_02/00--01.png",
+    "maxAbs": 0.003921572118997574,
+    "meanAbs": 6.13727024756372e-07,
+    "psnr": 86.18564988856008
+   },
+   {
+    "file": "x4_torch/content_02/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.131761786789866e-06,
+    "psnr": 79.10751247841085
+   },
+   {
+    "file": "x4_torch/content_02/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.345688810441061e-06,
+    "psnr": 78.82054192699273
+   },
+   {
+    "file": "x4_torch/content_04/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.286126002421952e-06,
+    "psnr": 78.8985595679473
+   },
+   {
+    "file": "x4_torch/content_04/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 5.435319962998619e-07,
+    "psnr": 86.71315097597369
+   },
+   {
+    "file": "x4_torch/content_04/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.3409758088964736e-06,
+    "psnr": 78.82666396465379
+   },
+   {
+    "file": "x4_torch/content_04/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.076690745729138e-06,
+    "psnr": 79.18456029168439
+   },
+   {
+    "file": "x4_torch/content_05/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.360923074069433e-06,
+    "psnr": 78.80081217453245
+   },
+   {
+    "file": "x4_torch/content_05/00--01.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 1.221700358655653e-06,
+    "psnr": 83.19575395391462
+   },
+   {
+    "file": "x4_torch/content_05/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.021838665517862e-06,
+    "psnr": 79.26268658561527
+   },
+   {
+    "file": "x4_torch/content_05/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.08666426462878e-06,
+    "psnr": 79.17050577494248
+   },
+   {
+    "file": "x4_torch/girl/00--00.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 3.7033314583823085e-06,
+    "psnr": 78.37947469955512
+   },
+   {
+    "file": "x4_torch/girl/00--01.png",
+    "maxAbs": 0.003921583294868469,
+    "meanAbs": 5.584917062151362e-07,
+    "psnr": 86.59523397959913
+   },
+   {
+    "file": "x4_torch/girl/00--02.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 2.7592145670496393e-06,
+    "psnr": 79.65754522272734
+   },
+   {
+    "file": "x4_torch/girl/00--03.png",
+    "maxAbs": 0.003921598196029663,
+    "meanAbs": 2.4400762868026504e-06,
+    "psnr": 80.19136598054673
+   }
+  ]
+ },
+ "finishedAt": "2026-09-27T08:03:04Z"
+}

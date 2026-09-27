@@ -1,0 +1,14 @@
+2026-09-27T07:46:31Z env=QUEUED
+2026-09-27T07:46:47Z env=RUNNING
+2026-09-27T07:46:48Z conc push FAILED
+2026-09-27T07:46:48Z env=RUNNING conc=
+2026-09-27T07:46:59Z env=RUNNING conc=
+2026-09-27T07:47:09Z env=RUNNING conc=
+2026-09-27T07:47:20Z env=RUNNING conc=
+2026-09-27T07:47:30Z env=RUNNING conc=
+2026-09-27T07:47:41Z env=RUNNING conc=
+2026-09-27T07:47:51Z env=RUNNING conc=
+2026-09-27T07:51:57Z --- retry conc test; busy-before-push: oppenheimersith/st-r1-env-01:RUNNING
+2026-09-27T07:51:59Z conc push FAILED: push 失败: Maximum batch GPU session count of 2 reached.
+2026-09-27T07:59:03Z --- retry #3 (optbugs ended ~07:46, hidden session may have expired); busy: oppenheimersith/st-r1-env-01:RUNNING
+2026-09-27T07:59:05Z conc push rc=1: push 失败: Maximum batch GPU session count of 2 reached.

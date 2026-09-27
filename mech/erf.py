@@ -14,7 +14,10 @@ import torch
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(here), 'common'))
 from samam_io import buildModel, loadCkpt
-from metrics import VggFeat, loadSq
+from metrics import VggFeat, loadSq, findFile
+def resolve(d, rel):
+    p = os.path.join(d, rel)
+    return p if os.path.exists(p) else findFile(d, os.path.splitext(os.path.basename(rel))[0])
 def gradMap(fn, x, s=None):
     x = x.clone().requires_grad_(True)
     f = fn(x) if s is None else fn(x, s)
@@ -52,9 +55,9 @@ def main():
     styFiles = []
     if a.list:
         ev = json.load(open(a.list))
-        files = [os.path.join(a.contentDir, f) for f in ev['content']['files']][:a.n]
+        files = [resolve(a.contentDir, f) for f in ev['content']['files'][:a.n]]
         if a.styleDir:
-            styFiles = [os.path.join(a.styleDir, f) for f in ev['style']['files']][:a.n]
+            styFiles = [resolve(a.styleDir, f) for f in ev['style']['files'][:a.n]]
     else:
         files = sorted(glob.glob(os.path.join(a.contentDir, '*.jpg')))[:a.n]
     encs = {}
