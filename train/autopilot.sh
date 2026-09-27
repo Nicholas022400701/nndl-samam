@@ -9,13 +9,15 @@ log=state/autopilot.log
 capH=12.0
 say(){ echo "$(date -u +%H:%M:%S) $*" >> "$log"; }
 statusOf(){ python3 kag.py status "$1" 2>&1 | tail -1; }
+termState(){ python3 -c "import json,sys; s=json.load(open('state/$1.json')).get('status',''); sys.exit(0 if s in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED','CANCEL_REQUESTED') else 1)" 2>/dev/null; }
 waitDone(){
-  local slug=$1 st
+  local slug=$1
   while true; do
-    st=$(statusOf "$slug")
-    case "$st" in *RUNNING*|*QUEUED*|*pushed*) sleep 120;; *) break;; esac
+    python3 kag.py status "$slug" >/dev/null 2>&1
+    termState "$slug" && break
+    sleep 120
   done
-  say "$slug: $st"
+  say "$slug: $(statusOf "$slug")"
 }
 waitFree(){
   local b
@@ -47,7 +49,7 @@ if ! grep -q fetchedAt state/st-r2-speed-01.json 2>/dev/null; then
 fi
 say "stage1 done: $(cat /data/samam/results/r2/raw/st-r2-speed-01/results/speed.json 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print([(r.get("mode"),r.get("batch"),r.get("secPerStep"),r.get("peakMemGB"),r.get("error","")[:60]) for r in d["runs"]])' 2>&1)"
 while [ ! -f state/TRAIN_READY ]; do sleep 60; done
-while true; do st=$(statusOf st-r2-data-01); case "$st" in *RUNNING*|*QUEUED*|*pushed*) sleep 120;; *) break;; esac; done
+waitDone st-r2-data-01
 say "data kernel: $(statusOf st-r2-data-01)"
 python3 kag.py fetch st-r2-data-01 --pattern "^results/" >> "$log" 2>&1
 grep -q "COMPLETE" state/st-r2-data-01.json || { say "data kernel not COMPLETE, stop"; exit 1; }
