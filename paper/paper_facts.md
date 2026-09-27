@@ -10,7 +10,7 @@
 
 ## 1. 出版信息（p.1, p.9–11）
 - 题目：SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer。作者 Hongda Liu, Longguang Wang, Ye Zhang, Ziru Yu, Yulan Guo（通讯）。单位：中山大学深圳校区；空军航空大学。（p.1）
-- CVPR 2025，论文集页 28468–28478（PDF 页脚）。BRIEF 所记 "Highlight" 在 PDF 里没有出现，来源只有 GitHub README，待核。
+- CVPR 2025，论文集页 28468–28478（PDF 页脚；Crossref DOI 10.1109/CVPR52734.2025.02651 同）。BRIEF 所记 "Highlight" 在 PDF 正文与补充材料里都没有出现；我没有核过上游 README 或 CVPR 官方接收列表，此说法标**待核**，报告里不要写 Highlight，除非有人核到出处。
 - 正文参考文献 65 条（p.9–11）。补充材料参考文献 13 条（S.6–S.9）。
 
 ## 2. 任务与结构定义（p.1–5）
