@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":1.05897623,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv || true\n"}
+,{"stream_name":"stdout","time":1.135666791,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":1.137520197,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.141896134,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.157550911,"data":"$ python -c \"import torch;print(torch.__version__, torch.version.cuda)\"\n"}
+,{"stream_name":"stdout","time":8.195074189,"data":"2.10.0+cu128 12.8\n"}
+,{"stream_name":"stdout","time":10.335931981,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam.git /kaggle/working/SaMam \u0026\u0026 git -C /kaggle/working/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":11.446791877999999,"data":"$ pip install -q einops 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":16.069185144,"data":"setup done 15s\n"}
+,{"stream_name":"stdout","time":16.069240712,"data":"$ python ext/speed_bench.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --out /kaggle/working/results/speed.json --maxSec 900 --warm 1 --iters 2 --try-mamba --configs batched_mamba:4,batched_mamba:8,batched_mamba_nockpt:8,mamba:4,batched:4,batched:8,batched_mamba_noid:4,batched_mamba_p4:4,mamba:8,batched_noid:4,batched_p4:4,persample:4,batched_amp:4,batched_nockpt:4\n"}
+,{"stream_name":"stdout","time":17.846207867,"data":"vgg /kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth\n"}
+,{"stream_name":"stdout","time":78.155359033,"data":"mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl'], 'sec': 60}\n"}
+,{"stream_name":"stdout","time":86.391381282,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":86.391443201,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":86.391450433,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":86.391455292,"data":"check batched_mamba vs batched 0.0 0.02\n"}
+,{"stream_name":"stdout","time":91.948261519,"data":"{\"mode\": \"batched_mamba\", \"batch\": 4, \"patch\": 8, \"checkMaxAbs\": 0.0, \"checkMeanAbs\": 0.02, \"paramsM\": 19.772, \"secPerStep\": 1.657, \"itPerSec\": 0.6034, \"pairsPerSec\": 2.414, \"peakMemGB\": 5.155, \"lossLast\": 357.5374, \"stepsPer8h\": 17378}\n"}
+,{"stream_name":"stdout","time":101.981200096,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":101.981277942,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":101.981287306,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":101.98129336,"data":"{\"mode\": \"batched_mamba\", \"batch\": 8, \"patch\": 8, \"paramsM\": 19.772, \"secPerStep\": 3.222, \"itPerSec\": 0.3103, \"pairsPerSec\": 2.483, \"peakMemGB\": 9.986, \"lossLast\": 357.6647, \"stepsPer8h\": 8937}\n"}
+,{"stream_name":"stdout","time":111.437918979,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":111.437973823,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":111.437979333,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":111.437999401,"data":"{\"mode\": \"batched_mamba_nockpt\", \"batch\": 8, \"patch\": 8, \"paramsM\": 19.772, \"secPerStep\": 3.008, \"itPerSec\": 0.3325, \"pairsPerSec\": 2.66, \"peakMemGB\": 14.768, \"lossLast\": 357.6646, \"stepsPer8h\": 9574}\n"}
+,{"stream_name":"stdout","time":117.573187803,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":117.573257051,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stdout","time":117.573261269,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":117.573264021,"data":"{\"mode\": \"mamba\", \"batch\": 4, \"patch\": 8, \"paramsM\": 19.772, \"secPerStep\": 1.821, \"itPerSec\": 0.5492, \"pairsPerSec\": 2.197, \"peakMemGB\": 6.746, \"lossLast\": 357.5377, \"stepsPer8h\": 15817}\n"}
+]

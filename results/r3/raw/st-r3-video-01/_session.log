@@ -1,0 +1,185 @@
+[{"stream_name":"stdout","time":1.012463223,"data":"$ /usr/bin/python3 -m pip install -q lpips thop\n"}
+,{"stream_name":"stdout","time":11.793289409,"data":"$ /usr/bin/python3 -m pip install -q https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":45.54898463,"data":"$ /usr/bin/python3 -c from mamba_ssm.ops.selective_scan_interface import selective_scan_fn; import mamba_ssm; print(mamba_ssm.__version__)\n"}
+,{"stream_name":"stdout","time":80.441220713,"data":"[mamba-ssm] ok {'rc': 0, 'importRc': 0, 'version': '2.3.2.post1', 'sec': 68.6, 'err': ''}\n"}
+,{"stream_name":"stdout","time":80.441273114,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam /kaggle/working/third_party/SaMam\n"}
+,{"stream_name":"stdout","time":81.52150502,"data":"$ git -C /kaggle/working/third_party/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":81.559884922,"data":"$ git clone -q https://github.com/diyiiyiii/StyTR-2 /kaggle/working/third_party/StyTR-2\n"}
+,{"stream_name":"stdout","time":82.149051083,"data":"$ git -C /kaggle/working/third_party/StyTR-2 checkout -q c11ea32913d16dbf2f9a1f82ac077dbf90f143c6\n"}
+,{"stream_name":"stdout","time":82.156685349,"data":"$ git clone -q https://github.com/naoto0804/pytorch-AdaIN /kaggle/working/third_party/pytorch-AdaIN\n"}
+,{"stream_name":"stdout","time":82.956789809,"data":"$ git -C /kaggle/working/third_party/pytorch-AdaIN checkout -q 47950d0e6656a95a80a4b105c4c0f58d38ef785c\n"}
+,{"stream_name":"stdout","time":83.271668628,"data":"[kernel] st-r3-video-01 video torch 2.10.0+cu128 gpu Tesla T4\n"}
+,{"stream_name":"stdout","time":183.083822917,"data":"device cuda methods ['samam', 'adain', 'stytr2'] seqs ['blackswan', 'camel', 'cows', 'dog', 'kite-surf'] styles ['style_02', 'style_03', 'style_04']\n"}
+,{"stream_name":"stdout","time":183.101327458,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":183.101349838,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stdout","time":191.176904682,"data":"upsample: 8\n"}
+,{"stream_name":"stderr","time":207.090320027,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":207.090358911,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":207.090366007,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":207.090373077,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":207.518485441,"data":"Downloading: \"https://download.pytorch.org/models/alexnet-owt-7be5be79.pth\" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth\n"}
+,{"stream_name":"stderr","time":208.987090958,"data":"\r  0%|          | 0.00/233M [00:00\u003c?, ?B/s]\r  3%|▎         | 7.88M/233M [00:00\u003c00:02, 82.5MB/s]\r 11%|█         | 25.9M/233M [00:00\u003c00:01, 145MB/s] \r 19%|█▊        | 43.2M/233M [00:00\u003c00:01, 162MB/s]\r 26%|██▌       | 60.8M/233M [00:00\u003c00:01, 170MB/s]\r 33%|███▎      | 77.9M/233M [00:00\u003c00:00, 173MB/s]\r 41%|████      | 94.8M/233M [00:00\u003c00:00, 174MB/s]\r 48%|████▊     | 112M/233M [00:00\u003c00:00, 174MB/s] \r 55%|█████▍    | 128M/233M [00:00\u003c00:00, 174MB/s]\r 62%|██████▏   | 145M/233M [00:00\u003c00:00, 176MB/s]\r 70%|██████▉   | 162M/233M [00:01\u003c00:00, 177MB/s]\r 77%|███████▋  | 180M/233M [00:01\u003c00:00, 178MB/s]\r 85%|████████▍ | 197M/233M [00:01\u003c00:00, 180MB/s]\r 92%|█████████▏| 215M/233M [00:01\u003c00:00, 179MB/s]\r100%|█████████▉| 233M/233M [00:01\u003c00:00, 182MB/s]\r100%|██████████| 233M/233M [00:01\u003c00:00, 173MB/s]\n"}
+,{"stream_name":"stdout","time":224.29151375,"data":"[blackswan] 30 frames 480x856 flow 13.5s inputWarpErr 0.00085 mask 0.897\n"}
+,{"stream_name":"stdout","time":224.568896597,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":224.568934992,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":224.568940368,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":235.418298724,"data":"   style_02         samam warpErr 0.00341 content 0.981 style 1.325 lpips 0.368 sec/frame 0.134\n"}
+,{"stream_name":"stdout","time":241.601055457,"data":"   style_02   samam+blend warpErr 0.00086 content 0.962 style 1.619 lpips 0.360 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":247.83115989,"data":"   style_02    samam+feat warpErr 0.00157 content 1.213 style 1.713 lpips 0.414 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":256.836890505,"data":"   style_02         adain warpErr 0.00740 content 1.688 style 1.418 lpips 0.485 sec/frame 0.088\n"}
+,{"stream_name":"stdout","time":263.113675966,"data":"   style_02   adain+blend warpErr 0.00164 content 1.774 style 1.754 lpips 0.481 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":283.528942688,"data":"   style_02        stytr2 warpErr 0.00437 content 1.432 style 1.371 lpips 0.436 sec/frame 0.465\n"}
+,{"stream_name":"stdout","time":289.943927298,"data":"   style_02  stytr2+blend warpErr 0.00100 content 1.359 style 1.671 lpips 0.430 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":299.45377886,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":299.453829267,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":299.453835271,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":310.477638625,"data":"   style_03         samam warpErr 0.00049 content 0.647 style 0.769 lpips 0.258 sec/frame 0.134\n"}
+,{"stream_name":"stdout","time":316.940864702,"data":"   style_03   samam+blend warpErr 0.00013 content 0.691 style 0.824 lpips 0.274 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":323.376361154,"data":"   style_03    samam+feat warpErr 0.00023 content 0.969 style 0.996 lpips 0.342 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":332.693021127,"data":"   style_03         adain warpErr 0.00222 content 2.052 style 0.378 lpips 0.505 sec/frame 0.089\n"}
+,{"stream_name":"stdout","time":339.243287962,"data":"   style_03   adain+blend warpErr 0.00053 content 2.132 style 0.511 lpips 0.505 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":360.456499644,"data":"   style_03        stytr2 warpErr 0.00084 content 1.313 style 0.557 lpips 0.372 sec/frame 0.476\n"}
+,{"stream_name":"stdout","time":367.066567328,"data":"   style_03  stytr2+blend warpErr 0.00020 content 1.268 style 0.722 lpips 0.390 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":367.123723077,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":367.123764727,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":367.123771118,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":378.33385041,"data":"   style_04         samam warpErr 0.00582 content 1.385 style 1.435 lpips 0.481 sec/frame 0.135\n"}
+,{"stream_name":"stdout","time":385.009290945,"data":"   style_04   samam+blend warpErr 0.00136 content 1.288 style 1.942 lpips 0.445 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":391.660394157,"data":"   style_04    samam+feat warpErr 0.00325 content 1.516 style 2.019 lpips 0.510 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":401.296434449,"data":"   style_04         adain warpErr 0.01156 content 2.003 style 1.444 lpips 0.577 sec/frame 0.091\n"}
+,{"stream_name":"stdout","time":408.001283543,"data":"   style_04   adain+blend warpErr 0.00247 content 2.058 style 2.385 lpips 0.564 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":429.967878339,"data":"   style_04        stytr2 warpErr 0.00959 content 1.734 style 1.320 lpips 0.533 sec/frame 0.485\n"}
+,{"stream_name":"stdout","time":436.626605238,"data":"   style_04  stytr2+blend warpErr 0.00206 content 1.603 style 1.852 lpips 0.494 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":451.970393993,"data":"[camel] 30 frames 480x856 flow 13.6s inputWarpErr 0.00048 mask 0.963\n"}
+,{"stream_name":"stdout","time":452.035855135,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":452.035906082,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":452.035911702,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":463.612529377,"data":"   style_02         samam warpErr 0.00237 content 0.878 style 1.492 lpips 0.354 sec/frame 0.138\n"}
+,{"stream_name":"stdout","time":470.317365273,"data":"   style_02   samam+blend warpErr 0.00053 content 0.834 style 1.740 lpips 0.360 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":477.022991714,"data":"   style_02    samam+feat warpErr 0.00096 content 1.131 style 1.857 lpips 0.424 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":486.682122362,"data":"   style_02         adain warpErr 0.00575 content 1.598 style 1.564 lpips 0.452 sec/frame 0.093\n"}
+,{"stream_name":"stdout","time":493.418070039,"data":"   style_02   adain+blend warpErr 0.00119 content 1.751 style 1.861 lpips 0.492 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":515.746077439,"data":"   style_02        stytr2 warpErr 0.00409 content 1.426 style 1.500 lpips 0.436 sec/frame 0.498\n"}
+,{"stream_name":"stdout","time":522.546614733,"data":"   style_02  stytr2+blend warpErr 0.00079 content 1.344 style 1.756 lpips 0.453 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":522.879130858,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":522.879169719,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":522.87917685,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":534.527796362,"data":"   style_03         samam warpErr 0.00035 content 0.669 style 0.753 lpips 0.363 sec/frame 0.140\n"}
+,{"stream_name":"stdout","time":541.287832736,"data":"   style_03   samam+blend warpErr 0.00009 content 0.681 style 0.783 lpips 0.388 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":548.071594115,"data":"   style_03    samam+feat warpErr 0.00015 content 0.978 style 1.035 lpips 0.482 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":557.770318683,"data":"   style_03         adain warpErr 0.00206 content 2.167 style 0.322 lpips 0.593 sec/frame 0.094\n"}
+,{"stream_name":"stdout","time":564.605498273,"data":"   style_03   adain+blend warpErr 0.00046 content 2.291 style 0.501 lpips 0.628 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":587.262305129,"data":"   style_03        stytr2 warpErr 0.00088 content 1.331 style 0.502 lpips 0.495 sec/frame 0.505\n"}
+,{"stream_name":"stdout","time":594.073589306,"data":"   style_03  stytr2+blend warpErr 0.00019 content 1.281 style 0.661 lpips 0.535 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":594.136962844,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":594.137004254,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":594.137014913,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":605.639471163,"data":"   style_04         samam warpErr 0.00372 content 1.121 style 1.619 lpips 0.433 sec/frame 0.140\n"}
+,{"stream_name":"stdout","time":612.456877554,"data":"   style_04   samam+blend warpErr 0.00080 content 1.012 style 2.051 lpips 0.417 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":619.301695932,"data":"   style_04    samam+feat warpErr 0.00196 content 1.266 style 2.452 lpips 0.483 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":629.038212335,"data":"   style_04         adain warpErr 0.00937 content 1.739 style 1.444 lpips 0.486 sec/frame 0.094\n"}
+,{"stream_name":"stdout","time":635.890721048,"data":"   style_04   adain+blend warpErr 0.00190 content 1.865 style 2.415 lpips 0.509 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":658.628013395,"data":"   style_04        stytr2 warpErr 0.00942 content 1.638 style 1.296 lpips 0.479 sec/frame 0.506\n"}
+,{"stream_name":"stdout","time":665.434162148,"data":"   style_04  stytr2+blend warpErr 0.00180 content 1.503 style 1.818 lpips 0.455 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":681.616235752,"data":"[cows] 30 frames 480x856 flow 13.9s inputWarpErr 0.00058 mask 0.980\n"}
+,{"stream_name":"stdout","time":681.681889969,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":681.681927398,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":681.681936866,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":693.155868244,"data":"   style_02         samam warpErr 0.00270 content 1.039 style 1.542 lpips 0.432 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":700.13278466,"data":"   style_02   samam+blend warpErr 0.00055 content 1.001 style 1.844 lpips 0.442 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":707.144115351,"data":"   style_02    samam+feat warpErr 0.00093 content 1.246 style 2.017 lpips 0.503 sec/frame 0.014\n"}
+,{"stream_name":"stdout","time":717.067983816,"data":"   style_02         adain warpErr 0.00520 content 1.760 style 1.556 lpips 0.543 sec/frame 0.095\n"}
+,{"stream_name":"stdout","time":723.965192143,"data":"   style_02   adain+blend warpErr 0.00109 content 1.878 style 1.846 lpips 0.578 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":746.757832818,"data":"   style_02        stytr2 warpErr 0.00438 content 1.470 style 1.662 lpips 0.499 sec/frame 0.518\n"}
+,{"stream_name":"stdout","time":753.574913826,"data":"   style_02  stytr2+blend warpErr 0.00086 content 1.399 style 1.974 lpips 0.514 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":753.874904634,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":753.874954889,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":753.874963021,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":765.408499981,"data":"   style_03         samam warpErr 0.00034 content 0.850 style 0.836 lpips 0.402 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":772.226469997,"data":"   style_03   samam+blend warpErr 0.00008 content 0.841 style 0.907 lpips 0.421 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":779.05172373,"data":"   style_03    samam+feat warpErr 0.00014 content 1.109 style 1.136 lpips 0.516 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":788.859238338,"data":"   style_03         adain warpErr 0.00139 content 2.224 style 0.377 lpips 0.627 sec/frame 0.095\n"}
+,{"stream_name":"stdout","time":795.719462816,"data":"   style_03   adain+blend warpErr 0.00030 content 2.317 style 0.542 lpips 0.649 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":818.479317796,"data":"   style_03        stytr2 warpErr 0.00079 content 1.449 style 0.562 lpips 0.524 sec/frame 0.524\n"}
+,{"stream_name":"stdout","time":825.329223554,"data":"   style_03  stytr2+blend warpErr 0.00016 content 1.391 style 0.732 lpips 0.559 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":825.388685397,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":825.388724292,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":825.388730966,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":837.145222937,"data":"   style_04         samam warpErr 0.00521 content 1.411 style 1.688 lpips 0.500 sec/frame 0.140\n"}
+,{"stream_name":"stdout","time":843.969051704,"data":"   style_04   samam+blend warpErr 0.00101 content 1.290 style 2.241 lpips 0.488 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":850.820081184,"data":"   style_04    samam+feat warpErr 0.00248 content 1.537 style 2.434 lpips 0.556 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":860.613668659,"data":"   style_04         adain warpErr 0.00856 content 2.107 style 1.366 lpips 0.612 sec/frame 0.095\n"}
+,{"stream_name":"stdout","time":867.484776236,"data":"   style_04   adain+blend warpErr 0.00177 content 2.184 style 2.234 lpips 0.636 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":890.231221654,"data":"   style_04        stytr2 warpErr 0.00999 content 1.831 style 1.493 lpips 0.553 sec/frame 0.525\n"}
+,{"stream_name":"stdout","time":897.111078828,"data":"   style_04  stytr2+blend warpErr 0.00190 content 1.693 style 2.035 lpips 0.532 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":912.870973054,"data":"[dog] 30 frames 480x856 flow 13.9s inputWarpErr 0.00080 mask 0.960\n"}
+,{"stream_name":"stdout","time":912.935496861,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":912.935523664,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":912.935530296,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":924.381197871,"data":"   style_02         samam warpErr 0.00451 content 1.498 style 1.586 lpips 0.516 sec/frame 0.140\n"}
+,{"stream_name":"stdout","time":931.257483531,"data":"   style_02   samam+blend warpErr 0.00107 content 1.497 style 2.058 lpips 0.483 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":938.173883838,"data":"   style_02    samam+feat warpErr 0.00191 content 1.645 style 2.027 lpips 0.533 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":948.286840089,"data":"   style_02         adain warpErr 0.01266 content 2.135 style 1.406 lpips 0.615 sec/frame 0.095\n"}
+,{"stream_name":"stdout","time":955.545114276,"data":"   style_02   adain+blend warpErr 0.00271 content 2.147 style 1.941 lpips 0.583 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":980.937959456,"data":"   style_02        stytr2 warpErr 0.00696 content 1.965 style 1.394 lpips 0.591 sec/frame 0.525\n"}
+,{"stream_name":"stdout","time":988.228492239,"data":"   style_02  stytr2+blend warpErr 0.00152 content 1.883 style 1.841 lpips 0.550 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":988.534866047,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":988.534896909,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":988.534916218,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1000.257606294,"data":"   style_03         samam warpErr 0.00085 content 1.105 style 1.147 lpips 0.398 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":1007.311806174,"data":"   style_03   samam+blend warpErr 0.00024 content 1.192 style 1.345 lpips 0.402 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1014.376621363,"data":"   style_03    samam+feat warpErr 0.00038 content 1.363 style 1.417 lpips 0.462 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":1024.486648106,"data":"   style_03         adain warpErr 0.00371 content 2.533 style 0.443 lpips 0.679 sec/frame 0.096\n"}
+,{"stream_name":"stdout","time":1031.589923618,"data":"   style_03   adain+blend warpErr 0.00082 content 2.559 style 0.646 lpips 0.663 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1055.887892107,"data":"   style_03        stytr2 warpErr 0.00146 content 1.863 style 0.680 lpips 0.545 sec/frame 0.525\n"}
+,{"stream_name":"stdout","time":1063.126126299,"data":"   style_03  stytr2+blend warpErr 0.00035 content 1.804 style 0.999 lpips 0.531 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1063.187213983,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1063.187265638,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1063.187273576,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1075.282015418,"data":"   style_04         samam warpErr 0.00759 content 1.861 style 1.753 lpips 0.647 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":1082.538620741,"data":"   style_04   samam+blend warpErr 0.00173 content 1.766 style 2.750 lpips 0.580 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1089.75183902,"data":"   style_04    samam+feat warpErr 0.00396 content 1.949 style 2.532 lpips 0.676 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":1099.988476438,"data":"   style_04         adain warpErr 0.01759 content 2.326 style 1.595 lpips 0.710 sec/frame 0.096\n"}
+,{"stream_name":"stdout","time":1107.129978632,"data":"   style_04   adain+blend warpErr 0.00372 content 2.304 style 3.097 lpips 0.686 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1131.108554512,"data":"   style_04        stytr2 warpErr 0.01405 content 2.243 style 1.615 lpips 0.704 sec/frame 0.526\n"}
+,{"stream_name":"stdout","time":1138.195797791,"data":"   style_04  stytr2+blend warpErr 0.00295 content 2.092 style 2.538 lpips 0.636 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1154.99242504,"data":"[kite-surf] 30 frames 480x856 flow 14.1s inputWarpErr 0.00160 mask 0.914\n"}
+,{"stream_name":"stdout","time":1155.061505037,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1155.061548117,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1155.061552792,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1166.752377058,"data":"   style_02         samam warpErr 0.01194 content 1.656 style 1.417 lpips 0.607 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":1173.71356183,"data":"   style_02   samam+blend warpErr 0.00333 content 1.628 style 2.134 lpips 0.583 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1180.66077429,"data":"   style_02    samam+feat warpErr 0.00495 content 1.726 style 1.985 lpips 0.618 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":1190.63979186,"data":"   style_02         adain warpErr 0.01833 content 2.229 style 1.598 lpips 0.697 sec/frame 0.096\n"}
+,{"stream_name":"stdout","time":1197.587952574,"data":"   style_02   adain+blend warpErr 0.00414 content 2.230 style 2.101 lpips 0.665 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1220.678283663,"data":"   style_02        stytr2 warpErr 0.01456 content 2.166 style 1.299 lpips 0.666 sec/frame 0.526\n"}
+,{"stream_name":"stdout","time":1227.573101289,"data":"   style_02  stytr2+blend warpErr 0.00353 content 2.058 style 1.828 lpips 0.622 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1227.888070262,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1227.888107328,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1227.888125245,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1239.481954009,"data":"   style_03         samam warpErr 0.00218 content 1.220 style 0.837 lpips 0.397 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":1246.39897723,"data":"   style_03   samam+blend warpErr 0.00063 content 1.275 style 1.097 lpips 0.391 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1253.311361455,"data":"   style_03    samam+feat warpErr 0.00090 content 1.410 style 1.096 lpips 0.433 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":1263.424611348,"data":"   style_03         adain warpErr 0.00551 content 2.470 style 0.520 lpips 0.647 sec/frame 0.096\n"}
+,{"stream_name":"stdout","time":1270.675420998,"data":"   style_03   adain+blend warpErr 0.00124 content 2.496 style 0.655 lpips 0.614 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1295.027633951,"data":"   style_03        stytr2 warpErr 0.00316 content 1.939 style 0.617 lpips 0.500 sec/frame 0.526\n"}
+,{"stream_name":"stdout","time":1302.019831274,"data":"   style_03  stytr2+blend warpErr 0.00080 content 1.857 style 0.879 lpips 0.471 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1302.085524606,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1302.085577609,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1302.085584813,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1313.700252327,"data":"   style_04         samam warpErr 0.01732 content 2.146 style 1.503 lpips 0.837 sec/frame 0.139\n"}
+,{"stream_name":"stdout","time":1320.546025498,"data":"   style_04   samam+blend warpErr 0.00426 content 2.078 style 2.828 lpips 0.808 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1327.379808544,"data":"   style_04    samam+feat warpErr 0.00814 content 2.171 style 2.400 lpips 0.860 sec/frame 0.015\n"}
+,{"stream_name":"stdout","time":1337.185831992,"data":"   style_04         adain warpErr 0.02518 content 2.638 style 2.034 lpips 0.895 sec/frame 0.096\n"}
+,{"stream_name":"stdout","time":1344.014075745,"data":"   style_04   adain+blend warpErr 0.00548 content 2.595 style 3.388 lpips 0.870 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1366.865785594,"data":"   style_04        stytr2 warpErr 0.02611 content 2.604 style 1.399 lpips 0.911 sec/frame 0.526\n"}
+,{"stream_name":"stdout","time":1373.775913286,"data":"   style_04  stytr2+blend warpErr 0.00573 content 2.457 style 2.391 lpips 0.868 sec/frame 0.001\n"}
+,{"stream_name":"stdout","time":1373.804256275,"data":"done in 1191.2 s\n"}
+,{"stream_name":"stdout","time":1373.813471818,"data":"[kernel done] 1372.8s\n"}
+,{"stream_name":"stderr","time":1377.804242713,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1377.804271883,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1378.04119026,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1378.041249151,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1378.692760949,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1380.045844523,"data":"[NbConvertApp] Writing 381209 bytes to __results__.html\n"}
+]

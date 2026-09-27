@@ -1,0 +1,156 @@
+[{"stream_name":"stdout","time":1.339640615,"data":"inputs: /kaggle/input/datasets/<u>/st-assets /kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017 /kaggle/input/datasets/steubk/wikiart\n"}
+,{"stream_name":"stdout","time":2.67325053,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam /kaggle/working/SaMam \u0026\u0026 cd /kaggle/working/SaMam \u0026\u0026 git checkout -q b0911ac655c208e8bcedff8d5a5c\n"}
+,{"stream_name":"stdout","time":2.673280364,"data":"  rc=0 1s\n"}
+,{"stream_name":"stdout","time":8.747668907,"data":"$ /usr/bin/python3 -m pip install -q lpips scikit-image einops thop 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":8.747707359,"data":"  rc=0 6s\n"}
+,{"stream_name":"stdout","time":8.747711788,"data":"  | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.8/53.8 kB 1.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":47.251577362,"data":"$ /usr/bin/python3 -m pip install -q \"https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-\n"}
+,{"stream_name":"stdout","time":47.251622874,"data":"  rc=0 33s\n"}
+,{"stream_name":"stdout","time":47.251637536,"data":"  | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 58.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":47.251644563,"data":"  |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 897.8/897.8 kB 36.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":80.842326202,"data":"$ /usr/bin/python3 -c \"from mamba_ssm.ops.selective_scan_interface import selective_scan_fn\"\n"}
+,{"stream_name":"stdout","time":80.84237378,"data":"  rc=0 34s\n"}
+,{"stream_name":"stdout","time":187.662329361,"data":"[x8_r256_mamba] stylize rc=0 107s\n"}
+,{"stream_name":"stdout","time":187.662378371,"data":"14/20 000000001425 63s\n"}
+,{"stream_name":"stdout","time":187.66238315,"data":"15/20 000000001490 67s\n"}
+,{"stream_name":"stdout","time":187.662386251,"data":"16/20 000000001503 71s\n"}
+,{"stream_name":"stdout","time":187.662389249,"data":"17/20 000000001532 76s\n"}
+,{"stream_name":"stdout","time":187.662392151,"data":"18/20 000000001584 80s\n"}
+,{"stream_name":"stdout","time":187.662395048,"data":"19/20 000000001675 84s\n"}
+,{"stream_name":"stdout","time":187.662398106,"data":"20/20 000000001761 88s\n"}
+,{"stream_name":"stdout","time":187.662401789,"data":"{\"ckpt\": \"SaMam_patchsize_x8.ckpt\", \"patch\": 8, \"mamba\": 1, \"res\": 256, \"nPairs\": 800, \"wallSec\": 88.5, \"env\": {\"torch\": \"2.10.0+cu128\", \"cuda\": \"12.8\", \"gpu\": \"Tesla T4\", \"python\": \"3.12.13\", \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\", \"mambaSsm\": \"2.3.2.post1\"}, \"prep\": \"Resize(short=res)+CenterCrop(res) for both content and style\"}\n"}
+,{"stream_name":"stdout","time":287.1331021,"data":"[x8_r256_mamba] metrics rc=0 99s\n"}
+,{"stream_name":"stdout","time":287.133161811,"data":" 91%|█████████ | 500M/548M [00:02\u003c00:00, 239MB/s]\n"}
+,{"stream_name":"stdout","time":287.133169697,"data":" 95%|█████████▌| 523M/548M [00:02\u003c00:00, 241MB/s]\n"}
+,{"stream_name":"stdout","time":287.133175236,"data":"100%|█████████▉| 547M/548M [00:02\u003c00:00, 242MB/s]\n"}
+,{"stream_name":"stdout","time":287.133180605,"data":"100%|██████████| 548M/548M [00:02\u003c00:00, 228MB/s]\n"}
+,{"stream_name":"stdout","time":535.628255645,"data":"[x8_r512_mamba] stylize rc=0 244s\n"}
+,{"stream_name":"stdout","time":535.628764719,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":535.628821385,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":535.62882661,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":535.628831728,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":535.628835768,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":535.628840903,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":535.628846347,"data":"20/20 000000001761 230s\n"}
+,{"stream_name":"stdout","time":535.628852523,"data":"{\"ckpt\": \"SaMam_patchsize_x8.ckpt\", \"patch\": 8, \"mamba\": 1, \"res\": 512, \"nPairs\": 800, \"wallSec\": 229.6, \"env\": {\"torch\": \"2.10.0+cu128\", \"cuda\": \"12.8\", \"gpu\": \"Tesla T4\", \"python\": \"3.12.13\", \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\", \"mambaSsm\": \"2.3.2.post1\"}, \"prep\": \"Resize(short=res)+CenterCrop(res) for both content and style\"}\n"}
+,{"stream_name":"stdout","time":846.833102743,"data":"[x8_r512_mamba] metrics rc=0 311s\n"}
+,{"stream_name":"stdout","time":846.833173746,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stdout","time":846.833182566,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":846.833187686,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stdout","time":846.833193936,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":1017.383401591,"data":"[x4_r256_mamba] stylize rc=0 159s\n"}
+,{"stream_name":"stdout","time":1017.383450301,"data":"14/20 000000001425 100s\n"}
+,{"stream_name":"stdout","time":1017.383456871,"data":"15/20 000000001490 107s\n"}
+,{"stream_name":"stdout","time":1017.383481517,"data":"16/20 000000001503 114s\n"}
+,{"stream_name":"stdout","time":1017.383486898,"data":"17/20 000000001532 121s\n"}
+,{"stream_name":"stdout","time":1017.38349222,"data":"18/20 000000001584 128s\n"}
+,{"stream_name":"stdout","time":1017.383497749,"data":"19/20 000000001675 135s\n"}
+,{"stream_name":"stdout","time":1017.38350328,"data":"20/20 000000001761 142s\n"}
+,{"stream_name":"stdout","time":1017.38350872,"data":"{\"ckpt\": \"SaMam_patchsize_x4.ckpt\", \"patch\": 4, \"mamba\": 1, \"res\": 256, \"nPairs\": 800, \"wallSec\": 141.8, \"env\": {\"torch\": \"2.10.0+cu128\", \"cuda\": \"12.8\", \"gpu\": \"Tesla T4\", \"python\": \"3.12.13\", \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\", \"mambaSsm\": \"2.3.2.post1\"}, \"prep\": \"Resize(short=res)+CenterCrop(res) for both content and style\"}\n"}
+,{"stream_name":"stdout","time":1108.832317406,"data":"[x4_r256_mamba] metrics rc=0 91s\n"}
+,{"stream_name":"stdout","time":1108.832363178,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stdout","time":1108.832370879,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1108.83237803,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stdout","time":1108.832398459,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":1576.374905715,"data":"[x4_r512_mamba] stylize rc=0 463s\n"}
+,{"stream_name":"stdout","time":1576.375277144,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1576.375287682,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1576.375291328,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1576.375294382,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1576.37529756,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1576.375300832,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1576.375320935,"data":"20/20 000000001761 448s\n"}
+,{"stream_name":"stdout","time":1576.375339165,"data":"{\"ckpt\": \"SaMam_patchsize_x4.ckpt\", \"patch\": 4, \"mamba\": 1, \"res\": 512, \"nPairs\": 800, \"wallSec\": 448.0, \"env\": {\"torch\": \"2.10.0+cu128\", \"cuda\": \"12.8\", \"gpu\": \"Tesla T4\", \"python\": \"3.12.13\", \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\", \"mambaSsm\": \"2.3.2.post1\"}, \"prep\": \"Resize(short=res)+CenterCrop(res) for both content and style\"}\n"}
+,{"stream_name":"stdout","time":1888.833930546,"data":"[x4_r512_mamba] metrics rc=0 312s\n"}
+,{"stream_name":"stdout","time":1888.833975463,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stdout","time":1888.833995877,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1888.834002062,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stdout","time":1888.834016744,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":1931.627923248,"data":"[erf 256] rc=0 31s\n"}
+,{"stream_name":"stdout","time":1931.627972992,"data":"upsample: 4\n"}
+,{"stream_name":"stdout","time":1931.627978272,"data":"samam_x8_enc {\"areaRatio\": {\"0.2\": {\"side\": 11, \"sideRatio\": 0.04296875, \"areaRatio\": 0.0018463134765625}, \"0.3\": {\"side\": 15, \"sideRatio\": 0.05859375, \"areaRatio\": 0.0034332275390625}, \"0.5\": {\"side\": 21, \"sideRatio\": 0.08203125, \"areaRatio\": 0.0067291259765625}, \"0.99\": {\"side\": 247, \"sideRatio\": 0.96484375, \"areaRatio\": 0.9309234619140625}}, \"sec\": 1.5, \"centerFrac\": 0.11707883328199387}\n"}
+,{"stream_name":"stdout","time":1931.627984053,"data":"samam_x8_full {\"areaRatio\": {\"0.2\": {\"side\": 19, \"sideRatio\": 0.07421875, \"areaRatio\": 0.0055084228515625}, \"0.3\": {\"side\": 29, \"sideRatio\": 0.11328125, \"areaRatio\": 0.0128326416015625}, \"0.5\": {\"side\": 67, \"sideRatio\": 0.26171875, \"areaRatio\": 0.0684967041015625}, \"0.99\": {\"side\": 253, \"sideRatio\": 0.98828125, \"areaRatio\": 0.9766998291015625}}, \"sec\": 2.4, \"centerFrac\": 0.07485964149236679}\n"}
+,{"stream_name":"stdout","time":1931.627988313,"data":"samam_x4_enc {\"areaRatio\": {\"0.2\": {\"side\": 7, \"sideRatio\": 0.02734375, \"areaRatio\": 0.0007476806640625}, \"0.3\": {\"side\": 7, \"sideRatio\": 0.02734375, \"areaRatio\": 0.0007476806640625}, \"0.5\": {\"side\": 11, \"sideRatio\": 0.04296875, \"areaRatio\": 0.0018463134765625}, \"0.99\": {\"side\": 241, \"sideRatio\": 0.94140625, \"areaRatio\": 0.8862457275390625}}, \"sec\": 2.0, \"centerFrac\": 0.3640730381011963}\n"}
+,{"stream_name":"stdout","time":1931.628002174,"data":"samam_x4_full {\"areaRatio\": {\"0.2\": {\"side\": 21, \"sideRatio\": 0.08203125, \"areaRatio\": 0.0067291259765625}, \"0.3\": {\"side\": 39, \"sideRatio\": 0.15234375, \"areaRatio\": 0.0232086181640625}, \"0.5\": {\"side\": 111, \"sideRatio\": 0.43359375, \"areaRatio\": 0.1880035400390625}, \"0.99\": {\"side\": 251, \"sideRatio\": 0.98046875, \"areaRatio\": 0.9613189697265625}}, \"sec\": 7.4, \"centerFrac\": 0.07197311520576477}\n"}
+,{"stream_name":"stdout","time":1931.628005821,"data":"vgg19_relu4_1_adain {\"areaRatio\": {\"0.2\": {\"side\": 13, \"sideRatio\": 0.05078125, \"areaRatio\": 0.0025787353515625}, \"0.3\": {\"side\": 17, \"sideRatio\": 0.06640625, \"areaRatio\": 0.0044097900390625}, \"0.5\": {\"side\": 23, \"sideRatio\": 0.08984375, \"areaRatio\": 0.0080718994140625}, \"0.99\": {\"side\": 57, \"sideRatio\": 0.22265625, \"areaRatio\": 0.0495758056640625}}, \"sec\": 0.3, \"centerFrac\": 0.090079665184021}\n"}
+,{"stream_name":"stdout","time":1931.628009936,"data":"vgg19_relu4_1_torchvision {\"areaRatio\": {\"0.2\": {\"side\": 15, \"sideRatio\": 0.05859375, \"areaRatio\": 0.0034332275390625}, \"0.3\": {\"side\": 17, \"sideRatio\": 0.06640625, \"areaRatio\": 0.0044097900390625}, \"0.5\": {\"side\": 25, \"sideRatio\": 0.09765625, \"areaRatio\": 0.0095367431640625}, \"0.99\": {\"side\": 57, \"sideRatio\": 0.22265625, \"areaRatio\": 0.0495758056640625}}, \"sec\": 0.3, \"centerFrac\": 0.0799998864531517}\n"}
+,{"stream_name":"stdout","time":1931.628014134,"data":"saved /kaggle/working/mech/figs/erf_256_full.png\n"}
+,{"stream_name":"stdout","time":1997.724387878,"data":"[erf 512] rc=0 66s\n"}
+,{"stream_name":"stdout","time":1997.724426008,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1997.724432558,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1997.724438558,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1997.724444344,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1997.724450353,"data":"samam_x4_full {\"areaRatio\": {\"0.2\": {\"side\": 23, \"sideRatio\": 0.044921875, \"areaRatio\": 0.002017974853515625}, \"0.3\": {\"side\": 57, \"sideRatio\": 0.111328125, \"areaRatio\": 0.012393951416015625}, \"0.5\": {\"side\": 223, \"sideRatio\": 0.435546875, \"areaRatio\": 0.18970108032226562}, \"0.99\": {\"side\": 503, \"sideRatio\": 0.982421875, \"areaRatio\": 0.9651527404785156}}, \"sec\": 28.3, \"centerFrac\": 0.06777628511190414}\n"}
+,{"stream_name":"stdout","time":1997.724460211,"data":"vgg19_relu4_1_adain {\"areaRatio\": {\"0.2\": {\"side\": 13, \"sideRatio\": 0.025390625, \"areaRatio\": 0.000644683837890625}, \"0.3\": {\"side\": 17, \"sideRatio\": 0.033203125, \"areaRatio\": 0.001102447509765625}, \"0.5\": {\"side\": 23, \"sideRatio\": 0.044921875, \"areaRatio\": 0.002017974853515625}, \"0.99\": {\"side\": 57, \"sideRatio\": 0.111328125, \"areaRatio\": 0.012393951416015625}}, \"sec\": 1.2, \"centerFrac\": 0.09299971908330917}\n"}
+,{"stream_name":"stdout","time":1997.724467424,"data":"vgg19_relu4_1_torchvision {\"areaRatio\": {\"0.2\": {\"side\": 15, \"sideRatio\": 0.029296875, \"areaRatio\": 0.000858306884765625}, \"0.3\": {\"side\": 19, \"sideRatio\": 0.037109375, \"areaRatio\": 0.001377105712890625}, \"0.5\": {\"side\": 25, \"sideRatio\": 0.048828125, \"areaRatio\": 0.002384185791015625}, \"0.99\": {\"side\": 59, \"sideRatio\": 0.115234375, \"areaRatio\": 0.013278961181640625}}, \"sec\": 1.0, \"centerFrac\": 0.06854885816574097}\n"}
+,{"stream_name":"stdout","time":1997.724474678,"data":"saved /kaggle/working/mech/figs/erf_512_full.png\n"}
+,{"stream_name":"stdout","time":2039.112111122,"data":"[complexity x8] rc=0 41s\n"}
+,{"stream_name":"stdout","time":2039.112154327,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":2039.11216566,"data":"{\n"}
+,{"stream_name":"stdout","time":2039.112168854,"data":" \"patch\": 8,\n"}
+,{"stream_name":"stdout","time":2039.112171974,"data":" \"contentRes\": 512,\n"}
+,{"stream_name":"stdout","time":2039.112174965,"data":" \"styleRes\": 512,\n"}
+,{"stream_name":"stdout","time":2039.112177927,"data":" \"mambaPath\": 0,\n"}
+,{"stream_name":"stdout","time":2039.112180887,"data":" \"paramsTotal\": 19772007,\n"}
+,{"stream_name":"stdout","time":2039.112183943,"data":" \"paramsM\": 19.772,\n"}
+,{"stream_name":"stdout","time":2039.112187012,"data":" \"env\": {\n"}
+,{"stream_name":"stdout","time":2039.112189939,"data":"  \"torch\": \"2.10.0+cu128\",\n"}
+,{"stream_name":"stdout","time":2039.11219297,"data":"  \"cuda\": \"12.8\",\n"}
+,{"stream_name":"stdout","time":2039.112196155,"data":"  \"gpu\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":2039.112199111,"data":"  \"python\": \"3.12.13\",\n"}
+,{"stream_name":"stdout","time":2039.112202143,"data":"  \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\",\n"}
+,{"stream_name":"stdout","time":2039.112205409,"data":"  \"mambaSsm\": \"2.3.2.post1\"\n"}
+,{"stream_name":"stdout","time":2039.11222167,"data":" },\n"}
+,{"stream_name":"stdout","time":2039.112226597,"data":" \"thopMACs\": 30651686976.0,\n"}
+,{"stream_name":"stdout","time":2039.112231592,"data":" \"thopGMACs\": 30.65,\n"}
+,{"stream_name":"stdout","time":2039.112236607,"data":" \"counterFLOPs\": 72102944768,\n"}
+,{"stream_name":"stdout","time":2039.112241779,"data":" \"counterGMACs\": 36.05,\n"}
+,{"stream_name":"stdout","time":2039.11224606,"data":" \"counterGMACsByOp\": {\n"}
+,{"stream_name":"stdout","time":2039.112250339,"data":"  \"convolution\": 22.09,\n"}
+,{"stream_name":"stdout","time":2039.112254663,"data":"  \"mm\": 8.59,\n"}
+,{"stream_name":"stdout","time":2039.112258821,"data":"  \"bmm\": 5.37,\n"}
+,{"stream_name":"stdout","time":2039.112263217,"data":"  \"addmm\": 0.0\n"}
+,{"stream_name":"stdout","time":2039.112273396,"data":" }\n"}
+,{"stream_name":"stdout","time":2039.112276705,"data":"}\n"}
+,{"stream_name":"stdout","time":2039.112279674,"data":"per module (M): {'content_encoder': 1.084, 'style_encoder': 1.084, 'global_embedder': 4.13, 'SAVSSGs': 12.596, 'decoder': 0.877}\n"}
+,{"stream_name":"stdout","time":2039.112282984,"data":"/usr/local/lib/python3.12/dist-packages/thop/vision/calc_func.py:53: UserWarning: This API is being deprecated\n"}
+,{"stream_name":"stdout","time":2039.112286215,"data":"  warnings.warn(\"This API is being deprecated\")\n"}
+,{"stream_name":"stdout","time":2163.838131569,"data":"[complexity x4] rc=0 125s\n"}
+,{"stream_name":"stdout","time":2163.838166176,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":2163.838172135,"data":"{\n"}
+,{"stream_name":"stdout","time":2163.8381767,"data":" \"patch\": 4,\n"}
+,{"stream_name":"stdout","time":2163.838180952,"data":" \"contentRes\": 512,\n"}
+,{"stream_name":"stdout","time":2163.838185433,"data":" \"styleRes\": 512,\n"}
+,{"stream_name":"stdout","time":2163.838189692,"data":" \"mambaPath\": 0,\n"}
+,{"stream_name":"stdout","time":2163.838193745,"data":" \"paramsTotal\": 20140775,\n"}
+,{"stream_name":"stdout","time":2163.838198431,"data":" \"paramsM\": 20.141,\n"}
+,{"stream_name":"stdout","time":2163.838202986,"data":" \"env\": {\n"}
+,{"stream_name":"stdout","time":2163.83820733,"data":"  \"torch\": \"2.10.0+cu128\",\n"}
+,{"stream_name":"stdout","time":2163.838221921,"data":"  \"cuda\": \"12.8\",\n"}
+,{"stream_name":"stdout","time":2163.838225494,"data":"  \"gpu\": \"Tesla T4\",\n"}
+,{"stream_name":"stdout","time":2163.838228958,"data":"  \"python\": \"3.12.13\",\n"}
+,{"stream_name":"stdout","time":2163.838232498,"data":"  \"upstreamCommit\": \"b0911ac655c208e8bcedff8d5a5c4e335c0f6577\",\n"}
+,{"stream_name":"stdout","time":2163.838236163,"data":"  \"mambaSsm\": \"2.3.2.post1\"\n"}
+,{"stream_name":"stdout","time":2163.838239447,"data":" },\n"}
+,{"stream_name":"stdout","time":2163.838242822,"data":" \"thopMACs\": 103858020416.0,\n"}
+,{"stream_name":"stdout","time":2163.83824605,"data":" \"thopGMACs\": 103.86,\n"}
+,{"stream_name":"stdout","time":2163.838249359,"data":" \"counterFLOPs\": 250981621760,\n"}
+,{"stream_name":"stdout","time":2163.838253014,"data":" \"counterGMACs\": 125.49,\n"}
+,{"stream_name":"stdout","time":2163.838256431,"data":" \"counterGMACsByOp\": {\n"}
+,{"stream_name":"stdout","time":2163.838259808,"data":"  \"convolution\": 69.65,\n"}
+,{"stream_name":"stdout","time":2163.838263114,"data":"  \"mm\": 34.36,\n"}
+,{"stream_name":"stdout","time":2163.838266505,"data":"  \"bmm\": 21.47,\n"}
+,{"stream_name":"stdout","time":2163.838269926,"data":"  \"addmm\": 0.0\n"}
+,{"stream_name":"stdout","time":2163.838273104,"data":" }\n"}
+,{"stream_name":"stdout","time":2163.838276394,"data":"}\n"}
+,{"stream_name":"stdout","time":2163.83827956,"data":"per module (M): {'content_encoder': 1.047, 'style_encoder': 1.047, 'global_embedder': 4.72, 'SAVSSGs': 12.596, 'decoder': 0.73}\n"}
+,{"stream_name":"stdout","time":2163.838283096,"data":"/usr/local/lib/python3.12/dist-packages/thop/vision/calc_func.py:53: UserWarning: This API is being deprecated\n"}
+,{"stream_name":"stdout","time":2163.838286541,"data":"  warnings.warn(\"This API is being deprecated\")\n"}
+,{"stream_name":"stdout","time":2163.839004177,"data":"DONE {\"slug\": \"st-r1-eval-01\", \"mamba\": 1, \"startedAt\": \"2026-09-27T08:12:28Z\", \"runs\": {\"x8_r256_mamba\": {\"rc\": 0, \"stylizeSec\": 106.8, \"metricsSec\": 99.5, \"nOut\": 800, \"err\": \"\"}, \"x8_r512_mamba\": {\"rc\": 0, \"stylizeSec\": 244.0, \"metricsSec\": 311.2, \"nOut\": 800, \"err\": \"\"}, \"x4_r256_mamba\": {\"rc\": 0, \"stylizeSec\": 158.8, \"metricsSec\": 91.4, \"nOut\": 800, \"err\": \"\"}, \"x4_r512_mamba\": {\"rc\": 0, \"stylizeSec\": 463.1, \"metricsSec\": 312.5, \"nOut\": 800, \"err\": \"\"}, \"erf_256\": {\"rc\": 0, \"sec\": 31.2, \"err\": \"\"}, \"erf_512\": {\"rc\": 0, \"sec\": 66.1, \"err\": \"\"}, \"complexity_x8\": {\"rc\": 0, \"sec\": 41.4, \"err\": \"\"}, \"complexity_x4\": {\"rc\": 0, \"sec\": 124.7, \"err\": \"\"}}, \"mambaUsed\": 1, \"elapsedSec\": 2162.5, \"finishedAt\": \"2026-09-27T08:48:30Z\"}\n"}
+,{"stream_name":"stderr","time":2166.300649119,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2166.300702086,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2166.554505662,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2166.554543217,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2167.185294834,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2168.472836151,"data":"[NbConvertApp] Writing 405718 bytes to __results__.html\n"}
+]

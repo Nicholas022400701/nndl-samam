@@ -1,0 +1,215 @@
+[{"stream_name":"stdout","time":0.743836686,"data":"$ /usr/bin/python3 -m pip install -q lpips thop\n"}
+,{"stream_name":"stdout","time":9.399840322,"data":"$ /usr/bin/python3 -m pip install -q https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl\n"}
+,{"stream_name":"stdout","time":39.543212857,"data":"$ /usr/bin/python3 -c from mamba_ssm.ops.selective_scan_interface import selective_scan_fn; import mamba_ssm; print(mamba_ssm.__version__)\n"}
+,{"stream_name":"stdout","time":66.130149019,"data":"[mamba-ssm] ok {'rc': 0, 'importRc': 0, 'version': '2.3.2.post1', 'sec': 56.7, 'err': ''}\n"}
+,{"stream_name":"stdout","time":66.130196417,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam /kaggle/working/third_party/SaMam\n"}
+,{"stream_name":"stdout","time":67.172608284,"data":"$ git -C /kaggle/working/third_party/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":67.21026667,"data":"$ git clone -q https://github.com/diyiiyiii/StyTR-2 /kaggle/working/third_party/StyTR-2\n"}
+,{"stream_name":"stdout","time":68.687346843,"data":"$ git -C /kaggle/working/third_party/StyTR-2 checkout -q c11ea32913d16dbf2f9a1f82ac077dbf90f143c6\n"}
+,{"stream_name":"stdout","time":68.695414029,"data":"$ git clone -q https://github.com/naoto0804/pytorch-AdaIN /kaggle/working/third_party/pytorch-AdaIN\n"}
+,{"stream_name":"stdout","time":70.798969694,"data":"$ git -C /kaggle/working/third_party/pytorch-AdaIN checkout -q 47950d0e6656a95a80a4b105c4c0f58d38ef785c\n"}
+,{"stream_name":"stdout","time":71.116841329,"data":"[kernel] st-r3-bench-01 bench+hires torch 2.10.0+cu128 gpu Tesla T4\n"}
+,{"stream_name":"stdout","time":121.425569997,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":121.425607662,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stdout","time":129.146614077,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":135.321989546,"data":"== samam:mamba params 19.77 M scan mamba\n"}
+,{"stream_name":"stdout","time":136.173258061,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":136.173300481,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":136.173305128,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":137.046629463,"data":"/usr/local/lib/python3.12/dist-packages/thop/vision/calc_func.py:53: UserWarning: This API is being deprecated\n"}
+,{"stream_name":"stderr","time":137.046674682,"data":"  warnings.warn(\"This API is being deprecated\")\n"}
+,{"stream_name":"stdout","time":137.08481457,"data":"    256 sec 0.0354 (n=10) mem 126.82421875 MB macsTorch 6.950064128 G thop 6.136647488 G\n"}
+,{"stream_name":"stdout","time":137.132700866,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":137.1327269,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":137.132733416,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.514776808,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.514814378,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":138.514820583,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.623214432,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.623246087,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":138.623274529,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.733454488,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.733486335,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":138.733492015,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.842119306,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.842158374,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":138.842164043,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.949976166,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":138.950000717,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":138.950003993,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.060086052,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.060108652,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":139.060113371,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.168981845,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.169010999,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":139.1690158,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.291019236,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.291049291,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":139.291069794,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.460396272,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.460442271,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":139.460448312,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.56204363,"data":"    512 sec 0.0847 (n=10) mem 243.34765625 MB macsTorch 27.74018048 G thop 24.486465344 G\n"}
+,{"stream_name":"stdout","time":139.630486869,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":139.630547667,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":139.630554535,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":144.491009838,"data":"   1024 sec 0.3228 (n=10) mem 703.56640625 MB macsTorch 110.900645888 G thop 97.885736768 G\n"}
+,{"stream_name":"stdout","time":144.690487898,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":144.690526747,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":144.690532992,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":165.220008457,"data":"   2048 sec 1.3705 (n=10) mem 2551.94140625 MB macsTorch 443.54250752 G thop 391.482822464 G\n"}
+,{"stream_name":"stdout","time":165.435620313,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":165.435664726,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":165.583807024,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":165.875803721,"data":"== samam:chunk params 19.77 M scan chunk\n"}
+,{"stream_name":"stdout","time":166.84941272,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":166.849464462,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":166.849470001,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":177.183458192,"data":"    256 sec 0.6783 (n=10) mem 532.87255859375 MB macsTorch 10.1712896 G thop 6.136647488 G\n"}
+,{"stream_name":"stdout","time":178.115915515,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":178.115950218,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":178.115954883,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":220.895873408,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":220.895918287,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":220.895923315,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":224.6695073,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":224.669558828,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":224.66956427,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":228.426996178,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":228.42703884,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":228.427045223,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":232.163281208,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":232.163318526,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":232.16332466,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":235.885670321,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":235.885718104,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":235.88572278,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":239.597974479,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":239.598030666,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":239.598037899,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":243.297606214,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":243.297647413,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":243.29765588,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":247.0899093,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":247.089946733,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":247.089950868,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":251.077667487,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":251.077694596,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":251.077706328,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":253.845142268,"data":"    512 sec 2.7864 (n=10) mem 1446.49755859375 MB macsTorch 40.625082368 G thop 24.486465344 G\n"}
+,{"stream_name":"stdout","time":254.812799582,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":254.812833359,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":254.812837988,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":422.192799996,"data":"   1024 sec 11.1276 (n=10) mem 5268.49755859375 MB macsTorch 162.44025344 G thop 97.885736768 G\n"}
+,{"stream_name":"stdout","time":423.309455392,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":423.309492335,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":423.309498321,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":423.583626592,"data":"   2048 OOM\n"}
+,{"stream_name":"stdout","time":423.61024748,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":423.610270802,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":423.726193787,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":423.925254532,"data":"== samam:loop params 19.77 M scan loop\n"}
+,{"stream_name":"stdout","time":424.871012199,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":424.871050298,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":424.871054773,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":439.387327291,"data":"    256 sec 0.7265 (n=10) mem 816.9287109375 MB macsTorch 7.15139072 G thop 6.136647488 G\n"}
+,{"stream_name":"stdout","time":440.36608066,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":440.366119777,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":440.366124933,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":499.207173047,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":499.207236335,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":499.207243285,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":502.999454645,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":502.999492945,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":502.999498635,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":506.937211929,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":506.937268579,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":506.937275966,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":510.699911205,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":510.699935694,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":510.699939799,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":514.498182641,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":514.498225329,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":514.498232156,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":518.249318705,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":518.249359186,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":518.249382223,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":522.06504055,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":522.065080319,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":522.065088098,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":530.893388739,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":530.893427,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":530.893439155,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":549.152145224,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":549.152202473,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":549.152209383,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":552.007918814,"data":"    512 sec 2.8490 (n=10) mem 2388.44140625 MB macsTorch 28.545486848 G thop 24.486465344 G\n"}
+,{"stream_name":"stdout","time":553.019485261,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":553.019531774,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":553.019538372,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":785.756924318,"data":"   1024 sec 11.6966 (n=10) mem 9281.44140625 MB macsTorch 114.12187136 G thop 97.885736768 G\n"}
+,{"stream_name":"stdout","time":786.927025885,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":786.927070797,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":786.927076071,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":787.163925387,"data":"   2048 OOM\n"}
+,{"stream_name":"stdout","time":789.007886483,"data":"== adain params 7.01 M scan None\n"}
+,{"stream_name":"stdout","time":789.307109862,"data":"    256 sec 0.0170 (n=10) mem 159.94580078125 MB macsTorch 31.634030592 G thop 31.641370624 G\n"}
+,{"stream_name":"stdout","time":791.17351077,"data":"    512 sec 0.0692 (n=10) mem 264.44580078125 MB macsTorch 126.536122368 G thop 126.565482496 G\n"}
+,{"stream_name":"stdout","time":795.076363926,"data":"   1024 sec 0.2805 (n=10) mem 682.94482421875 MB macsTorch 506.144489472 G thop 506.261929984 G\n"}
+,{"stream_name":"stdout","time":809.86814516,"data":"   2048 sec 1.0752 (n=10) mem 2350.94580078125 MB macsTorch 2024.577957888 G thop 2025.047719936 G\n"}
+,{"stream_name":"stdout","time":814.596790483,"data":"== stytr2 params 35.39 M scan None\n"}
+,{"stream_name":"stdout","time":815.73121197,"data":"    256 sec 0.0718 (n=10) mem 530.4501953125 MB macsTorch 77.205602304 G thop 28.928804864 G\n"}
+,{"stream_name":"stdout","time":824.723895015,"data":"    512 sec 0.3635 (n=10) mem 1487.9501953125 MB macsTorch 308.567605248 G thop 115.459917824 G\n"}
+,{"stream_name":"stdout","time":825.884452399,"data":"   1024 OOM\n"}
+,{"stream_name":"stdout","time":826.209167442,"data":"   2048 OOM\n"}
+,{"stream_name":"stdout","time":826.220413486,"data":"saved /kaggle/working/out/bench.json\n"}
+,{"stream_name":"stdout","time":826.325149951,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":826.325190144,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stdout","time":826.446629547,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":826.745310786,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":826.745362205,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":826.745379001,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":827.081574058,"data":"samam style_02 1024x768 sec 0.24 mem 721.2666015625\n"}
+,{"stream_name":"stdout","time":828.327530553,"data":"samam style_02 2048x1536 sec 1.03 mem 2107.5478515625\n"}
+,{"stream_name":"stdout","time":831.434699176,"data":"samam style_02 3072x2304 sec 2.63 mem 4419.0166015625\n"}
+,{"stream_name":"stdout","time":836.751055245,"data":"samam style_02 4032x3024 sec 4.67 mem 7424.0673828125\n"}
+,{"stream_name":"stdout","time":836.862852754,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":836.862906306,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":836.862913459,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":837.201953623,"data":"samam style_03 1024x768 sec 0.24 mem 722.0166015625\n"}
+,{"stream_name":"stdout","time":838.450188064,"data":"samam style_03 2048x1536 sec 1.03 mem 2108.2978515625\n"}
+,{"stream_name":"stdout","time":841.5680271,"data":"samam style_03 3072x2304 sec 2.65 mem 4419.7666015625\n"}
+,{"stream_name":"stdout","time":846.833207891,"data":"samam style_03 4032x3024 sec 4.62 mem 7424.8173828125\n"}
+,{"stream_name":"stdout","time":846.896943603,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":846.896974369,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":846.896979238,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":847.243149318,"data":"samam style_04 1024x768 sec 0.25 mem 721.2666015625\n"}
+,{"stream_name":"stdout","time":848.495001151,"data":"samam style_04 2048x1536 sec 1.03 mem 2107.5478515625\n"}
+,{"stream_name":"stdout","time":851.649306991,"data":"samam style_04 3072x2304 sec 2.68 mem 4419.0166015625\n"}
+,{"stream_name":"stdout","time":856.97183265,"data":"samam style_04 4032x3024 sec 4.68 mem 7424.0673828125\n"}
+,{"stream_name":"stdout","time":857.471711985,"data":"adain style_02 1024x768 sec 0.18 mem 636.12109375\n"}
+,{"stream_name":"stdout","time":858.446904598,"data":"adain style_02 2048x1536 sec 0.77 mem 1888.2451171875\n"}
+,{"stream_name":"stdout","time":860.720169574,"data":"adain style_02 3072x2304 sec 1.80 mem 3974.87109375\n"}
+,{"stream_name":"stdout","time":864.512987621,"data":"adain style_02 4032x3024 sec 3.13 mem 6687.28515625\n"}
+,{"stream_name":"stdout","time":864.859683116,"data":"adain style_03 1024x768 sec 0.20 mem 636.12109375\n"}
+,{"stream_name":"stdout","time":865.853753549,"data":"adain style_03 2048x1536 sec 0.78 mem 1888.2451171875\n"}
+,{"stream_name":"stdout","time":868.119350816,"data":"adain style_03 3072x2304 sec 1.80 mem 3974.87109375\n"}
+,{"stream_name":"stdout","time":871.975645785,"data":"adain style_03 4032x3024 sec 3.17 mem 6687.28515625\n"}
+,{"stream_name":"stdout","time":872.302252812,"data":"adain style_04 1024x768 sec 0.20 mem 636.12109375\n"}
+,{"stream_name":"stdout","time":873.30395658,"data":"adain style_04 2048x1536 sec 0.79 mem 1888.2451171875\n"}
+,{"stream_name":"stdout","time":875.589571151,"data":"adain style_04 3072x2304 sec 1.81 mem 3974.87109375\n"}
+,{"stream_name":"stdout","time":879.397922443,"data":"adain style_04 4032x3024 sec 3.16 mem 6687.28515625\n"}
+,{"stream_name":"stdout","time":881.599168074,"data":"stytr2 style_02 1024x768 sec 1.60 mem 9740.00048828125\n"}
+,{"stream_name":"stdout","time":881.89193097,"data":"stytr2 style_02 2048x1536 FAILED oom=True CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13\n"}
+,{"stream_name":"stdout","time":883.621747112,"data":"stytr2 style_03 1024x768 sec 1.58 mem 9740.00048828125\n"}
+,{"stream_name":"stdout","time":883.917007776,"data":"stytr2 style_03 2048x1536 FAILED oom=True CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13\n"}
+,{"stream_name":"stdout","time":885.626418982,"data":"stytr2 style_04 1024x768 sec 1.58 mem 9740.00048828125\n"}
+,{"stream_name":"stdout","time":885.918981965,"data":"stytr2 style_04 2048x1536 FAILED oom=True CUDA out of memory. Tried to allocate 72.00 GiB. GPU 0 has a total capacity of 14.56 GiB of which 13\n"}
+,{"stream_name":"stdout","time":885.938541522,"data":"[kernel done] 885.2s\n"}
+,{"stream_name":"stderr","time":889.286933507,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":889.286975991,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":889.48366173,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":889.483689433,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":890.076623346,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":891.245981975,"data":"[NbConvertApp] Writing 381244 bytes to __results__.html\n"}
+]

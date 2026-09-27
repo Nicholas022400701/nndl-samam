@@ -56,15 +56,15 @@
  "elapsedSec": 885.2,
  "paths": {
   "upstream": "/kaggle/working/third_party/SaMam",
-  "samamCkpt": "/kaggle/input/datasets/oppenheimersith/st-assets/SaMam_patchsize_x8.ckpt",
-  "vgg": "/kaggle/input/datasets/oppenheimersith/st-assets/vgg_normalised.pth",
+  "samamCkpt": "/kaggle/input/datasets/<u>/st-assets/SaMam_patchsize_x8.ckpt",
+  "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
   "adainDir": "/kaggle/working/third_party/pytorch-AdaIN",
-  "adainDecoder": "/kaggle/input/datasets/oppenheimersith/st-baselines/adain_decoder.pth",
+  "adainDecoder": "/kaggle/input/datasets/<u>/st-baselines/adain_decoder.pth",
   "stytrDir": "/kaggle/working/third_party/StyTR-2",
-  "stytrDecoder": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_decoder_iter_160000.pth",
-  "stytrTrans": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_transformer_iter_160000.pth",
-  "stytrEmbed": "/kaggle/input/datasets/oppenheimersith/st-baselines/stytr2_embedding_iter_160000.pth",
-  "raft": "/kaggle/input/datasets/oppenheimersith/st-baselines/raft_large_C_T_SKHT_V2-ff5fadd5.pth"
+  "stytrDecoder": "/kaggle/input/datasets/<u>/st-baselines/stytr2_decoder_iter_160000.pth",
+  "stytrTrans": "/kaggle/input/datasets/<u>/st-baselines/stytr2_transformer_iter_160000.pth",
+  "stytrEmbed": "/kaggle/input/datasets/<u>/st-baselines/stytr2_embedding_iter_160000.pth",
+  "raft": "/kaggle/input/datasets/<u>/st-baselines/raft_large_C_T_SKHT_V2-ff5fadd5.pth"
  },
  "scanUsed": "mamba",
  "done": true

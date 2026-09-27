@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":1004.436224755,"data":"coco /kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/train2017 wikiart /kaggle/input/datasets/steubk/wikiart\n"}
+,{"stream_name":"stdout","time":1004.543893213,"data":"coco train2017 files 118287 listed in 0.1s\n"}
+,{"stream_name":"stdout","time":1004.724448269,"data":"wikiart files 81444 in 29 entries, listed in 0.2s\n"}
+,{"stream_name":"stdout","time":1011.996418205,"data":"throughput {\"content\": {\"files\": 100, \"MB\": 16.8, \"sec\": 2.18, \"imgPerSec\": 45.83, \"MBps\": 7.72}, \"style\": {\"files\": 100, \"MB\": 41.4, \"sec\": 5.04, \"imgPerSec\": 19.83, \"MBps\": 8.21}}\n"}
+,{"stream_name":"stdout","time":1019.805509929,"data":"1000/20000 8s tar 0.11 GB\n"}
+,{"stream_name":"stdout","time":1027.33904167,"data":"2000/20000 15s tar 0.21 GB\n"}
+,{"stream_name":"stdout","time":1035.686631666,"data":"3000/20000 24s tar 0.32 GB\n"}
+,{"stream_name":"stdout","time":1042.994650676,"data":"4000/20000 31s tar 0.42 GB\n"}
+,{"stream_name":"stdout","time":1051.225661452,"data":"5000/20000 39s tar 0.53 GB\n"}
+,{"stream_name":"stdout","time":1059.43260476,"data":"6000/20000 47s tar 0.63 GB\n"}
+,{"stream_name":"stdout","time":1067.028895836,"data":"7000/20000 55s tar 0.74 GB\n"}
+,{"stream_name":"stdout","time":1074.360620968,"data":"8000/20000 62s tar 0.84 GB\n"}
+,{"stream_name":"stdout","time":1082.084373412,"data":"9000/20000 70s tar 0.95 GB\n"}
+,{"stream_name":"stdout","time":1089.423720243,"data":"10000/20000 77s tar 1.05 GB\n"}
+,{"stream_name":"stdout","time":1110.091601646,"data":"11000/20000 98s tar 1.16 GB\n"}
+,{"stream_name":"stdout","time":1129.73041182,"data":"12000/20000 118s tar 1.28 GB\n"}
+,{"stream_name":"stdout","time":1150.939423046,"data":"13000/20000 139s tar 1.39 GB\n"}
+,{"stream_name":"stdout","time":1172.334076371,"data":"14000/20000 160s tar 1.50 GB\n"}
+,{"stream_name":"stdout","time":1193.753416144,"data":"15000/20000 182s tar 1.61 GB\n"}
+,{"stream_name":"stdout","time":1213.818409465,"data":"16000/20000 202s tar 1.73 GB\n"}
+,{"stream_name":"stdout","time":1234.507347013,"data":"17000/20000 222s tar 1.84 GB\n"}
+,{"stream_name":"stdout","time":1254.15434021,"data":"18000/20000 242s tar 1.96 GB\n"}
+,{"stream_name":"stdout","time":1276.143396136,"data":"19000/20000 264s tar 2.07 GB\n"}
+,{"stream_name":"stdout","time":1296.81109177,"data":"20000/20000 285s tar 2.18 GB\n"}
+,{"stream_name":"stdout","time":1296.830358273,"data":"{\"seed\": 0, \"nContentPool\": 118287, \"nStylePool\": 81444, \"nContent\": 10000, \"nStyle\": 10000, \"side\": 512, \"resize\": \"PIL BILINEAR to (512,512), aspect not kept (matches upstream Resize((512,512)))\", \"jpegQuality\": 95, \"nFail\": 0, \"throughputMounted\": {\"content\": {\"files\": 100, \"MB\": 16.8, \"sec\": 2.18, \"imgPerSec\": 45.83, \"MBps\": 7.72}, \"style\": {\"files\": 100, \"MB\": 41.4, \"sec\": 5.04, \"imgPerSec\": 19.83, \"MBps\": 8.21}}, \"resizeSec\": 284.8, \"tarGB\": 2.18, \"totalSec\": 1295.6, \"origSizeStats\": {\"minW\": 152, \"maxW\": 11094, \"minH\": 120, \"maxH\": 14206}}\n"}
+,{"stream_name":"stdout","time":1296.830394938,"data":"done 1296 s\n"}
+,{"stream_name":"stderr","time":1300.210849592,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1300.210945486,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1300.737504628,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1300.73753551,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1303.011749332,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1304.785487264,"data":"[NbConvertApp] Writing 307792 bytes to __results__.html\n"}
+]

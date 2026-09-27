@@ -1,0 +1,208 @@
+{
+ "res": 256,
+ "n": 20,
+ "device": "cuda",
+ "mambaPath": 1,
+ "files": [
+  "000000000139.jpg",
+  "000000000285.jpg",
+  "000000000632.jpg",
+  "000000000724.jpg",
+  "000000000776.jpg",
+  "000000000785.jpg",
+  "000000000802.jpg",
+  "000000000872.jpg",
+  "000000000885.jpg",
+  "000000001000.jpg",
+  "000000001268.jpg",
+  "000000001296.jpg",
+  "000000001353.jpg",
+  "000000001425.jpg",
+  "000000001490.jpg",
+  "000000001503.jpg",
+  "000000001532.jpg",
+  "000000001584.jpg",
+  "000000001675.jpg",
+  "000000001761.jpg"
+ ],
+ "styleFiles": [
+  "max-liebermann_road-in-dutch-village-1885.jpg",
+  "henri-martin_saint-cirq-lapopie-over-the-roofs.jpg",
+  "ivan-shishkin_forest-1893.jpg",
+  "andrea-del-sarto_assumption-of-the-virgin-1529.jpg",
+  "mabuse_prince-hans-of-denmark-norway-and-sweden.jpg",
+  "hiro-yamagata_grand-prix-1981.jpg",
+  "amedeo-modigliani_seated-nude-1917-2.jpg",
+  "louise-elisabeth-vigee-le-brun_giuseppina-grassini-in-the-role-of-zaire-1804.jpg",
+  "georges-braque_antwerp-harbor-1905.jpg",
+  "raphael-kirchner_on-holiday-1.jpg",
+  "gustav-klimt_pine-forest-ii.jpg",
+  "konstantin-makovsky_sunday-evening-in-the-village.jpg",
+  "olexandr-archipenko_woman-with-umbrella-1919.jpg",
+  "pinturicchio_madonna-with-writing-child-1498.jpg",
+  "john-french-sloan_remember-the-spanish-leather-miner-self-caricature.jpg",
+  "kitagawa-utamaro_a-scene-on-the-bridge-and-beld-1.jpg",
+  "martin-barre_76-77-c-147-5x140-1977.jpg",
+  "joseph-wright_dressing-the-kitten.jpg",
+  "arman-manookian_hawaiian-woman-1929.jpg",
+  "jamie-wyeth_portrait-of-orca-bates-1989.jpg"
+ ],
+ "models": {
+  "samam_x8_enc": {
+   "areaRatio": {
+    "0.2": {
+     "side": 11,
+     "sideRatio": 0.04296875,
+     "areaRatio": 0.0018463134765625
+    },
+    "0.3": {
+     "side": 15,
+     "sideRatio": 0.05859375,
+     "areaRatio": 0.0034332275390625
+    },
+    "0.5": {
+     "side": 21,
+     "sideRatio": 0.08203125,
+     "areaRatio": 0.0067291259765625
+    },
+    "0.99": {
+     "side": 247,
+     "sideRatio": 0.96484375,
+     "areaRatio": 0.9309234619140625
+    }
+   },
+   "sec": 1.5,
+   "centerFrac": 0.11707883328199387
+  },
+  "samam_x8_full": {
+   "areaRatio": {
+    "0.2": {
+     "side": 19,
+     "sideRatio": 0.07421875,
+     "areaRatio": 0.0055084228515625
+    },
+    "0.3": {
+     "side": 29,
+     "sideRatio": 0.11328125,
+     "areaRatio": 0.0128326416015625
+    },
+    "0.5": {
+     "side": 67,
+     "sideRatio": 0.26171875,
+     "areaRatio": 0.0684967041015625
+    },
+    "0.99": {
+     "side": 253,
+     "sideRatio": 0.98828125,
+     "areaRatio": 0.9766998291015625
+    }
+   },
+   "sec": 2.4,
+   "centerFrac": 0.07485964149236679
+  },
+  "samam_x4_enc": {
+   "areaRatio": {
+    "0.2": {
+     "side": 7,
+     "sideRatio": 0.02734375,
+     "areaRatio": 0.0007476806640625
+    },
+    "0.3": {
+     "side": 7,
+     "sideRatio": 0.02734375,
+     "areaRatio": 0.0007476806640625
+    },
+    "0.5": {
+     "side": 11,
+     "sideRatio": 0.04296875,
+     "areaRatio": 0.0018463134765625
+    },
+    "0.99": {
+     "side": 241,
+     "sideRatio": 0.94140625,
+     "areaRatio": 0.8862457275390625
+    }
+   },
+   "sec": 2.0,
+   "centerFrac": 0.3640730381011963
+  },
+  "samam_x4_full": {
+   "areaRatio": {
+    "0.2": {
+     "side": 21,
+     "sideRatio": 0.08203125,
+     "areaRatio": 0.0067291259765625
+    },
+    "0.3": {
+     "side": 39,
+     "sideRatio": 0.15234375,
+     "areaRatio": 0.0232086181640625
+    },
+    "0.5": {
+     "side": 111,
+     "sideRatio": 0.43359375,
+     "areaRatio": 0.1880035400390625
+    },
+    "0.99": {
+     "side": 251,
+     "sideRatio": 0.98046875,
+     "areaRatio": 0.9613189697265625
+    }
+   },
+   "sec": 7.4,
+   "centerFrac": 0.07197311520576477
+  },
+  "vgg19_relu4_1_adain": {
+   "areaRatio": {
+    "0.2": {
+     "side": 13,
+     "sideRatio": 0.05078125,
+     "areaRatio": 0.0025787353515625
+    },
+    "0.3": {
+     "side": 17,
+     "sideRatio": 0.06640625,
+     "areaRatio": 0.0044097900390625
+    },
+    "0.5": {
+     "side": 23,
+     "sideRatio": 0.08984375,
+     "areaRatio": 0.0080718994140625
+    },
+    "0.99": {
+     "side": 57,
+     "sideRatio": 0.22265625,
+     "areaRatio": 0.0495758056640625
+    }
+   },
+   "sec": 0.3,
+   "centerFrac": 0.090079665184021
+  },
+  "vgg19_relu4_1_torchvision": {
+   "areaRatio": {
+    "0.2": {
+     "side": 15,
+     "sideRatio": 0.05859375,
+     "areaRatio": 0.0034332275390625
+    },
+    "0.3": {
+     "side": 17,
+     "sideRatio": 0.06640625,
+     "areaRatio": 0.0044097900390625
+    },
+    "0.5": {
+     "side": 25,
+     "sideRatio": 0.09765625,
+     "areaRatio": 0.0095367431640625
+    },
+    "0.99": {
+     "side": 57,
+     "sideRatio": 0.22265625,
+     "areaRatio": 0.0495758056640625
+    }
+   },
+   "sec": 0.3,
+   "centerFrac": 0.0799998864531517
+  }
+ }
+}

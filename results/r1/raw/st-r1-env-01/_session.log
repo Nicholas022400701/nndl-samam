@@ -1,0 +1,271 @@
+[{"stream_name":"stdout","time":1.606808851,"data":"ASSETS /kaggle/input/datasets/<u>/st-assets\n"}
+,{"stream_name":"stdout","time":17.459341238,"data":"$ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader; nvcc --version | tail -1; which nvcc; gcc\n"}
+,{"stream_name":"stdout","time":17.459386768,"data":"  rc=0 4.0s\n"}
+,{"stream_name":"stdout","time":17.45939104,"data":"  | Tesla T4, 15360 MiB, 580.159.04\n"}
+,{"stream_name":"stdout","time":17.459394216,"data":"  | Tesla T4, 15360 MiB, 580.159.04\n"}
+,{"stream_name":"stdout","time":17.459397243,"data":"  | Build cuda_12.8.r12.8/compiler.35583870_0\n"}
+,{"stream_name":"stdout","time":17.459400528,"data":"  | /usr/local/cuda/bin/nvcc\n"}
+,{"stream_name":"stdout","time":17.459403538,"data":"  | gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n"}
+,{"stream_name":"stdout","time":17.459406751,"data":"  | 4\n"}
+,{"stream_name":"stdout","time":17.459409851,"data":"  |                total        used        free      shared  buff/cache   available\n"}
+,{"stream_name":"stdout","time":17.459412993,"data":"  | Mem:              31           0          25           0           4          30\n"}
+,{"stream_name":"stdout","time":17.459416026,"data":"  | einops                                   0.8.2\n"}
+,{"stream_name":"stdout","time":17.459419053,"data":"  | numpy                                    2.0.2\n"}
+,{"stream_name":"stdout","time":17.459421983,"data":"  | pytorch-lightning                        2.6.5\n"}
+,{"stream_name":"stdout","time":17.459424926,"data":"  | scipy                                    1.16.3\n"}
+,{"stream_name":"stdout","time":17.459427898,"data":"  | torch                                    2.10.0+cu128\n"}
+,{"stream_name":"stdout","time":17.459430934,"data":"  | torchvision                              0.25.0+cu128\n"}
+,{"stream_name":"stdout","time":17.459433902,"data":"  | transformers                             5.0.0\n"}
+,{"stream_name":"stdout","time":17.459436905,"data":"  | triton                                   3.6.0\n"}
+,{"stream_name":"stdout","time":19.001931516,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam /kaggle/working/SaMam \u0026\u0026 cd /kaggle/working/SaMam \u0026\u0026 git checkout -\n"}
+,{"stream_name":"stdout","time":19.001965871,"data":"  rc=0 1.5s\n"}
+,{"stream_name":"stdout","time":19.001998404,"data":"  | b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":25.053113782,"data":"$ /usr/bin/python3 -m pip install -q pytorch-lightning einops 2\u003e\u00261 | tail -3\n"}
+,{"stream_name":"stdout","time":25.053152091,"data":"  rc=0 3.7s\n"}
+,{"stream_name":"stdout","time":57.223135676,"data":"$ /usr/bin/python3 -m pip install -q \"https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.\n"}
+,{"stream_name":"stdout","time":57.223184425,"data":"  rc=0 32.2s\n"}
+,{"stream_name":"stdout","time":57.22319053,"data":"  | ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 56.9 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":57.223196097,"data":"  |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 20.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":57.223200903,"data":"  |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 57.8 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":57.223206193,"data":"  |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 57.2 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":57.22322774,"data":"  |    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 897.8/897.8 kB 34.3 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":109.070496399,"data":"$ /usr/bin/python3 -c \"import mamba_ssm, causal_conv1d; from mamba_ssm.ops.selective_scan_interface import selective_scan_\n"}
+,{"stream_name":"stdout","time":109.070536043,"data":"  rc=0 51.8s\n"}
+,{"stream_name":"stdout","time":109.07054218,"data":"  | 2.3.2.post1 1.7.0\n"}
+,{"stream_name":"stdout","time":109.070546968,"data":"MAMBA OK 2.3.2.post1 1.7.0\n"}
+,{"stream_name":"stdout","time":119.789237414,"data":"scanEquiv {'shape': [1, 2048, 1024], 'maxAbs': 4.57763671875e-05, 'meanAbs': 4.964825848219334e-07, 'refAbsMean': 3.1997971534729004, 'cudaMsPerCall_L1024': 1.38, 'torchMsPerCall_L1024': 111.51}\n"}
+,{"stream_name":"stdout","time":150.120088565,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/autumn/ --style-dir /kaggle/working/SaMam/TEST/test_ima\n"}
+,{"stream_name":"stdout","time":150.120156207,"data":"  rc=0 29.9s\n"}
+,{"stream_name":"stdout","time":150.12016508,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":150.120171998,"data":"  |  25%|███████████                                 | 1/4 [00:04\u003c00:12,  4.24s/it]\n"}
+,{"stream_name":"stdout","time":150.120178613,"data":"  |  50%|██████████████████████                      | 2/4 [00:06\u003c00:06,  3.36s/it]\n"}
+,{"stream_name":"stdout","time":150.120184519,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:09\u003c00:03,  3.00s/it]\n"}
+,{"stream_name":"stdout","time":150.120190463,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:12\u003c00:00,  2.83s/it]\n"}
+,{"stream_name":"stdout","time":150.120196738,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:12\u003c00:00,  3.16s/it]\n"}
+,{"stream_name":"stdout","time":174.816339794,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_01/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":174.816375519,"data":"  rc=0 24.7s\n"}
+,{"stream_name":"stdout","time":174.81638152,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":174.816386473,"data":"  |  25%|███████████                                 | 1/4 [00:03\u003c00:11,  3.78s/it]\n"}
+,{"stream_name":"stdout","time":174.816391978,"data":"  |  50%|██████████████████████                      | 2/4 [00:07\u003c00:07,  3.68s/it]\n"}
+,{"stream_name":"stdout","time":174.816396871,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:10\u003c00:03,  3.48s/it]\n"}
+,{"stream_name":"stdout","time":174.81640195,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:13\u003c00:00,  3.41s/it]\n"}
+,{"stream_name":"stdout","time":174.816406957,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:14\u003c00:00,  3.60s/it]\n"}
+,{"stream_name":"stdout","time":204.432363641,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_02/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":204.432396149,"data":"  rc=0 29.6s\n"}
+,{"stream_name":"stdout","time":204.432402814,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":204.432408407,"data":"  |  25%|███████████                                 | 1/4 [00:05\u003c00:15,  5.19s/it]\n"}
+,{"stream_name":"stdout","time":204.432414482,"data":"  |  50%|██████████████████████                      | 2/4 [00:09\u003c00:09,  4.86s/it]\n"}
+,{"stream_name":"stdout","time":204.432420381,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:14\u003c00:04,  4.70s/it]\n"}
+,{"stream_name":"stdout","time":204.432425751,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:18\u003c00:00,  4.65s/it]\n"}
+,{"stream_name":"stdout","time":204.432431523,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:19\u003c00:00,  4.84s/it]\n"}
+,{"stream_name":"stdout","time":235.419252363,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_03/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":235.419317556,"data":"  rc=0 31.0s\n"}
+,{"stream_name":"stdout","time":235.419324561,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":235.419330128,"data":"  |  25%|███████████                                 | 1/4 [00:05\u003c00:16,  5.49s/it]\n"}
+,{"stream_name":"stdout","time":235.419336485,"data":"  |  50%|██████████████████████                      | 2/4 [00:10\u003c00:10,  5.21s/it]\n"}
+,{"stream_name":"stdout","time":235.419347025,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:15\u003c00:05,  5.04s/it]\n"}
+,{"stream_name":"stdout","time":235.419350975,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:20\u003c00:00,  5.01s/it]\n"}
+,{"stream_name":"stdout","time":235.419354675,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:20\u003c00:00,  5.19s/it]\n"}
+,{"stream_name":"stdout","time":260.853746423,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_04/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":260.853792839,"data":"  rc=0 25.4s\n"}
+,{"stream_name":"stdout","time":260.853799927,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":260.853805658,"data":"  |  25%|███████████                                 | 1/4 [00:03\u003c00:11,  3.85s/it]\n"}
+,{"stream_name":"stdout","time":260.853811173,"data":"  |  50%|██████████████████████                      | 2/4 [00:07\u003c00:07,  3.76s/it]\n"}
+,{"stream_name":"stdout","time":260.853816717,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:10\u003c00:03,  3.59s/it]\n"}
+,{"stream_name":"stdout","time":260.853835666,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:14\u003c00:00,  3.50s/it]\n"}
+,{"stream_name":"stdout","time":260.853840207,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:14\u003c00:00,  3.70s/it]\n"}
+,{"stream_name":"stdout","time":285.609573206,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_05/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":285.609632653,"data":"  rc=0 24.8s\n"}
+,{"stream_name":"stdout","time":285.609640495,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":285.609646893,"data":"  |  25%|███████████                                 | 1/4 [00:03\u003c00:11,  3.77s/it]\n"}
+,{"stream_name":"stdout","time":285.609652716,"data":"  |  50%|██████████████████████                      | 2/4 [00:07\u003c00:07,  3.66s/it]\n"}
+,{"stream_name":"stdout","time":285.609657681,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:10\u003c00:03,  3.48s/it]\n"}
+,{"stream_name":"stdout","time":285.609662655,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:13\u003c00:00,  3.40s/it]\n"}
+,{"stream_name":"stdout","time":285.60966756,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:14\u003c00:00,  3.60s/it]\n"}
+,{"stream_name":"stdout","time":307.422013818,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/girl/ --style-dir /kaggle/working/SaMam/TEST/test_image\n"}
+,{"stream_name":"stdout","time":307.422049203,"data":"  rc=0 21.8s\n"}
+,{"stream_name":"stdout","time":307.422054858,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":307.42205982,"data":"  |  25%|███████████                                 | 1/4 [00:03\u003c00:09,  3.24s/it]\n"}
+,{"stream_name":"stdout","time":307.422065341,"data":"  |  50%|██████████████████████                      | 2/4 [00:05\u003c00:05,  2.91s/it]\n"}
+,{"stream_name":"stdout","time":307.422070493,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:08\u003c00:02,  2.76s/it]\n"}
+,{"stream_name":"stdout","time":307.422076222,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:11\u003c00:00,  2.68s/it]\n"}
+,{"stream_name":"stdout","time":307.422081646,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:11\u003c00:00,  2.88s/it]\n"}
+,{"stream_name":"stdout","time":324.064326573,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/autumn/ --style-dir /kaggle/working/SaMam/TEST/test_ima\n"}
+,{"stream_name":"stdout","time":324.064389029,"data":"  rc=0 16.6s\n"}
+,{"stream_name":"stdout","time":324.06439743,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":324.064403919,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:01,  1.77it/s]\n"}
+,{"stream_name":"stdout","time":324.064424949,"data":"  |  50%|██████████████████████                      | 2/4 [00:00\u003c00:00,  2.66it/s]\n"}
+,{"stream_name":"stdout","time":324.064429342,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:00\u003c00:00,  3.55it/s]\n"}
+,{"stream_name":"stdout","time":324.064435478,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  4.12it/s]\n"}
+,{"stream_name":"stdout","time":324.064443285,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.24it/s]\n"}
+,{"stream_name":"stdout","time":340.814345114,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_01/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":340.814389316,"data":"  rc=0 16.7s\n"}
+,{"stream_name":"stdout","time":340.814397346,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":340.814403708,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:01,  1.57it/s]\n"}
+,{"stream_name":"stdout","time":340.814410686,"data":"  |  50%|██████████████████████                      | 2/4 [00:00\u003c00:00,  2.25it/s]\n"}
+,{"stream_name":"stdout","time":340.814417446,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.84it/s]\n"}
+,{"stream_name":"stdout","time":340.814423329,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  3.26it/s]\n"}
+,{"stream_name":"stdout","time":340.814430529,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.96it/s]\n"}
+,{"stream_name":"stdout","time":358.458344246,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_02/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":358.458394163,"data":"  rc=0 17.6s\n"}
+,{"stream_name":"stdout","time":358.458398857,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":358.45840257,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.45it/s]\n"}
+,{"stream_name":"stdout","time":358.458406757,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.97it/s]\n"}
+,{"stream_name":"stdout","time":358.458410229,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.51it/s]\n"}
+,{"stream_name":"stdout","time":358.458413827,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.85it/s]\n"}
+,{"stream_name":"stdout","time":358.458417334,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.78it/s]\n"}
+,{"stream_name":"stdout","time":375.567671119,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_03/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":375.567730413,"data":"  rc=0 17.1s\n"}
+,{"stream_name":"stdout","time":375.567737294,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":375.567742727,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.35it/s]\n"}
+,{"stream_name":"stdout","time":375.567748621,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.77it/s]\n"}
+,{"stream_name":"stdout","time":375.567754368,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.18it/s]\n"}
+,{"stream_name":"stdout","time":375.567768341,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.46it/s]\n"}
+,{"stream_name":"stdout","time":375.567772641,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.64it/s]\n"}
+,{"stream_name":"stdout","time":392.368181282,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_04/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":392.368224607,"data":"  rc=0 16.8s\n"}
+,{"stream_name":"stdout","time":392.368231137,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":392.368236264,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:01,  1.61it/s]\n"}
+,{"stream_name":"stdout","time":392.368243144,"data":"  |  50%|██████████████████████                      | 2/4 [00:00\u003c00:00,  2.27it/s]\n"}
+,{"stream_name":"stdout","time":392.368248723,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.93it/s]\n"}
+,{"stream_name":"stdout","time":392.368253534,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  3.36it/s]\n"}
+,{"stream_name":"stdout","time":392.368259109,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.97it/s]\n"}
+,{"stream_name":"stdout","time":408.934312517,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_05/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":408.934370541,"data":"  rc=0 16.6s\n"}
+,{"stream_name":"stdout","time":408.934377916,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":408.934384334,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:01,  1.60it/s]\n"}
+,{"stream_name":"stdout","time":408.934391057,"data":"  |  50%|██████████████████████                      | 2/4 [00:00\u003c00:00,  2.23it/s]\n"}
+,{"stream_name":"stdout","time":408.934396029,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.88it/s]\n"}
+,{"stream_name":"stdout","time":408.934417775,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  3.29it/s]\n"}
+,{"stream_name":"stdout","time":408.934428523,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.97it/s]\n"}
+,{"stream_name":"stdout","time":425.374826123,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/girl/ --style-dir /kaggle/working/SaMam/TEST/test_image\n"}
+,{"stream_name":"stdout","time":425.374868679,"data":"  rc=0 16.4s\n"}
+,{"stream_name":"stdout","time":425.374875933,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":425.374881841,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:01,  1.73it/s]\n"}
+,{"stream_name":"stdout","time":425.374888532,"data":"  |  50%|██████████████████████                      | 2/4 [00:00\u003c00:00,  2.64it/s]\n"}
+,{"stream_name":"stdout","time":425.374894342,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:00\u003c00:00,  3.49it/s]\n"}
+,{"stream_name":"stdout","time":425.374900168,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  4.05it/s]\n"}
+,{"stream_name":"stdout","time":425.374906092,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.21it/s]\n"}
+,{"stream_name":"stdout","time":481.844682535,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/autumn/ --style-dir /kaggle/working/SaMam/TEST/test_ima\n"}
+,{"stream_name":"stdout","time":481.844720468,"data":"  rc=0 56.5s\n"}
+,{"stream_name":"stdout","time":481.844726991,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":481.844732784,"data":"  |  25%|███████████                                 | 1/4 [00:11\u003c00:33, 11.06s/it]\n"}
+,{"stream_name":"stdout","time":481.844738782,"data":"  |  50%|██████████████████████                      | 2/4 [00:21\u003c00:21, 10.63s/it]\n"}
+,{"stream_name":"stdout","time":481.844743778,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:31\u003c00:10, 10.56s/it]\n"}
+,{"stream_name":"stdout","time":481.844749676,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:42\u003c00:00, 10.41s/it]\n"}
+,{"stream_name":"stdout","time":481.844755836,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:42\u003c00:00, 10.63s/it]\n"}
+,{"stream_name":"stdout","time":544.972558456,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_01/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":544.972611765,"data":"  rc=0 63.1s\n"}
+,{"stream_name":"stdout","time":544.972619042,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":544.972625162,"data":"  |  25%|███████████                                 | 1/4 [00:13\u003c00:40, 13.49s/it]\n"}
+,{"stream_name":"stdout","time":544.972644233,"data":"  |  50%|██████████████████████                      | 2/4 [00:26\u003c00:26, 13.26s/it]\n"}
+,{"stream_name":"stdout","time":544.972648437,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:39\u003c00:13, 13.05s/it]\n"}
+,{"stream_name":"stdout","time":544.972655403,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:52\u003c00:00, 13.03s/it]\n"}
+,{"stream_name":"stdout","time":544.972658211,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:52\u003c00:00, 13.21s/it]\n"}
+,{"stream_name":"stdout","time":642.422573952,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_02/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":642.42263635,"data":"  rc=0 97.4s\n"}
+,{"stream_name":"stdout","time":642.422641705,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":642.422645423,"data":"  |  25%|███████████                                 | 1/4 [00:22\u003c01:06, 22.20s/it]\n"}
+,{"stream_name":"stdout","time":642.422649803,"data":"  |  50%|██████████████████████                      | 2/4 [00:43\u003c00:43, 21.83s/it]\n"}
+,{"stream_name":"stdout","time":642.422653139,"data":"  |  75%|█████████████████████████████████           | 3/4 [01:05\u003c00:21, 21.69s/it]\n"}
+,{"stream_name":"stdout","time":642.422656676,"data":"  | 100%|████████████████████████████████████████████| 4/4 [01:26\u003c00:00, 21.58s/it]\n"}
+,{"stream_name":"stdout","time":642.422660432,"data":"  | 100%|████████████████████████████████████████████| 4/4 [01:27\u003c00:00, 21.79s/it]\n"}
+,{"stream_name":"stdout","time":653.936047278,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_03/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":653.936085686,"data":"  rc=1 11.5s\n"}
+,{"stream_name":"stdout","time":653.936091612,"data":"  |   File \"/usr/local/lib/python3.12/dist-packages/torch/functional.py\", line 383, in einsum\n"}
+,{"stream_name":"stdout","time":653.93609718,"data":"  |     return _VF.einsum(equation, operands, path=path)  # type: ignore[attr-defined]\n"}
+,{"stream_name":"stdout","time":653.936102428,"data":"  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":653.936107651,"data":"  | torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 3.12 GiB. GPU 0 has a total capacity of 14.56 GiB of which 68.81 MiB is free. Process 7 has 750.00 MiB memory in use. Including non-PyTorc\n"}
+,{"stream_name":"stdout","time":653.936114567,"data":"  | \n"}
+,{"stream_name":"stdout","time":653.936119436,"data":"  |   0%|                                                    | 0/4 [00:01\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":718.054340902,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_04/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":718.054383676,"data":"  rc=0 64.1s\n"}
+,{"stream_name":"stdout","time":718.054389729,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":718.054415594,"data":"  |  25%|███████████                                 | 1/4 [00:13\u003c00:41, 13.84s/it]\n"}
+,{"stream_name":"stdout","time":718.05442067,"data":"  |  50%|██████████████████████                      | 2/4 [00:27\u003c00:26, 13.48s/it]\n"}
+,{"stream_name":"stdout","time":718.054424783,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:40\u003c00:13, 13.29s/it]\n"}
+,{"stream_name":"stdout","time":718.05442824,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:53\u003c00:00, 13.28s/it]\n"}
+,{"stream_name":"stdout","time":718.054431797,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:53\u003c00:00, 13.47s/it]\n"}
+,{"stream_name":"stdout","time":782.415409722,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_05/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":782.415459329,"data":"  rc=0 64.4s\n"}
+,{"stream_name":"stdout","time":782.415463971,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":782.415467771,"data":"  |  25%|███████████                                 | 1/4 [00:13\u003c00:41, 13.86s/it]\n"}
+,{"stream_name":"stdout","time":782.415472351,"data":"  |  50%|██████████████████████                      | 2/4 [00:27\u003c00:27, 13.59s/it]\n"}
+,{"stream_name":"stdout","time":782.415475809,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:40\u003c00:13, 13.40s/it]\n"}
+,{"stream_name":"stdout","time":782.415479376,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:53\u003c00:00, 13.33s/it]\n"}
+,{"stream_name":"stdout","time":782.415482731,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:54\u003c00:00, 13.53s/it]\n"}
+,{"stream_name":"stdout","time":835.81670379,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/girl/ --style-dir /kaggle/working/SaMam/TEST/test_image\n"}
+,{"stream_name":"stdout","time":835.816745545,"data":"  rc=0 53.4s\n"}
+,{"stream_name":"stdout","time":835.816752842,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":835.816758596,"data":"  |  25%|███████████                                 | 1/4 [00:11\u003c00:33, 11.05s/it]\n"}
+,{"stream_name":"stdout","time":835.816765324,"data":"  |  50%|██████████████████████                      | 2/4 [00:21\u003c00:21, 10.67s/it]\n"}
+,{"stream_name":"stdout","time":835.816771038,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:32\u003c00:10, 10.63s/it]\n"}
+,{"stream_name":"stdout","time":835.816777303,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:42\u003c00:00, 10.50s/it]\n"}
+,{"stream_name":"stdout","time":835.816783341,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:42\u003c00:00, 10.70s/it]\n"}
+,{"stream_name":"stdout","time":853.380660656,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/autumn/ --style-dir /kaggle/working/SaMam/TEST/test_ima\n"}
+,{"stream_name":"stdout","time":853.380695818,"data":"  rc=0 17.6s\n"}
+,{"stream_name":"stdout","time":853.380701606,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":853.380706259,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.25it/s]\n"}
+,{"stream_name":"stdout","time":853.380711845,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.68it/s]\n"}
+,{"stream_name":"stdout","time":853.380717089,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.05it/s]\n"}
+,{"stream_name":"stdout","time":853.38072275,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.31it/s]\n"}
+,{"stream_name":"stdout","time":853.380728794,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.55it/s]\n"}
+,{"stream_name":"stdout","time":870.848932915,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_01/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":870.848993531,"data":"  rc=0 17.5s\n"}
+,{"stream_name":"stdout","time":870.849002084,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":870.849096872,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":870.849121291,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.44it/s]\n"}
+,{"stream_name":"stdout","time":870.849127529,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  1.74it/s]\n"}
+,{"stream_name":"stdout","time":870.8491321,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.89it/s]\n"}
+,{"stream_name":"stdout","time":870.849136708,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.36it/s]\n"}
+,{"stream_name":"stdout","time":889.035811464,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_02/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":889.035850323,"data":"  rc=0 18.2s\n"}
+,{"stream_name":"stdout","time":889.035856785,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":889.035862146,"data":"  |  25%|███████████                                 | 1/4 [00:01\u003c00:03,  1.05s/it]\n"}
+,{"stream_name":"stdout","time":889.035867947,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.18it/s]\n"}
+,{"stream_name":"stdout","time":889.035886344,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:02\u003c00:00,  1.37it/s]\n"}
+,{"stream_name":"stdout","time":889.035891091,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.47it/s]\n"}
+,{"stream_name":"stdout","time":889.035895787,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:03\u003c00:00,  1.11it/s]\n"}
+,{"stream_name":"stdout","time":907.57936016,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_03/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":907.579394419,"data":"  rc=0 18.5s\n"}
+,{"stream_name":"stdout","time":907.57940039,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":907.579406006,"data":"  |  25%|███████████                                 | 1/4 [00:01\u003c00:03,  1.11s/it]\n"}
+,{"stream_name":"stdout","time":907.579410988,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.08it/s]\n"}
+,{"stream_name":"stdout","time":907.579415578,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:02\u003c00:00,  1.26it/s]\n"}
+,{"stream_name":"stdout","time":907.579421194,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:03\u003c00:00,  1.33it/s]\n"}
+,{"stream_name":"stdout","time":907.579425927,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:03\u003c00:00,  1.04it/s]\n"}
+,{"stream_name":"stdout","time":925.21300757,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_04/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":925.213067083,"data":"  rc=0 17.6s\n"}
+,{"stream_name":"stdout","time":925.213074722,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":925.213081093,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.10it/s]\n"}
+,{"stream_name":"stdout","time":925.213086954,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.43it/s]\n"}
+,{"stream_name":"stdout","time":925.213092382,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  1.72it/s]\n"}
+,{"stream_name":"stdout","time":925.213097295,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.89it/s]\n"}
+,{"stream_name":"stdout","time":925.213102238,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.35it/s]\n"}
+,{"stream_name":"stdout","time":942.929820972,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/content_05/ --style-dir /kaggle/working/SaMam/TEST/test\n"}
+,{"stream_name":"stdout","time":942.929880981,"data":"  rc=0 17.7s\n"}
+,{"stream_name":"stdout","time":942.929885677,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":942.929898674,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.10it/s]\n"}
+,{"stream_name":"stdout","time":942.929902458,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.41it/s]\n"}
+,{"stream_name":"stdout","time":942.92990504,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  1.71it/s]\n"}
+,{"stream_name":"stdout","time":942.929907652,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.83it/s]\n"}
+,{"stream_name":"stdout","time":942.929910252,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:03\u003c00:00,  1.31it/s]\n"}
+,{"stream_name":"stdout","time":960.286365853,"data":"$ /usr/bin/python3 test_image.py --content-dir /kaggle/working/one/girl/ --style-dir /kaggle/working/SaMam/TEST/test_image\n"}
+,{"stream_name":"stdout","time":960.286406963,"data":"  rc=0 17.4s\n"}
+,{"stream_name":"stdout","time":960.286413007,"data":"  |   0%|                                                    | 0/4 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":960.28641849,"data":"  |  25%|███████████                                 | 1/4 [00:00\u003c00:02,  1.21it/s]\n"}
+,{"stream_name":"stdout","time":960.286424259,"data":"  |  50%|██████████████████████                      | 2/4 [00:01\u003c00:01,  1.66it/s]\n"}
+,{"stream_name":"stdout","time":960.286432564,"data":"  |  75%|█████████████████████████████████           | 3/4 [00:01\u003c00:00,  2.05it/s]\n"}
+,{"stream_name":"stdout","time":960.286437728,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:01\u003c00:00,  2.29it/s]\n"}
+,{"stream_name":"stdout","time":960.286447774,"data":"  | 100%|████████████████████████████████████████████| 4/4 [00:02\u003c00:00,  1.55it/s]\n"}
+,{"stream_name":"stdout","time":961.823827423,"data":"$ rm -rf /kaggle/working/one /kaggle/working/SaMam/.git; du -sh /kaggle/working/official\n"}
+,{"stream_name":"stdout","time":961.823862502,"data":"  rc=0 0.0s\n"}
+,{"stream_name":"stdout","time":961.823867861,"data":"  | 54M\t/kaggle/working/official\n"}
+,{"stream_name":"stdout","time":961.824921141,"data":"DONE {\"env\": {\"torch\": \"2.10.0+cu128\", \"cuda\": \"12.8\", \"python\": \"3.12.13\", \"gpu\": \"Tesla T4\", \"nGpu\": 2, \"cxx11abi\": true, \"sysInfo\": \"Tesla T4, 15360 MiB, 580.159.04\\nTesla T4, 15360 MiB, 580.159.04\\nBuild cuda_12.8.r12.8/compiler.35583870_0\\n/usr/local/cuda/bin/nvcc\\ngcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\\n4\\n               total        used        free      shared  buff/cache   available\\nMem:              31           0          25           0           4          30\\neinops                                   0.8.2\\nnumpy                                    2.0.2\\npytorch-lightning                        2.6.5\\nscipy                                    1.16.3\\ntorch                                    2.10.0+cu128\\ntorchvision                              0.25.0+cu128\\ntransformers                             5.0.0\\ntriton                                   3.6.0\"}, \"mamba\": {\"ok\": true, \"version\": \"2.3.2.post1 1.7.0\", \"totalSec\": 84.0, \"attempts\": [{\"method\": \"release wheel (torch-matched url)\", \"urls\": [\"https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl\", \"https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl\"], \"rc\": 0, \"sec\": 32.2, \"importOk\": true, \"version\": \"2.3.2.post1 1.7.0\", \"tail\": \"\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501 3.1/3.1 MB 56.9 MB/s eta 0:00:00\\n   \\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501 91.7/91.7 MB 20.2 MB/s eta 0:00:00\\n   \\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u2501\\u\n"}
+,{"stream_name":"stderr","time":965.462998246,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":965.463046388,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":965.88778454,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":965.887821769,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":966.629545097,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":968.381609168,"data":"[NbConvertApp] Writing 337907 bytes to __results__.html\n"}
+]

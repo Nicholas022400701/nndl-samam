@@ -1,0 +1,27 @@
+{
+ "fetchedAt": "2026-09-27T15:55:40Z",
+ "got": [
+  [
+   "results/manifest_data.json",
+   638
+  ],
+  [
+   "results/subset_content.txt",
+   270000
+  ],
+  [
+   "results/subset_style.txt",
+   606901
+  ]
+ ],
+ "kernelSec": 1304.785487264,
+ "listed": 4,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "data512.tar",
+   "fetchSkip"
+  ]
+ ],
+ "totalBytes": 881487
+}
