@@ -6,7 +6,15 @@
  "activeWindowH": 24,
  "maxTextMB": 20,
  "maxImgMB": 5,
- "maxTotalMB": 50,
+ "maxTotalMB": 20,
+ "fetchSkip": [
+  "frames/**",
+  "*.mp4",
+  "*.npy",
+  "*.pt",
+  "*.ckpt",
+  "*.tar"
+ ],
  "forbidden": [
   "nicholas",
   "022400701",

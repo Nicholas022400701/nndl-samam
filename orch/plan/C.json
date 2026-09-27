@@ -17,6 +17,10 @@
   "timeoutSec": 4200,
   "deps": [],
   "priority": 0,
-  "resume": false
+  "resume": false,
+  "fetchSkip": [
+   "frames/**",
+   "out/**/*.png"
+  ]
  }
 ]

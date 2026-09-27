@@ -24,6 +24,7 @@
 | `deps` | 前置作业 id，全部 `COMPLETE` 后才会推 |
 | `priority` | 同一 owner 内数字小的先推 |
 | `resume` | `true`：作业 `ERROR` / `CANCEL_ACKNOWLEDGED` 后自动生成一次续跑作业 `<id>-r1`（kernel 文件原样复制到 `orch/kernels/<id>-r1/`，把失败的 kernel 加进 `kernel_sources`，其输出挂在 `/kaggle/input/<id>/`）。**main.py 自己负责检测该目录下的 checkpoint 并续训**，调度器不改代码 |
+| `fetchSkip` | 可选，glob 数组：匹配的输出文件留在 Kaggle 不取回（叠加在 `plan.json` 全局 `fetchSkip` 之上）。例：`["frames/**", "out/**/*.png"]` |
 
 3. 用 MCP `push_files` 推 `orch/plan/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 15 min）调度器读到就会按规则推。
 
@@ -32,7 +33,7 @@
 - 只对 `st-` 前缀、24 h 内活跃的 kernel 查 status；1 次 list + 每个活跃 kernel 1 次 status + 1 次 quota。任何 429 / 异常 → 本轮"未知"，不推任何东西。
 - 推的条件（GPU 作业）：账号 `RUNNING+QUEUED` 的 GPU kernel < 2；`quota 余量 − 运行中作业尚未跑完的 needH ≥ max(3 h, needH)`；`owner 已用 + needH ≤ 预算`（已用 = 已结束作业的 kernel 墙钟 + 运行中作业的 max(已跑, needH)）；owner 同时在跑数未达上限。CPU 作业（`enable_gpu: false`）不占 GPU 预算，只要 CPU 槽位 < 2。
 - 推之前对 kernel 目录全部文件做匿名自检（`plan.json` 的 `forbidden` 正则，不分大小写），命中则该作业标 `blocked`，改了文件会自动重查。
-- 已 `COMPLETE` / `ERROR` / `CANCEL_ACKNOWLEDGED` 的作业取回输出到 `results/<owner 目录>/raw/<slug>/`：只取 `.json .md .txt .csv .log`（单个 ≤ 20 MB）和 `.png .jpg .jpeg .webp .gif .svg`（单个 ≤ 5 MB），每个 kernel 总量 ≤ 50 MB，其余列在 `_manifest.json` 的 `skipped`。文本里的用户名替换成 `<u>`。权重、tar 等大文件请在 kernel 里另存 dataset 或留在 Kaggle 输出里手工取。
+- 已 `COMPLETE` / `ERROR` / `CANCEL_ACKNOWLEDGED` 的作业取回输出到 `results/<owner 目录>/raw/<slug>/`：只取 `.json .md .txt .csv .log`（单个 ≤ 20 MB）和 `.png .jpg .jpeg .webp .gif .svg`（单个 ≤ 5 MB），**每个 kernel 总量 ≤ 20 MB**（13:40Z 协调者定，原 50 MB）；命中 `fetchSkip` 的文件一律不取——全局默认 `frames/**`、`*.mp4`、`*.npy`、`*.pt`、`*.ckpt`、`*.tar`（`plan.json`），再加作业自己的 `fetchSkip`；glob 不分大小写，对整条路径和每一级尾部子路径都试（`frames/**` 命中 `out/frames/0001.jpg`；`*`/`**` 都能跨 `/`；`out/**/*.png` 命中 `out/figs/a.png`、不命中 `out/a.png`）。其余列在 `_manifest.json` 的 `skipped`（原因 `type` / `size` / `total` / `fetchSkip`）。文本里的用户名替换成 `<u>`。每个 kernel 只取一次，事后改 `fetchSkip` 不会重取。帧图、mp4、权重、tar 留在 Kaggle 输出里手工取，或在 kernel 里另存 dataset。
 - 墙钟记账：取到 kernel 日志（`<slug>.log`）时用其最后一条时间戳；否则 push → 首次看到终态（最多多算 15 min）。
 - **已经在 Kaggle 上存在的 slug 不会再推**（adopt）：你在沙箱手推过的 kernel 也可以登记（不限 24 h 内），调度器只接管查状态、取输出和记账；每次真推之前还会再探测一次该 slug 是否已在账号上，存在就 adopt。state.json 丢了也不会重推。登记时已结束的 kernel，墙钟先按你填的 needH 记，取到 kernel 日志后改为日志时长。
 - 调度器不会取消任何 kernel（API 没有 cancel）。
