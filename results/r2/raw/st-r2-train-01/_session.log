@@ -1,0 +1,126 @@
+[{"stream_name":"stdout","time":1.067545022,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv || true\n"}
+,{"stream_name":"stdout","time":1.104303293,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":1.104340588,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.104408313,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.110734047,"data":"$ python -c \"import torch;print(torch.__version__, torch.version.cuda)\"\n"}
+,{"stream_name":"stdout","time":8.188115051,"data":"2.10.0+cu128 12.8\n"}
+,{"stream_name":"stdout","time":10.195771781,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam.git /kaggle/working/SaMam \u0026\u0026 git -C /kaggle/working/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":11.443841406,"data":"$ pip install -q einops 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":15.899599512,"data":"$ pip install -q pytorch-lightning 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":19.17281041,"data":"$ pip install -q lpips 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":22.76570003,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.8/53.8 kB 1.6 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":22.765928457,"data":"$ pip install -q scikit-image 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":25.904025681,"data":"setup done 25s\n"}
+,{"stream_name":"stdout","time":25.904073427,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations 7500 --batch-size 8 --max-seconds 25920 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --eval-list ext/eval_list.json --metrics-py ext/metrics.py --art-inception art_inception.pth --eval-res 256,512 --eval-nstyles512 4\n"}
+,{"stream_name":"stderr","time":54.927853712,"data":"/kaggle/working/ext/train_short.py:62: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":54.927907019,"data":"  tar.extractall(a.extract_dir)\n"}
+,{"stream_name":"stderr","time":82.130899245,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":124.053016007,"data":"mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl'], 'sec': 42}\n"}
+,{"stream_name":"stderr","time":128.410059021,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":128.410713195,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":128.410995465,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":128.411894535,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":128.411907327,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":128.411918139,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":128.411921996,"data":"params 19.772M replaced 0 data 10000x10000 setup 74s\n"}
+,{"stream_name":"stderr","time":128.412296728,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stderr","time":128.936815054,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":129.000920938,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":129.000954259,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":129.000959783,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":129.000964383,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":129.00096834,"data":"│ 1 │ model     │ SaMam            │ 19.8 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":129.000972485,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":129.002998381,"data":"Trainable params: 19.8 M                                                        \n"}
+,{"stream_name":"stdout","time":129.003021123,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":129.003026157,"data":"Total params: 32.7 M                                                            \n"}
+,{"stream_name":"stdout","time":129.003030208,"data":"Total estimated model params size (MB): 130.868                                 \n"}
+,{"stream_name":"stdout","time":129.003034238,"data":"Modules in train mode: 363                                                      \n"}
+,{"stream_name":"stdout","time":129.00303813,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":129.00304242,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stderr","time":129.004584854,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":518.396692945,"data":"step 100 390s [22.28586, 92.58535, 5.77115, 36.69809]\n"}
+,{"stream_name":"stdout","time":903.984970113,"data":"step 200 776s [21.37656, 68.44566, 3.08328, 33.72102]\n"}
+,{"stream_name":"stdout","time":1289.610995477,"data":"step 300 1161s [20.65036, 51.9874, 2.685, 34.6238]\n"}
+,{"stream_name":"stdout","time":1675.968633029,"data":"step 400 1548s [20.20232, 36.3697, 3.0757, 29.98318]\n"}
+,{"stream_name":"stdout","time":2062.919742664,"data":"step 500 1935s [18.72233, 35.29599, 2.03161, 29.51375]\n"}
+,{"stream_name":"stderr","time":2062.9222721,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":2451.86005549,"data":"step 600 2324s [18.75168, 43.09393, 2.34694, 32.89392]\n"}
+,{"stream_name":"stdout","time":2838.499968689,"data":"step 700 2710s [18.69908, 42.20751, 2.77172, 29.34473]\n"}
+,{"stream_name":"stdout","time":3224.926114914,"data":"step 800 3097s [17.83945, 31.67785, 1.80632, 27.61164]\n"}
+,{"stream_name":"stdout","time":3612.008467413,"data":"step 900 3484s [17.17839, 35.51353, 1.43606, 25.63816]\n"}
+,{"stream_name":"stdout","time":3999.056408923,"data":"step 1000 3871s [17.52041, 48.72953, 1.67104, 26.36283]\n"}
+,{"stream_name":"stderr","time":3999.996393163,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":4388.24414235,"data":"step 1100 4260s [17.19685, 41.48821, 1.7018, 31.00009]\n"}
+,{"stream_name":"stdout","time":4774.103275408,"data":"step 1200 4646s [16.72297, 21.41121, 1.47004, 21.64176]\n"}
+,{"stream_name":"stdout","time":5161.419521842,"data":"step 1300 5033s [17.20338, 22.87335, 1.49792, 22.74803]\n"}
+,{"stream_name":"stdout","time":5547.690681496,"data":"step 1400 5419s [16.70228, 46.91761, 2.46058, 32.70779]\n"}
+,{"stream_name":"stdout","time":5933.727856685,"data":"step 1500 5805s [16.14703, 63.73422, 1.88534, 30.09925]\n"}
+,{"stream_name":"stderr","time":5933.729842756,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":6322.296041389,"data":"step 1600 6194s [15.97492, 25.79352, 0.99274, 19.5706]\n"}
+,{"stream_name":"stdout","time":6709.420115161,"data":"step 1700 6581s [15.94288, 24.73242, 1.26632, 22.37576]\n"}
+,{"stream_name":"stdout","time":7096.500606172,"data":"step 1800 6968s [17.02907, 26.64183, 1.23833, 24.14877]\n"}
+,{"stream_name":"stdout","time":7482.43604085,"data":"step 1900 7354s [16.33788, 18.2178, 1.67227, 22.46422]\n"}
+,{"stream_name":"stdout","time":7868.6138616,"data":"step 2000 7740s [16.03861, 23.39834, 1.21104, 20.44274]\n"}
+,{"stream_name":"stderr","time":7869.022686802,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stderr","time":7870.005094841,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":8260.328327347,"data":"step 2100 8132s [15.75663, 28.2374, 1.18213, 23.48782]\n"}
+,{"stream_name":"stdout","time":8646.774768691,"data":"step 2200 8518s [16.0283, 28.49479, 1.72521, 25.19423]\n"}
+,{"stream_name":"stdout","time":9033.09772504,"data":"step 2300 8905s [15.97869, 26.85822, 1.06406, 18.71074]\n"}
+,{"stream_name":"stdout","time":9420.284761243,"data":"step 2400 9292s [15.52368, 24.28794, 1.26525, 23.60305]\n"}
+,{"stream_name":"stdout","time":9807.51585074,"data":"step 2500 9679s [14.22557, 25.56874, 1.19967, 22.46515]\n"}
+,{"stream_name":"stderr","time":9807.517934791,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":10195.963597537,"data":"step 2600 10068s [15.12299, 20.66396, 1.42437, 26.94392]\n"}
+,{"stream_name":"stdout","time":10583.37694616,"data":"step 2700 10455s [13.81352, 25.63668, 1.08011, 16.90564]\n"}
+,{"stream_name":"stdout","time":10970.409731959,"data":"step 2800 10842s [14.41315, 19.66811, 1.36363, 23.74447]\n"}
+,{"stream_name":"stdout","time":11357.415136943,"data":"step 2900 11229s [14.77024, 19.22211, 1.07077, 20.01753]\n"}
+,{"stream_name":"stdout","time":11744.66652102,"data":"step 3000 11616s [15.35386, 22.50414, 0.97497, 19.81036]\n"}
+,{"stream_name":"stderr","time":11745.084782397,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":12133.750641085,"data":"step 3100 12005s [15.29519, 21.06741, 0.84085, 15.45131]\n"}
+,{"stream_name":"stdout","time":12519.629284792,"data":"step 3200 12391s [14.33235, 20.53672, 0.78265, 15.18317]\n"}
+,{"stream_name":"stdout","time":12906.065551386,"data":"step 3300 12778s [14.86374, 27.09439, 0.97854, 18.04268]\n"}
+,{"stream_name":"stdout","time":13292.728085183,"data":"step 3400 13164s [15.11825, 28.27118, 1.09709, 21.89411]\n"}
+,{"stream_name":"stdout","time":13678.677693822,"data":"step 3500 13550s [13.72981, 30.29509, 0.8889, 17.85048]\n"}
+,{"stream_name":"stderr","time":13678.67995855,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":14067.126065576,"data":"step 3600 13939s [14.35964, 32.71619, 1.13434, 25.12109]\n"}
+,{"stream_name":"stdout","time":14453.11945531,"data":"step 3700 14325s [13.55734, 14.35273, 0.84464, 18.065]\n"}
+,{"stream_name":"stdout","time":14839.147616669,"data":"step 3800 14711s [13.69329, 19.40812, 0.81706, 15.83742]\n"}
+,{"stream_name":"stdout","time":15225.481240203,"data":"step 3900 15097s [14.24975, 24.21669, 1.12864, 19.18743]\n"}
+,{"stream_name":"stdout","time":15612.266359277,"data":"step 4000 15484s [13.39458, 21.72121, 0.67768, 14.37006]\n"}
+,{"stream_name":"stderr","time":15612.667392757,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stderr","time":15613.590626039,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":16004.484558092,"data":"step 4100 15876s [14.45403, 29.54774, 1.14702, 19.87981]\n"}
+,{"stream_name":"stdout","time":16391.606333024,"data":"step 4200 16263s [14.22547, 19.1643, 1.24151, 20.93258]\n"}
+,{"stream_name":"stdout","time":16777.721459774,"data":"step 4300 16649s [13.34576, 17.51405, 0.83914, 13.31814]\n"}
+,{"stream_name":"stdout","time":17164.915592249,"data":"step 4400 17037s [13.31439, 16.02163, 0.71629, 15.39566]\n"}
+,{"stream_name":"stdout","time":17552.208644129,"data":"step 4500 17424s [13.8652, 22.18295, 0.83001, 14.47817]\n"}
+,{"stream_name":"stderr","time":17552.21091333,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":17940.870490948,"data":"step 4600 17813s [13.17547, 34.07166, 1.07014, 23.5728]\n"}
+,{"stream_name":"stdout","time":18327.72514256,"data":"step 4700 18199s [12.42795, 22.85977, 0.68664, 13.99512]\n"}
+,{"stream_name":"stdout","time":18714.62452304,"data":"step 4800 18586s [14.79235, 18.80349, 0.80983, 16.76931]\n"}
+,{"stream_name":"stdout","time":19101.648752826,"data":"step 4900 18973s [13.51402, 18.56516, 0.75971, 19.32702]\n"}
+,{"stream_name":"stdout","time":19487.937274782,"data":"step 5000 19360s [13.68817, 16.89702, 0.79232, 14.21809]\n"}
+,{"stream_name":"stderr","time":19488.339424966,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":19876.406540842,"data":"step 5100 19748s [12.55501, 22.43668, 0.90537, 20.4789]\n"}
+,{"stream_name":"stdout","time":20263.326881383,"data":"step 5200 20135s [12.83809, 14.66868, 0.67435, 15.17783]\n"}
+,{"stream_name":"stdout","time":20650.205827029,"data":"step 5300 20522s [12.83102, 15.46357, 0.72661, 15.39729]\n"}
+,{"stream_name":"stdout","time":21037.502452815,"data":"step 5400 20909s [13.40486, 16.48074, 0.63671, 13.73544]\n"}
+,{"stream_name":"stdout","time":21424.916979314,"data":"step 5500 21297s [13.72708, 14.65369, 0.82163, 16.90011]\n"}
+,{"stream_name":"stderr","time":21424.919107364,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":21812.441991897,"data":"step 5600 21684s [12.18468, 32.86684, 0.7146, 17.66644]\n"}
+,{"stream_name":"stdout","time":22199.437426692,"data":"step 5700 22071s [12.64236, 17.5318, 0.4915, 11.42219]\n"}
+,{"stream_name":"stdout","time":22586.073976823,"data":"step 5800 22458s [11.82016, 15.98798, 0.64896, 13.73942]\n"}
+,{"stream_name":"stdout","time":22973.171593469,"data":"step 5900 22845s [12.44163, 21.0745, 0.68019, 13.67714]\n"}
+,{"stream_name":"stdout","time":23360.312567029,"data":"step 6000 23232s [11.8595, 22.83208, 0.66139, 17.26656]\n"}
+,{"stream_name":"stderr","time":23360.701025378,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stderr","time":23361.653622503,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":23752.435903535,"data":"step 6100 23624s [11.27325, 21.65388, 0.55533, 14.40125]\n"}
+,{"stream_name":"stdout","time":24138.848600444,"data":"step 6200 24010s [13.5647, 20.30305, 0.56468, 13.19967]\n"}
+,{"stream_name":"stdout","time":24525.121567995,"data":"step 6300 24397s [12.64209, 15.55972, 0.62812, 15.61157]\n"}
+,{"stream_name":"stdout","time":24912.327665607,"data":"step 6400 24784s [12.84234, 15.33694, 0.42879, 10.52539]\n"}
+,{"stream_name":"stdout","time":25299.905919583,"data":"step 6500 25172s [15.308, 21.76397, 1.21674, 21.34533]\n"}
+,{"stream_name":"stderr","time":25299.907974903,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":25687.883250757,"data":"step 6600 25560s [11.84526, 16.91664, 0.57654, 12.44192]\n"}
+,{"stream_name":"stderr","time":25978.523364598,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":26041.454851242,"data":"eval dirs /kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017 /kaggle/input/datasets/steubk/wikiart\n"}
+]

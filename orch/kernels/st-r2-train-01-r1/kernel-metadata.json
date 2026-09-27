@@ -1,0 +1,23 @@
+{
+ "code_file": "main.py",
+ "competition_sources": [],
+ "dataset_sources": [
+  "oppenheimersith/st-assets",
+  "awsaf49/coco-2017-dataset",
+  "steubk/wikiart"
+ ],
+ "enable_gpu": true,
+ "enable_internet": true,
+ "enable_tpu": false,
+ "id": "oppenheimersith/st-r2-train-01-r1",
+ "is_private": true,
+ "kernel_sources": [
+  "oppenheimersith/st-r2-data-01",
+  "oppenheimersith/st-r2-train-01"
+ ],
+ "kernel_type": "script",
+ "language": "python",
+ "machine_shape": "NvidiaTeslaT4",
+ "model_sources": [],
+ "title": "st-r2-train-01-r1"
+}
