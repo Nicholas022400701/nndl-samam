@@ -58,4 +58,5 @@ kernel/dataset 标题与 slug、上传代码与注释、输出中不得出现真
 ## 9. 稳定编排（agent E，12:40Z 立项）
 - 目标：用 GitHub Actions（公开仓库、cron 每 15 min、workflow_dispatch）替代沙箱里的 autopilot/chain：读私有仓库 orch/plan.json（各 agent 登记的作业：kernel 目录、needH、timeoutSec、依赖、所属预算），查 Kaggle 状态（只查 st- 前缀、每次运行 1 轮）、取回已完成 kernel 的文本/JSON 输出、在槽位 <2 且余量 ≥3 h 时推下一个可运行作业，把 orch/state.json 与结果写回私有仓库。
 - 防泄露：token / Kaggle 用户名 / PAT 全在 GitHub Secrets 并 ::add-mask::；公开仓库只放通用调度代码，不放项目代码、不放任何 Kaggle 用户名或 URL；私有仓库经 PAT 检出到不打印的路径，跑完 rm -rf；permissions: contents: read；只 on: schedule/workflow_dispatch（不接 pull_request，杜绝 fork 拿 secrets）；不传 artifacts/cache；actions 按 SHA 钉住；提交前自查 secret 正则；缺任一 secret 直接失败。
-- 需区梓灏一次性手工操作：在公开仓库 Settings → Secrets and variables → Actions 添加 KAGGLE_API_TOKEN、KAGGLE_USER、SRC_REPO_PAT（fine-grained PAT，仅 nndl-samam，Contents 读写，≤90 天）。
+- **13:12Z 上线**：公开仓库 https://github.com/Nicholas022400701/kag-sched （cron */15 已开，d538bc8）；三个 secret 区梓灏 13:0xZ 已加；首轮真跑 run 36321236067 9 步全绿，日志 296 行反查用户名/token/PAT/base64 变体 0 命中；写回 nndl-samam b677ad6（含二进制 tiny.png）。作业登记：私有仓库 orch/plan.json（格式见 orch/README.md）；已在 Kaggle 上的 slug 只 adopt 不重推。**新规矩：沙箱链只允许跑到"推出下一个 kernel"，之后等/取/推一律交 kag-sched。**
+- 窄 PAT：区梓灏自行在 kag-sched Secrets 页替换 SRC_REPO_PAT，新 PAT 只需 nndl-samam Contents 读写（dispatch 走 MCP）；然后作废现在这枚宽 PAT。
