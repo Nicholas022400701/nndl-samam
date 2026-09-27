@@ -1,0 +1,53 @@
+# SaMam 复现+创新 · 团队简报（重建版 v2，2026-09-27 12:25Z）
+> 原 BRIEF.md 随沙箱 12:17Z 重启丢失（/data 只恢复到 ≈03–05Z 的快照）。本版由协调者按作战室与各方汇报重建；细节以作战室为准：https://app.notion.com/p/f8c10a48ec0d47acb4a5f64baa15fece 。本文件同时推到 GitHub 根目录，以后每次改动都推。
+
+## 0. 一句话
+复现 CVPR 2025 论文 SaMam（Mamba 骨干任意风格迁移，作者 README 自称 Highlight，PDF 无此词），做两类创新：组件贡献分析（消融 + ERF/风格注入分析）；另一应用（视频风格迁移时序一致性）+ 线性复杂度主张的分辨率扩展基准。
+
+## 1. 已核实事实（上游 github.com/Chernobyllight/SaMam @ b0911ac655c208e8bcedff8d5a5c4e335c0f6577）
+- 论文：CVPR 2025 pp. 28468–28478，DOI 10.1109/CVPR52734.2025.02651，arXiv 2503.15934。协议/数字见 paper/paper_facts.md（GitHub 有）。Table 1：SaMam LPIPS 0.3884 / FID 17.946 / ArtFID 26.305 / CFSD 0.2703 / 77.1 GMACs / 0.034 s / 18.50 M（512²，RTX 3090）；StyTr² 0.4992 / 25.204 / 39.285 / 0.4226 / 1283.5 G / 0.385 s / 35.39 M；AdaIN 不在任何定量表。
+- 代码：torch 2.3.0/lightning 2.3.0；训练默认 200k iters、batch 8、lr 1e-4、content/style 7、λ1 70、λ2 1、embed 256、patch 8、d_state 16；`--if-identity-loss` 从未被读取；`--checkpoint` 不恢复优化器。论文 vs 代码 5 处不一致（损失权重、迭代数、裁剪、patch 记号、硬件）→ 短程训练按代码默认，报告单开"协议差异"节。
+- Kaggle 镜像 torch 2.10.0+cu128 / py3.12 / T4×2（15 GB each）。**mamba-ssm 2.3.2.post1 + causal-conv1d 1.7.0 官方 wheel（cu12torch2.10cxx11abiTRUE-cp312）32 s 装好**；selective_scan CUDA vs 纯 torch maxAbs 4.6e-5、80× 快；x4 纯 torch 640² OOM → 全队默认 mamba 路径。
+- 资产 dataset：oppenheimersith/st-assets（x8/x4 权重、vgg_normalised、art_inception.pth；x4 ckpt 是 style_weight 10 / batch 4 / 400k / 2 GPU 训的）；oppenheimersith/st-baselines（AdaIN、StyTR²、RAFT-Large）。数据：steubk/wikiart、awsaf49/coco-2017-dataset、lennelenne/davis2017；B 的子集 st-r2-data-01 输出 data512.tar 2.18 GB（10k+10k，512²）。
+- 评测集 results/r1/eval_list.json（GitHub 有）：COCO val2017 前 20 × WikiArt 40 = 800 对。
+
+## 2. 实验设计
+- R1（A）官方权重推理复现：800 对 × x8/x4 × 256/512，LPIPS/FID/ArtFID/CFSD + VGG 损失/SSIM，参数量/MACs 对照，ERF。
+- R2（B）短程训练（可续训）+ 消融：本周 pilot 去 identity loss；下周 patch 4 vs 8、SAIN→IN。
+- R3（C）视频时序一致性（DAVIS 5 段 × 30 帧，RAFT warping error，SaMam/AdaIN/StyTR² + +blend、SaMam +feat）+ 分辨率 256→2048 延迟/显存/MACs + 高分辨率样例。
+- R4（D，已完成）论文核实、refs.bib、LaTeX 骨架、演示提纲。
+
+## 3. 算力与 Kaggle
+- 账号 oppenheimersith；token /data/samam/secrets/kaggle_token（chmod 600；`export KAGGLE_API_TOKEN=$(cat /data/samam/secrets/kaggle_token)`；`pip3 install kaggle` 后 CLI 2.2.4）。周配额 30 GPU h，2026-10-03 00:00 UTC 刷新；12:19Z 已用 6.73 h / 剩 23.27 h。
+- 预算：A ≤4 h，B ≤12 h，C ≤5 h。push 前查 quota，余量 <3 h 停。记账用 kernel 墙钟。
+- **并发：允许 2 个并发**（08:25Z 探针实证 2 个 batch GPU kernel 同跑）。账号 RUNNING+QUEUED <2 即可 push；B 训练优先；A/C 各自同时 ≤1 个。被 `Maximum batch GPU session count` 拒 → 5 min 后重试。
+- **API 限流铁律**（08:25–08:28Z 曾被 429 全面限流）：busy 只对 st- 前缀且 24 h 内活跃的 kernel 查 status（先 1 次 list）；每链每 3 min 最多 1 轮；禁止 <60 s 内循环；429/异常视为"未知"→ 等 3 min，绝不当空闲去 push；会话内手工查状态每次 ≤2 次调用。
+- 单 kernel ≤9 h（上限 12 h），训练必须能续训；kernel 开 GPU + internet。API 无 cancel：kernel 一旦 push 只能等跑完或网页手停，"推新版本"不是取消。
+- 🚫 禁用 Kaggle MCP（另一账号）。
+
+## 4. 匿名铁律（区梓灏指令，范围仅 Kaggle 内）
+kernel/dataset 标题与 slug、上传代码与注释、输出中不得出现真实姓名、拼音、GitHub 账号、Kaggle 账号 nicholasooo、邮箱、学号、学校。kernel 前缀 `st-`。GitHub 私有仓库、paper/、Notion 不受限。
+
+## 5. 其它铁律
+- token 不 echo、不写日志、不进 GitHub/Notion/notebook 源码。
+- 只在自己目录写：A common/ mech/ results/r1；B train/ results/r2；C app/ results/r3；D paper/。上游 clone 在 /data/samam/upstream/SaMam（已由协调者 12:22Z 重建 @ b0911ac），不改 upstream。
+- 不在会话里长 wait；等待用 nohup 后台链，链起来就结束本轮汇报。
+- **重启韧性（12:25Z 新增，因沙箱重启丢盘）**：① 每次 push/fetch 后把 state/*.json 与 results 文本一起推 GitHub（只推自己目录）；② 链必须可从"GitHub 代码 + Kaggle kernel list/status/output"完全重建，不依赖本机残留；③ 能放进 kernel 内做的（评测、聚合、样例图）都放进 kernel，本机链只负责 push/等/fetch；④ 每轮汇报写清"若沙箱再重启，恢复命令是什么"。
+- GitHub 私有仓库 Nicholas022400701/nndl-samam，GitHub MCP push_files 推 main，只推自己目录，不推权重/大文件。
+- 作战室唯一事实源；各 agent 只改 §6 自己任务板与 §8 自己小节。写事实不写愿望。代码无多余空行、变量短 lowerCamelCase、每个 run 输出 JSON。
+- 最终消息写清产出路径、GitHub 提交、Kaggle 链接、关键数字、未完成、GPU 墙钟；结尾附【忏悔录】与【天才的傲气】。
+
+## 6. 决策日志
+- 06:45Z 区梓灏：全面转战 SaMam；方向一搁置。
+- 完整 200k 训练不可行；复现主体 = 官方权重指标复现 + 短程训练曲线；消融同协议对比。
+- 07:46–08:25Z 协调者伪取消事故（幽灵 GPU 会话，多烧 0.4–0.65 h）；08:30Z 允许 2 个并发 + 限流铁律。
+- **12:17Z 沙箱重启**：/data/samam 全丢（含原 BRIEF、各 state/、.venv、Kaggle 输出本地副本），三条链全灭；Kaggle 侧不受影响：st-r1-eval-01 COMPLETE、st-r3-bench-01（08:56Z push）COMPLETE、st-r2-speed-01 CANCEL_ACKNOWLEDGED（08:32Z push，疑 1800 s 超时被停，输出可能未保存）、st-r2-train-01 / st-r3-video-01 从未 push。09:00–12:20Z GPU 空转 ≈3.3 h 墙钟（不耗配额）。恢复分工见 §8。
+
+## 7. 链接
+- 作战室 https://app.notion.com/p/f8c10a48ec0d47acb4a5f64baa15fece ；GitHub https://github.com/Nicholas022400701/nndl-samam （HEAD 0671712）；上游 https://github.com/Chernobyllight/SaMam ；方向一作战室 https://app.notion.com/p/d09eda25f06f42249220a58e69acc39d
+
+## 8. 12:25Z 恢复分工（各 agent 本轮）
+- 通用：`pip3 install kaggle`；从 GitHub 用 MCP 取回自己目录（只取继续推进必需的文件，生成物如 kernels/*/main.py 用脚本重生成）；.venv 若需要自建到自己目录下（共享 .venv 已丢，A 不再负责）。
+- A：fetch st-r1-eval-01 输出 → post_eval 聚合 → 填 §8 R1（对照论文 Table 1）→ 推 GitHub（含 raw JSON）。
+- B（最高优先，GPU 空着）：目标 13:00Z 前推出 st-r2-train-01。speed-01 输出若丢，不要再单独跑测速：把 ≤5 min 的路径自选测速并入训练 kernel 开头，或按已知事实（mamba wheel 可用、batched_mamba 需核对 maxAbs<0.02）直接定协议。
+- C：fetch st-r3-bench-01 → 选扫描实现 → gen + push st-r3-video-01（与 B 训练并行，占第 2 槽位）。
