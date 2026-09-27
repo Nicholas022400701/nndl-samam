@@ -1,14 +1,19 @@
 {
  "jobs": {
   "st-orch-test-01": {
+   "endedAt": "2026-09-27T12:52:53Z",
+   "failureMessage": "",
    "gpu": false,
    "kernelHash": "7cd1b3b8819b",
+   "lastRunTime": "2026-09-27T12:48:51Z",
    "needH": 0.02,
    "owner": "E",
    "pushedAt": "2026-09-27T12:48:50Z",
-   "status": "PUSHED",
+   "status": "COMPLETE",
+   "statusAt": "2026-09-27T12:52:53Z",
    "timeoutSec": 600,
-   "version": 1
+   "version": 1,
+   "wallH": 0.068
   }
  },
  "runs": [
@@ -22,7 +27,19 @@
    "gpuBusy": 2,
    "quotaRemainH": 22.685,
    "unknown": false
+  },
+  {
+   "actions": [
+    "st-orch-test-01 COMPLETE"
+   ],
+   "at": "2026-09-27T12:52:53Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 22.564,
+   "unknown": false
   }
  ],
- "updatedAt": "2026-09-27T12:48:48Z"
+ "seen": {},
+ "updatedAt": "2026-09-27T12:52:53Z"
 }
