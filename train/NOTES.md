@@ -48,7 +48,7 @@
 - 与上游区别：上游 Resize 在训练时对原图做（等价，但插值为 torchvision 默认 bilinear + antialias），我方离线做一次，JPEG 二次压缩 q95 引入的差异可忽略。
 
 ## 8. 调度器交接（13:02Z–13:30Z）
-- 13:02Z 起 Kaggle 侧等待/取输出/失败续跑/推下一个 kernel 全部交给 kag-sched（GitHub Actions 每 15 min 一轮，读私有仓库 orch/plan.json + orch/jobs/*.json，写 orch/state.json，输出取到 results/r2/raw/<slug>/，只取 .json/.md/.txt/.csv/.log ≤20 MB 与 ≤5 MB 图，每 kernel ≤50 MB，用户名替换为 <u>）。沙箱链 autopilot.sh 13:11Z 杀掉，改为 push-only（state/st-r2-train-01.json 存在即退出）。
+- 13:02Z 起 Kaggle 侧等待/取输出/失败续跑/推下一个 kernel 全部交给 kag-sched（GitHub Actions 每 15 min 一轮，读私有仓库 orch/plan.json（owners/上限/forbidden）+ orch/plan/<X>.json（各 owner 的 jobs 数组），写 orch/state.json，输出取到 results/r2/raw/<slug>/，只取 .json/.md/.txt/.csv/.log ≤20 MB 与 ≤5 MB 图，每 kernel ≤50 MB，用户名替换为 <u>）。沙箱链 autopilot.sh 13:11Z 杀掉，改为 push-only（state/st-r2-train-01.json 存在即退出）。
 - resume 语义：train-01 ERROR/CANCEL 时调度器复制 kernel 目录为 orch/kernels/st-r2-train-01-r1/，把失败 kernel 加进 kernel_sources（挂载在 /kaggle/input/st-r2-train-01/），main.py 自己找 last.ckpt：train_short.py `--auto-resume 1` 在 /kaggle/input 下任意层级找 ckpt/last.ckpt（env KAGGLE_INPUT 可覆盖，供 CPU 测试），找到即恢复 model/optimizer/step 并拼接 prev results 的 losses.json；CPU 测过无 ckpt 从头、有 ckpt 2→4 步。
-- 登记：st-r2-train-01（adopt, resume, needH 7.8, timeout 29880）、st-r2-abl-e-01（deps train-01, needH 3.1, timeout 12600, resume）、st-r2-speed-01 / st-r2-data-01（adopt，仅记账；data-01 是 CPU 不计 GPU）。commit 8b80891 → 竞态覆盖 A/C 条目 → 1a8eab9 合并 10 条。以后新登记写 orch/jobs/B.json（见 RECOVER.md）。
+- 登记：st-r2-train-01（adopt, resume, needH 7.8, timeout 29880）、st-r2-abl-e-01（deps train-01, needH 3.1, timeout 12600, resume）、st-r2-speed-01 / st-r2-data-01（adopt，仅记账；data-01 是 CPU 不计 GPU）。commit 8b80891 → 竞态覆盖 A/C 条目 → 1a8eab9 合并 10 条。以后新登记写 orch/plan/B.json（见 RECOVER.md）。
 - 消融 pilot 的可比性：abl-e 时间盒 2.6 h ≈ 2700 步（不做 identity 时每步前向量约为基线 1/3，步速更快，实际步数以 losses.json 为准），与 train-01 在**相同步数**上比 content/style 损失与评测指标（aggregate.py 按 step 对齐），不是算力匹配对比。
