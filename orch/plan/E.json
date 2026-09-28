@@ -19,5 +19,16 @@
   "priority": 0,
   "resume": false,
   "adopt": true
+ },
+ {
+  "id": "lab-juniper-01",
+  "kernelDir": "orch/kernels/lab-juniper-01",
+  "owner": "E",
+  "needH": 0.1,
+  "timeoutSec": 900,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "note": "Account-2 pipeline check: mounts of the four lab-* datasets, GPU, outbound network, artifacts/summary.json fetch-back."
  }
 ]
