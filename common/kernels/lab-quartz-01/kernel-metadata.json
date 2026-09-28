@@ -1,0 +1,20 @@
+{
+ "id": "peightrilzer/lab-quartz-01",
+ "title": "Lab Quartz 01",
+ "code_file": "main.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "peightrilzer/lab-weights",
+  "peightrilzer/lab-subset",
+  "awsaf49/coco-2017-dataset",
+  "steubk/wikiart"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

@@ -42,5 +42,20 @@
   "fetchSkip": [
    "StyTR-2/**"
   ]
+ },
+ {
+  "id": "lab-quartz-01",
+  "kernelDir": "common/kernels/lab-quartz-01",
+  "owner": "A",
+  "needH": 1.5,
+  "timeoutSec": 7000,
+  "deps": [],
+  "priority": 1,
+  "resume": false,
+  "adopt": false,
+  "fetchSkip": [
+   "features/**"
+  ],
+  "note": "FID/ArtFID sample-size sensitivity for the released patch-8 weights at 512: (1) the same 800 pairs as the earlier evaluation, subsampled N_s with the 40 references plus bootstrap; (2) nested reference scan 40 -> 1000 paintings from lab-subset with 20 x N_r stylised images (time box 3800 s) and a disjoint reference pool. Outputs artifacts/summary.json, report.md, SVG figures."
  }
 ]
