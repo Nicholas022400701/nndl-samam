@@ -66,22 +66,30 @@
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:17Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T17:43:32Z",
+   "statusAt": "2026-09-28T18:03:37Z",
    "timeoutSec": 11400,
    "version": 1
   },
   "lab-otter-02": {
+   "endedAt": "2026-09-28T18:03:37Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T18:03:42Z",
+   "fetchedBytes": 708381,
+   "fetchedN": 4,
    "gpu": true,
    "kernelHash": "c83b307b1086",
    "lastRunTime": "2026-09-28T15:54:45Z",
    "needH": 2.25,
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:19Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T17:43:32Z",
+   "skippedN": 3,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T18:03:37Z",
    "timeoutSec": 10500,
-   "version": 1
+   "version": 1,
+   "wallH": 1.998,
+   "wallSource": "kernel log"
   },
   "lab-otter-03": {
    "needH": 0.4,
@@ -89,15 +97,20 @@
    "timeoutSec": 3300
   },
   "lab-otter-04": {
+   "gpu": true,
    "needH": 0.4,
    "owner": "B",
    "timeoutSec": 3300
   },
   "lab-quartz-01": {
    "gpu": true,
+   "kernelHash": "cc4b40c3ff55",
    "needH": 1.5,
    "owner": "A",
-   "timeoutSec": 9000
+   "pushedAt": "2026-09-28T18:03:41Z",
+   "status": "PUSHED",
+   "timeoutSec": 9000,
+   "version": 1
   },
   "lab-quartz-02": {
    "gpu": true,
@@ -1576,6 +1589,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 26.349,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-otter-02 COMPLETE",
+    "pushed lab-quartz-01",
+    "fetched lab-otter-02 4 files"
+   ],
+   "at": "2026-09-28T18:03:37Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 25.83,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1620,5 +1647,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T17:43:32Z"
+ "updatedAt": "2026-09-28T18:03:37Z"
 }
