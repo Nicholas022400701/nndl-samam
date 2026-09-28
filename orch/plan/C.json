@@ -33,5 +33,16 @@
   "priority": 1,
   "resume": false,
   "note": "video temporal consistency of three networks with flow-guided pixel and feature blends; per-frame VGG, LPIPS and CFSD metrics plus set-level FID and ArtFID against a fixed style reference set; frames stay on Kaggle, only artifacts/ comes back"
+ },
+ {
+  "id": "lab-lynx-01",
+  "kernelDir": "app/kernels/lab-lynx-01",
+  "owner": "C",
+  "needH": 0.4,
+  "timeoutSec": 2400,
+  "deps": [],
+  "priority": 2,
+  "resume": false,
+  "note": "exact parameter count, upstream-protocol MACs (thop and torch flop counter) and T4 latency at 256/512/1024 for both patch sizes next to the published 77.1 G / 18.50 M / 0.034 s; the two baselines measured in the same session"
  }
 ]
