@@ -2303,12 +2303,15 @@
    "wallSource": "kernel log"
   },
   "st-r2-abl-c-s1-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "7ace4993d207",
+   "lastRunTime": "2026-09-28T08:51:40Z",
    "needH": 2.2,
    "owner": "B",
    "pushedAt": "2026-09-28T08:51:38Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T09:06:49Z",
    "timeoutSec": 10800,
    "version": 1
   },
@@ -5941,12 +5944,15 @@
    "wallSource": "kernel log"
   },
   "st-r2-base-s1-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "f2e571a8e748",
+   "lastRunTime": "2026-09-28T08:51:37Z",
    "needH": 2.3,
    "owner": "B",
    "pushedAt": "2026-09-28T08:51:36Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T09:06:49Z",
    "timeoutSec": 10800,
    "version": 1
   },
@@ -14396,6 +14402,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 6.152,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T09:06:49Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 5.646,
+   "unknown": false
   }
  ],
  "seen": {
@@ -14440,5 +14456,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T08:42:24Z"
+ "updatedAt": "2026-09-28T09:06:49Z"
 }
