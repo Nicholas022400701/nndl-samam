@@ -105,7 +105,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T21:25:20Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T22:05:35Z",
+   "statusAt": "2026-09-28T22:25:46Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -315,12 +315,15 @@
    "timeoutSec": 1500
   },
   "lab-tern-03": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "1d377d3b8e2f",
+   "lastRunTime": "2026-09-28T22:05:39Z",
    "needH": 0.75,
    "owner": "C",
    "pushedAt": "2026-09-28T22:05:38Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T22:25:46Z",
    "timeoutSec": 3300,
    "version": 1
   },
@@ -854,17 +857,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [
-    "st-orch-test-01 COMPLETE"
-   ],
-   "at": "2026-09-27T12:52:53Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 22.564,
-   "unknown": false
-  },
   {
    "actions": [
     "fetched st-orch-test-01 3 files"
@@ -1948,6 +1940,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 19.461,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T22:25:46Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 18.789,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1992,5 +1994,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T22:05:35Z"
+ "updatedAt": "2026-09-28T22:25:46Z"
 }
