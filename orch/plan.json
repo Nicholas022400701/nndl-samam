@@ -28,7 +28,7 @@
  ],
  "owners": {
   "B": {
-   "budgetH": 12,
+   "budgetH": 14,
    "maxConcurrent": 2,
    "priority": 0,
    "resultsDir": "results/r2"
