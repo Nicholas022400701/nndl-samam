@@ -1,0 +1,22 @@
+{
+ "id": "peightrilzer/lab-otter-04",
+ "title": "Lab Otter 04",
+ "code_file": "main.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "peightrilzer/lab-weights",
+  "awsaf49/coco-2017-dataset",
+  "steubk/wikiart"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "peightrilzer/lab-otter-02"
+ ],
+ "model_sources": []
+}
