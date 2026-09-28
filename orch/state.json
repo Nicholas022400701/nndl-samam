@@ -36,7 +36,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T20:04:45Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T20:24:56Z",
+   "statusAt": "2026-09-28T20:45:03Z",
    "timeoutSec": 6600,
    "version": 1
   },
@@ -62,14 +62,25 @@
    "wallSource": "kernel log"
   },
   "lab-lynx-01": {
+   "endedAt": "2026-09-28T20:45:03Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T20:45:07Z",
+   "fetchedBytes": 78532,
+   "fetchedN": 1,
    "gpu": true,
    "kernelHash": "84364f323074",
+   "lastRunTime": "2026-09-28T20:24:59Z",
    "needH": 0.4,
    "owner": "C",
    "pushedAt": "2026-09-28T20:24:59Z",
-   "status": "PUSHED",
+   "skippedN": 8,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T20:45:03Z",
    "timeoutSec": 2400,
-   "version": 1
+   "version": 1,
+   "wallH": 0.175,
+   "wallSource": "kernel log"
   },
   "lab-maple-01": {
    "gpu": true,
@@ -218,6 +229,16 @@
    "version": 1,
    "wallH": 0.54,
    "wallSource": "kernel log"
+  },
+  "lab-quartz-03": {
+   "gpu": true,
+   "kernelHash": "202a76c8948b",
+   "needH": 0.7,
+   "owner": "A",
+   "pushedAt": "2026-09-28T20:45:06Z",
+   "status": "PUSHED",
+   "timeoutSec": 5040,
+   "version": 1
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -1816,6 +1837,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 22.456,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-lynx-01 COMPLETE",
+    "pushed lab-quartz-03",
+    "fetched lab-lynx-01 1 files"
+   ],
+   "at": "2026-09-28T20:45:03Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 21.945,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1860,5 +1895,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T20:24:56Z"
+ "updatedAt": "2026-09-28T20:45:03Z"
 }

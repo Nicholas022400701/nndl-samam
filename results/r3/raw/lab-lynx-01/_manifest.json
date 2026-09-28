@@ -1,0 +1,47 @@
+{
+ "fetchedAt": "2026-09-28T20:45:07Z",
+ "got": [
+  [
+   "artifacts/summary.json",
+   8726
+  ]
+ ],
+ "kernelSec": 629.106913734,
+ "listed": 9,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "lab/__init__.py",
+   "type"
+  ],
+  [
+   "lab/__pycache__/__init__.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/environment.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/speed_job.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/style_models.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/environment.py",
+   "type"
+  ],
+  [
+   "lab/speed_job.py",
+   "type"
+  ],
+  [
+   "lab/style_models.py",
+   "type"
+  ]
+ ],
+ "totalBytes": 78532
+}

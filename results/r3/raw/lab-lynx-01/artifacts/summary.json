@@ -1,0 +1,325 @@
+{
+ "job": "speed_and_size",
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "python": "3.12.13"
+ },
+ "cuda_selective_scan": {
+  "ok": true,
+  "version": "2.3.2.post1",
+  "seconds": 59.5,
+  "error": ""
+ },
+ "upstream_commits": {
+  "SaMam": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "StyTR-2": "c11ea32913d16dbf2f9a1f82ac077dbf90f143c6",
+  "pytorch-AdaIN": "47950d0e6656a95a80a4b105c4c0f58d38ef785c"
+ },
+ "protocol": {
+  "counts": "thop.profile(net, (content, style)) with random 512 x 512 inputs, as in the upstream __main__ block; parameters = sum of numel over all tensors",
+  "latency": "median of 30 timed passes after 10 warm-up passes, device synchronised; content_only re-uses a cached style embedding",
+  "memory": "torch.cuda.max_memory_allocated after the timed passes, MiB"
+ },
+ "paper_reference": {
+  "macs_g_full_512": 77.1,
+  "params_m": 18.5,
+  "seconds_full_512": 0.034,
+  "note": "values reported by the authors for 512 x 512 inputs; the hardware differs from this run"
+ },
+ "weights": {
+  "samam_x8": "lab-weights/SaMam_patchsize_x8.ckpt",
+  "samam_x4": "lab-weights/SaMam_patchsize_x4.ckpt",
+  "vgg": "lab-refnets/vgg_normalised.pth",
+  "adain_decoder": "lab-refnets/adain_decoder.pth",
+  "stytr2_embedding": "lab-refnets/stytr2_embedding_iter_160000.pth",
+  "stytr2_transformer": "lab-refnets/stytr2_transformer_iter_160000.pth",
+  "stytr2_decoder": "lab-refnets/stytr2_decoder_iter_160000.pth"
+ },
+ "models": {
+  "samam_x4": {
+   "parameters": 20140775,
+   "parameters_m": 20.140775,
+   "patch_size": 4,
+   "cuda_selective_scan": true,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 400000
+   },
+   "parameters_by_module": {
+    "content_encoder": 1047360,
+    "style_encoder": 1047360,
+    "global_embedder": 4720192,
+    "SAVSSGs": 12596356,
+    "decoder": 729507
+   },
+   "thop_full_512": {
+    "macs_g": 103.858020416,
+    "params_m": 18.936551
+   },
+   "flop_counter_full_512": {
+    "flops_g": 242.391687168,
+    "macs_g": 121.195843584
+   },
+   "latency": {
+    "full_256": {
+     "median_ms": 106.00662299998476,
+     "mean_ms": 106.16008969999675,
+     "min_ms": 104.27214899999626,
+     "iterations": 30,
+     "peak_memory_mb": 248.12939453125
+    },
+    "content_only_256": {
+     "median_ms": 81.02149350003174,
+     "mean_ms": 81.35576540000406,
+     "min_ms": 79.84380099998134,
+     "iterations": 30,
+     "peak_memory_mb": 239.12939453125
+    },
+    "full_512": {
+     "median_ms": 400.75122600001123,
+     "mean_ms": 402.0023751666618,
+     "min_ms": 394.079956999974,
+     "iterations": 30,
+     "peak_memory_mb": 728.7255859375
+    },
+    "content_only_512": {
+     "median_ms": 310.6045124999923,
+     "mean_ms": 311.9602445333271,
+     "min_ms": 305.88025599996627,
+     "iterations": 30,
+     "peak_memory_mb": 696.72314453125
+    },
+    "full_1024": {
+     "median_ms": 1732.9685795000103,
+     "mean_ms": 1735.8388101999992,
+     "min_ms": 1671.6926160000298,
+     "iterations": 30,
+     "peak_memory_mb": 2655.1005859375
+    },
+    "content_only_1024": {
+     "median_ms": 1309.9694795000119,
+     "mean_ms": 1315.5263662666662,
+     "min_ms": 1288.4229790000177,
+     "iterations": 30,
+     "peak_memory_mb": 2527.09814453125
+    }
+   }
+  },
+  "samam_x8": {
+   "parameters": 19772007,
+   "parameters_m": 19.772007,
+   "patch_size": 8,
+   "cuda_selective_scan": true,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 200000
+   },
+   "parameters_by_module": {
+    "content_encoder": 1084224,
+    "style_encoder": 1084224,
+    "global_embedder": 4130112,
+    "SAVSSGs": 12596356,
+    "decoder": 877091
+   },
+   "thop_full_512": {
+    "macs_g": 30.651686976,
+    "params_m": 18.567783
+   },
+   "flop_counter_full_512": {
+    "flops_g": 69.95546112,
+    "macs_g": 34.97773056
+   },
+   "latency": {
+    "full_256": {
+     "median_ms": 39.13411199999928,
+     "mean_ms": 39.30567576666324,
+     "min_ms": 38.43197399999099,
+     "iterations": 30,
+     "peak_memory_mb": 126.57421875
+    },
+    "content_only_256": {
+     "median_ms": 30.480255500009434,
+     "mean_ms": 30.799868033335542,
+     "min_ms": 29.933204999963436,
+     "iterations": 30,
+     "peak_memory_mb": 124.57421875
+    },
+    "full_512": {
+     "median_ms": 110.76111349998996,
+     "mean_ms": 111.20965753333584,
+     "min_ms": 108.76756300001489,
+     "iterations": 30,
+     "peak_memory_mb": 251.35009765625
+    },
+    "content_only_512": {
+     "median_ms": 85.78442850000556,
+     "mean_ms": 86.27651869999606,
+     "min_ms": 84.66563299998597,
+     "iterations": 30,
+     "peak_memory_mb": 243.34765625
+    },
+    "full_1024": {
+     "median_ms": 428.6558075000073,
+     "mean_ms": 430.2433506666679,
+     "min_ms": 423.26285100000405,
+     "iterations": 30,
+     "peak_memory_mb": 745.44384765625
+    },
+    "content_only_1024": {
+     "median_ms": 332.741491500002,
+     "mean_ms": 333.1586216333316,
+     "min_ms": 326.86299299996335,
+     "iterations": 30,
+     "peak_memory_mb": 713.44140625
+    }
+   }
+  },
+  "adain": {
+   "parameters": 7010959,
+   "parameters_m": 7.010959,
+   "thop_full_512": {
+    "macs_g": 189.834723328,
+    "params_m": 7.010959
+   },
+   "flop_counter_full_512": {
+    "flops_g": 379.6107264,
+    "macs_g": 189.8053632
+   },
+   "latency": {
+    "full_256": {
+     "median_ms": 24.472300000013547,
+     "mean_ms": 24.47201900001043,
+     "min_ms": 23.868883999966783,
+     "iterations": 30,
+     "peak_memory_mb": 158.57080078125
+    },
+    "content_only_256": {
+     "median_ms": 16.246592500010593,
+     "mean_ms": 16.251694133347883,
+     "min_ms": 15.904479000028005,
+     "iterations": 30,
+     "peak_memory_mb": 158.57080078125
+    },
+    "full_512": {
+     "median_ms": 101.53041300003451,
+     "mean_ms": 101.4074293333427,
+     "min_ms": 99.59017000005588,
+     "iterations": 30,
+     "peak_memory_mb": 271.32080078125
+    },
+    "content_only_512": {
+     "median_ms": 68.49133750000647,
+     "mean_ms": 68.5132903000067,
+     "min_ms": 67.53199999991466,
+     "iterations": 30,
+     "peak_memory_mb": 271.32080078125
+    }
+   }
+  },
+  "stytr2": {
+   "parameters": 35394115,
+   "parameters_m": 35.394115,
+   "thop_full_512": {
+    "macs_g": 141.682706432,
+    "params_m": 22.786627
+   },
+   "flop_counter_full_512": {
+    "flops_g": 798.329143296,
+    "macs_g": 399.164571648
+   },
+   "latency": {
+    "full_256": {
+     "median_ms": 53.54388099999596,
+     "mean_ms": 53.75270323334007,
+     "min_ms": 52.573572000028435,
+     "iterations": 30,
+     "peak_memory_mb": 325.5751953125
+    },
+    "content_only_256": {
+     "median_ms": 40.57995549999305,
+     "mean_ms": 40.59616146666182,
+     "min_ms": 40.16087900004095,
+     "iterations": 30,
+     "peak_memory_mb": 325.5751953125
+    },
+    "full_512": {
+     "median_ms": 420.5843474999824,
+     "mean_ms": 419.88286946667586,
+     "min_ms": 407.2843520000333,
+     "iterations": 30,
+     "peak_memory_mb": 1364.4501953125
+    },
+    "content_only_512": {
+     "median_ms": 303.49856100002626,
+     "mean_ms": 303.4796562999949,
+     "min_ms": 301.7745150000337,
+     "iterations": 30,
+     "peak_memory_mb": 1364.4501953125
+    }
+   }
+  }
+ },
+ "torch_scan": {
+  "samam_x4": {
+   "note": "pure torch selective scan, so the scan's matrix products are visible to the counters",
+   "thop_full_512": {
+    "macs_g": 103.858020416,
+    "params_m": 18.936551
+   },
+   "flop_counter_full_512": {
+    "flops_g": 250.98162176,
+    "macs_g": 125.49081088
+   },
+   "latency_full_512": {
+    "median_ms": 15657.072706000008,
+    "mean_ms": 15629.949468199993,
+    "min_ms": 15501.46542599998,
+    "iterations": 5,
+    "peak_memory_mb": 9304.34814453125
+   }
+  },
+  "samam_x8": {
+   "note": "pure torch selective scan, so the scan's matrix products are visible to the counters",
+   "thop_full_512": {
+    "macs_g": 30.651686976,
+    "params_m": 18.567783
+   },
+   "flop_counter_full_512": {
+    "flops_g": 72.102944768,
+    "macs_g": 36.051472384
+   },
+   "latency_full_512": {
+    "median_ms": 3790.7408229999646,
+    "mean_ms": 3813.11738280001,
+    "min_ms": 3724.794502000009,
+    "iterations": 5,
+    "peak_memory_mb": 2395.44140625
+   }
+  }
+ },
+ "comparison": {
+  "paper": {
+   "macs_g_full_512": 77.1,
+   "params_m": 18.5,
+   "seconds_full_512": 0.034,
+   "note": "values reported by the authors for 512 x 512 inputs; the hardware differs from this run"
+  },
+  "samam_x4": {
+   "macs_g_full_512": 103.858020416,
+   "params_m": 20.140775,
+   "params_m_thop": 18.936551,
+   "seconds_full_512": 0.40075122600001123
+  },
+  "samam_x8": {
+   "macs_g_full_512": 30.651686976,
+   "params_m": 19.772007,
+   "params_m_thop": 18.567783,
+   "seconds_full_512": 0.11076111349998996
+  }
+ },
+ "elapsed_seconds": 603.1
+}
