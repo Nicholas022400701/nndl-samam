@@ -2,7 +2,7 @@
  "prefix": "st-",
  "maxBusy": 2,
  "maxBusyCpu": 2,
- "minRemainH": 3,
+ "minRemainH": 1,
  "activeWindowH": 24,
  "maxTextMB": 20,
  "maxImgMB": 5,
@@ -28,7 +28,7 @@
  ],
  "owners": {
   "B": {
-   "budgetH": 18,
+   "budgetH": 23,
    "maxConcurrent": 2,
    "priority": 0,
    "resultsDir": "results/r2"
