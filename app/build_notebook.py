@@ -37,6 +37,22 @@ KERNELS = {
             "few JPEG previews are written to `artifacts/`."
         ),
     },
+    "lab-tern-03": {
+        "title": "Lab Tern 03",
+        "datasets": ["lab-weights", "lab-refnets", "lab-subset", "lennelenne/davis2017"],
+        "modules": ["environment", "style_models", "optical_flow", "metrics_suite", "inception_artfid", "video_job"],
+        "job": "video_job",
+        "intro": (
+            "This notebook measures how stable three arbitrary style transfer networks are on video. Five short "
+            "sequences are stylised frame by frame with a state-space model, an adaptive-instance-normalisation "
+            "baseline and a transformer baseline, each also with a pixel-level recursive blend along the optical flow, "
+            "and the state-space model additionally with a feature-level blend in front of its decoder. For every stream "
+            "the notebook reports the flow-warping error, VGG content and style distances, LPIPS, the patch "
+            "self-similarity distance and per-frame latency, and at set level the FID and ArtFID against a fixed "
+            "reference set of style images. Stylised frames are kept as PNG files under `frames/`; the summary and a "
+            "few JPEG previews are written to `artifacts/`."
+        ),
+    },
     "lab-lynx-01": {
         "title": "Lab Lynx 01",
         "datasets": ["lab-weights", "lab-refnets"],
@@ -64,6 +80,18 @@ KERNELS = {
         ),
     },
 }
+GPU_CHECK = """import os
+import subprocess
+
+import torch
+
+assert torch.cuda.is_available(), "this notebook needs a GPU session"
+assert torch.cuda.device_count() > 0, "torch.cuda.device_count() is zero"
+probe = torch.zeros(1, device="cuda")
+print("GPU:", torch.cuda.get_device_name(0), "| devices:", torch.cuda.device_count(),
+      "| torch:", torch.__version__, "| CUDA_VISIBLE_DEVICES:", os.environ.get("CUDA_VISIBLE_DEVICES"))
+print(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.strip())
+"""
 MODULE_NOTES = {
     "environment": "Runtime helpers: dependency installation, pinned upstream checkouts, weight discovery and logging.",
     "style_models": "Inference wrappers with a common interface for the three networks.",
@@ -98,6 +126,7 @@ def build(slug: str) -> Path:
     """Write the notebook and its metadata; raise if a forbidden token appears anywhere."""
     spec = KERNELS[slug]
     cells = [cell("markdown", spec["intro"]),
+             cell("code", GPU_CHECK),
              cell("code", PIP),
              cell("code", "from pathlib import Path\n\nPath(\"lab\").mkdir(exist_ok=True)\n"),
              cell("code", "%%writefile lab/__init__.py\n\"\"\"Shared modules of this notebook.\"\"\"\n")]
@@ -112,7 +141,7 @@ def build(slug: str) -> Path:
                 "nbformat": 4, "nbformat_minor": 5}
     metadata = {"id": f"{ACCOUNT}/{slug}", "title": spec["title"], "code_file": "main.ipynb", "language": "python",
                 "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
-                "enable_internet": True,
+                "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
                 "dataset_sources": [d if "/" in d else f"{ACCOUNT}/{d}" for d in spec["datasets"]],
                 "competition_sources": [], "kernel_sources": [], "model_sources": []}
     notebook_text = json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"

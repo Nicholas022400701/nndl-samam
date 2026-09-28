@@ -136,6 +136,7 @@ def main(config: Optional[DemoConfig] = None) -> dict:
     env.configure_logging()
     started = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    env.check_cuda_state(log, "at start")
     grid_dir = env.ARTIFACT_DIR / "grids"
     grid_dir.mkdir(parents=True, exist_ok=True)
     mamba = env.install_mamba_kernels()

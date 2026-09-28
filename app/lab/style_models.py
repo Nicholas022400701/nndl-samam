@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections.abc
 import logging
+import os
 import sys
 import types
 from pathlib import Path
@@ -33,14 +34,22 @@ def pad_to_multiple(x: torch.Tensor, multiple: int = 8) -> tuple[torch.Tensor, t
 
 
 class RepositoryImports:
-    """Temporarily put a repository first on sys.path; both baselines ship same-named top-level modules."""
+    """Temporarily put a repository first on sys.path; both baselines ship same-named top-level modules.
+
+    The transformer baseline's ``models/transformer.py`` assigns ``CUDA_VISIBLE_DEVICES`` ("2, 3") at import
+    time. The CUDA runtime is already initialised by then and keeps working, but ``torch.cuda.device_count()``
+    re-reads the variable through NVML and reports zero devices, which breaks every later ``torch.load`` with a
+    CUDA ``map_location``. The variable is therefore restored to its previous value (or removed) on exit.
+    """
 
     module_names = ("function", "net", "models", "models.transformer", "models.StyTR", "models.ViT_helper", "sampler")
 
     def __init__(self, directory: Path) -> None:
         self.directory = str(directory)
+        self.visible_devices: Optional[str] = None
 
     def __enter__(self) -> "RepositoryImports":
+        self.visible_devices = os.environ.get("CUDA_VISIBLE_DEVICES")
         for name in self.module_names:
             sys.modules.pop(name, None)
         sys.path.insert(0, self.directory)
@@ -50,6 +59,13 @@ class RepositoryImports:
         sys.path.remove(self.directory)
         for name in self.module_names:
             sys.modules.pop(name, None)
+        if os.environ.get("CUDA_VISIBLE_DEVICES") != self.visible_devices:
+            log.warning("an upstream module changed CUDA_VISIBLE_DEVICES to %r; restoring %r",
+                        os.environ.get("CUDA_VISIBLE_DEVICES"), self.visible_devices)
+            if self.visible_devices is None:
+                os.environ.pop("CUDA_VISIBLE_DEVICES", None)
+            else:
+                os.environ["CUDA_VISIBLE_DEVICES"] = self.visible_devices
 
 
 def load_samam_weights(checkpoint_path: str) -> tuple[dict, dict]:

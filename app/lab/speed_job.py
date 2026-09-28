@@ -147,6 +147,7 @@ def main() -> dict:
     env.configure_logging()
     started = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    env.check_cuda_state(log, "at start")
     env.ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     mamba = env.install_mamba_kernels()
     repositories = env.clone_repositories(["SaMam", "StyTR-2", "pytorch-AdaIN"])
@@ -193,6 +194,7 @@ def main() -> dict:
     }
     for name, factory in baselines.items():
         wrapper = factory()
+        env.check_cuda_state(log, f"after loading {name}")
         summary["models"][name] = profile_model(name, wrapper, device, (256, 512))
         torch.cuda.empty_cache()
         env.write_json(summary_path, summary)

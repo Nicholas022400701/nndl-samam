@@ -32,7 +32,8 @@
   "deps": [],
   "priority": 1,
   "resume": false,
-  "note": "video temporal consistency of three networks with flow-guided pixel and feature blends; per-frame VGG, LPIPS and CFSD metrics plus set-level FID and ArtFID against a fixed style reference set; frames stay on Kaggle, only artifacts/ comes back"
+  "note": "ERROR 20:24Z after 268 s: the transformer baseline's models/transformer.py assigns CUDA_VISIBLE_DEVICES at import time, so torch.cuda.device_count() became 0 and the one torch.load with a CUDA map_location (ArtFID Inception) failed; re-registered as lab-tern-03 with the variable restored after the import, CPU map_location everywhere and a GPU assertion in the first cell",
+  "abandoned": true
  },
  {
   "id": "lab-lynx-01",
@@ -55,5 +56,16 @@
   "priority": 3,
   "resume": false,
   "note": "visual demonstration: released weights versus two short-run checkpoints on 4 content x 3 style pairs at 256/512/1024, overview grids (JPEG) with per-image timing and VGG distances"
+ },
+ {
+  "id": "lab-tern-03",
+  "kernelDir": "app/kernels/lab-tern-03",
+  "owner": "C",
+  "needH": 0.75,
+  "timeoutSec": 3300,
+  "deps": [],
+  "priority": 1,
+  "resume": false,
+  "note": "re-run of lab-tern-01 (same video temporal consistency job: three networks, flow-guided pixel and feature blends, per-frame VGG/LPIPS/CFSD, set-level FID and ArtFID) with the CUDA_VISIBLE_DEVICES fix; frames stay on Kaggle, only artifacts/ comes back"
  }
 ]

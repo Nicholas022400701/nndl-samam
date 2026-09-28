@@ -129,7 +129,25 @@ def describe_environment() -> dict:
     """Report the software and hardware the job ran on."""
     cuda = torch.cuda.is_available()
     return {"torch": torch.__version__, "cuda": torch.version.cuda if cuda else None,
-            "gpu": torch.cuda.get_device_name(0) if cuda else None, "python": sys.version.split()[0]}
+            "gpu": torch.cuda.get_device_name(0) if cuda else None, "python": sys.version.split()[0],
+            "device_count": torch.cuda.device_count() if cuda else 0,
+            "runtime_device_count": torch._C._cuda_getDeviceCount() if cuda else 0,
+            "visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES")}
+
+
+def check_cuda_state(logger: logging.Logger, moment: str) -> dict:
+    """Log the device count as seen by NVML and by the runtime, plus the visibility variable.
+
+    ``torch.load`` with a CUDA map location validates the device index against ``torch.cuda.device_count()``,
+    which follows ``CUDA_VISIBLE_DEVICES`` even after the runtime has been initialised.
+    """
+    state = {"moment": moment, "visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+             "device_count": torch.cuda.device_count(),
+             "runtime_device_count": torch._C._cuda_getDeviceCount() if torch.cuda.is_available() else 0}
+    level = logging.WARNING if state["device_count"] != state["runtime_device_count"] else logging.INFO
+    logger.log(level, "CUDA state %s: device_count %d, runtime %d, CUDA_VISIBLE_DEVICES=%r", moment,
+               state["device_count"], state["runtime_device_count"], state["visible_devices"])
+    return state
 
 
 def json_default(value):

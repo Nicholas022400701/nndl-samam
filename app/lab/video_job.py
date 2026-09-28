@@ -312,12 +312,21 @@ def set_level_scores(extractor: ArtInceptionFeatures, frame_root: Path, referenc
     return result
 
 
+def build_inception(weights_path: str, device: torch.device) -> ArtInceptionFeatures:
+    """Load the ArtFID Inception network on the CPU and move it; no ``torch.load`` with a CUDA map location."""
+    extractor = ArtInceptionFeatures(weights_path, "cpu")
+    extractor.network.to(device)
+    extractor.device = str(device)
+    return extractor
+
+
 def main(config: Optional[VideoConfig] = None) -> dict:
     """Run the whole job and return the summary that is also written to ``artifacts/summary.json``."""
     config = config or VideoConfig()
     env.configure_logging()
     started = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    env.check_cuda_state(log, "at start")
     env.ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
     frame_root = Path(config.frame_root)
     summary_path = env.ARTIFACT_DIR / "summary.json"
@@ -338,7 +347,8 @@ def main(config: Optional[VideoConfig] = None) -> dict:
     models = {name: build_model(name, repositories, weights, device, use_cuda_scan=mamba["ok"]) for name in config.methods}
     raft = flow.build_raft(weights["raft"], device)
     scorer = FrameScorer(weights["vgg"], device)
-    extractor = ArtInceptionFeatures(weights["art_inception"], str(device))
+    extractor = build_inception(weights["art_inception"], device)
+    env.check_cuda_state(log, "after loading the models")
     reference_features = extractor.extract([str(path) for path in reference])
     log.info("setup done in %.0f s", time.time() - started)
 
