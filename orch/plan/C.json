@@ -22,5 +22,16 @@
    "frames/**",
    "out/**/*.png"
   ]
+ },
+ {
+  "id": "lab-tern-01",
+  "kernelDir": "app/kernels/lab-tern-01",
+  "owner": "C",
+  "needH": 0.75,
+  "timeoutSec": 3300,
+  "deps": [],
+  "priority": 1,
+  "resume": false,
+  "note": "video temporal consistency of three networks with flow-guided pixel and feature blends; per-frame VGG, LPIPS and CFSD metrics plus set-level FID and ArtFID against a fixed style reference set; frames stay on Kaggle, only artifacts/ comes back"
  }
 ]
