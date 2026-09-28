@@ -149,8 +149,8 @@ Method & Setting & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CF
 \samam{} x8 & ours, short training, step 6675, $512^2$ & 0.4796 & 21.24 & 32.90 & 0.1148 & (= x8) & -- & (= x8) \\ % src: results/r2/st-r2-eval-02_table.md / results/r2/abl_cd_table.md @2deadc3
 \midrule
 \stytr{} & paper Tab.~1, $512^2$ & \pv{0.4992} & \pv{25.204} & \pv{39.285} & \pv{0.4226} & \pv{1283.5} & \pv{0.385} & \pv{35.39} \\ % src: paper/paper_facts.md (Table 1, p.6)
-\stytr{} & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{not run on the 800-pair set; no kernel scheduled as of 09-28}} & 141.7 & 0.473 & 35.39 \\ % src: results/r3/summary.json bench.methods.stytr2.res.512 fullMacsThopG 141.7 / fullMs 472.9, paramsM 35.39 @2deadc3
-AdaIN & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{not run on the 800-pair set; no kernel scheduled as of 09-28}} & 189.8 & 0.106 & 7.01 \\ % src: results/r3/summary.json bench.methods.adain.res.512 fullMacsThopG 189.8 / fullMs 106.0, paramsM 7.01 @2deadc3
+\stytr{} & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{lab-quartz-02 (A), 预计 09-29}} & 141.7 & 0.473 & 35.39 \\ % src: results/r3/summary.json bench.methods.stytr2.res.512 fullMacsThopG 141.7 / fullMs 472.9, paramsM 35.39 @2deadc3 % src (pending): results/r1/raw/lab-quartz-02/artifacts/summary.json — A's lab-quartz-02 (needH 0.7; AdaIN + StyTR² official weights + SaMam x8 official as anchor, R1 metric code, $512^2$ only, no 256² row), queued ≈19:50–20:35Z 09-28 per coordinator 2026-09-28 ≈17:00Z; key names as delivered
+AdaIN & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{lab-quartz-02 (A), 预计 09-29}} & 189.8 & 0.106 & 7.01 \\ % src: results/r3/summary.json bench.methods.adain.res.512 fullMacsThopG 189.8 / fullMs 106.0, paramsM 7.01 @2deadc3 % src (pending): results/r1/raw/lab-quartz-02/artifacts/summary.json — A's lab-quartz-02 (needH 0.7; AdaIN + StyTR² official weights + SaMam x8 official as anchor, R1 metric code, $512^2$ only, no 256² row), queued ≈19:50–20:35Z 09-28 per coordinator 2026-09-28 ≈17:00Z; key names as delivered
 \bottomrule
 \end{tabular}
 \end{table}
@@ -357,8 +357,8 @@ AdaIN & 17.0 / 160 & 69.2 / 264 & 280.5 / 683 & 1075.2 / 2351 & 1.00 / 0.65 \\ %
 Week & Owner & Deliverable \\
 \midrule
 10 & \todo{} & remaining ablations at 2000 steps: (a) zigzag$\to$raster [lab-maple-01], (b) no LoE [lab-maple-02], (e$''$) paper loss weights without identity [lab-cedar-01], (e$'$) seed 1 / switch 1000 [lab-heron-01/02]; second-seed pairs [lab-otter-01..04]; FID sample-size sensitivity [lab-quartz-01] \\
-10 & \todo{} & x4 counterpart for efficiency (params/MACs/latency) [lab-lynx-01]; video frame metrics incl.\ CFSD and set-level FID/ArtFID [lab-tern-01]; demonstration grids official vs.\ short-run checkpoints [lab-tern-02] \\
-11 & \todo{} & \stytr{}/AdaIN metrics on the 800-pair set (not scheduled yet; needed for the full Table~\ref{tab:repro}); ablation qualitative panels; decide on longer (c) runs if budget remains \\
+10 & \todo{} & x4 counterpart for efficiency (params/MACs/latency) [lab-lynx-01]; video frame metrics incl.\ CFSD and set-level FID/ArtFID [lab-tern-01]; demonstration grids official vs.\ short-run checkpoints [lab-tern-02]; \stytr{}/AdaIN on the 800-pair set at $512^2$ with the R1 metric code [lab-quartz-02] \\
+11 & \todo{} & fill the \stytr{}/AdaIN rows of Table~\ref{tab:repro} from lab-quartz-02; ablation qualitative panels; decide on longer (c) runs if budget remains \\
 12 & \todo{} & final tables/figures frozen; report writing (each member own sections); method figure drawn \\
 13 & \todo{} & presentation rehearsal, demo recording; similarity and AI-content self-check \\
 14 & \todo{} & final report, code ZIP, submission \\

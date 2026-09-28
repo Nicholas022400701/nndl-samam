@@ -24,7 +24,7 @@ Overleaf：Compiler 选 XeLaTeX；`refs.bib` 在上一级目录，要么整个 `
 | `paper_facts.md` | SaMam 论文事实表，每条带页码：数据集与测试协议、指标定义、Table 1 全部 15 列、Table 2 组件消融、补充材料 Table III 容量消融、效率条件、训练细节、组件定义、**论文 vs 代码 5 处不一致**。A/B/C 对齐协议的依据。 |
 | `refs.bib` | 33 条参考文献，每条上方注释写明 2026-09-27 用什么一手记录核实（arXiv 摘要页 / Crossref DOI / PMLR / NeurIPS / CVF 页 / Kaggle 页）。核不到的没写。 |
 | `lit_notes.md` | 每篇一句话「对本文有什么用」+ 核法 + 链接；末尾列出未收录与有保留的条目（含 CVF/IEEE 页码差）。 |
-| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²）、短程训练 vs 官方表、消融表（基线/(c) 两 seed、(d)、(e)、(e′)）、ERF 表、视频表、效率表；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
+| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²；StyTR²/AdaIN 两行待 A 的 lab-quartz-02，512² only）、短程训练 vs 官方表、消融表（基线/(c) 两 seed、(d)、(e)、(e′)）、ERF 表、视频表、效率表；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
 | `final/main.tex` | Week 14 期末报告骨架（结构未动，同一批数字已填）：课程要求的 a–h 八节；方法图占位、复现表、消融配置表与结果表（A/G/P/I 已填，B/C 待 lab-maple-01/02）、视频时序一致性表、效率表（x4 行待 lab-lynx-01）、"与原论文协议差异"小节、数据集与代码节、成员贡献表（人数未定，未动）。 |
 | `presentation_outline.md` | 12–15 分钟讲稿线，5 块每块 ≥2 分钟，每张幻灯一句话，附提问预案。 |
 | `verify/fetch_meta.py` | 文献核实脚本；`arxiv_meta.json`、`crossref_meta.json`、`fetch_meta.log` 是抓下来的一手记录。 |
