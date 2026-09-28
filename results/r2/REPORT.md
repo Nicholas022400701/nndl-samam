@@ -9,7 +9,7 @@
 消融（短程；(c) 两 seed、其余单 seed，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；(e′) identity 前 500 步开、之后关：1599 步内**没有塌回**（输出 std ≈0.20，content×7 末窗 18.61 远离 (e) 平台 13.87），style×7 沿基线（30.29，两 seed 基线 28.77/35.82），但 content×7 关后基本停止下降（关后 Δ -0.27 vs 基线两 seed -2.50/-2.92）——判定中间态，单 seed 一次切换，作为假设记录（§6.8）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛（c 已做 seed-1 成对复制：两 seed 上 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）都更好且差值大于两个基线 seed 之差；FID/ArtFID 两 seed 不同向、不作结论；CFSD 只在 256² 通过——通过事先判据 512² 5/8、256² 6/8，未达 ≥7/8，结论如实降级为“部分指标两 seed 一致”，§6.7）；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。
 
 <!-- lab-s0-begin -->
-- 新号补充（2026-09-28T20:16Z）：(c) 加入新号 seed 2（lab-otter-01/02 + 评测 03/04）后三 seed 合并仍是 512² 5/8、256² 6/8 → **维持降级措辞**：LPIPS、SSIM 与 VGG 族三项于三个 seed 都更好且差值大于基线三 seed 极差；Inception 族不作结论；CFSD 512² 在 seed 2 反号、256² 通过（§6.9）；(e′) 多运行（seed 0 off@500 → intermediate / seed 1 off@500 → intermediate）：全部未塌回、style 沿基线、content 关后停止下降——同一句假设措辞，现在有 2 个运行支持，仍不是收敛后结论（§6.10）。
+- 新号补充（2026-09-28T21:39Z）：(c) 加入新号 seed 2（lab-otter-01/02 + 评测 03/04）后三 seed 合并仍是 512² 5/8、256² 6/8 → **维持降级措辞**：LPIPS、SSIM 与 VGG 族三项于三个 seed 都更好且差值大于基线三 seed 极差；Inception 族不作结论；CFSD 512² 在 seed 2 反号、256² 通过（§6.9）；(e′) 多运行（seed 0 off@500 → intermediate / seed 1 off@500 → intermediate / seed 0 off@1000 → on_baseline_track）：全部未塌回、style 沿基线、content 关后停止下降——同一句假设措辞，现在有 3 个运行支持，仍不是收敛后结论（§6.10）。
 <!-- lab-s0-end -->
 
 ## 1. 协议 vs 实际执行（差异只在训练量与数据规模）
@@ -370,18 +370,19 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 **结论维持“如实降级”（三 seed 仍未达事先阈值 两档各 ≥7/8）**：三 seed 同向更好且 min|效应| 大于基线 seed 极差的指标数 512² 5/8、256² 6/8（两 seed 成对对照：s0s1 = 原结论 512² 5/8、256² 6/8；s0s2 512² 5/8、256² 7/8；s1s2 512² 7/8、256² 6/8）。两档都通过的指标：**LPIPS、内容损失(上游)、风格损失(上游)、style14、SSIM**（5 项）；只同向更好、min|效应| 未超过极差：512² ArtFID，256² 无；三 seed 不同向：512² FID、CFSD，256² ArtFID；三 seed 同向**更差**：512² 无，256² FID。
 可写的结论：“2000 步同步数上，SAIN→IN 在 LPIPS、内容损失(上游)、风格损失(上游)、style14、SSIM 上于三个 seed 都更好，且差值大于三个基线 seed 之间的极差；Inception 族（FID/ArtFID，800 vs 40 张、噪声大）三 seed 不同向或差值在 seed 极差之内，不作结论；CFSD 三 seed 不同向（seed 2 反号），512² 不作结论。”训练四项损失 4/4 三 seed 都更低（2/4 超过基线极差；style 项基线三 seed 末段 25.3/32.1/32.2，极差 6.9）。seed 2 的基线与 (c) 在新账号、train/lab 移植代码、torch 2.10.0+cu128 上跑（seed 0/1 为旧脚本；CPU 6 步 parity 逐位一致，见 PARITY.md），因此 seed 2 同时是代码移植的复现。仍是 n=3 seed、2000 步（官方 200k 的 1%）；不推断收敛后的结论（论文 Table 2）。
 
-### 6.10 (e′) identity 前 N 步开、之后关：多运行汇总（新号 `lab-heron-01` seed 1 off@500（`lab-heron-02` seed 0 off@1000 待出数）；`train/abl_e3.py` 生成 `abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`）
+### 6.10 (e′) identity 前 N 步开、之后关：多运行汇总（新号 `lab-heron-01` seed 1 off@500、`lab-heron-02` seed 0 off@1000；`train/abl_e3.py` 生成 `abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`）
 判据与 §6.8 完全相同（塌回 / 沿基线 / 中间态，事先写死）；每个 (e′) 运行与**同 seed** 的基线同步数比较，另一 seed 的基线作 seed 噪声参照。
-(e) 全程关的常数平台 content×7 = 13.87（st-r2-abl-e-01 末 1000 步）。 缺：lab-heron-02。
+(e) 全程关的常数平台 content×7 = 13.87（st-r2-abl-e-01 末 1000 步）。
 
 | 运行 | seed | 切换步 | 步数 | s/step | 末窗 content×7 (e′) / 同 seed 基线 / 另一 seed 基线 | 关后 Δcontent (e′) / 同 seed 基线 | 末窗 style×7 (e′) / 同 seed 基线 / 另一 seed | 关后 Δstyle (e′) / 基线 | 末窗输出 std | 判定 |
 | --- | :---: | ---: | ---: | ---: | --- | --- | --- | --- | ---: | --- |
 | (e′) s0 off@500（老号） | 0 | 500 | 1599 | 2.087 | 18.61 / 16.70 / 15.22 | -0.27 / -2.50 | 30.29 / 28.77 / 35.82 | -6.67 / -10.30 | 0.20 | **intermediate** |
 | (e′) s1 off@500（lab-heron-01） | 1 | 500 | 1700 | 1.905 | 18.57 / 15.08 / 16.46 | -0.34 / -3.06 | 31.71 / 33.67 / 25.68 | -8.46 / -7.45 | 0.19 | **intermediate** |
+| (e′) s0 off@1000（lab-heron-02） | 0 | 1000 | 1700 | 2.608 | 17.83 / 16.46 / 15.08 | +0.10 / -1.22 | 30.69 / 25.68 / 33.67 | -3.39 / -9.43 | 0.19 | **on_baseline_track** |
 
-2 个 (e′) 运行（seed 0 off@500、seed 1 off@500）判定：intermediate / intermediate。**全部未塌回**（输出 std 全程 ≈0.19–0.20，(e) 塌缩时 1e-4；末窗 content×7 远离 (e) 平台）。关掉 identity 后 content×7 在每个运行里都基本停止下降（关后 Δ ≈ 0 至 −0.4），而同 seed 基线同期继续降 ≈2–3；style×7 沿基线同幅下降。措辞不变：identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 2 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1%）。
+3 个 (e′) 运行（seed 0 off@500、seed 1 off@500、seed 0 off@1000）判定：intermediate / intermediate / on_baseline_track。**全部未塌回**（输出 std 全程 ≈0.19–0.20，(e) 塌缩时 1e-4；末窗 content×7 远离 (e) 平台）。关掉 identity 后 content×7 在每个运行里都基本停止下降（关后 Δ：-0.27、-0.34、+0.10），而同 seed 基线同期继续降（-2.50、-3.06、-1.22）；style×7 沿基线同幅下降。措辞不变：identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 3 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1%）。(e′) − 同 seed 基线的 content 差距在关后以每 100 步 +0.22、+0.25、+0.22 的速率张开（≈ 基线自身的下降速率），因此差距大小主要由关后视野长度决定：off@500 关后 1099 步得 +1.91，off@500 关后 1200 步得 +3.49，off@1000 关后 700 步得 +1.37。其中 (e′) s0 off@1000（lab-heron-02） 判 on_baseline_track 是阈值/视野效应：关后仅 700 步，末窗 (e′) − 同 seed 基线 content +1.37 落在基线窗内 2σ（1.38）之内、且 ≈ 两 seed 基线差 1.38，与 seed 噪声不可分；但关后走势形状（content 停降 +0.10，基线同期 -1.22）与另外的运行一致。
 
-**(e′) s0 off@500（老号）：`st-r2-abl-e2-01`，seed 0，identity 前 500 步开、之后关；1599 步 / 3337.0 s，2.087 s/step，峰值 14.624 GB，停因 max_seconds；判定 **intermediate****
+**(e′) s0 off@500（老号）：`st-r2-abl-e2-01`，seed 0，identity 前 500 步开、之后关；1599 步 / 3337.0 s，2.087 s/step，峰值 14.624 GB，停因 max_seconds；判定 intermediate**
 
 | 步窗 | 基线 s0（同 seed）content×7 | 基线 s1 content×7 | (e) content×7 | (e′) content×7 | 基线 s0 style×7 | 基线 s1 style×7 | (e) style×7 | (e′) style×7 | (e′) 输出 std | (e′) identity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -392,9 +393,9 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 | 800–1099 | 18.03 | 17.20 | 13.90 | 18.94 | 35.27 | 36.69 | 100.14 | 35.21 | 0.20 | 关 |
 | 1499–1598 | 16.70 | 15.22 | 13.93 | 18.61 | 28.77 | 35.82 | 102.31 | 30.29 | 0.20 | 关 |
 
-关后走势（关后首 100 步窗 → 末 100 步窗）：content×7 基线 s0 -2.50、基线 s1 -2.92、(e′) -0.27；style×7 -10.30 / -5.29 / -6.67。末窗 (e′) − 同 seed 基线：content +1.91（两 seed 基线差 1.48）、style +1.52（7.05）；输出 std 0.20（(e) 塌缩量级 1e-4）。
+关后走势（关后首 100 步窗 → 末 100 步窗）：content×7 基线 s0 -2.50、基线 s1 -2.92、(e′) -0.27；style×7 -10.30 / -5.29 / -6.67。末窗 (e′) − 同 seed 基线：content +1.91（两 seed 基线差 1.48）、style +1.52（7.05）；输出 std 0.20（(e) 塌缩量级 1e-4）。 关后首窗 (e′) − 基线 content -0.32 → 末窗 +1.91，差距每 100 步张开 +0.22。
 
-**(e′) s1 off@500（lab-heron-01）：`lab-heron-01`，seed 1，identity 前 500 步开、之后关；1700 步 / 3238.6 s，1.905 s/step，峰值 14.624 GB，停因 max_steps；判定 **intermediate****
+**(e′) s1 off@500（lab-heron-01）：`lab-heron-01`，seed 1，identity 前 500 步开、之后关；1700 步 / 3238.6 s，1.905 s/step，峰值 14.624 GB，停因 max_steps；判定 intermediate**
 
 | 步窗 | 基线 s1（同 seed）content×7 | 基线 s0 content×7 | (e) content×7 | (e′) content×7 | 基线 s1 style×7 | 基线 s0 style×7 | (e) style×7 | (e′) style×7 | (e′) 输出 std | (e′) identity |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -405,7 +406,20 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 | 800–1099 | 17.20 | 18.03 | 13.90 | 18.93 | 36.69 | 35.27 | 100.14 | 34.96 | 0.20 | 关 |
 | 1600–1699 | 15.08 | 16.46 | 13.87 | 18.57 | 33.67 | 25.68 | 97.68 | 31.71 | 0.19 | 关 |
 
-关后走势（关后首 100 步窗 → 末 100 步窗）：content×7 基线 s1 -3.06、基线 s0 -2.74、(e′) -0.34；style×7 -7.45 / -13.38 / -8.46。末窗 (e′) − 同 seed 基线：content +3.49（两 seed 基线差 1.38）、style -1.96（7.98）；输出 std 0.19（(e) 塌缩量级 1e-4）。
+关后走势（关后首 100 步窗 → 末 100 步窗）：content×7 基线 s1 -3.06、基线 s0 -2.74、(e′) -0.34；style×7 -7.45 / -13.38 / -8.46。末窗 (e′) − 同 seed 基线：content +3.49（两 seed 基线差 1.38）、style -1.96（7.98）；输出 std 0.19（(e) 塌缩量级 1e-4）。 关后首窗 (e′) − 基线 content +0.77 → 末窗 +3.49，差距每 100 步张开 +0.25。
+
+**(e′) s0 off@1000（lab-heron-02）：`lab-heron-02`，seed 0，identity 前 1000 步开、之后关；1700 步 / 4433.2 s，2.608 s/step，峰值 14.624 GB，停因 max_steps；判定 on_baseline_track**
+
+| 步窗 | 基线 s0（同 seed）content×7 | 基线 s1 content×7 | (e) content×7 | (e′) content×7 | 基线 s0 style×7 | 基线 s1 style×7 | (e) style×7 | (e′) style×7 | (e′) 输出 std | (e′) identity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| 0–99 | 16.82 | 20.25 | 15.34 | 17.18 | 103.12 | 83.30 | 107.08 | 101.26 | 0.07 | 开 |
+| 900–999 | 18.05 | 17.17 | 13.90 | 17.42 | 35.41 | 36.99 | 99.68 | 34.79 | 0.20 | 开 |
+| 1000–1099 | 17.67 | 16.84 | 13.87 | 17.73 | 35.11 | 35.37 | 100.12 | 34.09 | 0.20 | 关 |
+| 1100–1299 | 17.31 | 16.16 | 13.91 | 18.01 | 31.32 | 37.46 | 98.70 | 31.90 | 0.19 | 关 |
+| 1300–1599 | 16.88 | 15.36 | 14.03 | 17.91 | 28.93 | 35.87 | 101.58 | 32.26 | 0.19 | 关 |
+| 1600–1699 | 16.46 | 15.08 | 13.87 | 17.83 | 25.68 | 33.67 | 97.68 | 30.69 | 0.19 | 关 |
+
+关后走势（关后首 100 步窗 → 末 100 步窗）：content×7 基线 s0 -1.22、基线 s1 -1.76、(e′) +0.10；style×7 -9.43 / -1.70 / -3.39。末窗 (e′) − 同 seed 基线：content +1.37（两 seed 基线差 1.38）、style +5.01（7.98）；输出 std 0.19（(e) 塌缩量级 1e-4）。 关后首窗 (e′) − 基线 content +0.05 → 末窗 +1.37，差距每 100 步张开 +0.22。
 <!-- lab-sec6-end -->
 
 ## 7. 成本与事故
@@ -440,11 +454,13 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 | lab-otter-03 | 0.207 h（18:23→18:43Z） | 评测 690.2 s（r512: 800 对 0.2448 s/对、r256: 800 对 0.0729 s/对） |
 | lab-otter-04 | 0.236 h（18:43→19:04Z） | 评测 779.4 s（r512: 800 对 0.2846 s/对、r256: 800 对 0.0889 s/对） |
 | lab-heron-01 | 0.948 h（19:04→20:04Z） | 训练 1700 步 / 3238.6 s，1.905 s/step，峰值 14.624 GB，停因 max_steps |
-| lab-heron-02 | PUSHED（20:04Z 推出） | 在跑 |
+| lab-heron-02 | 1.269 h（20:04→21:25Z） | 训练 1700 步 / 4433.2 s，2.608 s/step，峰值 14.624 GB，停因 max_steps |
+| lab-maple-02 | PUSHED（21:25Z 推出） | 在跑 |
 | lab-cedar-01 | 未推 | 已登记 |
 | lab-maple-01 | 未推 | 已登记 |
-| lab-maple-02 | 未推 | 已登记 |
-| 合计（新号 B，已完成） | ≈5.52 h / 18 | 老号累计 ≈23.4 h / 24 见上表 |
+| lab-maple-03 | 未推 | 已登记 |
+| lab-maple-04 | 未推 | 已登记 |
+| 合计（新号 B，已完成） | ≈6.79 h / 18 | 老号累计 ≈23.4 h / 24 见上表 |
 <!-- lab-sec7-end -->
 
 ## 8. 产出
@@ -454,6 +470,6 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 - 原始物 `results/r2/raw/<slug>/`（run.json/losses.json/eval_report.json/metrics_*.json/samples/log）：由调度器抓取并提交（08:45Z 起的规则，NOTES §12），本方不再提交 raw/；本地副本用于生成上述顶层文件
 - Kaggle（均私有，账号 oppenheimersith）：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）、st-r2-abl-e2-01（(e′) identity 500 步后关，只训）
 <!-- lab-sec8-begin -->
-- 新号（§6.9–6.10）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：lab-cedar-01、lab-heron-01、lab-heron-02、lab-maple-01、lab-maple-02、lab-otter-01、lab-otter-02、lab-otter-03、lab-otter-04。
+- 新号（§6.9–6.10）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：lab-cedar-01、lab-heron-01、lab-heron-02、lab-maple-01、lab-maple-02、lab-maple-03、lab-maple-04、lab-otter-01、lab-otter-02、lab-otter-03、lab-otter-04。
 <!-- lab-sec8-end -->
 

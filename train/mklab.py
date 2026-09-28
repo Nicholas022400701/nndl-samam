@@ -43,27 +43,27 @@ EVAL_MODULES = ["__init__.py", "ssm_ops.py", "variants.py", "metrics_suite.py", 
 # 20:04:45Z (the scheduler pushed it one minute before the corrected notebook landed); lab-heron-01 measured the
 # identity-off phase at about 1.13 s/step on the new account, so 4700 s covers 1000 x 3.766 + 700 x 1.13 = 4557 s.
 JOBS: list[dict] = [
-    dict(slug="lab-otter-01", kind="train", need_h=2.45, timeout_sec=11400, priority=1, deps=[],
+    dict(slug="lab-otter-01", frozen=True, kind="train", need_h=2.45, timeout_sec=11400, priority=1, deps=[],
          note="P1 baseline seed 2, 2000 steps, identity on (pair of the seed-2 SAIN->IN run)",
          args=["--iterations", "2000", "--seed", "2", "--variant", "base", "--identity", "1", "--max-seconds", "8133"]),
-    dict(slug="lab-otter-02", kind="train", need_h=2.25, timeout_sec=10500, priority=2, deps=[],
+    dict(slug="lab-otter-02", frozen=True, kind="train", need_h=2.25, timeout_sec=10500, priority=2, deps=[],
          note="P1 ablation (c) SAIN->IN seed 2, 2000 steps, identity on",
          args=["--iterations", "2000", "--seed", "2", "--variant", "plainin", "--identity", "1", "--max-seconds", "7352"]),
-    dict(slug="lab-otter-03", kind="eval", need_h=0.4, timeout_sec=3300, priority=3, deps=["lab-otter-01"],
+    dict(slug="lab-otter-03", frozen=True, kind="eval", need_h=0.4, timeout_sec=3300, priority=3, deps=["lab-otter-01"],
          note="P1 evaluation of lab-otter-01 (baseline seed 2): 20 x 40 pairs at 512 and 256, full metrics",
          train_slug="lab-otter-01"),
-    dict(slug="lab-otter-04", kind="eval", need_h=0.4, timeout_sec=3300, priority=4, deps=["lab-otter-02"],
+    dict(slug="lab-otter-04", frozen=True, kind="eval", need_h=0.4, timeout_sec=3300, priority=4, deps=["lab-otter-02"],
          note="P1 evaluation of lab-otter-02 (SAIN->IN seed 2): 20 x 40 pairs at 512 and 256, full metrics",
          train_slug="lab-otter-02"),
-    dict(slug="lab-heron-01", kind="train", need_h=1.0, timeout_sec=4700, priority=5, deps=[],
+    dict(slug="lab-heron-01", frozen=True, kind="train", need_h=1.0, timeout_sec=4700, priority=5, deps=[],
          note="P2 (e') identity terms on for the first 500 steps then off, seed 1, up to 1700 steps in 3400 s",
          args=["--iterations", "1700", "--seed", "1", "--variant", "base", "--identity", "1",
                "--identity-off-step", "500", "--max-seconds", "3400"]),
-    dict(slug="lab-heron-02", kind="train", need_h=1.4, timeout_sec=6600, priority=6, deps=[],
+    dict(slug="lab-heron-02", frozen=True, kind="train", need_h=1.4, timeout_sec=6600, priority=6, deps=[],
          note="P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 4700 s",
          args=["--iterations", "1700", "--seed", "0", "--variant", "base", "--identity", "1",
                "--identity-off-step", "1000", "--max-seconds", "4700"]),
-    dict(slug="lab-maple-02", kind="train", need_h=2.3, timeout_sec=9900, priority=7, deps=[],
+    dict(slug="lab-maple-02", frozen=True, kind="train", need_h=2.3, timeout_sec=9900, priority=7, deps=[],
          note="P3 ablation (b) without the LoE modules (replaced by identity), seed 0, 2000 steps",
          args=["--iterations", "2000", "--seed", "0", "--variant", "noloe", "--identity", "1", "--max-seconds", "8133"]),
     dict(slug="lab-maple-01", kind="train", need_h=2.3, timeout_sec=9900, priority=8, deps=[],
@@ -447,8 +447,13 @@ def main(argv: list[str]) -> int:
             continue
         directory = KERNELS / job["slug"]
         directory.mkdir(parents=True, exist_ok=True)
-        (directory / "main.ipynb").write_text(json.dumps(build_notebook(job), indent=1) + "\n", encoding="utf-8")
-        (directory / "kernel-metadata.json").write_text(json.dumps(build_metadata(job), indent=1) + "\n", encoding="utf-8")
+        if job.get("frozen") and (directory / "main.ipynb").is_file():
+            # The scheduler already pushed this notebook; keep the file exactly as it ran so that the repository
+            # records what executed (later edits of the embedded modules must not rewrite it).
+            print(f"{directory}: frozen, kept as pushed")
+        else:
+            (directory / "main.ipynb").write_text(json.dumps(build_notebook(job), indent=1) + "\n", encoding="utf-8")
+            (directory / "kernel-metadata.json").write_text(json.dumps(build_metadata(job), indent=1) + "\n", encoding="utf-8")
         problems.extend(check_directory(directory))
         registered = job.get("register", True)
         index_rows.append(f"| {job['slug']} | {job['kind']} | {job['note']} | {job['need_h']} | {job['timeout_sec']} | "

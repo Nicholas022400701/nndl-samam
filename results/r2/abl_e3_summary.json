@@ -271,7 +271,14 @@
     "styleStd": 12.446024004267509,
     "outStd": 0.19340038,
     "identityOn": 0
-   }
+   },
+   "baseSameLastStd": [
+    0.609374346152045,
+    8.557653336736255
+   ],
+   "stepsAfterOff": 1099,
+   "gapPostOff": -0.3171668000000025,
+   "gapGrowthPer100": 0.22301353353353373
   },
   {
    "id": "heron01-s1-off500",
@@ -543,11 +550,295 @@
     "styleStd": 13.84668091697906,
     "outStd": 0.19780881,
     "identityOn": 0
-   }
+   },
+   "baseSameLastStd": [
+    0.6191631601180612,
+    10.18709018742835
+   ],
+   "stepsAfterOff": 1200,
+   "gapPostOff": 0.7747215999999995,
+   "gapGrowthPer100": 0.24710951818181828
+  },
+  {
+   "id": "heron02-s0-off1000",
+   "slug": "lab-heron-02",
+   "seed": 0,
+   "off": 1000,
+   "label": "(e′) s0 off@1000（lab-heron-02）",
+   "baseSame": "st-r2-train-01",
+   "baseOther": "st-r2-base-s1-01",
+   "steps": 1700,
+   "meta": {
+    "steps": 1700,
+    "trainSec": 4433.2,
+    "secPerStep": 2.608,
+    "peakGB": 14.624,
+    "stop": "max_steps",
+    "iterations": 1700,
+    "maxSeconds": 4700.0,
+    "layout": "artifacts"
+   },
+   "windows": [
+    {
+     "win": [
+      0,
+      99
+     ],
+     "base_same": {
+      "content": 16.8165613,
+      "contentStd": 2.6221750307402605,
+      "style": 103.1195709,
+      "styleStd": 22.317887235575252
+     },
+     "base_other": {
+      "content": 20.2460125,
+      "contentStd": 3.6978920353517526,
+      "style": 83.2974728,
+      "styleStd": 31.968988067277504
+     },
+     "e": {
+      "content": 15.3418125,
+      "contentStd": 1.985512139474538,
+      "style": 107.0751154,
+      "styleStd": 22.331326393363387
+     },
+     "e2": {
+      "content": 17.1790038,
+      "contentStd": 3.2094725540983626,
+      "style": 101.2603168,
+      "styleStd": 23.385970073724007,
+      "outStd": 0.06662718,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      900,
+      999
+     ],
+     "base_same": {
+      "content": 18.049073,
+      "contentStd": 0.5797882747036528,
+      "style": 35.4101885,
+      "styleStd": 10.025329050238215
+     },
+     "base_other": {
+      "content": 17.165761,
+      "contentStd": 0.5256814902379461,
+      "style": 36.9863042,
+      "styleStd": 10.456693744755869
+     },
+     "e": {
+      "content": 13.8979566,
+      "contentStd": 0.06160303662691117,
+      "style": 99.6825559,
+      "styleStd": 20.166070628662347
+     },
+     "e2": {
+      "content": 17.424085,
+      "contentStd": 0.6164443177283703,
+      "style": 34.7880897,
+      "styleStd": 9.748539747433242,
+      "outStd": 0.19681173,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      1000,
+      1099
+     ],
+     "base_same": {
+      "content": 17.6746169,
+      "contentStd": 0.5624526511747682,
+      "style": 35.1148302,
+      "styleStd": 12.000390839990725
+     },
+     "base_other": {
+      "content": 16.844383,
+      "contentStd": 0.6695784577612842,
+      "style": 35.3710415,
+      "styleStd": 9.870653932790159
+     },
+     "e": {
+      "content": 13.8728411,
+      "contentStd": 0.06551902766102734,
+      "style": 100.1249597,
+      "styleStd": 23.234518781506203
+     },
+     "e2": {
+      "content": 17.7252066,
+      "contentStd": 0.5412546769606317,
+      "style": 34.0852727,
+      "styleStd": 10.435864830047965,
+      "outStd": 0.20057832,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      1100,
+      1299
+     ],
+     "base_same": {
+      "content": 17.30747215,
+      "contentStd": 0.6154389664515991,
+      "style": 31.31901125,
+      "styleStd": 11.237815031058098
+     },
+     "base_other": {
+      "content": 16.15870695,
+      "contentStd": 0.6254450093837288,
+      "style": 37.458092,
+      "styleStd": 13.228554244155779
+     },
+     "e": {
+      "content": 13.90718455,
+      "contentStd": 0.1224941954026156,
+      "style": 98.70069525,
+      "styleStd": 24.35912944403969
+     },
+     "e2": {
+      "content": 18.00962795,
+      "contentStd": 0.6193471019953575,
+      "style": 31.89955045,
+      "styleStd": 10.866480337596444,
+      "outStd": 0.193826275,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      1300,
+      1599
+     ],
+     "base_same": {
+      "content": 16.88305993333333,
+      "contentStd": 0.6342438133509136,
+      "style": 28.926785366666667,
+      "styleStd": 8.639767948852306
+     },
+     "base_other": {
+      "content": 15.360327933333334,
+      "contentStd": 0.6071756831944146,
+      "style": 35.86854936666667,
+      "styleStd": 10.597762192586444
+     },
+     "e": {
+      "content": 14.028851933333334,
+      "contentStd": 0.28172552471245943,
+      "style": 101.57538436666667,
+      "styleStd": 24.196115970071236
+     },
+     "e2": {
+      "content": 17.9061653,
+      "contentStd": 0.5691942272264683,
+      "style": 32.25616683333333,
+      "styleStd": 10.284748154330257,
+      "outStd": 0.19411204666666668,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      1600,
+      1699
+     ],
+     "base_same": {
+      "content": 16.4573909,
+      "contentStd": 0.6876852835786853,
+      "style": 25.6848889,
+      "styleStd": 6.889987908105807
+     },
+     "base_other": {
+      "content": 15.0797353,
+      "contentStd": 0.6191631601180612,
+      "style": 33.669449,
+      "styleStd": 10.18709018742835
+     },
+     "e": {
+      "content": 13.8739985,
+      "contentStd": 0.05412505400888433,
+      "style": 97.6809699,
+      "styleStd": 23.42742910394706
+     },
+     "e2": {
+      "content": 17.8264742,
+      "contentStd": 0.6238863148530908,
+      "style": 30.6927893,
+      "styleStd": 10.011412015456804,
+      "outStd": 0.19190654,
+      "identityOn": 0
+     }
+    }
+   ],
+   "verdict": "on_baseline_track",
+   "lastWin": {
+    "e2": [
+     17.8264742,
+     30.6927893,
+     0.19190654
+    ],
+    "baseSame": [
+     16.4573909,
+     25.6848889
+    ],
+    "baseOther": [
+     15.0797353,
+     33.669449
+    ]
+   },
+   "e2MinusBaseSame": {
+    "content": 1.3690832999999998,
+    "style": 5.0079004000000005
+   },
+   "e2MinusBaseOther": {
+    "content": 2.7467389000000004,
+    "style": -2.976659699999999
+   },
+   "seedDiffLastWin": {
+    "content": 1.3776556000000006,
+    "style": 7.9845600999999995
+   },
+   "driftAfterOff": {
+    "base_same": {
+     "content": -1.2172260000000001,
+     "style": -9.4299413
+    },
+    "base_other": {
+     "content": -1.7646477000000012,
+     "style": -1.7015924999999967
+    },
+    "e2": {
+     "content": 0.1012675999999999,
+     "style": -3.392483399999996
+    }
+   },
+   "preOff": {
+    "content": 17.424085,
+    "contentStd": 0.6164443177283703,
+    "style": 34.7880897,
+    "styleStd": 9.748539747433242,
+    "outStd": 0.19681173,
+    "identityOn": 1
+   },
+   "postOff": {
+    "content": 17.7252066,
+    "contentStd": 0.5412546769606317,
+    "style": 34.0852727,
+    "styleStd": 10.435864830047965,
+    "outStd": 0.20057832,
+    "identityOn": 0
+   },
+   "baseSameLastStd": [
+    0.6876852835786853,
+    6.889987908105807
+   ],
+   "stepsAfterOff": 700,
+   "gapPostOff": 0.05058969999999974,
+   "gapGrowthPer100": 0.21974893333333334
   }
  ],
- "missing": [
-  "lab-heron-02"
- ],
- "conclusion": "2 个 (e′) 运行（seed 0 off@500、seed 1 off@500）判定：intermediate / intermediate。**全部未塌回**（输出 std 全程 ≈0.19–0.20，(e) 塌缩时 1e-4；末窗 content×7 远离 (e) 平台）。关掉 identity 后 content×7 在每个运行里都基本停止下降（关后 Δ ≈ 0 至 −0.4），而同 seed 基线同期继续降 ≈2–3；style×7 沿基线同幅下降。措辞不变：identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 2 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1%）。"
+ "missing": [],
+ "conclusion": "3 个 (e′) 运行（seed 0 off@500、seed 1 off@500、seed 0 off@1000）判定：intermediate / intermediate / on_baseline_track。**全部未塌回**（输出 std 全程 ≈0.19–0.20，(e) 塌缩时 1e-4；末窗 content×7 远离 (e) 平台）。关掉 identity 后 content×7 在每个运行里都基本停止下降（关后 Δ：-0.27、-0.34、+0.10），而同 seed 基线同期继续降（-2.50、-3.06、-1.22）；style×7 沿基线同幅下降。措辞不变：identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 3 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1%）。(e′) − 同 seed 基线的 content 差距在关后以每 100 步 +0.22、+0.25、+0.22 的速率张开（≈ 基线自身的下降速率），因此差距大小主要由关后视野长度决定：off@500 关后 1099 步得 +1.91，off@500 关后 1200 步得 +3.49，off@1000 关后 700 步得 +1.37。其中 (e′) s0 off@1000（lab-heron-02） 判 on_baseline_track 是阈值/视野效应：关后仅 700 步，末窗 (e′) − 同 seed 基线 content +1.37 落在基线窗内 2σ（1.38）之内、且 ≈ 两 seed 基线差 1.38，与 seed 噪声不可分；但关后走势形状（content 停降 +0.10，基线同期 -1.22）与另外的运行一致。"
 }

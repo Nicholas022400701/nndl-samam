@@ -168,7 +168,10 @@ class ArtInceptionFeatures:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         self.network = module.Inception3().to(device)
-        self.network.load_state_dict(torch.load(weights_path, map_location=device), strict=False)
+        # Load on the CPU and copy into the network that already lives on `device`. This keeps the loader
+        # independent of torch.cuda.device_count(), which a caller may have poisoned (for example by setting
+        # CUDA_VISIBLE_DEVICES after CUDA initialisation); the numbers are identical either way.
+        self.network.load_state_dict(torch.load(weights_path, map_location="cpu"), strict=False)
         self.network.eval()
         self.device = device
 

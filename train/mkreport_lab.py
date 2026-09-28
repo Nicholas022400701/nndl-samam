@@ -15,7 +15,7 @@ def body(md):
     for l in md.split('\n'):
         if l.startswith('# '): continue
         m = re.match(r'^#{2,3} (.*)$', l)
-        out.append(f"**{m.group(1)}**" if m else l)
+        out.append(f"**{m.group(1).replace('**', '')}**" if m else l)  # 标题内的粗体去掉，避免 **…**x**** 嵌套
     return '\n'.join(out).strip()
 def block(R, tag, text, anchor_regex, before=True):
     """用标记替换或插入：已有标记 → 整块替换；否则在 anchor（正则，取第一个匹配）之前/之后插入。"""

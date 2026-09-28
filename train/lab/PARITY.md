@@ -48,3 +48,15 @@ appended to the job arguments):
 | `lab-otter-03` (evaluation) | `/kaggle/input/<slug>/...` with the training output mounted at `lab-otter-01/artifacts/checkpoints/model_only.pt` | rc 0; 2 x 2 pairs found, the missing files of the list reported; `metrics_r64.json`, grid and summary written |
 | `lab-cedar-01` (warm start, identity off) | `/kaggle/input/datasets/<account>/<slug>/...` (the layout the account actually uses) | rc 0; inputs discovered without the account name in code; logs and `summary.json` show `datasets/lab-weights/...` paths without the account segment |
 | `lab-heron-01` (resume) | previous attempt mounted at `lab-heron-01/artifacts/{checkpoints/last.ckpt,losses.json}` | rc 0; resumed at step 2, 2 previous loss rows prepended, identity switched off at the requested step |
+
+## Re-check after the loader change of 2026-09-28T21:36Z
+
+`ArtInceptionFeatures` now loads the ArtFID weights with `map_location="cpu"` and copies them into the network that
+already lives on the requested device (the VGG trunk did that all along). Reason: a caller that sets
+`CUDA_VISIBLE_DEVICES` after CUDA initialisation poisons `torch.cuda.device_count()`, and `torch.load(map_location=cuda)`
+then fails in `_validate_device`; the `lab` kernels never trigger that, but the module is also copied into other
+notebooks. Numbers are unaffected by construction. Re-run on CPU: the metrics command above against the previous
+`b.json` gives identical `aggregate`, `rows` and `set_level` (12 rows, fid 21.0457, art_fid 30.0566); the regenerated
+`lab-maple-03` evaluation notebook ran through `nbsim.py` with the `datasets/<account>/...` + `notebooks/<account>/...`
+layout (rc 0, 4 pairs at 64 px, `metrics_r64.json`, grid and summary written). Callers that copy `metrics_suite.py`
+elsewhere should still make sure that `torch.cuda.device_count()` is valid before the stylisation step itself.
