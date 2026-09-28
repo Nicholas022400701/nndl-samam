@@ -40,7 +40,7 @@
 - 自动生成的续跑作业 `<id>-r1` 若还没推出、而原作业的 `resume` 已改回 `false`，下一轮从 state 里撤掉（879f95e 起）。02:34Z 协调者已删掉 st-r2-train-01-r1 的 kernel 文件，旧代码下它被 blocked，新代码下被撤掉。
 - **已经在 Kaggle 上存在的 slug 不会再推**（adopt）：你在沙箱手推过的 kernel 也可以登记（不限 24 h 内），调度器只接管查状态、取输出和记账；每次真推之前还会再探测一次该 slug 是否已在账号上，存在就 adopt。state.json 丢了也不会重推。登记时已结束的 kernel，墙钟先按你填的 needH 记，取到 kernel 日志后改为日志时长。
 - **铁律（协调者 02:04Z 原话）："plan 里的条目只由调度器推；要手推必须先把条目 adopt:true 提交 push 到 GitHub，再 kaggle push"**。反过来的顺序就是 02:04–02:08Z 的双推：st-r2-abl-e-01 登记后未标 `adopt`，调度器与 B 各推了一版，多烧一份配额。没有 `adopt` 的条目一到可运行就会被推。
-- 调度器不会取消任何 kernel（API 没有 cancel）。
+- 调度器不会取消任何 kernel。API 有 `cancel_kernel_session(kernel_session_id)`，但 session id 只出现在会话**结束后**的输出文件 URL（kf/<id>/）里；RUNNING 时输出列表为空、日志直播里也没有（E 03:58Z 用 st-orch-test-02 实测，见 BRIEF §5），所以跑着的会话（含双推幽灵）API 停不了，只能在 Kaggle 网页上手动 stop。
 
 ## 看状态
 
