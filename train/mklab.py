@@ -151,6 +151,10 @@ def resolve_input(*relative_paths: str) -> Path:
             hits = sorted(INPUT_ROOT.glob(pattern))
             if hits:
                 return hits[0]
+    # Fall back to a recursive search for the last path component; slow, but only used when the layout is unexpected.
+    hits = sorted(INPUT_ROOT.rglob(Path(relative_paths[0]).name))
+    if hits:
+        return hits[0]
     raise FileNotFoundError(f"None of {relative_paths} is mounted under {INPUT_ROOT}.")
 
 
@@ -230,6 +234,8 @@ def newest_checkpoint() -> Path:
         hits.extend(sorted(INPUT_ROOT.glob(pattern)))
         if hits:
             break
+    if not hits:
+        hits = sorted(path for path in INPUT_ROOT.rglob("model_only.pt") if "artifacts" in path.parts)
     if not hits:
         raise FileNotFoundError("No model_only.pt is mounted under the inputs.")
     if len(hits) == 1:
