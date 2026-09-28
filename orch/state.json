@@ -468,12 +468,15 @@
    "wallSource": "kernel log"
   },
   "st-r2-abl-e-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "f3d60442247e",
+   "lastRunTime": "2026-09-28T02:07:44Z",
    "needH": 3.1,
    "owner": "B",
    "pushedAt": "2026-09-28T02:04:42Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T02:19:47Z",
    "timeoutSec": 12600,
    "version": 1
   },
@@ -590,6 +593,12 @@
    "timeoutSec": 3600,
    "wallH": 0.142,
    "wallSource": "kernel log"
+  },
+  "st-r2-eval-02": {
+   "gpu": true,
+   "needH": 0.5,
+   "owner": "B",
+   "timeoutSec": 3600
   },
   "st-r2-speed-01": {
    "adopted": true,
@@ -5291,6 +5300,15 @@
    "gpuBusy": 1,
    "quotaRemainH": 14.439,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T02:19:47Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 13.986,
+   "unknown": false
   }
  ],
  "seen": {
@@ -5335,5 +5353,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T02:04:34Z"
+ "updatedAt": "2026-09-28T02:19:47Z"
 }
