@@ -1,5 +1,5 @@
 """本机重画 ERF 图（不需要 torch）：旧 SaMam/VGG 归一化梯度图（st-r1-eval-01 输出 .npy）+ StyTR-2（st-r1-erf-stytr2-01 输出 16-bit PNG / .npy）。
-产出 mech/figs/erf_r256.png、erf_r512.png（2 行×4 列：上=编码器口径，下=整模型口径；最后一列 StyTR-2）、erf_cdf.png（累积质量曲线），并打印 results.md 用的表行。
+产出 mech/figs/erf_r256.{png,svg}、erf_r512.{png,svg}（SVG 供 GitHub：MCP 只能推文本）（2 行×4 列：上=编码器口径，下=整模型口径；最后一列 StyTR-2）、erf_cdf.png（累积质量曲线），并打印 results.md 用的表行。
 python3 mech/erf_redraw.py [--old results/r1/raw/st-r1-eval-01/mech/out] [--new results/r1/raw/st-r1-erf-stytr2-01/mech/out]"""
 import argparse, glob, json, os
 import numpy as np
@@ -7,6 +7,7 @@ from PIL import Image
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+matplotlib.rcParams['svg.fonttype'] = 'none'
 here = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('--old', default=os.path.join(os.path.dirname(here), 'results', 'r1', 'raw', 'st-r1-eval-01', 'mech', 'out'))
@@ -31,6 +32,12 @@ def numbers(res):
     if os.path.exists(p):
         out.update({k: v for k, v in json.load(open(p))['models'].items() if 'areaRatio' in v})
     return out
+def shrink(g, k):
+    """k×k 均值池化，只用于 SVG 内嵌显示（GitHub MCP 只能推文本，PNG 不能推；SVG 里 imshow 以 base64 PNG 内嵌，需控制体积）。"""
+    if k <= 1:
+        return g
+    H, W = g.shape
+    return g[:H - H % k, :W - W % k].reshape(H // k, k, W // k, k).mean(axis=(1, 3))
 def massCurve(g):
     H, W = g.shape
     cy, cx = H // 2, W // 2
@@ -53,7 +60,7 @@ for res in (256, 512):
             if g is None:
                 ax.set_title(f'{LABEL[name]}\n(pending)', fontsize=9)
                 continue
-            ax.imshow(np.log1p(g * 100), cmap='inferno')
+            ax.imshow(np.log1p(shrink(g, res // 256) * 100), cmap='inferno', interpolation='nearest')
             ar = num.get(name, {}).get('areaRatio')
             if ar:
                 ax.set_title(f"{LABEL[name]}\nside@50%={ar['0.5']['side']} px   side@99%={ar['0.99']['side']} px", fontsize=9)
@@ -62,6 +69,7 @@ for res in (256, 512):
     fig.suptitle(f'Effective receptive field: mean |d(centre output)/d(input)| over 20 COCO val2017 images at {res}x{res} (log colour scale; row 1 encoder-level taps, row 2 whole model incl. decoder)', fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(here, 'figs', f'erf_r{res}.png'), dpi=110)
+    fig.savefig(os.path.join(here, 'figs', f'erf_r{res}.svg'))
     plt.close(fig)
     for name, m in num.items():
         if name.startswith('stytr2'):
@@ -87,5 +95,6 @@ axs[0].legend(fontsize=7, loc='lower right')
 fig.suptitle('Cumulative gradient mass vs centred-square side (solid: encoder taps; dashed: whole model)', fontsize=10)
 fig.tight_layout()
 fig.savefig(os.path.join(here, 'figs', 'erf_cdf.png'), dpi=110)
+fig.savefig(os.path.join(here, 'figs', 'erf_cdf.svg'))
 print('\n'.join(rows) if rows else '(no stytr2 rows yet)')
 print('saved figs')

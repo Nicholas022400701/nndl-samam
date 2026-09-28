@@ -1,0 +1,148 @@
+{
+ "slug": "st-r1-erf-stytr2-01",
+ "res": 512,
+ "n": 20,
+ "device": "cuda",
+ "gpu": "Tesla T4",
+ "files": [
+  "000000000139.jpg",
+  "000000000285.jpg",
+  "000000000632.jpg",
+  "000000000724.jpg",
+  "000000000776.jpg",
+  "000000000785.jpg",
+  "000000000802.jpg",
+  "000000000872.jpg",
+  "000000000885.jpg",
+  "000000001000.jpg",
+  "000000001268.jpg",
+  "000000001296.jpg",
+  "000000001353.jpg",
+  "000000001425.jpg",
+  "000000001490.jpg",
+  "000000001503.jpg",
+  "000000001532.jpg",
+  "000000001584.jpg",
+  "000000001675.jpg",
+  "000000001761.jpg"
+ ],
+ "styleFiles": [
+  "max-liebermann_road-in-dutch-village-1885.jpg",
+  "henri-martin_saint-cirq-lapopie-over-the-roofs.jpg",
+  "ivan-shishkin_forest-1893.jpg",
+  "andrea-del-sarto_assumption-of-the-virgin-1529.jpg",
+  "mabuse_prince-hans-of-denmark-norway-and-sweden.jpg",
+  "hiro-yamagata_grand-prix-1981.jpg",
+  "amedeo-modigliani_seated-nude-1917-2.jpg",
+  "louise-elisabeth-vigee-le-brun_giuseppina-grassini-in-the-role-of-zaire-1804.jpg",
+  "georges-braque_antwerp-harbor-1905.jpg",
+  "raphael-kirchner_on-holiday-1.jpg",
+  "gustav-klimt_pine-forest-ii.jpg",
+  "konstantin-makovsky_sunday-evening-in-the-village.jpg",
+  "olexandr-archipenko_woman-with-umbrella-1919.jpg",
+  "pinturicchio_madonna-with-writing-child-1498.jpg",
+  "john-french-sloan_remember-the-spanish-leather-miner-self-caricature.jpg",
+  "kitagawa-utamaro_a-scene-on-the-bridge-and-beld-1.jpg",
+  "martin-barre_76-77-c-147-5x140-1977.jpg",
+  "joseph-wright_dressing-the-kitten.jpg",
+  "arman-manookian_hawaiian-woman-1929.jpg",
+  "jamie-wyeth_portrait-of-orca-bates-1989.jpg"
+ ],
+ "thresholds": [
+  0.2,
+  0.3,
+  0.5,
+  0.99
+ ],
+ "protocol": "mean |d out_center / d input| over channels and images; centred-square mass ratio (RepLKNet)",
+ "models": {
+  "stytr2_emb": {
+   "areaRatio": {
+    "0.2": {
+     "side": 7,
+     "sideRatio": 0.013671875,
+     "areaRatio": 0.000186920166015625
+    },
+    "0.3": {
+     "side": 9,
+     "sideRatio": 0.017578125,
+     "areaRatio": 0.000308990478515625
+    },
+    "0.5": {
+     "side": 11,
+     "sideRatio": 0.021484375,
+     "areaRatio": 0.000461578369140625
+    },
+    "0.99": {
+     "side": 15,
+     "sideRatio": 0.029296875,
+     "areaRatio": 0.000858306884765625
+    }
+   },
+   "n": 20,
+   "sec": 0.3,
+   "centerFrac": 0.2119520753622055,
+   "peakMB": 182,
+   "error": ""
+  },
+  "stytr2_enc": {
+   "areaRatio": {
+    "0.2": {
+     "side": 41,
+     "sideRatio": 0.080078125,
+     "areaRatio": 0.006412506103515625
+    },
+    "0.3": {
+     "side": 165,
+     "sideRatio": 0.322265625,
+     "areaRatio": 0.10385513305664062
+    },
+    "0.5": {
+     "side": 301,
+     "sideRatio": 0.587890625,
+     "areaRatio": 0.3456153869628906
+    },
+    "0.99": {
+     "side": 509,
+     "sideRatio": 0.994140625,
+     "areaRatio": 0.9883155822753906
+    }
+   },
+   "n": 20,
+   "sec": 5.0,
+   "centerFrac": 0.05122107267379761,
+   "peakMB": 3426,
+   "error": ""
+  },
+  "stytr2_full": {
+   "areaRatio": {
+    "0.2": {
+     "side": 15,
+     "sideRatio": 0.029296875,
+     "areaRatio": 0.000858306884765625
+    },
+    "0.3": {
+     "side": 23,
+     "sideRatio": 0.044921875,
+     "areaRatio": 0.002017974853515625
+    },
+    "0.5": {
+     "side": 47,
+     "sideRatio": 0.091796875,
+     "areaRatio": 0.008426666259765625
+    },
+    "0.99": {
+     "side": 507,
+     "sideRatio": 0.990234375,
+     "areaRatio": 0.9805641174316406
+    }
+   },
+   "n": 20,
+   "sec": 15.2,
+   "centerFrac": 0.07741948217153549,
+   "peakMB": 6762,
+   "error": ""
+  }
+ },
+ "truncated": false
+}
