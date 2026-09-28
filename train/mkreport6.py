@@ -119,6 +119,12 @@ if sp:
 ### 6.7 (c) 的成对 seed 复制（协调者 08:25Z 决定；`train/seed_pair.py` 生成 `seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`；kernel `st-r2-base-s1-01` / `st-r2-abl-c-s1-01` + 评测 `st-r2-base-s1-ev-01` / `st-r2-abl-c-s1-ev-01`，plan commit a2c31f4）
 动机：(c) 是本组唯一与论文 Table 2 方向相反的结论，单 seed 不成立。设计：seed 1 只改初始化与数据顺序（`pl.seed_everything`），基线与 (c) 用同一 seed 成对；时间盒 2000 步 × 实测 s/step × 1.05（8133 / 7352 s），评测预算 2400 s。判据（事先定）：两档各 ≥7/8 指标在两个 seed 上同向更好，且 min|效应| > |基线 s1 − s0|，才写“两 seed 一致”，否则如实降级。
 {body.strip()}"""
+e2md = T('abl_e2.md'); E2 = J('abl_e2_summary.json'); runE2 = J('raw/st-r2-abl-e2-01/results/run.json')
+if e2md and E2:
+    sec6 += f"""
+
+### 6.8 (e′) identity 前 500 步开、之后关（协调者 11:46Z 决定；`train/abl_e2_plot.py` 生成 `abl_e2.md`/`abl_e2_table.md`/`abl_e2_summary.json`/`abl_e2_curves.svg`；kernel `st-r2-abl-e2-01`，plan commit f6a219f，判定 `{E2['verdict']}`）
+{e2md.strip()}"""
 R = open(os.path.join(O, 'REPORT.md')).read()
 i = R.index('\n## 6. '); j = R.index('\n## 7. ')
 R = R[:i + 1] + sec6 + '\n' + R[j:]
@@ -148,25 +154,35 @@ if haveS1:
         rows += f"| {k} | {S1SPAN[k][0]:.2f} h（{S1SPAN[k][1]}；kernel 日志 {logsec(k):.0f} s，评测 {r['elapsedSec']:.0f} s） |\n"
     R = re.sub(r'(\| st-r2-eval-03 \| .*? \|\n)', lambda m: m.group(1) + rows, R, count=1)
     tot += sum(v[0] for v in S1SPAN.values())
-bud = 23 if haveS1 else 18
-R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH {bud}{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}{'；含 seed-1 成对复制 4 个 kernel ≈' + format(sum(v[0] for v in S1SPAN.values()), '.2f') + ' h' if haveS1 else ''}） |\n- 事故：", R, count=1)
+R = re.sub(r'\| st-r2-abl-e2-01 \| .*? \|\n', '', R)
+haveE2 = bool(e2md and E2 and runE2)
+if haveE2:
+    try: e2log = json.load(open(os.path.join(O, 'raw/st-r2-abl-e2-01/_session.log')))[-1]['time']
+    except Exception: e2log = runE2.get('totalSec') or float('nan')
+    e2span = (e2log + 240) / 3600  # 会话跨度 ≈ kernel 日志 + 启动/收尾 ≈4 min（推出/结束秒级时刻由调度器 state 记）
+    rowE2 = f"| st-r2-abl-e2-01 | ≈{e2span:.2f} h（kernel 日志 {e2log:.0f} s，训练 {runE2['trainSec']:.0f} s，{runE2['stepsDone']} 步 {runE2['secPerStep']} s/step，identity 前 {runE2['config'].get('identity_off_step')} 步开，停因 {runE2['stopReason']}） |\n"
+    R = re.sub(r'(\| st-r2-abl-c-s1-ev-01 \| .*? \|\n)', lambda m: m.group(1) + rowE2, R, count=1)
+    tot += e2span
+bud = 24 if haveE2 else (23 if haveS1 else 18)
+R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH {bud}{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}{'；含 seed-1 成对复制 4 个 kernel ≈' + format(sum(v[0] for v in S1SPAN.values()), '.2f') + ' h' if haveS1 else ''}{'；含 (e′) st-r2-abl-e2-01 ≈' + format(e2span, '.2f') + ' h' if haveE2 else ''}） |\n- 事故：", R, count=1)
 if '④ 沙盒重启' not in R:
     R = R.replace("详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。",
         "④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。")
 # §8 产出（整节重写）
 s1files = ("、`seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`（成对 seed 复制总表，§6.7）、`st-r2-base-s1-ev-01_summary.json/_table.md`、`st-r2-abl-c-s1-ev-01_summary.json/_table.md`、`abl_c_s1_compare.json/_table.md/_curves.svg`、`base_s1_compare.json/_table.md/_curves.svg`" if haveS1 else '')
-s1kag = ("、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）" if haveS1 else '')
+s1kag = ("、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）" if haveS1 else '') + ("、st-r2-abl-e2-01（(e′) identity 500 步后关，只训）" if haveE2 else '')
+e2files = ("、`abl_e2.md`/`abl_e2_table.md`/`abl_e2_summary.json`/`abl_e2_curves.svg`（(e′)，§6.8）" if haveE2 else '')
 sec8txt = f"""## 8. 产出
-- 代码：`train/train_short.py`（`--seed`）、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`（`--seed`）/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`（本文件 §6–§8 生成器）、`train/seed_pair.py`（成对 seed 表）、`train/mkpush.py`（GitHub 推送载荷，拒绝 raw/ 与二进制）、`train/gh_pull.py`（沙盒重启后从 GitHub 重建）
+- 代码：`train/train_short.py`（`--seed`、`--identity-off-step`，losses.json 含 `out_std`/`identity_on` 列）、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`（`--seed`/`--id-off`）/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`（本文件 §6–§8 生成器）、`train/seed_pair.py`（成对 seed 表）、`train/abl_e2_plot.py`（(e′) 三曲线 + 判据）、`train/mkpush.py`（GitHub 推送载荷，拒绝 raw/ 与二进制）、`train/gh_pull.py`（沙盒重启后从 GitHub 重建）
 - 数据/中间物：`train/raw`（无）；`train/state/*.json`；Kaggle 私有 dataset `st-r2-train01-ckpt` v2（model_only.pt 79 MB, step 6675 + `step_002000_model_only.pt`）、`st-r2-abl-e01-ckpt`、`st-r2-base-s1-ckpt`/`st-r2-abl-c-s1-ckpt`（占位 README）
-- 结果（`results/r2/` 顶层，均由脚本从 raw JSON 生成）：`REPORT.md`（本文件）、`train01_summary.json`、`train01_losses.svg`、`st-r2-eval-02_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、`abl_e_compare.json/_table.md/_curves.svg`、`abl_c_compare.json/_table.md/_curves.svg`、`abl_d_compare.json/_table.md/_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`st-r2-abl-{{c,d,e}}-ev-01_summary.json/_table.md`、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）{s1files}
+- 结果（`results/r2/` 顶层，均由脚本从 raw JSON 生成）：`REPORT.md`（本文件）、`train01_summary.json`、`train01_losses.svg`、`st-r2-eval-02_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、`abl_e_compare.json/_table.md/_curves.svg`、`abl_c_compare.json/_table.md/_curves.svg`、`abl_d_compare.json/_table.md/_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`st-r2-abl-{{c,d,e}}-ev-01_summary.json/_table.md`、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）{s1files}{e2files}
 - 原始物 `results/r2/raw/<slug>/`（run.json/losses.json/eval_report.json/metrics_*.json/samples/log）：由调度器抓取并提交（08:45Z 起的规则，NOTES §12），本方不再提交 raw/；本地副本用于生成上述顶层文件
 - Kaggle（均私有，账号 oppenheimersith）：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03{s1kag}
 """
 k8 = R.index('\n## 8. ')
 R = R[:k8 + 1] + sec8txt
 # 页首状态行
-R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}{'；(c) 的 seed-1 成对复制训练+评测完成，结论如实降级（§6.7）' if haveS1 else ''}。\n", R, count=1, flags=re.M)
+R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}{'；(c) 的 seed-1 成对复制训练+评测完成，结论如实降级（§6.7）' if haveS1 else ''}{'；(e′) identity 500 步后关的小试完成，判定 ' + E2['verdict'] + '（§6.8）' if haveE2 else ''}。\n", R, count=1, flags=re.M)
 
 # §0 补一句消融
 s1sent = ''
@@ -175,7 +191,11 @@ if haveS1:
         rows = SP['eval'][str(res)]['rows']; return sum(1 for r in rows if r['consistentBetter'] and r['exceedsSeedDiff']), len(rows)
     p5, n5 = npass(512); p2, n2 = npass(256)
     s1sent = f"（c 已做 seed-1 成对复制：两 seed 上 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）都更好且差值大于两个基线 seed 之差；FID/ArtFID 两 seed 不同向、不作结论；CFSD 只在 256² 通过——通过事先判据 512² {p5}/{n5}、256² {p2}/{n2}，未达 ≥7/8，结论如实降级为“部分指标两 seed 一致”，§6.7）"
-abl0 = f"消融（{'短程；(c) 两 seed、其余单 seed' if haveS1 else '全部单 seed、短程'}，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛{s1sent}；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。"
+e2sent = ''
+if haveE2:
+    sr = E2.get('seedRef') or {}; lw = E2['windows'][-1]; d = (sr.get('driftAfterOff') or {})
+    e2sent = (f"；(e′) identity 前 500 步开、之后关：{E2['stepsDone']['e2']} 步内**没有塌回**（输出 std ≈{lw['e2']['outStd']:.2f}，content×7 末窗 {lw['e2']['content']:.2f} 远离 (e) 平台 {E2['plateauContentE']:.2f}），style×7 沿基线（{lw['e2']['style']:.2f}，两 seed 基线 {lw['base']['style']:.2f}/{sr.get('lastWin', {}).get('style', float('nan')):.2f}），但 content×7 关后基本停止下降（关后 Δ {d.get('e2', {}).get('content', float('nan')):+.2f} vs 基线两 seed {d.get('base', {}).get('content', float('nan')):+.2f}/{d.get('b1', {}).get('content', float('nan')):+.2f}）——判定中间态，单 seed 一次切换，作为假设记录（§6.8）")
+abl0 = f"消融（{'短程；(c) 两 seed、其余单 seed' if haveS1 else '全部单 seed、短程'}，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）{e2sent}；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛{s1sent}；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。"
 if not re.search(r'消融（[^）\n]*，§5–§6）：', R):
     i0 = R.index('\n## 1. '); R = R[:i0] + '\n' + abl0 + '\n' + R[i0:]
 else:

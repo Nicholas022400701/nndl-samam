@@ -88,3 +88,11 @@
 - 修掉一个自己的 bug：mkreport6.py 旧的 §8 补丁用 `'abl_cd_table.md' not in R` 作守卫，而 §6 正文本身含该文件名 → 08:0xZ 起 §8 补丁一直被跳过（REPORT §8 的 Kaggle/文件清单停在 eval-02 时代）。改为整节重写，不再用“是否已含某词”当守卫；同类守卫（§0 消融句）改为正则匹配整句。
 - (e) 的评测 PNG 每张 ≈760 B（E 09:4xZ 提到）：与“常数色输出”一致——单色 PNG 压缩后只剩头 + 极短 IDAT，是塌缩现象的旁证，不是取回损坏。
 - 若下周重置后补 seed 2 一对（≈4.9 h），`seed_pair.py` 需扩成 n 个 seed 的均值±std 判据（现在硬编码 s0/s1 两列）。
+
+## 14. 11:46–13:2xZ：(e′) identity 前 500 步开、之后关（协调者 11:46Z 决定，最后 1.455 h 余量）
+- 改动：`train_short.py --identity-off-step N`（useId = identity and (N<=0 or step<N)），losses.json 加 `out_std`（每步 Ics 逐样本 C×H×W 像素 std 的批均值）与 `identity_on` 两列；`mktrain.sh --id-off N`。CPU tiny 冒烟真的跨过一次开→关切换（off 3 / 6 步：前三步 id1/id2 非零、后三步 0.0）才登记。登记：核 HEAD 5feae52 = 取回的 B.json sha → 一个 commit f6a219f（plan/B.json 第 17 条 + kernel 目录 + 两个脚本），调度器 ≈12:01Z 推出，12:02:18Z RUNNING，≈13:00Z COMPLETE（watch2 13:01:21Z 取回）。
+- 事实：1599 步 / 训练 3337 s（2.087 s/step 均值：identity 开 ≈3.69、关 ≈1.35）/ 峰值 14.624 GB / 停因 max_seconds / kernel 总 3403 s；切换在日志里可见（step 500 id1/id2 = 1.87/28.01 开 → step 600 0/0 关）。
+- 读数（`abl_e2_plot.py`，100 步窗）：没塌回——输出 std 全程 ≈0.19–0.20（(e) 为 1e-4），content×7 末窗 18.61 远离 (e) 平台 13.87；style×7 30.29 落在两 seed 基线 28.77/35.82 之间；但 content×7 关后基本停止下降（关后首窗→末窗 Δ −0.27，基线 s0/s1 同期 −2.50/−2.92），末窗高出 s0 +1.91、s1 +3.39（两 seed 基线差 1.48）。事先判据 → `intermediate`。写法：不是“identity 持续必需（防塌）”，也不是“纯破对称”；倾向“脱离平台后不再防塌必需、但仍持续贡献 content 项下降”，单 seed 一次切换，作为假设记录。
+- 同 seed ≠ 同轨：前 500 步与基线 seed 0 同命令同 seed，但 GPU 非确定性下逐步值不同（关前窗 content×7 19.50 vs 18.38，与两 seed 基线同窗差 1.26 同量级）→ 只比 100 步窗，不比单步；REPORT/Notion 里不写“逐步同轨”。
+- 文件：`abl_e2.md`（§6.8 正文）/`abl_e2_table.md`/`abl_e2_summary.json`/`abl_e2_curves.svg`（含基线 seed 1 虚线作噪声参照；曲线隔步抽样，SVG ≈270 KB）；`abl_e2_compare.json` 是 watch2 自动跑的 `abl_compare.py --name abl_e2` 输出（其 `abl_e2_table.md`/`abl_e2_curves.svg` 被 `abl_e2_plot.py` 同名覆盖，以后者为准）。mkreport6.py：§6.8 嵌入、§7 加一行（会话跨度按 kernel 日志末时刻 + 240 s 估，≈1.03 h）、§8/§0/状态行带 (e′)。B 累计 ≈23.4 / 24 h。
+- 自查 A 12:0xZ 的“push_files 只能推文本、base64 图会变假文件”：B 从未推过 png/jpg——`results/r2/` 顶层只有 svg/json/md；`raw/*/samples/*.jpg` 在 GitHub 上的 size 与本地二进制一致（调度器提交的真二进制）；`train/state/` 只有 json/txt。`mkpush.py` 本就拒绝二进制。
