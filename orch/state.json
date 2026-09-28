@@ -54,22 +54,28 @@
    "timeoutSec": 11700
   },
   "lab-otter-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "69cc87b62499",
+   "lastRunTime": "2026-09-28T15:54:43Z",
    "needH": 2.45,
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:17Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T16:14:23Z",
    "timeoutSec": 11400,
    "version": 1
   },
   "lab-otter-02": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "c83b307b1086",
+   "lastRunTime": "2026-09-28T15:54:45Z",
    "needH": 2.25,
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:19Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T16:14:23Z",
    "timeoutSec": 10500,
    "version": 1
   },
@@ -82,6 +88,12 @@
    "needH": 0.4,
    "owner": "B",
    "timeoutSec": 3300
+  },
+  "lab-quartz-01": {
+   "gpu": true,
+   "needH": 1.5,
+   "owner": "A",
+   "timeoutSec": 9000
   },
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
@@ -18526,6 +18538,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 29.976,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T16:14:23Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 29.321,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18570,5 +18592,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T15:54:15Z"
+ "updatedAt": "2026-09-28T16:14:23Z"
 }
