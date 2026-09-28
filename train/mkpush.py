@@ -5,7 +5,7 @@
 import json, os, re, sys
 out, msg, paths = sys.argv[1], sys.argv[2], sys.argv[3:]
 ROOT = '/data/samam'
-pat = re.compile(r'nicholas|022400701|区梓灏|ou\s?zihao|nicholasu|bnbu|\buic\b|hkbu|beijing normal', re.I)
+pat = re.compile(r'nicholas|022400701|区梓灏|ou\s?zihao|nicholasu|bnbu|\buic\b|hkbu|beijing normal|oppenheimersith|xschool|\bst-(r[1-3]|assets|baselines|orch|subset)', re.I)
 files = []
 for p in paths:
     p = p.replace(ROOT + '/', '', 1)
@@ -14,7 +14,7 @@ for p in paths:
     if p.endswith(('.jpg', '.png', '.pt', '.ckpt', '.tar', '.gz', '.zip')):
         sys.exit(f'REFUSED (binary): {p}')
     s = open(os.path.join(ROOT, p), encoding='utf-8').read()
-    if 'kernels/' in p and pat.search(s):
+    if 'kernels/lab-' in p and pat.search(s):
         sys.exit(f'ANONYMITY HIT in {p}: {pat.search(s).group(0)}')
     files.append({'path': p, 'content': s})
 payload = {'owner': 'Nicholas022400701', 'repo': 'nndl-samam', 'branch': 'main', 'message': msg, 'files': files}

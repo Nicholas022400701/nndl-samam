@@ -259,6 +259,23 @@ def find_input(name: str, root: str = "/kaggle/input") -> Optional[Path]:
     return hits[0] if hits else None
 
 
+def display_path(path) -> str:
+    """Show a mounted path relative to the input root without the account segment of the datasets layout."""
+    parts = Path(path).parts
+    root = Path("/kaggle/input").parts
+    if parts[:len(root)] != root:
+        return str(path)
+    rest = list(parts[len(root):])
+    if len(rest) > 2 and rest[0] in ("datasets", "notebooks", "models", "competitions"):
+        del rest[1]
+    return "/".join(rest)
+
+
+def sanitize_config(config: dict) -> dict:
+    """Apply ``display_path`` to every string value of a configuration mapping."""
+    return {key: display_path(value) if isinstance(value, str) else value for key, value in config.items()}
+
+
 def cuda_scan_available() -> bool:
     """Return whether the CUDA scan kernel can be imported."""
     try:

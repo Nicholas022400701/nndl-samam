@@ -77,6 +77,8 @@ def find_resume_checkpoint(root: str = "/kaggle/input"):
     """Return the mounted checkpoints/last.ckpt with the largest global step, if any."""
     import torch
 
+    from lab import ssm_ops
+
     root_path = Path(root)
     hits = set()
     for depth in range(1, 7):
@@ -86,9 +88,9 @@ def find_resume_checkpoint(root: str = "/kaggle/input"):
         try:
             step = torch.load(path, map_location="cpu", weights_only=False).get("global_step", 0)
         except Exception as error:
-            logger.warning("Cannot read %s: %r", path, error)
+            logger.warning("Cannot read %s: %r", ssm_ops.display_path(path), error)
             continue
-        logger.info("Resume candidate %s at step %d.", path, step)
+        logger.info("Resume candidate %s at step %d.", ssm_ops.display_path(path), step)
         if step > best_step:
             best, best_step = path, step
     return best
@@ -197,7 +199,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         checkpoint = torch.load(init_path, map_location="cpu", weights_only=False)
         weights = {key[6:]: value for key, value in checkpoint["state_dict"].items() if key.startswith("model.")}
         model.model.load_state_dict(weights, strict=True)
-        logger.info("Initialised %d tensors from %s (global step %s).", len(weights), init_path, checkpoint.get("global_step"))
+        logger.info("Initialised %d tensors from %s (global step %s).", len(weights), ssm_ops.display_path(init_path),
+                    checkpoint.get("global_step"))
         del checkpoint, weights
 
     train_transform = transforms.Compose([transforms.Resize((512, 512)), transforms.RandomCrop(args.crop), transforms.ToTensor()])
@@ -233,7 +236,8 @@ def main(argv: Optional[list[str]] = None) -> int:
             if not args.previous_losses:
                 candidate = found.parent.parent / "losses.json"
                 args.previous_losses = str(candidate) if candidate.is_file() else None
-            logger.info("Resuming from %s with previous losses %s.", resume_path, args.previous_losses)
+            logger.info("Resuming from %s with previous losses %s.", ssm_ops.display_path(resume_path),
+                        ssm_ops.display_path(args.previous_losses or ""))
         else:
             logger.info("No mounted checkpoint found; starting from scratch.")
     if args.previous_losses and Path(args.previous_losses).is_file():
@@ -296,7 +300,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 "global_step": steps_done}, checkpoint_dir / "model_only.pt")
     first_step = previous_rows[-1][0] + 1 if previous_rows else 0
     summary = {
-        "config": vars(args),
+        "config": ssm_ops.sanitize_config(vars(args)),
         "model": model_kwargs,
         "parameters_m": round(parameter_count / 1e6, 3),
         "upstream_commit": UPSTREAM_COMMIT,

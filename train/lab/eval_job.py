@@ -90,7 +90,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     preview_dir = output_dir / "previews"
     preview_dir.mkdir(parents=True, exist_ok=True)
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
-    summary: dict = {"config": vars(args), "torch": torch.__version__, "cuda": torch.version.cuda,
+    summary: dict = {"config": ssm_ops.sanitize_config(vars(args)), "torch": torch.__version__, "cuda": torch.version.cuda,
                      "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu", "device": device,
                      "stages": {}, "status": "running"}
 
@@ -109,9 +109,10 @@ def main(argv: Optional[list[str]] = None) -> int:
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     hyper = dict(checkpoint.get("hyper_parameters", {}))
     weights = {key[6:]: value for key, value in checkpoint["state_dict"].items() if key.startswith("model.")}
-    summary.update({"checkpoint": str(checkpoint_path), "global_step": checkpoint.get("global_step"),
+    summary.update({"checkpoint": ssm_ops.display_path(checkpoint_path), "global_step": checkpoint.get("global_step"),
                     "hyper_parameters": {k: v for k, v in hyper.items() if isinstance(v, (int, float, str, bool))}})
-    logger.info("Checkpoint %s at step %s with %d tensors.", checkpoint_path, checkpoint.get("global_step"), len(weights))
+    logger.info("Checkpoint %s at step %s with %d tensors.", ssm_ops.display_path(checkpoint_path),
+                checkpoint.get("global_step"), len(weights))
 
     use_cuda_scan, scan_info = False, {}
     if args.scan_backend == "cuda" and device == "cuda":
@@ -147,7 +148,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     index = metrics_suite.SourceIndex(args.eval_list)
     vgg_path = ssm_ops.find_input(args.vgg)
     art_inception_path = ssm_ops.find_input(args.art_inception) if args.art_inception else None
-    summary.update({"vgg": str(vgg_path), "art_inception": str(art_inception_path) if art_inception_path else None})
+    summary.update({"vgg": ssm_ops.display_path(vgg_path),
+                    "art_inception": ssm_ops.display_path(art_inception_path) if art_inception_path else None})
 
     def locate(directory: str, relative: str) -> Optional[str]:
         try:

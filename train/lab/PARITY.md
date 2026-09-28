@@ -35,3 +35,16 @@ Per-metric maxAbs of the metrics comparison:
 
 Reproduce: `python train/lab/metrics_suite.py --output-dir <dir> --content-dir <c> --style-dir <s> --vgg vgg_normalised.pth --resolution 128 --art-inception art_inception.pth --save b.json`
 against `python train/ext_a/metrics.py --outDir <dir> --contentDir <c> --styleDir <s> --vgg vgg_normalised.pth --res 128 --artInception art_inception.pth --save a.json`.
+
+## Notebook simulation (`train/nbsim.py`)
+
+The generated notebooks were executed cell by cell on CPU with `/kaggle` redirected to a temporary tree (`%pip` skipped,
+`%%writefile` cells written for real, the reference repository cloned for real, the tiny model and the torch scan backend
+appended to the job arguments):
+
+| Notebook | Layout of the fake inputs | Result |
+| --- | --- | --- |
+| `lab-otter-01` (training) | `/kaggle/input/<slug>/...` | rc 0; 3 steps; `artifacts/{checkpoints,losses.json,previews,summary.json}` written; summary cell prints the run facts |
+| `lab-otter-03` (evaluation) | `/kaggle/input/<slug>/...` with the training output mounted at `lab-otter-01/artifacts/checkpoints/model_only.pt` | rc 0; 2 x 2 pairs found, the missing files of the list reported; `metrics_r64.json`, grid and summary written |
+| `lab-cedar-01` (warm start, identity off) | `/kaggle/input/datasets/<account>/<slug>/...` (the layout the account actually uses) | rc 0; inputs discovered without the account name in code; logs and `summary.json` show `datasets/lab-weights/...` paths without the account segment |
+| `lab-heron-01` (resume) | previous attempt mounted at `lab-heron-01/artifacts/{checkpoints/last.ckpt,losses.json}` | rc 0; resumed at step 2, 2 previous loss rows prepended, identity switched off at the requested step |
