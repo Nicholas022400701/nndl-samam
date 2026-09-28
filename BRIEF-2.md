@@ -13,10 +13,12 @@
 ## 3. 资产迁移（方案 b：老号下载 → 新号重上传，两号之间没有任何 Kaggle 内共享/引用；14:32–14:40Z）
 | 新号 dataset（私有） | 来源 | 内容 | 用法 |
 | --- | --- | --- | --- |
-| `peightrilzer/lab-weights` | st-assets | SaMam_patchsize_x8.ckpt 289 MB、SaMam_patchsize_x4.ckpt 294 MB、vgg_normalised.pth 80 MB、art_inception.pth 108 MB | `/kaggle/input/lab-weights/<file>` |
-| `peightrilzer/lab-refnets` | st-baselines | adain_decoder.pth、stytr2_{embedding,transformer,decoder}_iter_160000.pth、raft_large_C_T_SKHT_V2-ff5fadd5.pth、vgg_normalised.pth | `/kaggle/input/lab-refnets/<file>` |
-| `peightrilzer/lab-ckpt-a` | st-r2-train01-ckpt | v2 只有 model_only.pt（基线 step 6675）与 step_002000_model_only.pt；v1 里的 README.md / run.json / losses.json 因含老号路径与 slug 已删（`--delete-old-versions`） | `/kaggle/input/lab-ckpt-a/<file>` |
-| `peightrilzer/lab-subset` | st-r2-data-01 输出 data512.tar | **Kaggle 上传时已自动解包**：`data512/content/*.jpg`、`data512/style/*.jpg`（各 10k，512²），不再需要解 tar；子集清单在仓内 `train/subset_content.txt` / `train/subset_style.txt` | `/kaggle/input/lab-subset/data512/{content,style}` |
+| `peightrilzer/lab-weights` | st-assets | SaMam_patchsize_x8.ckpt 289 MB、SaMam_patchsize_x4.ckpt 294 MB、vgg_normalised.pth 80 MB、art_inception.pth 108 MB | `/kaggle/input/datasets/<账号>/lab-weights/<file>` |
+| `peightrilzer/lab-refnets` | st-baselines | adain_decoder.pth、stytr2_{embedding,transformer,decoder}_iter_160000.pth、raft_large_C_T_SKHT_V2-ff5fadd5.pth、vgg_normalised.pth | `/kaggle/input/datasets/<账号>/lab-refnets/<file>` |
+| `peightrilzer/lab-ckpt-a` | st-r2-train01-ckpt | v2 只有 model_only.pt（基线 step 6675）与 step_002000_model_only.pt；v1 里的 README.md / run.json / losses.json 因含老号路径与 slug 已删（`--delete-old-versions`） | `/kaggle/input/datasets/<账号>/lab-ckpt-a/<file>` |
+| `peightrilzer/lab-subset` | st-r2-data-01 输出 data512.tar | **Kaggle 上传时已自动解包**：`data512/content/*.jpg`、`data512/style/*.jpg`（各 10k，512²），不再需要解 tar；子集清单在仓内 `train/subset_content.txt` / `train/subset_style.txt` | `/kaggle/input/datasets/<账号>/lab-subset/data512/{content,style}` |
+
+**挂载布局（lab-juniper-01 15:40Z 实测）**：新号 notebook 里 dataset 挂在 `/kaggle/input/datasets/<账号名>/<slug>/...`，不是老号 script 的 `/kaggle/input/<slug>/`；四个 dataset 共 20015 文件 3195.6 MB 全部可见。代码里不写死账号名（只允许出现在 kernel-metadata），一律 `next(Path('/kaggle/input').rglob('<文件名或slug>'))` 发现式定位，日志里打印路径时去掉账号名段。
 
 每个 dataset 里多一个空文件 `.done`（迁移脚本残留，无害，勿依赖）。`kernel-metadata.json` 的 `dataset_sources` 写 `peightrilzer/lab-weights` 等；`kernel_sources` 里不得出现任何 `oppenheimersith/…`。
 
