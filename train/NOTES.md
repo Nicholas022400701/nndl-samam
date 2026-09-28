@@ -79,3 +79,12 @@
 - (d) 探针 vs 正式：探针 20 步 3.653 s/step，正式 2696 步均值 3.146（前几步含 cudnn/allocator 预热）；驱动用探针值预测步数偏保守 14%（2322 → 2696）。
 - 出数管线：`watch2.py <slugs>` 终态后 120 s → `post_eval.py`（评测）/ 训练 kernel 用 `kfetch.py` 拉 results/samples → `abl_compare.py --abl-batch`（按样本对齐）→ `abl_cd_table.py`（评测总表）→ `mkreport6.py`（REPORT §6/§7/§8 从 JSON 重写，可重复运行）。
 - **08:45Z 新规矩（协调者）：`results/*/raw/<slug>/` 归调度器。** 我 07:53Z/08:13Z 手工提交的 raw/ 副本（eval_report.json、_session.log）与调度器 fetch 的同名文件内容不同 → 调度器写回 rebase add/add 冲突 → 整轮丢弃（含 07:55Z“eval-03 pushed”的账目），08:31Z 轮没有发生，seed-1 训练晚推 ≈25 min。从此：watch2/kfetch 取回的副本只在本地用（仍落 raw/ 供脚本读，但**永不提交**）；要提交的派生物放 `results/r2/`（表/曲线/summary）或 `results/r2/local/<slug>/`；已提交的 raw/ 不删，等调度器版本覆盖后不再手改。推送一律走 `mkpush.py`（拒绝 raw/ 路径 + 匿名正则）。kag-sched 3fff1fa 起写回用 `git rebase -X theirs`，冲突时调度器副本赢。
+
+## 13. 08:27–11:42Z：(c) 的成对 seed-1 复制（协调者 08:25Z 决定，(e′) 不做）
+- 登记：`orch/plan/B.json` +4（a2c31f4），全部由调度器推（run 14 首轮 08:5xZ），零手推零双推。kernel：`st-r2-base-s1-01`（基线协议 seed 1，`--max-seconds 8133`=2000×3.873×1.05）2000 步 / 7708.8 s / 3.854 s/step / 14.624 GB；`st-r2-abl-c-s1-01`（plainin seed 1，7352 s 盒）2000 / 7203.7 s / 3.602 / 14.321 GB；两份评测 kernel 内 761 / 759 s。Kaggle 会话跨度 2.24 / 2.10 / 0.25 / 0.29 h = 4.88 h，B 累计 ≈22.4 / 23 h。
+- seed 语义：`pl.seed_everything(seed, workers=True)` 同时定初始化、上游 EndlessDataset 的 `random.randrange` 采样顺序与 RandomCrop → 同 seed 的基线与 (c) 共享初始化（共享模块）与数据顺序，是成对设计。
+- 判据先写死在 `seed_pair.py`（两档各 ≥7/8 指标两 seed 同向更好且 min|效应| > |基线 s1−s0|）→ 结果 512² 5/8、256² 6/8 → 未达，结论降级为“LPIPS/SSIM/VGG 族三项两 seed 一致；FID/ArtFID 不同向不作结论；CFSD 只在 256² 通过”。基线 seed 差本身：LPIPS −5% / 内容 −7% / CFSD −6% / FID +6%（512²）。
+- 管线：`watch2.py` 终态 → `kfetch.py`/`post_eval.py`（本地 raw/，不提交）→ `abl_compare.py`（abl_c_s1_*、base_s1_*）→ `seed_pair.py` → `mkreport6.py`（§6.7 嵌入 seed_pair.md，§7 加 4 行成本，§8 整节重写，§0 消融句带降级）→ `mkpush.py` → GitHub a443b5f。
+- 修掉一个自己的 bug：mkreport6.py 旧的 §8 补丁用 `'abl_cd_table.md' not in R` 作守卫，而 §6 正文本身含该文件名 → 08:0xZ 起 §8 补丁一直被跳过（REPORT §8 的 Kaggle/文件清单停在 eval-02 时代）。改为整节重写，不再用“是否已含某词”当守卫；同类守卫（§0 消融句）改为正则匹配整句。
+- (e) 的评测 PNG 每张 ≈760 B（E 09:4xZ 提到）：与“常数色输出”一致——单色 PNG 压缩后只剩头 + 极短 IDAT，是塌缩现象的旁证，不是取回损坏。
+- 若下周重置后补 seed 2 一对（≈4.9 h），`seed_pair.py` 需扩成 n 个 seed 的均值±std 判据（现在硬编码 s0/s1 两列）。
