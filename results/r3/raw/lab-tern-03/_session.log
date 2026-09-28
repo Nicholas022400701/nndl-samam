@@ -1,0 +1,513 @@
+[{"stream_name":"stderr","time":8.53297233,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.533037082,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.533041503,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.533044331,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.163751804,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.163783044,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.163787962,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.163795852,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.674380051,"data":"GPU: Tesla T4 | devices: 2 | torch: 2.10.0+cu128 | CUDA_VISIBLE_DEVICES: None\n"}
+,{"stream_name":"stdout","time":16.67445743,"data":"GPU 0: Tesla T4 (UUID: GPU-693f2c42-2684-30a5-f85d-81e05733bd65)\n"}
+,{"stream_name":"stdout","time":16.674465304,"data":"GPU 1: Tesla T4 (UUID: GPU-13942bcd-78a0-fbfc-92d2-b28486573466)\n"}
+,{"stream_name":"stdout","time":19.638127847,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/53.8 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m53.8/53.8 kB\u001b[0m \u001b[31m1.5 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":21.905349519,"data":"\u001b[?25hNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":21.935144444,"data":"Writing lab/__init__.py\n"}
+,{"stream_name":"stdout","time":21.962256828,"data":"Writing lab/environment.py\n"}
+,{"stream_name":"stdout","time":21.989369544,"data":"Writing lab/style_models.py\n"}
+,{"stream_name":"stdout","time":22.013951107,"data":"Writing lab/optical_flow.py\n"}
+,{"stream_name":"stdout","time":22.044355789,"data":"Writing lab/metrics_suite.py\n"}
+,{"stream_name":"stdout","time":22.076450862,"data":"Writing lab/inception_artfid.py\n"}
+,{"stream_name":"stdout","time":22.109579142,"data":"Writing lab/video_job.py\n"}
+,{"stream_name":"stderr","time":28.347824897,"data":"[INFO] CUDA state at start: device_count 2, runtime 2, CUDA_VISIBLE_DEVICES=None\n"}
+,{"stream_name":"stderr","time":28.347855887,"data":"\n"}
+,{"stream_name":"stderr","time":28.347862389,"data":"[INFO] CUDA state at start: device_count 2, runtime 2, CUDA_VISIBLE_DEVICES=None\n"}
+,{"stream_name":"stderr","time":87.866863953,"data":"[INFO] CUDA selective scan available: True (2.3.2.post1, 60 s)\n"}
+,{"stream_name":"stderr","time":87.866895273,"data":"\n"}
+,{"stream_name":"stderr","time":87.866911977,"data":"[INFO] CUDA selective scan available: True (2.3.2.post1, 60 s)\n"}
+,{"stream_name":"stderr","time":162.572519727,"data":"[INFO] styles ['Cubism__pyotr-konchalovsky_still-life-with-violin-1916', 'Naive_Art_Primitivism__henri-rousseau_the-wedding-party', 'Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777'], 1000 reference style images, frames from davis2017/DAVIS/JPEGImages/480p\n"}
+,{"stream_name":"stderr","time":162.572553458,"data":"\n"}
+,{"stream_name":"stderr","time":162.572567111,"data":"[INFO] styles ['Cubism__pyotr-konchalovsky_still-life-with-violin-1916', 'Naive_Art_Primitivism__henri-rousseau_the-wedding-party', 'Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777'], 1000 reference style images, frames from davis2017/DAVIS/JPEGImages/480p\n"}
+,{"stream_name":"stdout","time":166.51470877,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":166.514731473,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stderr","time":176.398749393,"data":"[INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stderr","time":176.398793195,"data":"\n"}
+,{"stream_name":"stderr","time":176.398800299,"data":"[INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stdout","time":177.268991818,"data":"upsample: 8\n"}
+,{"stream_name":"stderr","time":178.336047973,"data":"[WARNING] an upstream module changed CUDA_VISIBLE_DEVICES to '2, 3'; restoring None\n"}
+,{"stream_name":"stderr","time":178.336086196,"data":"\n"}
+,{"stream_name":"stderr","time":178.336090753,"data":"[WARNING] an upstream module changed CUDA_VISIBLE_DEVICES to '2, 3'; restoring None\n"}
+,{"stream_name":"stderr","time":180.808223779,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":180.808271677,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":180.808276893,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":180.808280829,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stderr","time":180.808283843,"data":"\n"}
+,{"stream_name":"stderr","time":180.808286929,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":180.808290539,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":180.80829363,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":180.808297345,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":181.160734132,"data":"Downloading: \"https://download.pytorch.org/models/alexnet-owt-7be5be79.pth\" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth\n"}
+,{"stream_name":"stderr","time":181.161583603,"data":"\r  0%|          | 0.00/233M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":181.263344847,"data":"\r  0%|          | 0.00/233M [00:00\u003c?, ?B/s]\r  5%|▍         | 10.9M/233M [00:00\u003c00:02, 114MB/s]\n"}
+,{"stream_name":"stderr","time":181.363159616,"data":"\r  5%|▍         | 10.9M/233M [00:00\u003c00:02, 114MB/s]\r 12%|█▏        | 28.6M/233M [00:00\u003c00:01, 156MB/s]\n"}
+,{"stream_name":"stderr","time":181.463921278,"data":"\r 12%|█▏        | 28.6M/233M [00:00\u003c00:01, 156MB/s]\r 23%|██▎       | 52.5M/233M [00:00\u003c00:00, 198MB/s]\n"}
+,{"stream_name":"stderr","time":181.570449971,"data":"\r 23%|██▎       | 52.5M/233M [00:00\u003c00:00, 198MB/s]\r 31%|███       | 71.5M/233M [00:00\u003c00:00, 194MB/s]\n"}
+,{"stream_name":"stderr","time":181.673687034,"data":"\r 31%|███       | 71.5M/233M [00:00\u003c00:00, 194MB/s]\r 39%|███▊      | 90.0M/233M [00:00\u003c00:00, 192MB/s]\n"}
+,{"stream_name":"stderr","time":181.777385607,"data":"\r 39%|███▊      | 90.0M/233M [00:00\u003c00:00, 192MB/s]\r 46%|████▋     | 108M/233M [00:00\u003c00:00, 190MB/s] \n"}
+,{"stream_name":"stderr","time":181.880517574,"data":"\r 46%|████▋     | 108M/233M [00:00\u003c00:00, 190MB/s] \r 54%|█████▍    | 126M/233M [00:00\u003c00:00, 188MB/s]\n"}
+,{"stream_name":"stderr","time":181.98456482,"data":"\r 54%|█████▍    | 126M/233M [00:00\u003c00:00, 188MB/s]\r 62%|██████▏   | 144M/233M [00:00\u003c00:00, 186MB/s]\n"}
+,{"stream_name":"stderr","time":182.087740418,"data":"\r 62%|██████▏   | 144M/233M [00:00\u003c00:00, 186MB/s]\r 70%|██████▉   | 162M/233M [00:00\u003c00:00, 184MB/s]\n"}
+,{"stream_name":"stderr","time":182.190023193,"data":"\r 70%|██████▉   | 162M/233M [00:00\u003c00:00, 184MB/s]\r 77%|███████▋  | 180M/233M [00:01\u003c00:00, 183MB/s]\n"}
+,{"stream_name":"stderr","time":182.290211106,"data":"\r 77%|███████▋  | 180M/233M [00:01\u003c00:00, 183MB/s]\r 85%|████████▍ | 198M/233M [00:01\u003c00:00, 184MB/s]\n"}
+,{"stream_name":"stderr","time":182.392554744,"data":"\r 85%|████████▍ | 198M/233M [00:01\u003c00:00, 184MB/s]\r 92%|█████████▏| 215M/233M [00:01\u003c00:00, 183MB/s]\n"}
+,{"stream_name":"stderr","time":182.492660001,"data":"\r 92%|█████████▏| 215M/233M [00:01\u003c00:00, 183MB/s]\r100%|██████████| 233M/233M [00:01\u003c00:00, 184MB/s]\n"}
+,{"stream_name":"stderr","time":182.493797298,"data":"\r100%|██████████| 233M/233M [00:01\u003c00:00, 184MB/s]\r100%|██████████| 233M/233M [00:01\u003c00:00, 184MB/s]\n"}
+,{"stream_name":"stderr","time":182.59281616,"data":"\r100%|██████████| 233M/233M [00:01\u003c00:00, 184MB/s]\n"}
+,{"stream_name":"stderr","time":182.592855774,"data":"\n"}
+,{"stream_name":"stderr","time":182.592861399,"data":"\n"}
+,{"stream_name":"stdout","time":183.722039714,"data":"Downloading: \"https://download.pytorch.org/models/vgg19-dcbb9e9d.pth\" to /root/.cache/torch/hub/checkpoints/vgg19-dcbb9e9d.pth\n"}
+,{"stream_name":"stderr","time":183.722905398,"data":"\r  0%|          | 0.00/548M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":183.823256483,"data":"\r  0%|          | 0.00/548M [00:00\u003c?, ?B/s]\r  2%|▏         | 9.88M/548M [00:00\u003c00:05, 103MB/s]\n"}
+,{"stream_name":"stderr","time":183.923628771,"data":"\r  2%|▏         | 9.88M/548M [00:00\u003c00:05, 103MB/s]\r  6%|▌         | 33.9M/548M [00:00\u003c00:02, 190MB/s]\n"}
+,{"stream_name":"stderr","time":184.024529808,"data":"\r  6%|▌         | 33.9M/548M [00:00\u003c00:02, 190MB/s]\r 10%|█         | 57.2M/548M [00:00\u003c00:02, 215MB/s]\n"}
+,{"stream_name":"stderr","time":184.124628677,"data":"\r 10%|█         | 57.2M/548M [00:00\u003c00:02, 215MB/s]\r 15%|█▍        | 80.5M/548M [00:00\u003c00:02, 226MB/s]\n"}
+,{"stream_name":"stderr","time":184.224705259,"data":"\r 15%|█▍        | 80.5M/548M [00:00\u003c00:02, 226MB/s]\r 19%|█▉        | 104M/548M [00:00\u003c00:02, 232MB/s] \n"}
+,{"stream_name":"stderr","time":184.325116416,"data":"\r 19%|█▉        | 104M/548M [00:00\u003c00:02, 232MB/s] \r 23%|██▎       | 127M/548M [00:00\u003c00:01, 237MB/s]\n"}
+,{"stream_name":"stderr","time":184.425437761,"data":"\r 23%|██▎       | 127M/548M [00:00\u003c00:01, 237MB/s]\r 28%|██▊       | 151M/548M [00:00\u003c00:01, 241MB/s]\n"}
+,{"stream_name":"stderr","time":184.525539584,"data":"\r 28%|██▊       | 151M/548M [00:00\u003c00:01, 241MB/s]\r 32%|███▏      | 175M/548M [00:00\u003c00:01, 244MB/s]\n"}
+,{"stream_name":"stderr","time":184.626090306,"data":"\r 32%|███▏      | 175M/548M [00:00\u003c00:01, 244MB/s]\r 36%|███▋      | 199M/548M [00:00\u003c00:01, 245MB/s]\n"}
+,{"stream_name":"stderr","time":184.726335294,"data":"\r 36%|███▋      | 199M/548M [00:00\u003c00:01, 245MB/s]\r 41%|████      | 222M/548M [00:01\u003c00:01, 246MB/s]\n"}
+,{"stream_name":"stderr","time":184.826733479,"data":"\r 41%|████      | 222M/548M [00:01\u003c00:01, 246MB/s]\r 45%|████▍     | 246M/548M [00:01\u003c00:01, 247MB/s]\n"}
+,{"stream_name":"stderr","time":184.926683005,"data":"\r 45%|████▍     | 246M/548M [00:01\u003c00:01, 247MB/s]\r 49%|████▉     | 270M/548M [00:01\u003c00:01, 248MB/s]\n"}
+,{"stream_name":"stderr","time":185.028213826,"data":"\r 49%|████▉     | 270M/548M [00:01\u003c00:01, 248MB/s]\r 54%|█████▎    | 294M/548M [00:01\u003c00:01, 247MB/s]\n"}
+,{"stream_name":"stderr","time":185.128546755,"data":"\r 54%|█████▎    | 294M/548M [00:01\u003c00:01, 247MB/s]\r 58%|█████▊    | 318M/548M [00:01\u003c00:00, 247MB/s]\n"}
+,{"stream_name":"stderr","time":185.228972353,"data":"\r 58%|█████▊    | 318M/548M [00:01\u003c00:00, 247MB/s]\r 62%|██████▏   | 342M/548M [00:01\u003c00:00, 248MB/s]\n"}
+,{"stream_name":"stderr","time":185.329313363,"data":"\r 62%|██████▏   | 342M/548M [00:01\u003c00:00, 248MB/s]\r 67%|██████▋   | 366M/548M [00:01\u003c00:00, 249MB/s]\n"}
+,{"stream_name":"stderr","time":185.429347937,"data":"\r 67%|██████▋   | 366M/548M [00:01\u003c00:00, 249MB/s]\r 71%|███████   | 389M/548M [00:01\u003c00:00, 249MB/s]\n"}
+,{"stream_name":"stderr","time":185.529567262,"data":"\r 71%|███████   | 389M/548M [00:01\u003c00:00, 249MB/s]\r 75%|███████▌  | 413M/548M [00:01\u003c00:00, 250MB/s]\n"}
+,{"stream_name":"stderr","time":185.640127785,"data":"\r 75%|███████▌  | 413M/548M [00:01\u003c00:00, 250MB/s]\r 80%|███████▉  | 437M/548M [00:01\u003c00:00, 242MB/s]\n"}
+,{"stream_name":"stderr","time":185.765854322,"data":"\r 80%|███████▉  | 437M/548M [00:01\u003c00:00, 242MB/s]\r 84%|████████▍ | 460M/548M [00:02\u003c00:00, 226MB/s]\n"}
+,{"stream_name":"stderr","time":185.88655185,"data":"\r 84%|████████▍ | 460M/548M [00:02\u003c00:00, 226MB/s]\r 88%|████████▊ | 482M/548M [00:02\u003c00:00, 214MB/s]\n"}
+,{"stream_name":"stderr","time":186.0022631,"data":"\r 88%|████████▊ | 482M/548M [00:02\u003c00:00, 214MB/s]\r 92%|█████████▏| 503M/548M [00:02\u003c00:00, 206MB/s]\n"}
+,{"stream_name":"stderr","time":186.111577032,"data":"\r 92%|█████████▏| 503M/548M [00:02\u003c00:00, 206MB/s]\r 95%|█████████▌| 523M/548M [00:02\u003c00:00, 202MB/s]\n"}
+,{"stream_name":"stderr","time":186.219884946,"data":"\r 95%|█████████▌| 523M/548M [00:02\u003c00:00, 202MB/s]\r 99%|█████████▉| 542M/548M [00:02\u003c00:00, 198MB/s]\n"}
+,{"stream_name":"stderr","time":186.248720516,"data":"\r 99%|█████████▉| 542M/548M [00:02\u003c00:00, 198MB/s]\r100%|██████████| 548M/548M [00:02\u003c00:00, 228MB/s]\n"}
+,{"stream_name":"stderr","time":186.586287057,"data":"\r100%|██████████| 548M/548M [00:02\u003c00:00, 228MB/s]\n"}
+,{"stream_name":"stderr","time":186.586326422,"data":"\n"}
+,{"stream_name":"stderr","time":186.586346467,"data":"\n"}
+,{"stream_name":"stderr","time":188.615226157,"data":"[INFO] CUDA state after loading the models: device_count 2, runtime 2, CUDA_VISIBLE_DEVICES=None\n"}
+,{"stream_name":"stderr","time":188.615264661,"data":"\n"}
+,{"stream_name":"stderr","time":188.615271665,"data":"[INFO] CUDA state after loading the models: device_count 2, runtime 2, CUDA_VISIBLE_DEVICES=None\n"}
+,{"stream_name":"stderr","time":216.693814758,"data":"[INFO] setup done in 188 s\n"}
+,{"stream_name":"stderr","time":216.693851994,"data":"\n"}
+,{"stream_name":"stderr","time":216.693857735,"data":"[INFO] setup done in 188 s\n"}
+,{"stream_name":"stderr","time":233.850094696,"data":"[INFO] [blackswan] 30 frames 480x856, flow 14.7 s, input warping error 0.00085, mask ratio 0.897\n"}
+,{"stream_name":"stderr","time":233.850149433,"data":"\n"}
+,{"stream_name":"stderr","time":233.85015567599999,"data":"[INFO] [blackswan] 30 frames 480x856, flow 14.7 s, input warping error 0.00085, mask ratio 0.897\n"}
+,{"stream_name":"stdout","time":234.34926212,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":234.349313292,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":234.349320523,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":291.92440234,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00384 content 1.222 style 0.761 lpips 0.415 cfsd 0.0363 ms/frame 133.6\n"}
+,{"stream_name":"stderr","time":291.924450723,"data":"\n"}
+,{"stream_name":"stderr","time":291.924456429,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00384 content 1.222 style 0.761 lpips 0.415 cfsd 0.0363 ms/frame 133.6\n"}
+,{"stream_name":"stderr","time":293.724703293,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00237 content 1.421 style 1.247 lpips 0.453 cfsd 0.0342 ms/frame 15.4\n"}
+,{"stream_name":"stderr","time":293.724740229,"data":"\n"}
+,{"stream_name":"stderr","time":293.724746554,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00237 content 1.421 style 1.247 lpips 0.453 cfsd 0.0342 ms/frame 15.4\n"}
+,{"stream_name":"stderr","time":295.519656757,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00081 content 1.142 style 1.201 lpips 0.397 cfsd 0.0313 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":295.519687721,"data":"\n"}
+,{"stream_name":"stderr","time":295.519693657,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00081 content 1.142 style 1.201 lpips 0.397 cfsd 0.0313 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":297.401339029,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00589 content 2.315 style 0.398 lpips 0.577 cfsd 0.1207 ms/frame 110.8\n"}
+,{"stream_name":"stderr","time":297.401384303,"data":"\n"}
+,{"stream_name":"stderr","time":297.401545895,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00589 content 2.315 style 0.398 lpips 0.577 cfsd 0.1207 ms/frame 110.8\n"}
+,{"stream_name":"stderr","time":299.199084771,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00121 content 2.325 style 0.936 lpips 0.572 cfsd 0.0928 ms/frame 0.8\n"}
+,{"stream_name":"stderr","time":299.199116273,"data":"\n"}
+,{"stream_name":"stderr","time":299.199127408,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00121 content 2.325 style 0.936 lpips 0.572 cfsd 0.0928 ms/frame 0.8\n"}
+,{"stream_name":"stderr","time":301.192611662,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00488 content 1.763 style 0.471 lpips 0.497 cfsd 0.1068 ms/frame 667.0\n"}
+,{"stream_name":"stderr","time":301.192646818,"data":"\n"}
+,{"stream_name":"stderr","time":301.192650629,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00488 content 1.763 style 0.471 lpips 0.497 cfsd 0.1068 ms/frame 667.0\n"}
+,{"stream_name":"stderr","time":303.061186761,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00102 content 1.624 style 0.784 lpips 0.473 cfsd 0.0741 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":303.061227014,"data":"\n"}
+,{"stream_name":"stderr","time":303.061231702,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00102 content 1.624 style 0.784 lpips 0.473 cfsd 0.0741 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":303.983715109,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":303.983759067,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":303.983763522,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":361.879206311,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00547 content 1.070 style 1.206 lpips 0.305 cfsd 0.0880 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":361.879244205,"data":"\n"}
+,{"stream_name":"stderr","time":361.879250504,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00547 content 1.070 style 1.206 lpips 0.305 cfsd 0.0880 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":363.83758501,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00279 content 1.235 style 1.866 lpips 0.323 cfsd 0.0609 ms/frame 15.2\n"}
+,{"stream_name":"stderr","time":363.837622781,"data":"\n"}
+,{"stream_name":"stderr","time":363.837640904,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00279 content 1.235 style 1.866 lpips 0.323 cfsd 0.0609 ms/frame 15.2\n"}
+,{"stream_name":"stderr","time":365.734271061,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00127 content 0.985 style 1.518 lpips 0.289 cfsd 0.0678 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":365.734302729,"data":"\n"}
+,{"stream_name":"stderr","time":365.734326839,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00127 content 0.985 style 1.518 lpips 0.289 cfsd 0.0678 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":367.762977292,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.01093 content 1.737 style 1.155 lpips 0.424 cfsd 0.2084 ms/frame 109.3\n"}
+,{"stream_name":"stderr","time":367.763033137,"data":"\n"}
+,{"stream_name":"stderr","time":367.763043164,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.01093 content 1.737 style 1.155 lpips 0.424 cfsd 0.2084 ms/frame 109.3\n"}
+,{"stream_name":"stderr","time":369.686277088,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00238 content 1.768 style 1.750 lpips 0.411 cfsd 0.1491 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":369.686312972,"data":"\n"}
+,{"stream_name":"stderr","time":369.686317322,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00238 content 1.768 style 1.750 lpips 0.411 cfsd 0.1491 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":371.724582734,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00711 content 1.598 style 0.979 lpips 0.360 cfsd 0.1505 ms/frame 648.3\n"}
+,{"stream_name":"stderr","time":371.724652754,"data":"\n"}
+,{"stream_name":"stderr","time":371.724658833,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00711 content 1.598 style 0.979 lpips 0.360 cfsd 0.1505 ms/frame 648.3\n"}
+,{"stream_name":"stderr","time":373.623182445,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00158 content 1.456 style 1.328 lpips 0.344 cfsd 0.1101 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":373.62321625,"data":"\n"}
+,{"stream_name":"stderr","time":373.623223669,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00158 content 1.456 style 1.328 lpips 0.344 cfsd 0.1101 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":373.913364612,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":373.913396277,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":373.913405617,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":431.330660379,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00071 content 0.683 style 1.079 lpips 0.215 cfsd 0.0187 ms/frame 135.3\n"}
+,{"stream_name":"stderr","time":431.330692865,"data":"\n"}
+,{"stream_name":"stderr","time":431.330698764,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00071 content 0.683 style 1.079 lpips 0.215 cfsd 0.0187 ms/frame 135.3\n"}
+,{"stream_name":"stderr","time":432.997079675,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00034 content 0.989 style 1.492 lpips 0.299 cfsd 0.0263 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":432.997114144,"data":"\n"}
+,{"stream_name":"stderr","time":432.997121669,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00034 content 0.989 style 1.492 lpips 0.299 cfsd 0.0263 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":434.710171599,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00020 content 0.671 style 1.375 lpips 0.223 cfsd 0.0187 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":434.710204451,"data":"\n"}
+,{"stream_name":"stderr","time":434.710210773,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00020 content 0.671 style 1.375 lpips 0.223 cfsd 0.0187 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":436.509262893,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00241 content 1.803 style 1.061 lpips 0.437 cfsd 0.0557 ms/frame 105.9\n"}
+,{"stream_name":"stderr","time":436.509297433,"data":"\n"}
+,{"stream_name":"stderr","time":436.509303671,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00241 content 1.803 style 1.061 lpips 0.437 cfsd 0.0557 ms/frame 105.9\n"}
+,{"stream_name":"stderr","time":438.211902354,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00056 content 1.903 style 1.285 lpips 0.446 cfsd 0.0532 ms/frame 0.8\n"}
+,{"stream_name":"stderr","time":438.211935222,"data":"\n"}
+,{"stream_name":"stderr","time":438.211940934,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00056 content 1.903 style 1.285 lpips 0.446 cfsd 0.0532 ms/frame 0.8\n"}
+,{"stream_name":"stderr","time":440.021215153,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00210 content 1.508 style 0.973 lpips 0.354 cfsd 0.0432 ms/frame 641.0\n"}
+,{"stream_name":"stderr","time":440.021262053,"data":"\n"}
+,{"stream_name":"stderr","time":440.021268318,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00210 content 1.508 style 0.973 lpips 0.354 cfsd 0.0432 ms/frame 641.0\n"}
+,{"stream_name":"stderr","time":441.746525706,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00049 content 1.445 style 1.106 lpips 0.355 cfsd 0.0395 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":441.746557909,"data":"\n"}
+,{"stream_name":"stderr","time":441.746562774,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00049 content 1.445 style 1.106 lpips 0.355 cfsd 0.0395 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":458.495605017,"data":"[INFO] [camel] 30 frames 480x856, flow 14.4 s, input warping error 0.00048, mask ratio 0.963\n"}
+,{"stream_name":"stderr","time":458.495648562,"data":"\n"}
+,{"stream_name":"stderr","time":458.495655066,"data":"[INFO] [camel] 30 frames 480x856, flow 14.4 s, input warping error 0.00048, mask ratio 0.963\n"}
+,{"stream_name":"stdout","time":458.76508519,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":458.765118888,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":458.765123726,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":517.065721222,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00197 content 0.767 style 0.989 lpips 0.251 cfsd 0.0316 ms/frame 135.6\n"}
+,{"stream_name":"stderr","time":517.065763469,"data":"\n"}
+,{"stream_name":"stderr","time":517.065767931,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00197 content 0.767 style 0.989 lpips 0.251 cfsd 0.0316 ms/frame 135.6\n"}
+,{"stream_name":"stderr","time":518.875695925,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00108 content 0.993 style 1.728 lpips 0.320 cfsd 0.0398 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":518.875726058,"data":"\n"}
+,{"stream_name":"stderr","time":518.875732014,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00108 content 0.993 style 1.728 lpips 0.320 cfsd 0.0398 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":520.67806424,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00042 content 0.695 style 1.334 lpips 0.250 cfsd 0.0305 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":520.678095978,"data":"\n"}
+,{"stream_name":"stderr","time":520.678102215,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00042 content 0.695 style 1.334 lpips 0.250 cfsd 0.0305 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":522.58083187,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00591 content 2.007 style 0.391 lpips 0.456 cfsd 0.1090 ms/frame 109.3\n"}
+,{"stream_name":"stderr","time":522.580893231,"data":"\n"}
+,{"stream_name":"stderr","time":522.58090455,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00591 content 2.007 style 0.391 lpips 0.456 cfsd 0.1090 ms/frame 109.3\n"}
+,{"stream_name":"stderr","time":524.355800642,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00114 content 2.024 style 1.106 lpips 0.472 cfsd 0.0943 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":524.355851662,"data":"\n"}
+,{"stream_name":"stderr","time":524.355855849,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00114 content 2.024 style 1.106 lpips 0.472 cfsd 0.0943 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":526.310674963,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00429 content 1.459 style 0.572 lpips 0.377 cfsd 0.0863 ms/frame 648.6\n"}
+,{"stream_name":"stderr","time":526.310706473,"data":"\n"}
+,{"stream_name":"stderr","time":526.310711412,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00429 content 1.459 style 0.572 lpips 0.377 cfsd 0.0863 ms/frame 648.6\n"}
+,{"stream_name":"stderr","time":528.149403247,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00084 content 1.295 style 0.891 lpips 0.368 cfsd 0.0648 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":528.149453202,"data":"\n"}
+,{"stream_name":"stderr","time":528.14945794,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00084 content 1.295 style 0.891 lpips 0.368 cfsd 0.0648 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":528.566882053,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":528.566923127,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":528.56692821,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":585.84619124,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00405 content 0.969 style 1.216 lpips 0.339 cfsd 0.0672 ms/frame 135.5\n"}
+,{"stream_name":"stderr","time":585.846246811,"data":"\n"}
+,{"stream_name":"stderr","time":585.846253333,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00405 content 0.969 style 1.216 lpips 0.339 cfsd 0.0672 ms/frame 135.5\n"}
+,{"stream_name":"stderr","time":587.744712782,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00190 content 1.164 style 2.118 lpips 0.392 cfsd 0.0507 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":587.744748468,"data":"\n"}
+,{"stream_name":"stderr","time":587.744755824,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00190 content 1.164 style 2.118 lpips 0.392 cfsd 0.0507 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":589.668563981,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00083 content 0.910 style 1.491 lpips 0.348 cfsd 0.0537 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":589.668602487,"data":"\n"}
+,{"stream_name":"stderr","time":589.668610172,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00083 content 0.910 style 1.491 lpips 0.348 cfsd 0.0537 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":591.655777706,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.01096 content 1.764 style 1.121 lpips 0.475 cfsd 0.1876 ms/frame 106.0\n"}
+,{"stream_name":"stderr","time":591.655836106,"data":"\n"}
+,{"stream_name":"stderr","time":591.655844511,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.01096 content 1.764 style 1.121 lpips 0.475 cfsd 0.1876 ms/frame 106.0\n"}
+,{"stream_name":"stderr","time":593.520165896,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00217 content 1.838 style 1.857 lpips 0.508 cfsd 0.1452 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":593.520222109,"data":"\n"}
+,{"stream_name":"stderr","time":593.52022984,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00217 content 1.838 style 1.857 lpips 0.508 cfsd 0.1452 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":595.508271412,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00740 content 1.543 style 1.044 lpips 0.437 cfsd 0.1417 ms/frame 643.5\n"}
+,{"stream_name":"stderr","time":595.508303256,"data":"\n"}
+,{"stream_name":"stderr","time":595.508308327,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00740 content 1.543 style 1.044 lpips 0.437 cfsd 0.1417 ms/frame 643.5\n"}
+,{"stream_name":"stderr","time":597.346875061,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00142 content 1.423 style 1.393 lpips 0.448 cfsd 0.1075 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":597.346910971,"data":"\n"}
+,{"stream_name":"stderr","time":597.346917213,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00142 content 1.423 style 1.393 lpips 0.448 cfsd 0.1075 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":597.643778622,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":597.643844131,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":597.643851929,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":654.682123065,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00053 content 0.663 style 1.141 lpips 0.289 cfsd 0.0371 ms/frame 135.4\n"}
+,{"stream_name":"stderr","time":654.682166367,"data":"\n"}
+,{"stream_name":"stderr","time":654.682173777,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00053 content 0.663 style 1.141 lpips 0.289 cfsd 0.0371 ms/frame 135.4\n"}
+,{"stream_name":"stderr","time":656.387782408,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00024 content 0.989 style 1.590 lpips 0.406 cfsd 0.0506 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":656.387818692,"data":"\n"}
+,{"stream_name":"stderr","time":656.387823333,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00024 content 0.989 style 1.590 lpips 0.406 cfsd 0.0506 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":658.071212854,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00015 content 0.637 style 1.362 lpips 0.306 cfsd 0.0373 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":658.071249443,"data":"\n"}
+,{"stream_name":"stderr","time":658.071254139,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00015 content 0.637 style 1.362 lpips 0.306 cfsd 0.0373 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":659.834477271,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00254 content 1.724 style 1.044 lpips 0.490 cfsd 0.0802 ms/frame 106.3\n"}
+,{"stream_name":"stderr","time":659.834535838,"data":"\n"}
+,{"stream_name":"stderr","time":659.834549749,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00254 content 1.724 style 1.044 lpips 0.490 cfsd 0.0802 ms/frame 106.3\n"}
+,{"stream_name":"stderr","time":661.553202412,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00058 content 1.890 style 1.305 lpips 0.540 cfsd 0.0808 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":661.553240105,"data":"\n"}
+,{"stream_name":"stderr","time":661.553244613,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00058 content 1.890 style 1.305 lpips 0.540 cfsd 0.0808 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":663.345994424,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00229 content 1.363 style 0.783 lpips 0.410 cfsd 0.0582 ms/frame 642.3\n"}
+,{"stream_name":"stderr","time":663.346022888,"data":"\n"}
+,{"stream_name":"stderr","time":663.346028569,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00229 content 1.363 style 0.783 lpips 0.410 cfsd 0.0582 ms/frame 642.3\n"}
+,{"stream_name":"stderr","time":665.032927326,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00046 content 1.309 style 0.899 lpips 0.430 cfsd 0.0561 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":665.032966862,"data":"\n"}
+,{"stream_name":"stderr","time":665.032972477,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00046 content 1.309 style 0.899 lpips 0.430 cfsd 0.0561 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":682.318379487,"data":"[INFO] [cows] 30 frames 480x856, flow 14.6 s, input warping error 0.00058, mask ratio 0.980\n"}
+,{"stream_name":"stderr","time":682.318422883,"data":"\n"}
+,{"stream_name":"stderr","time":682.318427318,"data":"[INFO] [cows] 30 frames 480x856, flow 14.6 s, input warping error 0.00058, mask ratio 0.980\n"}
+,{"stream_name":"stdout","time":682.586728227,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":682.586770065,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":682.586793404,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":740.967720297,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00320 content 1.143 style 0.965 lpips 0.423 cfsd 0.0583 ms/frame 135.5\n"}
+,{"stream_name":"stderr","time":740.96775802,"data":"\n"}
+,{"stream_name":"stderr","time":740.967767982,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00320 content 1.143 style 0.965 lpips 0.423 cfsd 0.0583 ms/frame 135.5\n"}
+,{"stream_name":"stderr","time":742.824879979,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00188 content 1.324 style 1.562 lpips 0.490 cfsd 0.0648 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":742.82491253,"data":"\n"}
+,{"stream_name":"stderr","time":742.824917952,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00188 content 1.324 style 1.562 lpips 0.490 cfsd 0.0648 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":744.654293006,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00062 content 1.018 style 1.486 lpips 0.416 cfsd 0.0555 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":744.654321291,"data":"\n"}
+,{"stream_name":"stderr","time":744.654326564,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00062 content 1.018 style 1.486 lpips 0.416 cfsd 0.0555 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":746.528761624,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00467 content 2.362 style 0.409 lpips 0.622 cfsd 0.1628 ms/frame 106.9\n"}
+,{"stream_name":"stderr","time":746.528876611,"data":"\n"}
+,{"stream_name":"stderr","time":746.528947189,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00467 content 2.362 style 0.409 lpips 0.622 cfsd 0.1628 ms/frame 106.9\n"}
+,{"stream_name":"stderr","time":748.358577831,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00094 content 2.406 style 1.015 lpips 0.637 cfsd 0.1349 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":748.358612635,"data":"\n"}
+,{"stream_name":"stderr","time":748.358617609,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00094 content 2.406 style 1.015 lpips 0.637 cfsd 0.1349 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":750.365264632,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00413 content 1.737 style 0.527 lpips 0.545 cfsd 0.1222 ms/frame 646.7\n"}
+,{"stream_name":"stderr","time":750.365296895,"data":"\n"}
+,{"stream_name":"stderr","time":750.365301785,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00413 content 1.737 style 0.527 lpips 0.545 cfsd 0.1222 ms/frame 646.7\n"}
+,{"stream_name":"stderr","time":752.225102637,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00080 content 1.577 style 0.895 lpips 0.537 cfsd 0.0959 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":752.225137725,"data":"\n"}
+,{"stream_name":"stderr","time":752.225144101,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00080 content 1.577 style 0.895 lpips 0.537 cfsd 0.0959 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":752.646665963,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":752.646698572,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":752.646705112,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":810.228992406,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00555 content 1.279 style 1.297 lpips 0.426 cfsd 0.1191 ms/frame 135.2\n"}
+,{"stream_name":"stderr","time":810.229028261,"data":"\n"}
+,{"stream_name":"stderr","time":810.229034263,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00555 content 1.279 style 1.297 lpips 0.426 cfsd 0.1191 ms/frame 135.2\n"}
+,{"stream_name":"stderr","time":812.160343784,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00248 content 1.447 style 2.124 lpips 0.481 cfsd 0.0974 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":812.160375884,"data":"\n"}
+,{"stream_name":"stderr","time":812.160386659,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00248 content 1.447 style 2.124 lpips 0.481 cfsd 0.0974 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":814.043434831,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00105 content 1.190 style 1.689 lpips 0.426 cfsd 0.0961 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":814.043470645,"data":"\n"}
+,{"stream_name":"stderr","time":814.043477271,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00105 content 1.190 style 1.689 lpips 0.426 cfsd 0.0961 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":816.060866099,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.00942 content 2.025 style 1.133 lpips 0.541 cfsd 0.2601 ms/frame 106.4\n"}
+,{"stream_name":"stderr","time":816.06090084,"data":"\n"}
+,{"stream_name":"stderr","time":816.060906209,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.00942 content 2.025 style 1.133 lpips 0.541 cfsd 0.2601 ms/frame 106.4\n"}
+,{"stream_name":"stderr","time":818.027796285,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00192 content 2.070 style 1.752 lpips 0.560 cfsd 0.1978 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":818.027849397,"data":"\n"}
+,{"stream_name":"stderr","time":818.027856642,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00192 content 2.070 style 1.752 lpips 0.560 cfsd 0.1978 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":820.167080447,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00789 content 1.781 style 1.041 lpips 0.475 cfsd 0.1902 ms/frame 645.1\n"}
+,{"stream_name":"stderr","time":820.167116218,"data":"\n"}
+,{"stream_name":"stderr","time":820.167134509,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.00789 content 1.781 style 1.041 lpips 0.475 cfsd 0.1902 ms/frame 645.1\n"}
+,{"stream_name":"stderr","time":822.085982673,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00150 content 1.646 style 1.451 lpips 0.477 cfsd 0.1397 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":822.086012465,"data":"\n"}
+,{"stream_name":"stderr","time":822.086016773,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00150 content 1.646 style 1.451 lpips 0.477 cfsd 0.1397 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":822.37901331,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":822.379048122,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":822.379053978,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":879.695332267,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00043 content 0.845 style 1.209 lpips 0.352 cfsd 0.0579 ms/frame 135.0\n"}
+,{"stream_name":"stderr","time":879.695373219,"data":"\n"}
+,{"stream_name":"stderr","time":879.695378655,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00043 content 0.845 style 1.209 lpips 0.352 cfsd 0.0579 ms/frame 135.0\n"}
+,{"stream_name":"stderr","time":881.364331419,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00019 content 1.125 style 1.628 lpips 0.468 cfsd 0.0694 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":881.364358519,"data":"\n"}
+,{"stream_name":"stderr","time":881.364364847,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00019 content 1.125 style 1.628 lpips 0.468 cfsd 0.0694 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":883.03255495,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00011 content 0.809 style 1.420 lpips 0.367 cfsd 0.0576 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":883.032587102,"data":"\n"}
+,{"stream_name":"stderr","time":883.032594117,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00011 content 0.809 style 1.420 lpips 0.367 cfsd 0.0576 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":884.78541722,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00152 content 1.877 style 1.131 lpips 0.556 cfsd 0.1056 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":884.785489772,"data":"\n"}
+,{"stream_name":"stderr","time":884.785497202,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00152 content 1.877 style 1.131 lpips 0.556 cfsd 0.1056 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":886.456013324,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00034 content 2.008 style 1.361 lpips 0.593 cfsd 0.1033 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":886.456086174,"data":"\n"}
+,{"stream_name":"stderr","time":886.456092589,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00034 content 2.008 style 1.361 lpips 0.593 cfsd 0.1033 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":888.260730599,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00246 content 1.571 style 1.054 lpips 0.478 cfsd 0.0916 ms/frame 644.4\n"}
+,{"stream_name":"stderr","time":888.260758931,"data":"\n"}
+,{"stream_name":"stderr","time":888.260763999,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00246 content 1.571 style 1.054 lpips 0.478 cfsd 0.0916 ms/frame 644.4\n"}
+,{"stream_name":"stderr","time":889.997295821,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00048 content 1.501 style 1.126 lpips 0.494 cfsd 0.0849 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":889.997327046,"data":"\n"}
+,{"stream_name":"stderr","time":889.997330565,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00048 content 1.501 style 1.126 lpips 0.494 cfsd 0.0849 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":906.670329532,"data":"[INFO] [dog] 30 frames 480x856, flow 14.5 s, input warping error 0.00080, mask ratio 0.960\n"}
+,{"stream_name":"stderr","time":906.67037613,"data":"\n"}
+,{"stream_name":"stderr","time":906.670382826,"data":"[INFO] [dog] 30 frames 480x856, flow 14.5 s, input warping error 0.00080, mask ratio 0.960\n"}
+,{"stream_name":"stdout","time":906.93855474,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":906.938591664,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":906.938603188,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":964.747066426,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00461 content 1.600 style 0.946 lpips 0.441 cfsd 0.0313 ms/frame 135.0\n"}
+,{"stream_name":"stderr","time":964.747101774,"data":"\n"}
+,{"stream_name":"stderr","time":964.747107424,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00461 content 1.600 style 0.946 lpips 0.441 cfsd 0.0313 ms/frame 135.0\n"}
+,{"stream_name":"stderr","time":966.5813799,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00253 content 1.765 style 1.539 lpips 0.478 cfsd 0.0246 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":966.581412632,"data":"\n"}
+,{"stream_name":"stderr","time":966.581419714,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00253 content 1.765 style 1.539 lpips 0.478 cfsd 0.0246 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":968.385445674,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00102 content 1.515 style 1.722 lpips 0.402 cfsd 0.0229 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":968.38547814,"data":"\n"}
+,{"stream_name":"stderr","time":968.385485097,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00102 content 1.515 style 1.722 lpips 0.402 cfsd 0.0229 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":970.301561477,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00897 content 2.612 style 0.483 lpips 0.617 cfsd 0.1128 ms/frame 106.4\n"}
+,{"stream_name":"stderr","time":970.30159346,"data":"\n"}
+,{"stream_name":"stderr","time":970.301612227,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00897 content 2.612 style 0.483 lpips 0.617 cfsd 0.1128 ms/frame 106.4\n"}
+,{"stream_name":"stderr","time":972.133341093,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00183 content 2.586 style 1.506 lpips 0.605 cfsd 0.0729 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":972.133394237,"data":"\n"}
+,{"stream_name":"stderr","time":972.133400009,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00183 content 2.586 style 1.506 lpips 0.605 cfsd 0.0729 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":974.148410996,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00727 content 2.163 style 0.512 lpips 0.566 cfsd 0.1001 ms/frame 646.5\n"}
+,{"stream_name":"stderr","time":974.148442318,"data":"\n"}
+,{"stream_name":"stderr","time":974.148447497,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00727 content 2.163 style 0.512 lpips 0.566 cfsd 0.1001 ms/frame 646.5\n"}
+,{"stream_name":"stderr","time":975.986166787,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00152 content 2.024 style 1.051 lpips 0.523 cfsd 0.0593 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":975.986203944,"data":"\n"}
+,{"stream_name":"stderr","time":975.98620965,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00152 content 2.024 style 1.051 lpips 0.523 cfsd 0.0593 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":976.407323789,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":976.407363043,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":976.407368643,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":1034.348988974,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00758 content 1.934 style 1.424 lpips 0.581 cfsd 0.1166 ms/frame 134.7\n"}
+,{"stream_name":"stderr","time":1034.349030087,"data":"\n"}
+,{"stream_name":"stderr","time":1034.349041602,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.00758 content 1.934 style 1.424 lpips 0.581 cfsd 0.1166 ms/frame 134.7\n"}
+,{"stream_name":"stderr","time":1036.264629592,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00364 content 2.039 style 2.144 lpips 0.598 cfsd 0.0757 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1036.264664869,"data":"\n"}
+,{"stream_name":"stderr","time":1036.264669145,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00364 content 2.039 style 2.144 lpips 0.598 cfsd 0.0757 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1038.12299258,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00170 content 1.854 style 2.158 lpips 0.549 cfsd 0.0763 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1038.123034758,"data":"\n"}
+,{"stream_name":"stderr","time":1038.123038957,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00170 content 1.854 style 2.158 lpips 0.549 cfsd 0.0763 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1040.128314638,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.02052 content 2.449 style 1.314 lpips 0.672 cfsd 0.2287 ms/frame 106.2\n"}
+,{"stream_name":"stderr","time":1040.128367176,"data":"\n"}
+,{"stream_name":"stderr","time":1040.128375583,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.02052 content 2.449 style 1.314 lpips 0.672 cfsd 0.2287 ms/frame 106.2\n"}
+,{"stream_name":"stderr","time":1042.012419616,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00429 content 2.389 style 2.518 lpips 0.651 cfsd 0.1335 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1042.012445638,"data":"\n"}
+,{"stream_name":"stderr","time":1042.012449027,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00429 content 2.389 style 2.518 lpips 0.651 cfsd 0.1335 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1044.038358304,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.01250 content 2.371 style 1.098 lpips 0.636 cfsd 0.1831 ms/frame 646.0\n"}
+,{"stream_name":"stderr","time":1044.038407479,"data":"\n"}
+,{"stream_name":"stderr","time":1044.038414191,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.01250 content 2.371 style 1.098 lpips 0.636 cfsd 0.1831 ms/frame 646.0\n"}
+,{"stream_name":"stderr","time":1045.915523611,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00262 content 2.219 style 1.864 lpips 0.599 cfsd 0.1089 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1045.915559754,"data":"\n"}
+,{"stream_name":"stderr","time":1045.915576908,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00262 content 2.219 style 1.864 lpips 0.599 cfsd 0.1089 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":1046.210602489,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1046.210634944,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1046.210642715,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":1103.217025284,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00140 content 1.216 style 1.269 lpips 0.369 cfsd 0.0152 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":1103.217063222,"data":"\n"}
+,{"stream_name":"stderr","time":1103.217068916,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00140 content 1.216 style 1.269 lpips 0.369 cfsd 0.0152 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":1104.905962893,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00061 content 1.431 style 1.708 lpips 0.425 cfsd 0.0177 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1104.905993495,"data":"\n"}
+,{"stream_name":"stderr","time":1104.905999168,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00061 content 1.431 style 1.708 lpips 0.425 cfsd 0.0177 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1106.550957066,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00041 content 1.231 style 1.607 lpips 0.355 cfsd 0.0142 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1106.550987793,"data":"\n"}
+,{"stream_name":"stderr","time":1106.550993608,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00041 content 1.231 style 1.607 lpips 0.355 cfsd 0.0142 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1108.318091273,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00539 content 2.315 style 1.013 lpips 0.617 cfsd 0.0545 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":1108.318213187,"data":"\n"}
+,{"stream_name":"stderr","time":1108.318301786,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00539 content 2.315 style 1.013 lpips 0.617 cfsd 0.0545 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":1110.031310928,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00120 content 2.362 style 1.371 lpips 0.603 cfsd 0.0452 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1110.03134538,"data":"\n"}
+,{"stream_name":"stderr","time":1110.031351569,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00120 content 2.362 style 1.371 lpips 0.603 cfsd 0.0452 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1111.856729523,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00414 content 2.068 style 0.888 lpips 0.554 cfsd 0.0490 ms/frame 644.4\n"}
+,{"stream_name":"stderr","time":1111.856763717,"data":"\n"}
+,{"stream_name":"stderr","time":1111.85677107,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00414 content 2.068 style 0.888 lpips 0.554 cfsd 0.0490 ms/frame 644.4\n"}
+,{"stream_name":"stderr","time":1113.534961989,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00095 content 1.979 style 1.046 lpips 0.517 cfsd 0.0391 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1113.535003945,"data":"\n"}
+,{"stream_name":"stderr","time":1113.53501507,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00095 content 1.979 style 1.046 lpips 0.517 cfsd 0.0391 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1130.114927723,"data":"[INFO] [kite-surf] 30 frames 480x856, flow 14.5 s, input warping error 0.00160, mask ratio 0.914\n"}
+,{"stream_name":"stderr","time":1130.1149733,"data":"\n"}
+,{"stream_name":"stderr","time":1130.114980651,"data":"[INFO] [kite-surf] 30 frames 480x856, flow 14.5 s, input warping error 0.00160, mask ratio 0.914\n"}
+,{"stream_name":"stdout","time":1130.384044759,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1130.384076408,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1130.384081879,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":1188.035370715,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00796 content 1.598 style 0.745 lpips 0.606 cfsd 0.0579 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":1188.035411443,"data":"\n"}
+,{"stream_name":"stderr","time":1188.035418318,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam         warp 0.00796 content 1.598 style 0.745 lpips 0.606 cfsd 0.0579 ms/frame 134.6\n"}
+,{"stream_name":"stderr","time":1189.879665565,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00460 content 1.738 style 1.179 lpips 0.625 cfsd 0.0464 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":1189.879698653,"data":"\n"}
+,{"stream_name":"stderr","time":1189.879704302,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+feat    warp 0.00460 content 1.738 style 1.179 lpips 0.625 cfsd 0.0464 ms/frame 15.1\n"}
+,{"stream_name":"stderr","time":1191.671611009,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00176 content 1.574 style 1.621 lpips 0.591 cfsd 0.0360 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1191.671644863,"data":"\n"}
+,{"stream_name":"stderr","time":1191.671651186,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 samam+blend   warp 0.00176 content 1.574 style 1.621 lpips 0.591 cfsd 0.0360 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1193.526767956,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00939 content 2.545 style 0.519 lpips 0.744 cfsd 0.1322 ms/frame 106.3\n"}
+,{"stream_name":"stderr","time":1193.526805324,"data":"\n"}
+,{"stream_name":"stderr","time":1193.526811946,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain         warp 0.00939 content 2.545 style 0.519 lpips 0.744 cfsd 0.1322 ms/frame 106.3\n"}
+,{"stream_name":"stderr","time":1195.315920776,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00196 content 2.551 style 1.178 lpips 0.743 cfsd 0.0827 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1195.31595622,"data":"\n"}
+,{"stream_name":"stderr","time":1195.315962867,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 adain+blend   warp 0.00196 content 2.551 style 1.178 lpips 0.743 cfsd 0.0827 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1197.231812026,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00808 content 2.329 style 0.444 lpips 0.697 cfsd 0.1342 ms/frame 646.5\n"}
+,{"stream_name":"stderr","time":1197.231846378,"data":"\n"}
+,{"stream_name":"stderr","time":1197.231852592,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2        warp 0.00808 content 2.329 style 0.444 lpips 0.697 cfsd 0.1342 ms/frame 646.5\n"}
+,{"stream_name":"stderr","time":1199.031646832,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00173 content 2.211 style 1.042 lpips 0.675 cfsd 0.0749 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1199.031678836,"data":"\n"}
+,{"stream_name":"stderr","time":1199.031684658,"data":"[INFO]   Cubism__pyotr-konchalovsky_still-life-with-violin-1916 stytr2+blend  warp 0.00173 content 2.211 style 1.042 lpips 0.675 cfsd 0.0749 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":1199.457308507,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1199.457342128,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1199.457348258,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":1256.737601787,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.01761 content 1.853 style 1.391 lpips 0.523 cfsd 0.1331 ms/frame 134.4\n"}
+,{"stream_name":"stderr","time":1256.737638162,"data":"\n"}
+,{"stream_name":"stderr","time":1256.737644065,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam         warp 0.01761 content 1.853 style 1.391 lpips 0.523 cfsd 0.1331 ms/frame 134.4\n"}
+,{"stream_name":"stderr","time":1258.620806084,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00843 content 1.870 style 2.256 lpips 0.509 cfsd 0.0931 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1258.620839463,"data":"\n"}
+,{"stream_name":"stderr","time":1258.620845423,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+feat    warp 0.00843 content 1.870 style 2.256 lpips 0.509 cfsd 0.0931 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1260.45782748,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00443 content 1.765 style 2.531 lpips 0.499 cfsd 0.0753 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1260.457859562,"data":"\n"}
+,{"stream_name":"stderr","time":1260.457864931,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party samam+blend   warp 0.00443 content 1.765 style 2.531 lpips 0.499 cfsd 0.0753 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1262.472863319,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.02259 content 2.326 style 1.561 lpips 0.617 cfsd 0.2335 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":1262.472915569,"data":"\n"}
+,{"stream_name":"stderr","time":1262.472920941,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain         warp 0.02259 content 2.326 style 1.561 lpips 0.617 cfsd 0.2335 ms/frame 106.1\n"}
+,{"stream_name":"stderr","time":1264.320339798,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00496 content 2.276 style 2.720 lpips 0.575 cfsd 0.1276 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1264.320372901,"data":"\n"}
+,{"stream_name":"stderr","time":1264.320379067,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party adain+blend   warp 0.00496 content 2.276 style 2.720 lpips 0.575 cfsd 0.1276 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1266.348304727,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.02062 content 2.383 style 1.129 lpips 0.605 cfsd 0.2013 ms/frame 644.6\n"}
+,{"stream_name":"stderr","time":1266.348336639,"data":"\n"}
+,{"stream_name":"stderr","time":1266.348342337,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2        warp 0.02062 content 2.383 style 1.129 lpips 0.605 cfsd 0.2013 ms/frame 644.6\n"}
+,{"stream_name":"stderr","time":1268.189962337,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00467 content 2.184 style 2.138 lpips 0.545 cfsd 0.1089 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1268.189991107,"data":"\n"}
+,{"stream_name":"stderr","time":1268.189996714,"data":"[INFO]   Naive_Art_Primitivism__henri-rousseau_the-wedding-party stytr2+blend  warp 0.00467 content 2.184 style 2.138 lpips 0.545 cfsd 0.1089 ms/frame 1.0\n"}
+,{"stream_name":"stdout","time":1268.494629667,"data":"----------------------------\n"}
+,{"stream_name":"stdout","time":1268.494659851,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
+,{"stream_name":"stdout","time":1268.494665865,"data":"----------------------------\n"}
+,{"stream_name":"stderr","time":1324.876052122,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00275 content 1.211 style 1.091 lpips 0.470 cfsd 0.0162 ms/frame 134.3\n"}
+,{"stream_name":"stderr","time":1324.876092569,"data":"\n"}
+,{"stream_name":"stderr","time":1324.876099247,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam         warp 0.00275 content 1.211 style 1.091 lpips 0.470 cfsd 0.0162 ms/frame 134.3\n"}
+,{"stream_name":"stderr","time":1326.517051386,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00125 content 1.367 style 1.519 lpips 0.514 cfsd 0.0182 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1326.517080944,"data":"\n"}
+,{"stream_name":"stderr","time":1326.517088417,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+feat    warp 0.00125 content 1.367 style 1.519 lpips 0.514 cfsd 0.0182 ms/frame 15.0\n"}
+,{"stream_name":"stderr","time":1328.18021278,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00094 content 1.257 style 1.565 lpips 0.469 cfsd 0.0169 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1328.180244075,"data":"\n"}
+,{"stream_name":"stderr","time":1328.18025024,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 samam+blend   warp 0.00094 content 1.257 style 1.565 lpips 0.469 cfsd 0.0169 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1329.946047581,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00627 content 2.218 style 1.231 lpips 0.668 cfsd 0.0460 ms/frame 105.9\n"}
+,{"stream_name":"stderr","time":1329.946107024,"data":"\n"}
+,{"stream_name":"stderr","time":1329.946113482,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain         warp 0.00627 content 2.218 style 1.231 lpips 0.668 cfsd 0.0460 ms/frame 105.9\n"}
+,{"stream_name":"stderr","time":1331.656891869,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00149 content 2.314 style 1.468 lpips 0.647 cfsd 0.0393 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1331.656930825,"data":"\n"}
+,{"stream_name":"stderr","time":1331.656938254,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 adain+blend   warp 0.00149 content 2.314 style 1.468 lpips 0.647 cfsd 0.0393 ms/frame 0.7\n"}
+,{"stream_name":"stderr","time":1333.4550998,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00553 content 1.962 style 0.864 lpips 0.584 cfsd 0.0378 ms/frame 641.6\n"}
+,{"stream_name":"stderr","time":1333.45513963,"data":"\n"}
+,{"stream_name":"stderr","time":1333.455144893,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2        warp 0.00553 content 1.962 style 0.864 lpips 0.584 cfsd 0.0378 ms/frame 641.6\n"}
+,{"stream_name":"stderr","time":1335.175187499,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00142 content 1.887 style 1.103 lpips 0.550 cfsd 0.0303 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1335.175314945,"data":"\n"}
+,{"stream_name":"stderr","time":1335.175398908,"data":"[INFO]   Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777 stytr2+blend  warp 0.00142 content 1.887 style 1.103 lpips 0.550 cfsd 0.0303 ms/frame 1.0\n"}
+,{"stream_name":"stderr","time":1353.9286603,"data":"[INFO] set level input         frames  150 FID    24.94 ArtFID    25.94\n"}
+,{"stream_name":"stderr","time":1353.928697838,"data":"\n"}
+,{"stream_name":"stderr","time":1353.931633461,"data":"[INFO] set level input         frames  150 FID    24.94 ArtFID    25.94\n"}
+,{"stream_name":"stderr","time":1388.148436168,"data":"[INFO] set level samam         frames  450 FID    20.22 ArtFID    29.71\n"}
+,{"stream_name":"stderr","time":1388.148473308,"data":"\n"}
+,{"stream_name":"stderr","time":1388.148479978,"data":"[INFO] set level samam         frames  450 FID    20.22 ArtFID    29.71\n"}
+,{"stream_name":"stderr","time":1421.55210492,"data":"[INFO] set level samam+feat    frames  450 FID    21.19 ArtFID    32.22\n"}
+,{"stream_name":"stderr","time":1421.552138797,"data":"\n"}
+,{"stream_name":"stderr","time":1421.552144135,"data":"[INFO] set level samam+feat    frames  450 FID    21.19 ArtFID    32.22\n"}
+,{"stream_name":"stderr","time":1455.01383912,"data":"[INFO] set level samam+blend   frames  450 FID    20.05 ArtFID    29.31\n"}
+,{"stream_name":"stderr","time":1455.013887626,"data":"\n"}
+,{"stream_name":"stderr","time":1455.013906732,"data":"[INFO] set level samam+blend   frames  450 FID    20.05 ArtFID    29.31\n"}
+,{"stream_name":"stderr","time":1489.365033675,"data":"[INFO] set level adain         frames  450 FID    23.07 ArtFID    37.72\n"}
+,{"stream_name":"stderr","time":1489.365073665,"data":"\n"}
+,{"stream_name":"stderr","time":1489.365078561,"data":"[INFO] set level adain         frames  450 FID    23.07 ArtFID    37.72\n"}
+,{"stream_name":"stderr","time":1523.546878407,"data":"[INFO] set level adain+blend   frames  450 FID    23.61 ArtFID    38.66\n"}
+,{"stream_name":"stderr","time":1523.546937961,"data":"\n"}
+,{"stream_name":"stderr","time":1523.546943736,"data":"[INFO] set level adain+blend   frames  450 FID    23.61 ArtFID    38.66\n"}
+,{"stream_name":"stderr","time":1557.127391255,"data":"[INFO] set level stytr2        frames  450 FID    21.67 ArtFID    34.12\n"}
+,{"stream_name":"stderr","time":1557.127448545,"data":"\n"}
+,{"stream_name":"stderr","time":1557.129595868,"data":"[INFO] set level stytr2        frames  450 FID    21.67 ArtFID    34.12\n"}
+,{"stream_name":"stderr","time":1591.020324383,"data":"[INFO] set level stytr2+blend  frames  450 FID    21.44 ArtFID    33.41\n"}
+,{"stream_name":"stderr","time":1591.020387834,"data":"\n"}
+,{"stream_name":"stderr","time":1591.020504827,"data":"[INFO] set level stytr2+blend  frames  450 FID    21.44 ArtFID    33.41\n"}
+,{"stream_name":"stderr","time":1591.021931705,"data":"[INFO] done in 1563 s, truncated=False\n"}
+,{"stream_name":"stderr","time":1591.021950049,"data":"\n"}
+,{"stream_name":"stderr","time":1591.022081597,"data":"[INFO] done in 1563 s, truncated=False\n"}
+,{"stream_name":"stderr","time":1596.566788144,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1596.566824846,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1596.753342699,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1596.753375916,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1597.406660151,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1597.734982414,"data":"[NbConvertApp] Writing 138164 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1600.169784348,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1601.224251581,"data":"[NbConvertApp] Writing 746981 bytes to __results__.html\n"}
+]

@@ -105,7 +105,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T21:25:20Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T22:26:14Z",
+   "statusAt": "2026-09-28T22:46:24Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -287,6 +287,12 @@
    "wallH": 0.664,
    "wallSource": "kernel log"
   },
+  "lab-quartz-05": {
+   "gpu": true,
+   "needH": 0.6,
+   "owner": "A",
+   "timeoutSec": 4500
+  },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
    "failureMessage": "",
@@ -310,22 +316,34 @@
   },
   "lab-tern-02": {
    "gpu": true,
+   "kernelHash": "718a8416e53b",
    "needH": 0.15,
    "owner": "C",
-   "timeoutSec": 1500
+   "pushedAt": "2026-09-28T22:46:27Z",
+   "status": "PUSHED",
+   "timeoutSec": 1500,
+   "version": 1
   },
   "lab-tern-03": {
+   "endedAt": "2026-09-28T22:46:24Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T22:46:40Z",
+   "fetchedBytes": 1276409,
+   "fetchedN": 7,
    "gpu": true,
    "kernelHash": "1d377d3b8e2f",
    "lastRunTime": "2026-09-28T22:05:39Z",
    "needH": 0.75,
    "owner": "C",
    "pushedAt": "2026-09-28T22:05:38Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T22:26:14Z",
+   "skippedN": 3314,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T22:46:24Z",
    "timeoutSec": 3300,
-   "version": 1
+   "version": 1,
+   "wallH": 0.445,
+   "wallSource": "kernel log"
   },
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
@@ -857,38 +875,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [
-    "adopted st-r1-conc-01",
-    "st-r1-conc-01 COMPLETE",
-    "adopted st-r1-env-01",
-    "st-r1-env-01 COMPLETE",
-    "adopted st-r1-eval-01",
-    "st-r1-eval-01 COMPLETE",
-    "adopted st-r2-data-01",
-    "st-r2-data-01 COMPLETE",
-    "adopted st-r2-speed-01",
-    "st-r2-speed-01 CANCEL_ACKNOWLEDGED",
-    "adopted st-r2-train-01",
-    "adopted st-r3-bench-01",
-    "st-r3-bench-01 COMPLETE",
-    "adopted st-r3-video-01",
-    "st-r3-video-01 COMPLETE",
-    "fetched st-r1-conc-01 1 files",
-    "fetched st-r1-env-01 54 files",
-    "fetched st-r1-eval-01 67 files",
-    "fetched st-r2-data-01 3 files",
-    "fetched st-r2-speed-01 26 files",
-    "fetched st-r3-bench-01 28 files",
-    "fetched st-r3-video-01 70 files"
-   ],
-   "at": "2026-09-27T15:54:25Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 19.538,
-   "unknown": false
-  },
   {
    "actions": [],
    "at": "2026-09-27T16:11:54Z",
@@ -1949,6 +1935,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 18.773,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-tern-03 COMPLETE",
+    "pushed lab-tern-02",
+    "fetched lab-tern-03 7 files"
+   ],
+   "at": "2026-09-28T22:46:24Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 18.336,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1993,5 +1993,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T22:26:14Z"
+ "updatedAt": "2026-09-28T22:46:24Z"
 }
