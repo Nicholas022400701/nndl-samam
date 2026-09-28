@@ -1,0 +1,330 @@
+{
+ "video": {
+  "input": {
+   "warping_error": 0.0008623311181279967,
+   "content_upstream": null,
+   "style_upstream": null,
+   "lpips_alex": null,
+   "cfsd": null,
+   "fid": 24.942783888218475,
+   "art_fid": 25.942783888218475,
+   "median_ms": null,
+   "old_warping_error": 0.00086,
+   "old_median_ms": null
+  },
+  "samam": {
+   "warping_error": 0.004511878169379468,
+   "content_upstream": 1.2036076443725163,
+   "style_upstream": 1.1152457845707735,
+   "lpips_alex": 0.40038132025135886,
+   "cfsd": 0.058959812557117804,
+   "fid": 20.21842118560032,
+   "art_fid": 29.71388067354038,
+   "median_ms": 134.3465785000717,
+   "old_warping_error": 0.00459,
+   "old_median_ms": 139.0,
+   "warping_error_by_sequence": {
+    "blackswan": 0.003342010211367009,
+    "camel": 0.002185257382335996,
+    "cows": 0.003062214158662538,
+    "dog": 0.004528348167763444,
+    "kite-surf": 0.009441560926768356
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.004318013586129933,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.008053864389306085,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.0011637565327023878
+   }
+  },
+  "samam+feat": {
+   "warping_error": 0.002289544008382434,
+   "content_upstream": 1.3931344588266479,
+   "style_upstream": 1.7133087390123143,
+   "lpips_alex": 0.45207708951499725,
+   "cfsd": 0.05132847094080514,
+   "fid": 21.19131169112289,
+   "art_fid": 32.22349529296586,
+   "median_ms": 15.026065000142808,
+   "old_warping_error": 0.00213,
+   "old_median_ms": 14.7,
+   "warping_error_by_sequence": {
+    "blackswan": 0.001834073364991171,
+    "camel": 0.0010766498575144206,
+    "cows": 0.0015178989974782883,
+    "dog": 0.0022584766265095458,
+    "kite-surf": 0.004760621195418746
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.0024936135259615464,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.003849227685257671,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.0005257908139280857
+   }
+  },
+  "samam+blend": {
+   "warping_error": 0.0010479523845207466,
+   "content_upstream": 1.1501808921164938,
+   "style_upstream": 1.6053919484011,
+   "lpips_alex": 0.39253124654293065,
+   "cfsd": 0.04600527129239506,
+   "fid": 20.04821316815825,
+   "art_fid": 29.310294520556734,
+   "median_ms": 0.6892389999393345,
+   "old_warping_error": 0.00111,
+   "old_median_ms": 0.8,
+   "warping_error_by_sequence": {
+    "blackswan": 0.0007609217643130946,
+    "camel": 0.0004678538929471711,
+    "cows": 0.0005929217783435169,
+    "dog": 0.0010414913544640706,
+    "kite-surf": 0.0023765731325358806
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.0009246941055257244,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.0018573071091566248,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.00036185593887989094
+   }
+  },
+  "adain": {
+   "warping_error": 0.008492595824574234,
+   "content_upstream": 2.1385818587409124,
+   "style_upstream": 0.9308924881493053,
+   "lpips_alex": 0.5674899252918031,
+   "cfsd": 0.13986297121478453,
+   "fid": 23.066809976238883,
+   "art_fid": 37.72448217166671,
+   "median_ms": 105.89691150005365,
+   "old_warping_error": 0.0091,
+   "old_median_ms": 96.3,
+   "warping_error_by_sequence": {
+    "blackswan": 0.006411458549308135,
+    "camel": 0.006469348198523399,
+    "cows": 0.005203115084780631,
+    "dog": 0.011627662636956061,
+    "kite-surf": 0.012751394653302944
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.006966905873953008,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.01488555784676914,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.0036253237530005527
+   }
+  },
+  "adain+blend": {
+   "warping_error": 0.001797677130967423,
+   "content_upstream": 2.1807136725054845,
+   "style_upstream": 1.5419043271305661,
+   "lpips_alex": 0.5708867160479227,
+   "cfsd": 0.103504733223882,
+   "fid": 23.608144328329484,
+   "art_fid": 38.65660703196282,
+   "median_ms": 0.7226255000318815,
+   "old_warping_error": 0.00196,
+   "old_median_ms": 0.9,
+   "warping_error_by_sequence": {
+    "blackswan": 0.0013819811642937889,
+    "camel": 0.0012984797973422306,
+    "cows": 0.0010657476726019341,
+    "dog": 0.002437285907165645,
+    "kite-surf": 0.002804891113433517
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.001416861499564183,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.0031432807564584497,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.000832889136879637
+   }
+  },
+  "stytr2": {
+   "warping_error": 0.006712075632419874,
+   "content_upstream": 1.8398429165946113,
+   "style_upstream": 0.8252551506459712,
+   "lpips_alex": 0.5049252953131994,
+   "cfsd": 0.11307300966646937,
+   "fid": 21.67298597399145,
+   "art_fid": 34.12115011254111,
+   "median_ms": 641.5698210000755,
+   "old_warping_error": 0.00738,
+   "old_median_ms": 526.2,
+   "warping_error_by_sequence": {
+    "blackswan": 0.004697934978166685,
+    "camel": 0.004660302134871216,
+    "cows": 0.004824968700454567,
+    "dog": 0.007969001661078393,
+    "kite-surf": 0.011408170687528507
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.005729354951697867,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.011102783144004322,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.0033040888015574317
+   }
+  },
+  "stytr2+blend": {
+   "warping_error": 0.0014335017079962385,
+   "content_upstream": 1.7186401665210724,
+   "style_upstream": 1.2078565656290285,
+   "lpips_alex": 0.4889472638898426,
+   "cfsd": 0.07958871128244532,
+   "fid": 21.44074262531697,
+   "art_fid": 33.41308233162187,
+   "median_ms": 0.9632690000671573,
+   "old_warping_error": 0.00159,
+   "old_median_ms": 1.0,
+   "warping_error_by_sequence": {
+    "blackswan": 0.0010297621596080295,
+    "camel": 0.0009095144627366813,
+    "cows": 0.0009276821512642962,
+    "dog": 0.0016943965686457218,
+    "kite-surf": 0.0026061531977264636
+   },
+   "warping_error_by_style": {
+    "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": 0.0011826958739126685,
+    "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": 0.002357813882373,
+    "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": 0.0007599953677030469
+   }
+  }
+ },
+ "speed": {
+  "models": {
+   "samam_x4": {
+    "params_m": 20.140775,
+    "thop_params_m": 18.936551,
+    "thop_macs_g": 103.858020416,
+    "flop_counter_macs_g": 121.195843584,
+    "full_256_ms": 106.00662299998476,
+    "full_512_ms": 400.75122600001123,
+    "full_1024_ms": 1732.9685795000103,
+    "content_only_512_ms": 310.6045124999923,
+    "peak_mb_512": 728.7255859375,
+    "parameters_by_module": {
+     "content_encoder": 1047360,
+     "style_encoder": 1047360,
+     "global_embedder": 4720192,
+     "SAVSSGs": 12596356,
+     "decoder": 729507
+    }
+   },
+   "samam_x8": {
+    "params_m": 19.772007,
+    "thop_params_m": 18.567783,
+    "thop_macs_g": 30.651686976,
+    "flop_counter_macs_g": 34.97773056,
+    "full_256_ms": 39.13411199999928,
+    "full_512_ms": 110.76111349998996,
+    "full_1024_ms": 428.6558075000073,
+    "content_only_512_ms": 85.78442850000556,
+    "peak_mb_512": 251.35009765625,
+    "parameters_by_module": {
+     "content_encoder": 1084224,
+     "style_encoder": 1084224,
+     "global_embedder": 4130112,
+     "SAVSSGs": 12596356,
+     "decoder": 877091
+    }
+   },
+   "adain": {
+    "params_m": 7.010959,
+    "thop_params_m": 7.010959,
+    "thop_macs_g": 189.834723328,
+    "flop_counter_macs_g": 189.8053632,
+    "full_256_ms": 24.472300000013547,
+    "full_512_ms": 101.53041300003451,
+    "full_1024_ms": null,
+    "content_only_512_ms": 68.49133750000647,
+    "peak_mb_512": 271.32080078125,
+    "parameters_by_module": null
+   },
+   "stytr2": {
+    "params_m": 35.394115,
+    "thop_params_m": 22.786627,
+    "thop_macs_g": 141.682706432,
+    "flop_counter_macs_g": 399.164571648,
+    "full_256_ms": 53.54388099999596,
+    "full_512_ms": 420.5843474999824,
+    "full_1024_ms": null,
+    "content_only_512_ms": 303.49856100002626,
+    "peak_mb_512": 1364.4501953125,
+    "parameters_by_module": null
+   }
+  },
+  "comparison": {
+   "paper": {
+    "macs_g_full_512": 77.1,
+    "params_m": 18.5,
+    "seconds_full_512": 0.034,
+    "note": "values reported by the authors for 512 x 512 inputs; the hardware differs from this run"
+   },
+   "samam_x4": {
+    "macs_g_full_512": 103.858020416,
+    "params_m": 20.140775,
+    "params_m_thop": 18.936551,
+    "seconds_full_512": 0.40075122600001123
+   },
+   "samam_x8": {
+    "macs_g_full_512": 30.651686976,
+    "params_m": 19.772007,
+    "params_m_thop": 18.567783,
+    "seconds_full_512": 0.11076111349998996
+   }
+  },
+  "torch_scan": {
+   "samam_x4": {
+    "note": "pure torch selective scan, so the scan's matrix products are visible to the counters",
+    "thop_full_512": {
+     "macs_g": 103.858020416,
+     "params_m": 18.936551
+    },
+    "flop_counter_full_512": {
+     "flops_g": 250.98162176,
+     "macs_g": 125.49081088
+    },
+    "latency_full_512": {
+     "median_ms": 15657.072706000008,
+     "mean_ms": 15629.949468199993,
+     "min_ms": 15501.46542599998,
+     "iterations": 5,
+     "peak_memory_mb": 9304.34814453125
+    }
+   },
+   "samam_x8": {
+    "note": "pure torch selective scan, so the scan's matrix products are visible to the counters",
+    "thop_full_512": {
+     "macs_g": 30.651686976,
+     "params_m": 18.567783
+    },
+    "flop_counter_full_512": {
+     "flops_g": 72.102944768,
+     "macs_g": 36.051472384
+    },
+    "latency_full_512": {
+     "median_ms": 3790.7408229999646,
+     "mean_ms": 3813.11738280001,
+     "min_ms": 3724.794502000009,
+     "iterations": 5,
+     "peak_memory_mb": 2395.44140625
+    }
+   }
+  }
+ },
+ "cross_check": {
+  "samam": {
+   "content_only_512_ms": 85.78442850000556,
+   "predicted_ms": 134.45703881104387,
+   "measured_ms": 134.3465785000717,
+   "ratio": 0.9991784713396269
+  },
+  "adain": {
+   "content_only_512_ms": 68.49133750000647,
+   "predicted_ms": 107.35214520264685,
+   "measured_ms": 105.89691150005365,
+   "ratio": 0.9864442978773625
+  },
+  "stytr2": {
+   "content_only_512_ms": 303.49856100002626,
+   "predicted_ms": 475.69842812992397,
+   "measured_ms": 641.5698210000755,
+   "ratio": 1.3486902269621297
+  }
+ },
+ "sources": {
+  "video": "lab-tern-03",
+  "speed": "lab-lynx-01"
+ }
+}

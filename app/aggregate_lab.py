@@ -1,15 +1,17 @@
 """Aggregate the second-account application jobs into tables, figures and one JSON file.
 
-Inputs (fetched by the scheduler): ``results/r3/raw/lab-tern-01/artifacts/summary.json`` (video),
-``results/r3/raw/lab-lynx-01/artifacts/summary.json`` (size and speed) and
-``results/r3/raw/lab-tern-02/artifacts/summary.json`` (demonstration). Outputs go to ``results/r3/``:
+Inputs (fetched by the scheduler): ``results/r3/raw/lab-tern-03/artifacts/summary.json`` (video; lab-tern-01 is the
+abandoned first attempt and is only used as a fallback), ``results/r3/raw/lab-lynx-01/artifacts/summary.json`` (size and
+speed) and ``results/r3/raw/lab-tern-02/artifacts/summary.json`` (demonstration). Outputs go to ``results/r3/``:
 ``REPORT_LAB.md``, ``lab_summary.json``, ``fig_lab_video_quality.svg`` and ``fig_lab_speed.svg``.
-Missing inputs are skipped so the script can run as soon as the first job returns.
+Missing inputs are skipped so the script can run as soon as the first job returns. Summaries produced by the CPU dry run
+(``environment.gpu`` empty) are ignored unless ``LAB_ALLOW_CPU=1`` is set, so rehearsal copies can never leak into the report.
 """
 from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 from typing import Optional
@@ -25,12 +27,20 @@ OLD_VIDEO = {  # first-account run (st-r3-video-01, 856x480, three other style i
 PAPER = {"macs_g_full_512": 77.1, "params_m": 18.50, "seconds_full_512": 0.034}
 
 
-def load(slug: str) -> Optional[dict]:
-    path = RAW / slug / "artifacts" / "summary.json"
-    if not path.exists():
-        print(f"missing {path}")
-        return None
-    return json.loads(path.read_text())
+def load(*slugs: str) -> Optional[dict]:
+    """Return the first available summary among ``slugs`` (with ``_slug`` recording which one was used)."""
+    for slug in slugs:
+        path = RAW / slug / "artifacts" / "summary.json"
+        if not path.exists():
+            print(f"missing {path}")
+            continue
+        data = json.loads(path.read_text())
+        if not data.get("environment", {}).get("gpu") and os.environ.get("LAB_ALLOW_CPU") != "1":
+            print(f"ignoring {path}: no GPU in environment (CPU dry run)")
+            continue
+        data["_slug"] = slug
+        return data
+    return None
 
 
 def fmt(value, digits: int = 3, scale: float = 1.0) -> str:
@@ -45,10 +55,10 @@ def video_section(video: dict) -> tuple[list[str], dict]:
     streams = video.get("streams", {})
     timing = video.get("timing", {})
     set_level = video.get("set_level", {})
-    lines = ["## 1. 视频时序一致性 + 帧级/集合级质量（lab-tern-01，第二账号）", ""]
+    lines = [f"## 1. 视频时序一致性 + 帧级/集合级质量（{video.get('_slug')}，第二账号）", ""]
     config = video.get("config", {})
     lines.append(f"- 序列 {', '.join(config.get('sequences', []))} × {config.get('frames_per_sequence')} 帧，短边 {config.get('short_side')}，"
-                 f"风格 {', '.join(video.get('styles', []))}（lab-subset data512/style，seed {config.get('seed')}），α = {config.get('alpha')}，"
+                 f"风格 {', '.join(video.get('styles', []))}（lab-subset data512/style，seed {config.get('seed')}），+blend/+feat 混合强度 α = {config.get('alpha')}，"
                  f"帧尺寸 {video.get('frame_size')}，{video.get('environment', {}).get('gpu') or 'CPU'}，CUDA 选择性扫描 {video.get('cuda_selective_scan', {}).get('ok')}；"
                  f"截断 {video.get('truncated')}，kernel 内 {video.get('elapsed_seconds')} s。")
     lines.append(f"- 输入帧 warping error（光流误差下限）{fmt(_mean([s['warping_error'] for s in video.get('sequences', {}).values()]), 5)}；"
@@ -77,7 +87,39 @@ def video_section(video: dict) -> tuple[list[str], dict]:
     lines.append(f"- {video.get('set_level_note', '')}")
     lines.append(f"- CFSD：{video.get('cfsd_note', '')}。指标实现 = B 的 train/lab/metrics_suite.py（content/style_upstream 与上游损失同口径，LPIPS AlexNet）。")
     lines.append(f"- 耗时列：{video.get('timing_note', '')}。")
+    breakdown = _breakdown(video)
+    if breakdown:
+        sequences = list(video.get("config", {}).get("sequences", []))
+        styles = [style.split("__")[0] for style in video.get("styles", [])]
+        lines.append("")
+        lines.append("warping error 按序列（3 种风格平均）与按风格（5 条序列平均）：")
+        lines.append("")
+        lines.append("| 流 | " + " | ".join(sequences) + " | " + " | ".join(styles) + " |")
+        lines.append("|---|" + "---|" * (len(sequences) + len(styles)))
+        input_row = [fmt(video.get("sequences", {}).get(q, {}).get("warping_error"), 5) for q in sequences]
+        lines.append("| input | " + " | ".join(input_row) + " | " + " | ".join(["—"] * len(styles)) + " |")
+        for name in STREAMS:
+            if name not in breakdown:
+                continue
+            per_sequence = [fmt(breakdown[name]["by_sequence"].get(q), 5) for q in sequences]
+            per_style = [fmt(breakdown[name]["by_style"].get(style), 5) for style in video.get("styles", [])]
+            lines.append(f"| {name} | " + " | ".join(per_sequence) + " | " + " | ".join(per_style) + " |")
+        for name in table:
+            if name in breakdown:
+                table[name]["warping_error_by_sequence"] = breakdown[name]["by_sequence"]
+                table[name]["warping_error_by_style"] = breakdown[name]["by_style"]
     return lines, table
+
+
+def _breakdown(video: dict) -> dict:
+    """Mean warping error of every stream per sequence (over styles) and per style (over sequences), from ``runs``."""
+    grouped: dict = {}
+    for run in video.get("runs", []):
+        entry = grouped.setdefault(run["stream"], {"by_sequence": {}, "by_style": {}})
+        entry["by_sequence"].setdefault(run["sequence"], []).append(run.get("warping_error"))
+        entry["by_style"].setdefault(run["style"], []).append(run.get("warping_error"))
+    return {stream: {key: {name: _mean(values) for name, values in groups.items()} for key, groups in entry.items()}
+            for stream, entry in grouped.items()}
 
 
 def _mean(values: list) -> Optional[float]:
@@ -120,6 +162,87 @@ def speed_section(speed: dict) -> tuple[list[str], dict]:
                      f"{fmt(entry.get('flop_counter_full_512', {}).get('macs_g'), 2)} G，full 512² {fmt(entry.get('latency_full_512'), 0)} ms"
                      + (f"（{entry['error']}）" if entry.get("error") else ""))
     lines.append("- thop 只计挂钩的标准层（卷积/线性/归一化），不含选择性扫描核与注意力矩阵乘；flop counter 计所有 aten 矩阵乘/卷积但同样看不到融合 CUDA 扫描。")
+    lines += speed_readings(speed, table)
+    return lines, table
+
+
+T4_FP32_TFLOPS = 8.1  # NVIDIA data sheet, FP32 peak; RTX 3090 35.6 TFLOPS -> the ratio is only a coarse hardware normaliser
+RTX3090_FP32_TFLOPS = 35.6
+
+
+def speed_readings(speed: dict, table: dict) -> list[str]:
+    """Derived readings computed from the summary (no hard-coded numbers except the two data-sheet peaks)."""
+    lines = []
+    models = speed.get("models", {})
+    ratio = RTX3090_FP32_TFLOPS / T4_FP32_TFLOPS
+    for name in ("samam_x8", "samam_x4"):
+        row = table.get(name)
+        if not row or not row.get("full_512_ms"):
+            continue
+        scaled = row["full_512_ms"] / ratio
+        lines.append(f"- {name} full 512² {row['full_512_ms']:.1f} ms（T4）÷ FP32 峰值比 {ratio:.1f}（3090/T4）≈ {scaled:.0f} ms，论文 {PAPER['seconds_full_512'] * 1000:.0f} ms（3090）："
+                     f"{'同量级' if 0.5 <= scaled / (PAPER['seconds_full_512'] * 1000) <= 2 else '差 ' + f'{scaled / (PAPER['seconds_full_512'] * 1000):.1f}×'}；"
+                     f"thop params {fmt(row['thop_params_m'])} M vs 论文 {PAPER['params_m']} M（Δ {row['thop_params_m'] - PAPER['params_m']:+.3f} M），"
+                     f"numel {fmt(row['params_m'])} M。")
+    x8 = models.get("samam_x8", {})
+    if x8:
+        counts = {"thop MACs": x8.get("thop_full_512", {}).get("macs_g"), "flop counter MACs": x8.get("flop_counter_full_512", {}).get("macs_g"),
+                  "flop counter FLOPs": x8.get("flop_counter_full_512", {}).get("flops_g")}
+        torch_scan = speed.get("torch_scan", {}).get("samam_x8", {})
+        counts["flop counter MACs（纯 torch 扫描）"] = torch_scan.get("flop_counter_full_512", {}).get("macs_g")
+        counts["flop counter FLOPs（纯 torch 扫描）"] = torch_scan.get("flop_counter_full_512", {}).get("flops_g")
+        x4 = models.get("samam_x4", {}).get("thop_full_512", {}).get("macs_g")
+        parts = [f"{k} {fmt(v, 2)} G（{v / PAPER['macs_g_full_512']:.2f}×）" for k, v in counts.items() if v]
+        if x4:
+            parts.append(f"x4 thop MACs {x4:.2f} G（{x4 / PAPER['macs_g_full_512']:.2f}×）")
+        lines.append(f"- 论文 MACs {PAPER['macs_g_full_512']} G 对照（512²，x8 除注明外）：" + "，".join(parts) + "——没有一个口径落在 ±5% 内，论文的计数协议无法从代码复原。")
+    for name in ("samam_x8", "samam_x4", "adain", "stytr2"):
+        lat = models.get(name, {}).get("latency", {})
+        steps = []
+        for low, high in ((256, 512), (512, 1024)):
+            a, b = lat.get(f"full_{low}"), lat.get(f"full_{high}")
+            if a and b and "error" not in a and "error" not in b and b.get("median_ms"):
+                steps.append(f"{low}²→{high}² 延迟 ×{b['median_ms'] / a['median_ms']:.2f}，峰值显存 ×{b['peak_memory_mb'] / a['peak_memory_mb']:.2f}")
+        if steps:
+            lines.append(f"- {name} 像素 ×4 的缩放：" + "；".join(steps) + "（像素线性 = ×4）。")
+    for name in ("samam_x8", "samam_x4"):
+        torch_scan = speed.get("torch_scan", {}).get(name, {})
+        fused = models.get(name, {}).get("latency", {}).get("full_512", {})
+        slow = torch_scan.get("latency_full_512", {})
+        if fused.get("median_ms") and slow.get("median_ms"):
+            lines.append(f"- {name} 纯 torch 扫描 vs mamba-ssm 融合核（512² full）：{slow['median_ms']:.0f} ms vs {fused['median_ms']:.1f} ms（×{slow['median_ms'] / fused['median_ms']:.0f}），"
+                         f"峰值显存 {slow.get('peak_memory_mb', 0):.0f} vs {fused.get('peak_memory_mb', 0):.0f} MB。")
+    for name in ("samam_x8", "adain", "stytr2"):
+        lat = models.get(name, {}).get("latency", {})
+        full, content_only = lat.get("full_512", {}), lat.get("content_only_512", {})
+        if full.get("median_ms") and content_only.get("median_ms"):
+            lines.append(f"- {name} 512² 缓存风格后（content-only）{content_only['median_ms']:.1f} ms，比 full 少 {100 * (1 - content_only['median_ms'] / full['median_ms']):.0f}%。")
+    return lines
+
+
+def cross_check(video: dict, speed: dict) -> tuple[list[str], dict]:
+    """Predict the video job's ms/frame from the speed job's content-only 512² latency (pixel-linear scaling) and compare."""
+    lines = ["## 4. 交叉核对：lynx-01 的 content-only 延迟 → tern-03 的 ms/帧", ""]
+    frame = video.get("frame_size") or [0, 0]
+    pixels = frame[0] * frame[1]
+    if not pixels:
+        return [], {}
+    factor = pixels / (512 * 512)
+    lines.append(f"- 视频帧 {frame[0]}×{frame[1]} = {factor:.3f} × 512²；视频作业每帧只跑 content 分支（风格嵌入缓存），所以按像素线性外推 content-only 512² 的中位延迟。")
+    lines.append("")
+    lines.append("| 模型 | content-only 512² ms（lynx-01） | ×像素比 预测 ms/帧 | tern-03 实测 ms/帧 | 实测/预测 |")
+    lines.append("|---|---|---|---|---|")
+    table = {}
+    for model, stream in (("samam_x8", "samam"), ("adain", "adain"), ("stytr2", "stytr2")):
+        base = speed.get("models", {}).get(model, {}).get("latency", {}).get("content_only_512", {}).get("median_ms")
+        measured = video.get("timing", {}).get(stream, {}).get("median_ms")
+        if not base or not measured:
+            continue
+        predicted = base * factor
+        table[stream] = {"content_only_512_ms": base, "predicted_ms": predicted, "measured_ms": measured, "ratio": measured / predicted}
+        lines.append(f"| {model} | {base:.1f} | {predicted:.1f} | {measured:.1f} | {measured / predicted:.2f} |")
+    lines.append("")
+    lines.append("- 线性外推对 SaMam 与 AdaIN 应当接近 1（卷积/选择性扫描都随像素线性）；StyTR² 的注意力随 token 数平方增长，实测/预测 > 1 是预期内的。")
     return lines, table
 
 
@@ -201,7 +324,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     report = ["# R3 · 第二账号作业聚合（agent C，aggregate_lab.py 自动生成）", ""]
     summary: dict = {}
-    video = load("lab-tern-01")
+    video = load("lab-tern-03", "lab-tern-01")
     if video:
         lines, table = video_section(video)
         report += lines + [""]
@@ -220,6 +343,11 @@ def main() -> int:
         lines, table = demo_section(demo)
         report += lines + [""]
         summary["demo"] = {"table": table, "models": demo.get("models"), "grids": demo.get("grids")}
+    if video and speed:
+        lines, table = cross_check(video, speed)
+        report += lines + [""]
+        summary["cross_check"] = table
+    summary["sources"] = {key: data.get("_slug") for key, data in (("video", video), ("speed", speed), ("demo", demo)) if data}
     (OUT / "REPORT_LAB.md").write_text("\n".join(report) + "\n")
     (OUT / "lab_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     print("wrote", OUT / "REPORT_LAB.md")
