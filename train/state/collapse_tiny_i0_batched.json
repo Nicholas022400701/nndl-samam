@@ -1,0 +1,322 @@
+{
+ "config": {
+  "upstream": "/data/samam/upstream/SaMam",
+  "vgg": "/data/samam/assets/vgg_normalised.pth",
+  "identity": 0,
+  "path": "batched",
+  "steps": 150,
+  "crop": 64,
+  "batch": 2,
+  "lr": 0.0001,
+  "tiny": true,
+  "threads": 1,
+  "log_every": 10,
+  "out": "state/collapse_tiny_i0_batched.json"
+ },
+ "rows": [
+  {
+   "step": 0,
+   "content7": 11.792,
+   "style7": 128.626,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 8e-05,
+   "outMean": -0.013,
+   "outMin": -0.143,
+   "outMax": 0.154,
+   "gradNorm": {
+    "content_encoder": 10.388,
+    "style_encoder": 0.094,
+    "global_embedder": 0.612,
+    "SAVSSGs": 2.676,
+    "decoder": 244.847
+   },
+   "sec": 0.7
+  },
+  {
+   "step": 10,
+   "content7": 11.096,
+   "style7": 127.927,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 4e-05,
+   "outMean": -0.0117,
+   "outMin": -0.14,
+   "outMax": 0.153,
+   "gradNorm": {
+    "content_encoder": 7.285,
+    "style_encoder": 0.038,
+    "global_embedder": 0.251,
+    "SAVSSGs": 1.628,
+    "decoder": 239.468
+   },
+   "sec": 7.1
+  },
+  {
+   "step": 20,
+   "content7": 10.942,
+   "style7": 127.149,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 4e-05,
+   "outMean": -0.0105,
+   "outMin": -0.138,
+   "outMax": 0.152,
+   "gradNorm": {
+    "content_encoder": 2.758,
+    "style_encoder": 0.032,
+    "global_embedder": 0.157,
+    "SAVSSGs": 0.513,
+    "decoder": 237.255
+   },
+   "sec": 13.4
+  },
+  {
+   "step": 30,
+   "content7": 10.86,
+   "style7": 126.327,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 5e-05,
+   "outMean": -0.0092,
+   "outMin": -0.136,
+   "outMax": 0.15,
+   "gradNorm": {
+    "content_encoder": 1.287,
+    "style_encoder": 0.019,
+    "global_embedder": 0.12,
+    "SAVSSGs": 0.309,
+    "decoder": 225.912
+   },
+   "sec": 20.1
+  },
+  {
+   "step": 40,
+   "content7": 10.795,
+   "style7": 125.444,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 5e-05,
+   "outMean": -0.0078,
+   "outMin": -0.133,
+   "outMax": 0.148,
+   "gradNorm": {
+    "content_encoder": 1.457,
+    "style_encoder": 0.029,
+    "global_embedder": 0.124,
+    "SAVSSGs": 0.38,
+    "decoder": 215.113
+   },
+   "sec": 26.6
+  },
+  {
+   "step": 50,
+   "content7": 10.716,
+   "style7": 124.514,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 5e-05,
+   "outMean": -0.0063,
+   "outMin": -0.13,
+   "outMax": 0.146,
+   "gradNorm": {
+    "content_encoder": 1.613,
+    "style_encoder": 0.036,
+    "global_embedder": 0.21,
+    "SAVSSGs": 0.345,
+    "decoder": 226.965
+   },
+   "sec": 33.1
+  },
+  {
+   "step": 60,
+   "content7": 10.638,
+   "style7": 123.496,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 6e-05,
+   "outMean": -0.0044,
+   "outMin": -0.127,
+   "outMax": 0.145,
+   "gradNorm": {
+    "content_encoder": 1.854,
+    "style_encoder": 0.027,
+    "global_embedder": 0.304,
+    "SAVSSGs": 0.568,
+    "decoder": 207.717
+   },
+   "sec": 39.8
+  },
+  {
+   "step": 70,
+   "content7": 10.58,
+   "style7": 122.417,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 7e-05,
+   "outMean": -0.0023,
+   "outMin": -0.123,
+   "outMax": 0.143,
+   "gradNorm": {
+    "content_encoder": 2.481,
+    "style_encoder": 0.073,
+    "global_embedder": 0.605,
+    "SAVSSGs": 0.671,
+    "decoder": 205.875
+   },
+   "sec": 46.3
+  },
+  {
+   "step": 80,
+   "content7": 10.532,
+   "style7": 121.275,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 8e-05,
+   "outMean": 0.0001,
+   "outMin": -0.119,
+   "outMax": 0.141,
+   "gradNorm": {
+    "content_encoder": 5.358,
+    "style_encoder": 0.186,
+    "global_embedder": 1.506,
+    "SAVSSGs": 1.147,
+    "decoder": 201.484
+   },
+   "sec": 52.8
+  },
+  {
+   "step": 90,
+   "content7": 10.505,
+   "style7": 120.086,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 9e-05,
+   "outMean": 0.0028,
+   "outMin": -0.114,
+   "outMax": 0.139,
+   "gradNorm": {
+    "content_encoder": 10.997,
+    "style_encoder": 0.448,
+    "global_embedder": 3.689,
+    "SAVSSGs": 2.443,
+    "decoder": 199.462
+   },
+   "sec": 59.7
+  },
+  {
+   "step": 100,
+   "content7": 10.472,
+   "style7": 118.861,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 9e-05,
+   "outMean": 0.0058,
+   "outMin": -0.108,
+   "outMax": 0.137,
+   "gradNorm": {
+    "content_encoder": 8.949,
+    "style_encoder": 0.08,
+    "global_embedder": 1.38,
+    "SAVSSGs": 2.018,
+    "decoder": 199.001
+   },
+   "sec": 66.2
+  },
+  {
+   "step": 110,
+   "content7": 10.435,
+   "style7": 117.614,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 0.0001,
+   "outMean": 0.009,
+   "outMin": -0.102,
+   "outMax": 0.134,
+   "gradNorm": {
+    "content_encoder": 3.105,
+    "style_encoder": 0.23,
+    "global_embedder": 1.644,
+    "SAVSSGs": 1.072,
+    "decoder": 172.208
+   },
+   "sec": 72.8
+  },
+  {
+   "step": 120,
+   "content7": 10.417,
+   "style7": 116.32,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 0.0001,
+   "outMean": 0.0126,
+   "outMin": -0.096,
+   "outMax": 0.132,
+   "gradNorm": {
+    "content_encoder": 6.065,
+    "style_encoder": 0.124,
+    "global_embedder": 1.218,
+    "SAVSSGs": 1.561,
+    "decoder": 175.989
+   },
+   "sec": 79.5
+  },
+  {
+   "step": 130,
+   "content7": 10.405,
+   "style7": 114.949,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 0.00011,
+   "outMean": 0.0165,
+   "outMin": -0.088,
+   "outMax": 0.129,
+   "gradNorm": {
+    "content_encoder": 7.02,
+    "style_encoder": 0.084,
+    "global_embedder": 1.278,
+    "SAVSSGs": 1.404,
+    "decoder": 175.532
+   },
+   "sec": 86.0
+  },
+  {
+   "step": 140,
+   "content7": 10.383,
+   "style7": 113.566,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 0.00012,
+   "outMean": 0.0209,
+   "outMin": -0.08,
+   "outMax": 0.127,
+   "gradNorm": {
+    "content_encoder": 10.153,
+    "style_encoder": 0.126,
+    "global_embedder": 1.701,
+    "SAVSSGs": 2.007,
+    "decoder": 167.578
+   },
+   "sec": 92.4
+  },
+  {
+   "step": 149,
+   "content7": 10.381,
+   "style7": 112.311,
+   "id1_70": 0.0,
+   "id2": 0.0,
+   "outPixelStd": 0.00013,
+   "outMean": 0.0252,
+   "outMin": -0.072,
+   "outMax": 0.124,
+   "gradNorm": {
+    "content_encoder": 13.188,
+    "style_encoder": 0.174,
+    "global_embedder": 2.961,
+    "SAVSSGs": 2.855,
+    "decoder": 168.684
+   },
+   "sec": 98.1
+  }
+ ]
+}

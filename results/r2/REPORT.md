@@ -111,11 +111,18 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
   - Kaggle 日志对拍：两次运行前 30 步逐步几乎相同（step 0 完全相同；step 12 13.89/94.63 vs 13.89/94.64）→ 同 init/数据/损失；基线在 step ≈32–50 content 上升（输出出现空间结构）、style 下降，消融留在平台。
   - CPU 过拟合测试 `train/overfit_test.py`（真模型 embed 256/patch 8、真 VGG、64² 裁剪、batch 2 固定、seed 0、30 步）：identity 0 全部参数有梯度（noGrad 0），style_encoder/global_embedder 梯度范数非零（0.04–2.0，与 identity 1 同量级），style×7 103.3→96.2（identity 1：→93.0）→ 风格项在反向图里且在降。**两种设置下初始化的输出都是近常数图（像素 std 1e-4），30 步内都还是常数**；identity 1 的 id1×70 项（值 38）给 decoder 的梯度 254 vs 157，是把输出拉出常数区的力。
   - 平台值对得上：上游 content loss 在 `normal()` 后的 relu4_1+relu5_1 特征上算，常数图特征归一后≈0，与单位方差特征的 MSE≈1/层 → ×7×2≈13.9（观测 13.87）；style≈100 = 常数图只匹配风格均值。"只用 content loss 训练"会把 content 压向 0 而不是卡在 13.9。
-  - 协调者 04:4xZ 接受 H1（依据：代码审计 + 前 30 步日志逐步一致 + CPU 梯度非零/风格损失在降 + 平台值解析对上；上游逐样本路径不再测，此前已验过两条路径前向+一步 Adam 逐位一致——但那是 identity 开着时验的，是一个已知小缺口）。补充实验 `train/collapse_test.py`（tiny 模型 4 组 × 150 步）与 `overfit_test.py` 100 步版在 CPU 后台，结果出了补在 `train/state/`。
+  - 协调者 04:4xZ 接受 H1（依据：代码审计 + 前 30 步日志逐步一致 + CPU 梯度非零/风格损失在降 + 平台值解析对上；上游逐样本路径不再测，此前已验过两条路径前向+一步 Adam 逐位一致——但那是 identity 开着时验的，是一个已知小缺口）。补充实验（CPU，04:26–04:37Z 出数，`train/state/collapse_tiny_*.json`、`overfit_test_100.json`）：① `train/collapse_test.py` tiny 模型（embed 32）4 组 {identity 0,1}×{本方批量前向, 上游逐样本前向}×150 步、64²、batch 2、seed 0：**两条前向路径在 identity 0 下也逐步一致**（step 10：content×7 11.10 vs 11.07、style×7 127.9 vs 127.9；step 149：10.38 vs 10.74、112.3 vs 112.3，后期的小差是浮点路径差累积），补上了"等价性只在 identity 开着时验过"的缺口；tiny 模型 150 步内 identity 0/1 都停在常数输出（像素 std 4e-5–1e-4），说明 tiny 规模不足以复现基线的"第 ≈40 步脱离"，对 H1 只作路径等价性证据。② `overfit_test.py --steps 100`（真模型 64² batch 2）identity 0：style×7 103.3→78.7、content×7 11.5→14.0（向 13.87 的平台值走）、输出像素 std 1e-4→1.2e-3（100 步内仍是近常数图，但在 10× 增长）；identity 1 的 100 步版第一次被沙箱 OOM 杀（4 GB 内存与 dry run 并行），04:47Z 单独重跑，出了补在 `state/overfit_test_100_id1.json`。
 - **事实 1**：在这套代码的默认初始化下，模型的初始输出本身就是近常数图（输出像素 std ≈1e-4；真模型与 tiny 模型、identity 0/1 都如此）。
 - **事实 2 / 结论（单种子、一套超参、短程）**：在这套代码的默认初始化与归一化 content loss 下，去掉 identity loss 后训练在 ≥4048 步（T4 1.5 h）内未离开初始的常数输出平台；identity 的像素重建项（×70）是把输出拉出平台的项（基线在第 ≈40 步脱离）。写法是"identity loss 在这里的角色是破对称/防止停在常数平台"，**不写"identity loss 不可或缺"这类一般性断言**。不能推断的：更长训练能否逃出、更小权重（论文 λid1=1/λid2=50）或只在前 N 步开 identity 是否足够——(e′) 前 500 步开、之后关，视周四余量决定。
 - 评测 `st-r2-abl-e-ev-01`（调度器推，COMPLETE，挂 abl-e-01 kernel 输出）——常数输出模型在同一 800 对上的指标（塌缩的量化旁证）：512² LPIPS 0.964 / FID 44.6 / ArtFID 89.5 / CFSD 0.161 / content(up) 2.087 / style(up) 13.44（官方 11.7×）/ SSIM 0.402；256² 0.983 / 44.2 / 89.7 / 0.083 / 2.112 / 16.86 / 0.344。文件 `st-r2-abl-e-ev-01_summary.json`、`_table.md`、`raw/st-r2-abl-e-ev-01/`。
-## 6. 成本与事故
+## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（进行中，04:46Z 起两条训练并行）
+协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44Z 轮推出，两条训练 04:46Z RUNNING），未手推。
+- **对齐原则**：与基线 `st-r2-train-01` 同协议（seed 0、lr 1e-4、crop 256、10k+10k 数据、mamba 核批量前向、identity 1），目标步数 2000 = 基线里程碑 `step_002000.ckpt`；基线 step 2000 的权重另评一份（`st-r2-eval-03`：从 train-01 输出单文件拉 `ckpt/step_002000.ckpt` 289 MB → 剥优化器 → `step_002000_model_only.pt` 79 MB → dataset `st-r2-train01-ckpt` v2）。三份评测同 800 对 / 512+256 / A 的 metrics.py（needH 0.35 each）。
+- **(c) `st-r2-abl-c-01`**：`--variant plainin`（`train/ablate/`：8 个 SRAdaIN 换成带 affine 的 `InstanceNorm2d`，忽略风格向量；参数 19.379 M vs 基线 19.772 M），2000 步 batch 8，时间盒 8700 s（预期 ≈7800 s），timeout 10800，needH 2.5。
+- **(d) `st-r2-abl-d-01`**：`--patch-size 4`（token 图 64×64，L=4096；参数 20.141 M），`train/abl_d_driver.py` 在 kernel 内先探针再正式训练（驱动预算 9000 s，timeout 10800，needH 2.6）。**探针实测（T4，04:5xZ，实时日志 `train/klog.py`）**：batch 8 → 第一步即 CUDA OOM（进程占 14.34 GiB / 14.56 GiB）；batch 4 → 20 步 6.702 s/step、峰值 15.21 GB（占 T4 15.63 GB 的 97%）→ 按 >14.9 GB 风险规则弃用；**batch 2 → 3.653 s/step、峰值 14.23 GB → 选用**；正式训练 `--iterations 8000 --max-seconds 8483`，预测 ≈2322 步（≈4644 张，目标 16000 张的 29%）→ **与基线 step 2000 不对齐**（同样本数只对应基线 ≈580 步，基线在该步无 ckpt，只能在 losses.json 上按样本数对齐比曲线；评测指标只能与基线 step 2000 作趋势对比，统计力弱）。每张样本耗时：patch 4 batch 4 1.68 s、batch 2 1.83 s vs 基线（patch 8 batch 8）0.484 s → **patch 4 每样本 ≈3.5–3.8×**（A 的 MACs 比 3.4×）。显存不随 batch 线性（b2 14.2 / b4 15.2 GB / b8 OOM）：SS2D 走梯度检查点，峰值由非检查点部分与临时张量主导。选 batch 2 与放行 batch 4（≈1240 步 × 4 = 4960 张）的样本吞吐几乎相同，代价是 batch 更小、梯度噪声更大——报告里按事实写"batch 2"。
+- 结果与对照表出数后填此节（预计训练 ≈07:30Z、评测 ≈08:30Z）。
+
+## 7. 成本与事故
 | 项 | GPU 墙钟 |
 | --- | ---: |
 | st-r2-speed-01 测速 | 0.5 h |
@@ -126,8 +133,8 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 | st-r2-abl-e-ev-01 | ≈0.3 h（调度器 03:50Z 轮推，04:14Z 前 COMPLETE） |
 - 事故：① `trainer.fit()` 结束后 Lightning 把模型搬回 CPU，kernel 内评测在 CPU 上跑（14 s/张）→ 被 timeout 杀，损失 1.1 h；修法：训练/评测分 kernel，fit 后显式 `.cuda()`。② 非 COMPLETE 版本的 kernel 输出不会挂载到下游 → eval-01 ERROR；修法：ckpt 另做私有 dataset（st-r2-train01-ckpt）。③ abl-e-01 双推（本地 push 只查本地状态文件，没查 Kaggle）；修法：`kag.py push` 先查 `kernels_status`，已存在即拒绝。详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。
 
-## 7. 产出
-- 代码：`train/train_short.py`、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`/`mkeval.sh`/`mkkernel.py`、`train/post_eval.py`、`train/watch.py`
+## 8. 产出
+- 代码：`train/train_short.py`、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）
 - 数据/中间物：`train/raw`（无）；`train/state/*.json`；Kaggle 私有 dataset `st-r2-train01-ckpt`（model_only.pt 79 MB, step 6675）、`st-r2-abl-e01-ckpt`
 - 结果：`results/r2/train01_summary.json`、`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、`raw/st-r2-abl-e-01/`（losses/run/log/samples）、`train01_losses.svg`、`raw/st-r2-train-01/`（losses/run/samples/log）、`raw/st-r2-eval-02/`（json/jpg/log）、`st-r2-eval-02_summary.json`、`st-r2-eval-02_table.md`
 - Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01（均私有，账号 oppenheimersith）

@@ -13,6 +13,7 @@ ap.add_argument('--lr', type=float, default=1e-4)
 ap.add_argument('--content-dir', default=None)
 ap.add_argument('--style-dir', default=None)
 ap.add_argument('--out', default='state/overfit_test.json')
+ap.add_argument('--identities', default='0,1', help='要跑的 identity 设置，逗号分隔（100 步 id1 单独重跑用 --identities 1）')
 a = ap.parse_args()
 sys.path.insert(0, a.upstream)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +62,7 @@ def run(identity):
         print(f"identity={identity} step {step:2d} content×7 {7 * lc.item():7.3f} style×7 {7 * ls.item():8.3f} id1×70 {70 * l1.item():7.3f} id2 {l2.item():6.3f} | grad {gn} noGrad {nNoGrad} | outStd {outStd} | {time.time() - t:.1f}s", flush=True)
     return rows
 res = {'config': vars(a), 'runs': {}}
-for ident in (0, 1):
+for ident in [int(x) for x in a.identities.split(',')]:
     res['runs'][str(ident)] = run(ident)
     json.dump(res, open(a.out, 'w'), indent=1)
 for k, rows in res['runs'].items():
