@@ -1,0 +1,376 @@
+[{"stream_name":"stdout","time":1.5818331589999999,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv || true\n"}
+,{"stream_name":"stdout","time":1.6116928929999998,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":1.6117184629999999,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.611793739,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":1.61767005,"data":"$ python -c \"import torch;print(torch.__version__, torch.version.cuda)\"\n"}
+,{"stream_name":"stdout","time":12.783352531,"data":"2.10.0+cu128 12.8\n"}
+,{"stream_name":"stdout","time":16.44046471,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam.git /kaggle/working/SaMam \u0026\u0026 git -C /kaggle/working/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":18.028138462,"data":"$ pip install -q einops 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":23.586630825,"data":"$ pip install -q pytorch-lightning 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":26.907505296,"data":"$ pip install -q lpips 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":30.48765753,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.8/53.8 kB 1.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":30.48787866,"data":"$ pip install -q scikit-image 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":33.838716498,"data":"setup done 32s\n"}
+,{"stream_name":"stdout","time":33.838749757,"data":"$ python ext/abl_d_driver.py --budget-sec 9000 --target-samples 16000 --batches 8,4,2 --probe-steps 20 --out /kaggle/working --probe-out /kaggle/tmp/probe --train-args \"python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --patch-size 4\"\n"}
+,{"stream_name":"stdout","time":33.930194271,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --patch-size 4 --out /kaggle/tmp/probe_b8 --batch-size 8 --iterations 20 --max-seconds 900 --ckpt-every 1000000 --milestone-every 1000000 --sample-every 1000000\n"}
+,{"stream_name":"stdout","time":78.890709622,"data":"/kaggle/working/ext/train_short.py:63: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stdout","time":78.89074788,"data":"  tar.extractall(a.extract_dir)\n"}
+,{"stream_name":"stdout","time":100.854604737,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":139.51174618,"data":"mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl'], 'sec': 39}\n"}
+,{"stream_name":"stdout","time":142.16038313,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":142.160709514,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":142.161023758,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":142.161834459,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":142.161867277,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":142.161873295,"data":"upsample: 4\n"}
+,{"stream_name":"stdout","time":142.161877135,"data":"params 20.141M replaced 0 data 10000x10000 setup 63s\n"}
+,{"stream_name":"stdout","time":142.162381989,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stdout","time":142.733662644,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":142.805327241,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":142.805379062,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":142.805385033,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":142.805390609,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":142.805395193,"data":"│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":142.805399468,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":142.807438591,"data":"Trainable params: 20.1 M                                                        \n"}
+,{"stream_name":"stdout","time":142.807478009,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":142.807483857,"data":"Total params: 33.1 M                                                            \n"}
+,{"stream_name":"stdout","time":142.807487917,"data":"Total estimated model params size (MB): 132.343                                 \n"}
+,{"stream_name":"stdout","time":142.807491795,"data":"Modules in train mode: 363                                                      \n"}
+,{"stream_name":"stdout","time":142.807495801,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":142.807499889,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stdout","time":142.808990892,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":150.019842018,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":150.019975281,"data":"  File \"/kaggle/working/ext/train_short.py\", line 201, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":150.020557463,"data":"    trainer.fit(model, train_dataloaders=dl, ckpt_path=a.checkpoint)\n"}
+,{"stream_name":"stdout","time":150.020589219,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/trainer.py\", line 584, in fit\n"}
+,{"stream_name":"stdout","time":150.0210036,"data":"    call._call_and_handle_interrupt(\n"}
+,{"stream_name":"stdout","time":150.021025169,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/call.py\", line 49, in _call_and_handle_interrupt\n"}
+,{"stream_name":"stdout","time":150.021159722,"data":"    return trainer_fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.021182059,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.021186097,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/trainer.py\", line 630, in _fit_impl\n"}
+,{"stream_name":"stdout","time":150.021430081,"data":"    self._run(model, ckpt_path=ckpt_path, weights_only=weights_only)\n"}
+,{"stream_name":"stdout","time":150.021439623,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/trainer.py\", line 1079, in _run\n"}
+,{"stream_name":"stdout","time":150.021793794,"data":"    results = self._run_stage()\n"}
+,{"stream_name":"stdout","time":150.021804066,"data":"              ^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.021808494,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/trainer.py\", line 1123, in _run_stage\n"}
+,{"stream_name":"stdout","time":150.022200806,"data":"    self.fit_loop.run()\n"}
+,{"stream_name":"stdout","time":150.022214286,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/fit_loop.py\", line 217, in run\n"}
+,{"stream_name":"stdout","time":150.022406608,"data":"    self.advance()\n"}
+,{"stream_name":"stdout","time":150.022414255,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/fit_loop.py\", line 469, in advance\n"}
+,{"stream_name":"stdout","time":150.022649323,"data":"    self.epoch_loop.run(self._data_fetcher)\n"}
+,{"stream_name":"stdout","time":150.022658328,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/training_epoch_loop.py\", line 153, in run\n"}
+,{"stream_name":"stdout","time":150.022805874,"data":"    self.advance(data_fetcher)\n"}
+,{"stream_name":"stdout","time":150.022827285,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/training_epoch_loop.py\", line 352, in advance\n"}
+,{"stream_name":"stdout","time":150.023109894,"data":"    batch_output = self.automatic_optimization.run(trainer.optimizers[0], batch_idx, kwargs)\n"}
+,{"stream_name":"stdout","time":150.023124268,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.023138118,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/optimization/automatic.py\", line 192, in run\n"}
+,{"stream_name":"stdout","time":150.023380365,"data":"    self._optimizer_step(batch_idx, closure)\n"}
+,{"stream_name":"stdout","time":150.023391522,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/optimization/automatic.py\", line 270, in _optimizer_step\n"}
+,{"stream_name":"stdout","time":150.023574184,"data":"    call._call_lightning_module_hook(\n"}
+,{"stream_name":"stdout","time":150.023586948,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/call.py\", line 177, in _call_lightning_module_hook\n"}
+,{"stream_name":"stdout","time":150.023714313,"data":"    output = fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.02376026,"data":"             ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.023765986,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/core/module.py\", line 1368, in optimizer_step\n"}
+,{"stream_name":"stdout","time":150.024237772,"data":"    optimizer.step(closure=optimizer_closure)\n"}
+,{"stream_name":"stdout","time":150.024250687,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/core/optimizer.py\", line 154, in step\n"}
+,{"stream_name":"stdout","time":150.024451532,"data":"    step_output = self._strategy.optimizer_step(self._optimizer, closure, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.024472796,"data":"                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.02447759,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/strategies/strategy.py\", line 239, in optimizer_step\n"}
+,{"stream_name":"stdout","time":150.024724868,"data":"    return self.precision_plugin.optimizer_step(optimizer, model=model, closure=closure, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.024733748,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.02473759,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/plugins/precision/precision.py\", line 123, in optimizer_step\n"}
+,{"stream_name":"stdout","time":150.024923298,"data":"    return optimizer.step(closure=closure, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.024938788,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.024943634,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/optim/lr_scheduler.py\", line 166, in wrapper\n"}
+,{"stream_name":"stdout","time":150.02723397,"data":"    return func.__get__(opt, opt.__class__)(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.027329553,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.027342733,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/optim/optimizer.py\", line 526, in wrapper\n"}
+,{"stream_name":"stdout","time":150.031040319,"data":"    out = func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.031057905,"data":"          ^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.031063355,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/optim/optimizer.py\", line 81, in _use_grad\n"}
+,{"stream_name":"stdout","time":150.031187472,"data":"    ret = func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.031283015,"data":"          ^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.031293661,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/optim/adam.py\", line 227, in step\n"}
+,{"stream_name":"stdout","time":150.033209512,"data":"    loss = closure()\n"}
+,{"stream_name":"stdout","time":150.03322322,"data":"           ^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.033227167,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/plugins/precision/precision.py\", line 109, in _wrap_closure\n"}
+,{"stream_name":"stdout","time":150.033321751,"data":"    closure_result = closure()\n"}
+,{"stream_name":"stdout","time":150.033329389,"data":"                     ^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.033341899,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/optimization/automatic.py\", line 146, in __call__\n"}
+,{"stream_name":"stdout","time":150.033501703,"data":"    self._result = self.closure(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.033568035,"data":"                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.033576368,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n"}
+,{"stream_name":"stdout","time":150.035065125,"data":"    return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.035079454,"data":"           ^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.035083972,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/optimization/automatic.py\", line 131, in closure\n"}
+,{"stream_name":"stdout","time":150.035398636,"data":"    step_output = self._step_fn()\n"}
+,{"stream_name":"stdout","time":150.035409326,"data":"                  ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.035413174,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/loops/optimization/automatic.py\", line 319, in _training_step\n"}
+,{"stream_name":"stdout","time":150.035417334,"data":"    training_step_output = call._call_strategy_hook(trainer, \"training_step\", *kwargs.values())\n"}
+,{"stream_name":"stdout","time":150.035493731,"data":"                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.035502528,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/call.py\", line 329, in _call_strategy_hook\n"}
+,{"stream_name":"stdout","time":150.035663778,"data":"    output = fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.035670369,"data":"             ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.035678947,"data":"  File \"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/strategies/strategy.py\", line 391, in training_step\n"}
+,{"stream_name":"stdout","time":150.035882867,"data":"    return self.lightning_module.training_step(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.035893904,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.035976189,"data":"  File \"/kaggle/working/SaMam/TRAIN/lightning_module/lightningmodel.py\", line 63, in training_step\n"}
+,{"stream_name":"stdout","time":150.036066674,"data":"    return self.shared_step(batch, 'train_model')\n"}
+,{"stream_name":"stdout","time":150.03607559,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.036080041,"data":"  File \"/kaggle/working/ext/train_short.py\", line 97, in shared_step\n"}
+,{"stream_name":"stdout","time":150.036268797,"data":"    Icc, Iss = (one(c, c), one(s, s)) if self.identity else (None, None)\n"}
+,{"stream_name":"stdout","time":150.03627716,"data":"                           ^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.036280849,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1776, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":150.039572604,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.039586932,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.039596246,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1787, in _call_impl\n"}
+,{"stream_name":"stdout","time":150.040004085,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.040016057,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.040020028,"data":"  File \"/kaggle/working/SaMam/MODEL/SaMam_model.py\", line 71, in forward\n"}
+,{"stream_name":"stdout","time":150.040142566,"data":"    res = self.SAVSSGs[i](res, style_embedding)\n"}
+,{"stream_name":"stdout","time":150.040230946,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.040237904,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1776, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":150.040617709,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.040625333,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.040633978,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1787, in _call_impl\n"}
+,{"stream_name":"stdout","time":150.041090436,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.041101212,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.041109509,"data":"  File \"/kaggle/working/SaMam/ARCHI/SAVSSG.py\", line 36, in forward\n"}
+,{"stream_name":"stdout","time":150.041228419,"data":"    res = self.SAVSSMs[i](res, representation)\n"}
+,{"stream_name":"stdout","time":150.041262218,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.041273103,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1776, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":150.041707129,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.041756616,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.041767453,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1787, in _call_impl\n"}
+,{"stream_name":"stdout","time":150.042276988,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.042292536,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.042296853,"data":"  File \"/kaggle/working/SaMam/ARCHI/SAVSSM/SAVSSM.py\", line 42, in forward\n"}
+,{"stream_name":"stdout","time":150.042449516,"data":"    x = self.SSM(x, representation)\n"}
+,{"stream_name":"stdout","time":150.042457693,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.042462176,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1776, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":150.042927858,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.042941732,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.042946288,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py\", line 1787, in _call_impl\n"}
+,{"stream_name":"stdout","time":150.043401665,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.043408707,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.043412462,"data":"  File \"/kaggle/working/SaMam/ARCHI/SAVSSM/SS2D_Decoder.py\", line 188, in forward\n"}
+,{"stream_name":"stdout","time":150.043592541,"data":"    y1, y2, y3, y4 = self.forward_core_S7(x, representation)\n"}
+,{"stream_name":"stdout","time":150.043600558,"data":"                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.043635099,"data":"  File \"/kaggle/working/ext/samam_ext.py\", line 80, in inner\n"}
+,{"stream_name":"stdout","time":150.043829165,"data":"    return ckptFn(fn, self, *args, use_reentrant=False)\n"}
+,{"stream_name":"stdout","time":150.043982307,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.043994751,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/_compile.py\", line 54, in inner\n"}
+,{"stream_name":"stdout","time":150.044000335,"data":"    return disable_fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.04404392,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.044048591,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/_dynamo/eval_frame.py\", line 1181, in _fn\n"}
+,{"stream_name":"stdout","time":150.044467025,"data":"    return fn(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.044484727,"data":"           ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.044488703,"data":"  File \"/usr/local/lib/python3.12/dist-packages/torch/utils/checkpoint.py\", line 512, in checkpoint\n"}
+,{"stream_name":"stdout","time":150.047828661,"data":"    ret = function(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":150.047839929,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.047842634,"data":"  File \"/kaggle/working/ext/samam_ext.py\", line 64, in coreS7Batched\n"}
+,{"stream_name":"stdout","time":150.048087903,"data":"    xs = torch.stack([x[:, :, o1], x[:, :, o2], x[:, :, o3], x[:, :, o4]], dim=1)\n"}
+,{"stream_name":"stdout","time":150.048183584,"data":"         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":150.04819475,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 222.81 MiB is free. Including non-PyTorch memory, this process has 14.34 GiB memory in use. Of the allocated memory 14.17 GiB is allocated by PyTorch, and 41.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)\n"}
+,{"stream_name":"stdout","time":152.526757895,"data":"rc=1 oom=True\n"}
+,{"stream_name":"stdout","time":152.527648432,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --patch-size 4 --out /kaggle/tmp/probe_b4 --batch-size 4 --iterations 20 --max-seconds 900 --ckpt-every 1000000 --milestone-every 1000000 --sample-every 1000000\n"}
+,{"stream_name":"stdout","time":161.29362968,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":165.403266575,"data":"mamba True {'mamba': 'already installed', 'sec': 0}\n"}
+,{"stream_name":"stdout","time":166.303445789,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":166.304249598,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":166.306860256,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":166.306882922,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":166.306888999,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":166.306894385,"data":"upsample: 4\n"}
+,{"stream_name":"stdout","time":166.306899213,"data":"params 20.141M replaced 0 data 10000x10000 setup 5s\n"}
+,{"stream_name":"stdout","time":166.306904369,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stdout","time":166.507520359,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":166.567854555,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":166.567891632,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":166.567898016,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":166.567934528,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":166.567940947,"data":"│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":166.567944591,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":166.5699862,"data":"Trainable params: 20.1 M                                                        \n"}
+,{"stream_name":"stdout","time":166.570007654,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":166.570012281,"data":"Total params: 33.1 M                                                            \n"}
+,{"stream_name":"stdout","time":166.57001648,"data":"Total estimated model params size (MB): 132.343                                 \n"}
+,{"stream_name":"stdout","time":166.570020648,"data":"Modules in train mode: 363                                                      \n"}
+,{"stream_name":"stdout","time":166.570024654,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":166.570028712,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stdout","time":166.571646894,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":299.65470169,"data":"`Trainer.fit` stopped: `max_steps=20` reached.\n"}
+,{"stream_name":"stdout","time":300.419344369,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":305.660770933,"data":"done {\"stepsDone\": 20, \"stopReason\": \"max_steps\", \"trainSec\": 134.0, \"secPerStep\": 6.702, \"peakMemGB\": 15.209, \"lastLoss\": [19, 14.0547, 112.818, 32.41372, 43.3074]}\n"}
+,{"stream_name":"stdout","time":307.868407032,"data":"rc=0 oom=False\n"}
+,{"stream_name":"stdout","time":307.928606501,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --patch-size 4 --out /kaggle/tmp/probe_b2 --batch-size 2 --iterations 20 --max-seconds 900 --ckpt-every 1000000 --milestone-every 1000000 --sample-every 1000000\n"}
+,{"stream_name":"stdout","time":316.733117392,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":320.733527881,"data":"mamba True {'mamba': 'already installed', 'sec': 0}\n"}
+,{"stream_name":"stdout","time":321.653532446,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":321.653958951,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":321.65403043,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":321.654841951,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":321.654854524,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":321.654864226,"data":"upsample: 4\n"}
+,{"stream_name":"stdout","time":321.654868303,"data":"params 20.141M replaced 0 data 10000x10000 setup 5s\n"}
+,{"stream_name":"stdout","time":321.655294795,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stdout","time":321.858684763,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":321.919657513,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":321.919680904,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":321.919684358,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":321.919690817,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":321.91969346,"data":"│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":321.919695991,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":321.921733682,"data":"Trainable params: 20.1 M                                                        \n"}
+,{"stream_name":"stdout","time":321.921752447,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":321.921757174,"data":"Total params: 33.1 M                                                            \n"}
+,{"stream_name":"stdout","time":321.921761568,"data":"Total estimated model params size (MB): 132.343                                 \n"}
+,{"stream_name":"stdout","time":321.921765445,"data":"Modules in train mode: 363                                                      \n"}
+,{"stream_name":"stdout","time":321.921768937,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":321.921772395,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stdout","time":321.92322175,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":394.176359777,"data":"`Trainer.fit` stopped: `max_steps=20` reached.\n"}
+,{"stream_name":"stdout","time":394.792416997,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":397.914497276,"data":"done {\"stepsDone\": 20, \"stopReason\": \"max_steps\", \"trainSec\": 73.1, \"secPerStep\": 3.653, \"peakMemGB\": 14.229, \"lastLoss\": [19, 13.81466, 90.49663, 45.89518, 43.76352]}\n"}
+,{"stream_name":"stdout","time":400.053889731,"data":"rc=0 oom=False\n"}
+,{"stream_name":"stdout","time":400.114134104,"data":"MAIN DECISION {\"batch\": 2, \"iterations\": 8000, \"maxSeconds\": 8483, \"probeSecPerStep\": 3.653, \"probePeakGB\": 14.229, \"predictedSteps\": 2322, \"alignedWithBaselineStep2000\": false}\n"}
+,{"stream_name":"stdout","time":400.114769244,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --seed 0 --num-workers 3 --variant base --identity 1 --mamba 2 --patch-size 4 --out /kaggle/working --batch-size 2 --iterations 8000 --max-seconds 8483 --auto-resume 1\n"}
+,{"stream_name":"stdout","time":408.963147532,"data":"Seed set to 0\n"}
+,{"stream_name":"stdout","time":413.020397133,"data":"mamba True {'mamba': 'already installed', 'sec': 0}\n"}
+,{"stream_name":"stdout","time":414.647694989,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":414.647757073,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":414.647765547,"data":"upsample: 4\n"}
+,{"stream_name":"stdout","time":414.647771053,"data":"auto-resume: no previous last.ckpt under /kaggle/input, fresh start\n"}
+,{"stream_name":"stdout","time":414.696058679,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stdout","time":414.696725889,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stdout","time":414.697125397,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":414.697930045,"data":"params 20.141M replaced 0 data 10000x10000 setup 6s\n"}
+,{"stream_name":"stdout","time":414.698411858,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stdout","time":414.907612334,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":414.971382611,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":414.971424588,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":414.971432281,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":414.971438554,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":414.971444017,"data":"│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":414.971448824,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":414.97377788,"data":"Trainable params: 20.1 M                                                        \n"}
+,{"stream_name":"stdout","time":414.973807151,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":414.973814759,"data":"Total params: 33.1 M                                                            \n"}
+,{"stream_name":"stdout","time":414.973821003,"data":"Total estimated model params size (MB): 132.343                                 \n"}
+,{"stream_name":"stdout","time":414.973825807,"data":"Modules in train mode: 363                                                      \n"}
+,{"stream_name":"stdout","time":414.973830874,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":414.973836119,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stdout","time":414.975760342,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":737.932959474,"data":"step 100 323s [16.6514, 27.23387, 3.92813, 15.61288]\n"}
+,{"stream_name":"stdout","time":1051.221179845,"data":"step 200 637s [11.82582, 63.21786, 2.84497, 17.20225]\n"}
+,{"stream_name":"stdout","time":1364.974785686,"data":"step 300 950s [12.02243, 21.39302, 0.90122, 11.75163]\n"}
+,{"stream_name":"stdout","time":1678.743680005,"data":"step 400 1264s [9.90137, 60.44801, 2.03668, 15.48775]\n"}
+,{"stream_name":"stdout","time":1992.504159975,"data":"step 500 1578s [10.04443, 51.41438, 1.57554, 15.70265]\n"}
+,{"stream_name":"stdout","time":1992.506804271,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":2307.334732952,"data":"step 600 1893s [8.99333, 48.7369, 1.61736, 15.09262]\n"}
+,{"stream_name":"stdout","time":2620.957334588,"data":"step 700 2206s [9.28798, 30.34734, 1.27372, 11.91232]\n"}
+,{"stream_name":"stdout","time":2934.838141758,"data":"step 800 2520s [7.90968, 66.99229, 2.1444, 20.01056]\n"}
+,{"stream_name":"stdout","time":3248.57761429,"data":"step 900 2834s [6.90356, 33.05165, 1.63747, 15.36833]\n"}
+,{"stream_name":"stdout","time":3562.114447759,"data":"step 1000 3147s [7.12377, 46.51979, 1.10373, 8.23696]\n"}
+,{"stream_name":"stdout","time":3564.413953909,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":3878.926573929,"data":"step 1100 3464s [9.25426, 52.59813, 0.86996, 9.11044]\n"}
+,{"stream_name":"stdout","time":4192.649151443,"data":"step 1200 3778s [6.59855, 40.32883, 1.19773, 9.01203]\n"}
+,{"stream_name":"stdout","time":4506.245936039,"data":"step 1300 4092s [12.85187, 35.88297, 1.63432, 8.52234]\n"}
+,{"stream_name":"stdout","time":4819.678258328,"data":"step 1400 4405s [6.39908, 26.607, 0.90925, 12.63129]\n"}
+,{"stream_name":"stdout","time":5133.370043057,"data":"step 1500 4719s [4.44862, 43.84979, 0.70856, 9.9397]\n"}
+,{"stream_name":"stdout","time":5133.372085121,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":5448.572820154,"data":"step 1600 5034s [7.13408, 116.81264, 2.92905, 14.58854]\n"}
+,{"stream_name":"stdout","time":5762.098240271,"data":"step 1700 5347s [5.35606, 57.16958, 1.19192, 10.21346]\n"}
+,{"stream_name":"stdout","time":6075.488152421,"data":"step 1800 5661s [9.11672, 53.16319, 1.05815, 7.41767]\n"}
+,{"stream_name":"stdout","time":6389.521233458,"data":"step 1900 5975s [6.04952, 24.85423, 3.62659, 11.48357]\n"}
+,{"stream_name":"stdout","time":6703.685610037,"data":"step 2000 6289s [5.74013, 70.47974, 2.22729, 13.38445]\n"}
+,{"stream_name":"stdout","time":6704.411886224,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":6705.385733227,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":7022.750083542,"data":"step 2100 6608s [5.3176, 25.57248, 1.99675, 12.38129]\n"}
+,{"stream_name":"stdout","time":7336.654966416,"data":"step 2200 6922s [8.51483, 37.48332, 0.66459, 6.43117]\n"}
+,{"stream_name":"stdout","time":7650.667357979,"data":"step 2300 7236s [5.57976, 17.97258, 1.37594, 7.79811]\n"}
+,{"stream_name":"stdout","time":7964.75275311,"data":"step 2400 7550s [4.44956, 93.42803, 2.00005, 15.09772]\n"}
+,{"stream_name":"stdout","time":8278.561212605,"data":"step 2500 7864s [4.92522, 32.04905, 0.76848, 7.34443]\n"}
+,{"stream_name":"stdout","time":8278.563309765,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":8593.608847989,"data":"step 2600 8179s [4.70234, 31.40303, 1.48571, 8.89354]\n"}
+,{"stream_name":"stdout","time":8895.421735587,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":8897.418492349,"data":"done {\"stepsDone\": 2696, \"stopReason\": \"max_seconds\", \"trainSec\": 8480.6, \"secPerStep\": 3.146, \"peakMemGB\": 14.229, \"lastLoss\": [2695, 7.10494, 34.9481, 0.87741, 6.40645]}\n"}
+,{"stream_name":"stdout","time":8899.559095159,"data":"rc=0 oom=False\n"}
+,{"stream_name":"stdout","time":8899.561772902,"data":"DRIVER DONE {\n"}
+,{"stream_name":"stdout","time":8899.561804889,"data":" \"budgetSec\": 9000.0,\n"}
+,{"stream_name":"stdout","time":8899.561810757,"data":" \"targetSamples\": 16000,\n"}
+,{"stream_name":"stdout","time":8899.56181555,"data":" \"batches\": \"8,4,2\",\n"}
+,{"stream_name":"stdout","time":8899.56182004,"data":" \"probeSteps\": 20,\n"}
+,{"stream_name":"stdout","time":8899.561824986,"data":" \"riskGB\": 14.9,\n"}
+,{"stream_name":"stdout","time":8899.561829479,"data":" \"probes\": [\n"}
+,{"stream_name":"stdout","time":8899.561834119,"data":"  {\n"}
+,{"stream_name":"stdout","time":8899.561838832,"data":"   \"batch\": 8,\n"}
+,{"stream_name":"stdout","time":8899.561843485,"data":"   \"rc\": 1,\n"}
+,{"stream_name":"stdout","time":8899.561848522,"data":"   \"oomInLog\": true,\n"}
+,{"stream_name":"stdout","time":8899.561853932,"data":"   \"wallSec\": 118.6,\n"}
+,{"stream_name":"stdout","time":8899.561858541,"data":"   \"stepsDone\": null,\n"}
+,{"stream_name":"stdout","time":8899.561862969,"data":"   \"secPerStep\": null,\n"}
+,{"stream_name":"stdout","time":8899.561868099,"data":"   \"peakMemGB\": null,\n"}
+,{"stream_name":"stdout","time":8899.561872987,"data":"   \"trainSec\": null,\n"}
+,{"stream_name":"stdout","time":8899.561878539,"data":"   \"ok\": false,\n"}
+,{"stream_name":"stdout","time":8899.561882965,"data":"   \"why\": \"crash/oom\"\n"}
+,{"stream_name":"stdout","time":8899.56188785,"data":"  },\n"}
+,{"stream_name":"stdout","time":8899.561892219,"data":"  {\n"}
+,{"stream_name":"stdout","time":8899.561896632,"data":"   \"batch\": 4,\n"}
+,{"stream_name":"stdout","time":8899.561901674,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":8899.561920525,"data":"   \"oomInLog\": false,\n"}
+,{"stream_name":"stdout","time":8899.561927687,"data":"   \"wallSec\": 155.3,\n"}
+,{"stream_name":"stdout","time":8899.561932704,"data":"   \"stepsDone\": 20,\n"}
+,{"stream_name":"stdout","time":8899.561938244,"data":"   \"secPerStep\": 6.702,\n"}
+,{"stream_name":"stdout","time":8899.561943487,"data":"   \"peakMemGB\": 15.209,\n"}
+,{"stream_name":"stdout","time":8899.561949444,"data":"   \"trainSec\": 134.0,\n"}
+,{"stream_name":"stdout","time":8899.561954988,"data":"   \"ok\": false,\n"}
+,{"stream_name":"stdout","time":8899.561960079,"data":"   \"why\": \"peak 15.209 GB \u003e risk 14.9\"\n"}
+,{"stream_name":"stdout","time":8899.561965566,"data":"  },\n"}
+,{"stream_name":"stdout","time":8899.5619703,"data":"  {\n"}
+,{"stream_name":"stdout","time":8899.561975159,"data":"   \"batch\": 2,\n"}
+,{"stream_name":"stdout","time":8899.561979573,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":8899.561984509,"data":"   \"oomInLog\": false,\n"}
+,{"stream_name":"stdout","time":8899.561989307,"data":"   \"wallSec\": 92.1,\n"}
+,{"stream_name":"stdout","time":8899.56199413,"data":"   \"stepsDone\": 20,\n"}
+,{"stream_name":"stdout","time":8899.56199907,"data":"   \"secPerStep\": 3.653,\n"}
+,{"stream_name":"stdout","time":8899.562004166,"data":"   \"peakMemGB\": 14.229,\n"}
+,{"stream_name":"stdout","time":8899.562009494,"data":"   \"trainSec\": 73.1,\n"}
+,{"stream_name":"stdout","time":8899.56201459,"data":"   \"ok\": true\n"}
+,{"stream_name":"stdout","time":8899.56203132,"data":"  }\n"}
+,{"stream_name":"stdout","time":8899.562035011,"data":" ],\n"}
+,{"stream_name":"stdout","time":8899.562038778,"data":" \"main\": [\n"}
+,{"stream_name":"stdout","time":8899.5620424,"data":"  {\n"}
+,{"stream_name":"stdout","time":8899.562045909,"data":"   \"batch\": 2,\n"}
+,{"stream_name":"stdout","time":8899.562049585,"data":"   \"iterations\": 8000,\n"}
+,{"stream_name":"stdout","time":8899.562053201,"data":"   \"maxSeconds\": 8483,\n"}
+,{"stream_name":"stdout","time":8899.56210436,"data":"   \"probeSecPerStep\": 3.653,\n"}
+,{"stream_name":"stdout","time":8899.562490029,"data":"   \"probePeakGB\": 14.229,\n"}
+,{"stream_name":"stdout","time":8899.562560428,"data":"   \"predictedSteps\": 2322,\n"}
+,{"stream_name":"stdout","time":8899.562665885,"data":"   \"alignedWithBaselineStep2000\": false,\n"}
+,{"stream_name":"stdout","time":8899.562743915,"data":"   \"rc\": 0,\n"}
+,{"stream_name":"stdout","time":8899.562811835,"data":"   \"oomInLog\": false,\n"}
+,{"stream_name":"stdout","time":8899.562881135,"data":"   \"wallSec\": 8499.4,\n"}
+,{"stream_name":"stdout","time":8899.562998635,"data":"   \"stepsDone\": 2696,\n"}
+,{"stream_name":"stdout","time":8899.563090968,"data":"   \"secPerStep\": 3.146,\n"}
+,{"stream_name":"stdout","time":8899.563148704,"data":"   \"peakMemGB\": 14.229,\n"}
+,{"stream_name":"stdout","time":8899.563216152,"data":"   \"stopReason\": \"max_seconds\"\n"}
+,{"stream_name":"stdout","time":8899.563312734,"data":"  }\n"}
+,{"stream_name":"stdout","time":8899.563449293,"data":" ],\n"}
+,{"stream_name":"stdout","time":8899.563523974,"data":" \"env\": {\n"}
+,{"stream_name":"stdout","time":8899.56359918,"data":"  \"PYTORCH_CUDA_ALLOC_CONF\": \"expandable_segments:True\"\n"}
+,{"stream_name":"stdout","time":8899.563646286,"data":" },\n"}
+,{"stream_name":"stdout","time":8899.56367917,"data":" \"elapsedSec\": 8865.6,\n"}
+,{"stream_name":"stdout","time":8899.563727233,"data":" \"salvage\": \"model_only.pt present\",\n"}
+,{"stream_name":"stdout","time":8899.563812022,"data":" \"result\": \"ok\"\n"}
+,{"stream_name":"stdout","time":8899.563853061,"data":"}\n"}
+,{"stream_name":"stdout","time":8899.577412766,"data":"cmd rc=0 total 8898s\n"}
+,{"stream_name":"stdout","time":8899.577439946,"data":"$ rm -rf /kaggle/working/SaMam/.git\n"}
+,{"stream_name":"stderr","time":8902.250155204,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8902.250222346,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8902.663557061,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8902.663609617,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8903.394020702,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8905.030751341,"data":"[NbConvertApp] Writing 331888 bytes to __results__.html\n"}
+]

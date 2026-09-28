@@ -1,0 +1,60 @@
+Seed set to 0
+mamba True {'mamba': 'already installed', 'sec': 0}
+-----------init SaMam model-----------
+inference by torch, much more slower
+upsample: 4
+auto-resume: no previous last.ckpt under /kaggle/input, fresh start
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+params 20.141M replaced 0 data 10000x10000 setup 6s
+/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]
+┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │
+│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │
+└───┴───────────┴──────────────────┴────────┴───────┴───────┘
+Trainable params: 20.1 M                                                        
+Non-trainable params: 12.9 M                                                    
+Total params: 33.1 M                                                            
+Total estimated model params size (MB): 132.343                                 
+Modules in train mode: 363                                                      
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+step 100 323s [16.6514, 27.23387, 3.92813, 15.61288]
+step 200 637s [11.82582, 63.21786, 2.84497, 17.20225]
+step 300 950s [12.02243, 21.39302, 0.90122, 11.75163]
+step 400 1264s [9.90137, 60.44801, 2.03668, 15.48775]
+step 500 1578s [10.04443, 51.41438, 1.57554, 15.70265]
+`weights_only` was not set, defaulting to `False`.
+step 600 1893s [8.99333, 48.7369, 1.61736, 15.09262]
+step 700 2206s [9.28798, 30.34734, 1.27372, 11.91232]
+step 800 2520s [7.90968, 66.99229, 2.1444, 20.01056]
+step 900 2834s [6.90356, 33.05165, 1.63747, 15.36833]
+step 1000 3147s [7.12377, 46.51979, 1.10373, 8.23696]
+`weights_only` was not set, defaulting to `False`.
+step 1100 3464s [9.25426, 52.59813, 0.86996, 9.11044]
+step 1200 3778s [6.59855, 40.32883, 1.19773, 9.01203]
+step 1300 4092s [12.85187, 35.88297, 1.63432, 8.52234]
+step 1400 4405s [6.39908, 26.607, 0.90925, 12.63129]
+step 1500 4719s [4.44862, 43.84979, 0.70856, 9.9397]
+`weights_only` was not set, defaulting to `False`.
+step 1600 5034s [7.13408, 116.81264, 2.92905, 14.58854]
+step 1700 5347s [5.35606, 57.16958, 1.19192, 10.21346]
+step 1800 5661s [9.11672, 53.16319, 1.05815, 7.41767]
+step 1900 5975s [6.04952, 24.85423, 3.62659, 11.48357]
+step 2000 6289s [5.74013, 70.47974, 2.22729, 13.38445]
+`weights_only` was not set, defaulting to `False`.
+`weights_only` was not set, defaulting to `False`.
+step 2100 6608s [5.3176, 25.57248, 1.99675, 12.38129]
+step 2200 6922s [8.51483, 37.48332, 0.66459, 6.43117]
+step 2300 7236s [5.57976, 17.97258, 1.37594, 7.79811]
+step 2400 7550s [4.44956, 93.42803, 2.00005, 15.09772]
+step 2500 7864s [4.92522, 32.04905, 0.76848, 7.34443]
+`weights_only` was not set, defaulting to `False`.
+step 2600 8179s [4.70234, 31.40303, 1.48571, 8.89354]
+`weights_only` was not set, defaulting to `False`.
+done {"stepsDone": 2696, "stopReason": "max_seconds", "trainSec": 8480.6, "secPerStep": 3.146, "peakMemGB": 14.229, "lastLoss": [2695, 7.10494, 34.9481, 0.87741, 6.40645]}

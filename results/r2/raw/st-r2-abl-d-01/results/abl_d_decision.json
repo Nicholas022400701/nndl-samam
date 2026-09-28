@@ -1,0 +1,68 @@
+{
+ "budgetSec": 9000.0,
+ "targetSamples": 16000,
+ "batches": "8,4,2",
+ "probeSteps": 20,
+ "riskGB": 14.9,
+ "probes": [
+  {
+   "batch": 8,
+   "rc": 1,
+   "oomInLog": true,
+   "wallSec": 118.6,
+   "stepsDone": null,
+   "secPerStep": null,
+   "peakMemGB": null,
+   "trainSec": null,
+   "ok": false,
+   "why": "crash/oom"
+  },
+  {
+   "batch": 4,
+   "rc": 0,
+   "oomInLog": false,
+   "wallSec": 155.3,
+   "stepsDone": 20,
+   "secPerStep": 6.702,
+   "peakMemGB": 15.209,
+   "trainSec": 134.0,
+   "ok": false,
+   "why": "peak 15.209 GB > risk 14.9"
+  },
+  {
+   "batch": 2,
+   "rc": 0,
+   "oomInLog": false,
+   "wallSec": 92.1,
+   "stepsDone": 20,
+   "secPerStep": 3.653,
+   "peakMemGB": 14.229,
+   "trainSec": 73.1,
+   "ok": true
+  }
+ ],
+ "main": [
+  {
+   "batch": 2,
+   "iterations": 8000,
+   "maxSeconds": 8483,
+   "probeSecPerStep": 3.653,
+   "probePeakGB": 14.229,
+   "predictedSteps": 2322,
+   "alignedWithBaselineStep2000": false,
+   "rc": 0,
+   "oomInLog": false,
+   "wallSec": 8499.4,
+   "stepsDone": 2696,
+   "secPerStep": 3.146,
+   "peakMemGB": 14.229,
+   "stopReason": "max_seconds"
+  }
+ ],
+ "env": {
+  "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+ },
+ "elapsedSec": 8865.6,
+ "salvage": "model_only.pt present",
+ "result": "ok"
+}

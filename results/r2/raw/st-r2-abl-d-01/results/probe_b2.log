@@ -1,0 +1,28 @@
+Seed set to 0
+mamba True {'mamba': 'already installed', 'sec': 0}
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+-----------init SaMam model-----------
+inference by torch, much more slower
+upsample: 4
+params 20.141M replaced 0 data 10000x10000 setup 5s
+/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]
+┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
+┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃
+┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
+│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │
+│ 1 │ model     │ SaMam            │ 20.1 M │ train │     0 │
+└───┴───────────┴──────────────────┴────────┴───────┴───────┘
+Trainable params: 20.1 M                                                        
+Non-trainable params: 12.9 M                                                    
+Total params: 33.1 M                                                            
+Total estimated model params size (MB): 132.343                                 
+Modules in train mode: 363                                                      
+Modules in eval mode: 0                                                         
+Total FLOPs: 0                                                                  
+/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=20` reached.
+`weights_only` was not set, defaulting to `False`.
+done {"stepsDone": 20, "stopReason": "max_steps", "trainSec": 73.1, "secPerStep": 3.653, "peakMemGB": 14.229, "lastLoss": [19, 13.81466, 90.49663, 45.89518, 43.76352]}
