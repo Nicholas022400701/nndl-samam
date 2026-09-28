@@ -38,6 +38,9 @@
   "deps": [],
   "priority": 1,
   "resume": false,
-  "adopt": false
+  "adopt": false,
+  "fetchSkip": [
+   "StyTR-2/**"
+  ]
  }
 ]
