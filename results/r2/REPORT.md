@@ -1,12 +1,12 @@
 # results/r2/REPORT.md — R2 短程训练复现（agent B）
 
-> 状态（2026-09-28T08:12Z）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐。
+> 状态（2026-09-28T11:35Z）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐；(c) 的 seed-1 成对复制训练+评测完成，结论如实降级（§6.7）。
 > 唯一事实源仍是 war room §6/§8；本文件是 B 的产出汇总，数字均可在 `results/r2/raw/` 与 `train/state/` 复核。
 
 ## 0. 结论（一句话）
 用 Kaggle T4 单卡、6675 步 × batch 8（看过 53.4k 张图 = 官方 200k 步 × 8 的 3.3%）复现 SaMam 训练：**训练管线可跑通，四项损失持续下降（content 前 200 步先升后降）且未收敛**（content 16.8→12.5、style 103→19.6、id1 22.4→0.62、id2 34.8→14.3），样例内容保留完整、风格迁移弱到中等；与官方 x8 权重在同一 800 对评测集上：内容结构指标接近（CFSD 低 12–14%、LPIPS 高 2–5%），**差距集中在风格统计量（上游风格损失为官方 2.1×，低层 3.1–3.4×）**；FID/ArtFID 两档分辩率方向相反（512² 低 11%、256² 高 9%），在 800 对/40 风格的规模下噪声大于模型差，不作判据（§4）。
 
-消融（全部单 seed、短程，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。
+消融（短程；(c) 两 seed、其余单 seed，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛（c 已做 seed-1 成对复制：两 seed 上 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）都更好且差值大于两个基线 seed 之差；FID/ArtFID 两 seed 不同向、不作结论；CFSD 只在 256² 通过——通过事先判据 512² 5/8、256² 6/8，未达 ≥7/8，结论如实降级为“部分指标两 seed 一致”，§6.7）；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。
 
 ## 1. 协议 vs 实际执行（差异只在训练量与数据规模）
 | 项 | 官方（代码默认 / 论文） | 本方短程 st-r2-train-01 |
@@ -117,7 +117,7 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 - **事实 1**：在这套代码的默认初始化下，模型的初始输出本身就是近常数图（输出像素 std ≈1e-4；真模型与 tiny 模型、identity 0/1 都如此）。
 - **事实 2 / 结论（单种子、一套超参、短程）**：在这套代码的默认初始化与归一化 content loss 下，去掉 identity loss 后训练在 ≥4048 步（T4 1.5 h）内未离开初始的常数输出平台；identity 的像素重建项（×70）是把输出拉出平台的项（基线在第 ≈40 步脱离）。写法是"identity loss 在这里的角色是破对称/防止停在常数平台"，**不写"identity loss 不可或缺"这类一般性断言**。不能推断的：更长训练能否逃出、更小权重（论文 λid1=1/λid2=50）或只在前 N 步开 identity 是否足够——(e′) 前 500 步开、之后关，视周四余量决定。
 - 评测 `st-r2-abl-e-ev-01`（调度器推，COMPLETE，挂 abl-e-01 kernel 输出）——常数输出模型在同一 800 对上的指标（塌缩的量化旁证）：512² LPIPS 0.964 / FID 44.6 / ArtFID 89.5 / CFSD 0.161 / content(up) 2.087 / style(up) 13.44（官方 11.7×）/ SSIM 0.402；256² 0.983 / 44.2 / 89.7 / 0.083 / 2.112 / 16.86 / 0.344。文件 `st-r2-abl-e-ev-01_summary.json`、`_table.md`、`raw/st-r2-abl-e-ev-01/`。
-## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与评测；本节由 `train/mkreport6.py` 于 2026-09-28T08:12Z 从 `results/r2/*.json` 生成）
+## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与评测；本节由 `train/mkreport6.py` 于 2026-09-28T11:35Z 从 `results/r2/*.json` 生成）
 协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44:50/52Z 推出，04:46Z RUNNING），未手推。训练 `st-r2-abl-c-01` 07:00Z 前 COMPLETE（GPU 墙钟 1.978 h），`st-r2-abl-d-01` 07:15:35Z COMPLETE（2.474 h）；评测 `st-r2-abl-c-ev-01`（07:00:32Z 推，kernel 内 752 s，Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END）、`st-r2-abl-d-ev-01`（07:15:46Z 推，07:40:02Z COMPLETE，kernel 内 1178 s）；基线 step 2000 评测 `st-r2-eval-03` COMPLETE（kernel 内 750 s）。
 
 ### 6.1 设置与对齐原则
@@ -222,6 +222,55 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 
 **(e) 去 identity loss**：见 §5（塌缩成常数输出；H1 真现象，CPU 核查通过）。
 
+### 6.7 (c) 的成对 seed 复制（协调者 08:25Z 决定；`train/seed_pair.py` 生成 `seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`；kernel `st-r2-base-s1-01` / `st-r2-abl-c-s1-01` + 评测 `st-r2-base-s1-ev-01` / `st-r2-abl-c-s1-ev-01`，plan commit a2c31f4）
+动机：(c) 是本组唯一与论文 Table 2 方向相反的结论，单 seed 不成立。设计：seed 1 只改初始化与数据顺序（`pl.seed_everything`），基线与 (c) 用同一 seed 成对；时间盒 2000 步 × 实测 s/step × 1.05（8133 / 7352 s），评测预算 2400 s。判据（事先定）：两档各 ≥7/8 指标在两个 seed 上同向更好，且 min|效应| > |基线 s1 − s0|，才写“两 seed 一致”，否则如实降级。
+训练步数：基线 s0 6675（取前 2000 步）/ (c) s0 2000 / 基线 s1 2000 / (c) s1 2000。
+
+**评测 512²**（800 对；效应 = (c) − 基线，同 seed；负号 = 更低）
+
+| 指标 | 基线 s0 | (c) s0 | 基线 s1 | (c) s1 | seed 差（基线 s1−s0） | 效应 s0 | 效应 s1 | 两 seed 同向且更好 | min\|效应\| > \|seed 差\| |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| LPIPS | 0.4977 | 0.4399 | 0.4723 | 0.4456 | -0.0255 (-5%) | -0.0578 (-12%) | -0.0267 (-6%) | ✓ | ✓ |
+| FID | 22.92 | 23.10 | 24.36 | 23.13 | 1.44 (+6%) | 0.18 (+1%) | -1.23 (-5%) | ✗ | ✗ |
+| ArtFID | 35.82 | 34.70 | 37.33 | 34.88 | 1.51 (+4%) | -1.12 (-3%) | -2.45 (-7%) | ✓ | ✗ |
+| CFSD | 0.1237 | 0.1136 | 0.1164 | 0.1113 | -0.0072 (-6%) | -0.0101 (-8%) | -0.0051 (-4%) | ✓ | ✗ |
+| 内容损失(上游) | 2.145 | 1.687 | 1.994 | 1.671 | -0.151 (-7%) | -0.458 (-21%) | -0.323 (-16%) | ✓ | ✓ |
+| 风格损失(上游) | 3.637 | 2.917 | 3.728 | 3.031 | 0.091 (+3%) | -0.720 (-20%) | -0.697 (-19%) | ✓ | ✓ |
+| style14 | 2.530 | 1.832 | 2.566 | 1.926 | 0.036 (+1%) | -0.698 (-28%) | -0.640 (-25%) | ✓ | ✓ |
+| SSIM | 0.517 | 0.575 | 0.536 | 0.587 | 0.019 (+4%) | 0.058 (+11%) | 0.051 (+9%) | ✓ | ✓ |
+
+512²：8 项里 7 项两 seed 同向更好，其中 5 项差值在两个 seed 上都大于 seed 差。
+
+**评测 256²**（800 对；效应 = (c) − 基线，同 seed；负号 = 更低）
+
+| 指标 | 基线 s0 | (c) s0 | 基线 s1 | (c) s1 | seed 差（基线 s1−s0） | 效应 s0 | 效应 s1 | 两 seed 同向且更好 | min\|效应\| > \|seed 差\| |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| LPIPS | 0.4871 | 0.4272 | 0.4693 | 0.4271 | -0.0178 (-4%) | -0.0599 (-12%) | -0.0422 (-9%) | ✓ | ✓ |
+| FID | 23.75 | 24.45 | 25.02 | 26.94 | 1.27 (+5%) | 0.71 (+3%) | 1.92 (+8%) | ✗ | ✗ |
+| ArtFID | 36.80 | 36.33 | 38.23 | 39.87 | 1.42 (+4%) | -0.47 (-1%) | 1.65 (+4%) | ✗ | ✗ |
+| CFSD | 0.0665 | 0.0593 | 0.0625 | 0.0580 | -0.0040 (-6%) | -0.0072 (-11%) | -0.0044 (-7%) | ✓ | ✓ |
+| 内容损失(上游) | 2.295 | 1.814 | 2.115 | 1.784 | -0.179 (-8%) | -0.480 (-21%) | -0.331 (-16%) | ✓ | ✓ |
+| 风格损失(上游) | 4.875 | 4.287 | 5.418 | 4.409 | 0.543 (+11%) | -0.588 (-12%) | -1.009 (-19%) | ✓ | ✓ |
+| style14 | 3.001 | 2.384 | 3.412 | 2.498 | 0.411 (+14%) | -0.617 (-21%) | -0.914 (-27%) | ✓ | ✓ |
+| SSIM | 0.468 | 0.541 | 0.500 | 0.558 | 0.032 (+7%) | 0.074 (+16%) | 0.058 (+12%) | ✓ | ✓ |
+
+256²：8 项里 6 项两 seed 同向更好，其中 6 项差值在两个 seed 上都大于 seed 差。
+
+**训练损失（末 100 步窗均值 ± 逐步 std；步窗 = 各自 stepsDone 前 100 步，基线 s0 取 1900–1999）**
+
+| 项 | 基线 s0 | (c) s0 | 基线 s1 | (c) s1 | seed 差 | 效应 s0 | 效应 s1 | 两 seed 都更低 | min\|效应\| > \|seed 差\| |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: |
+| content×7 | 15.87±0.70 | 12.65±0.76 | 14.67±0.64 | 12.34±0.67 | -1.20 | -3.23 | -2.33 | ✓ | ✓ |
+| style×7 | 25.27±6.58 | 22.21±5.01 | 32.06±10.54 | 23.18±6.12 | +6.79 | -3.06 | -8.88 | ✓ | ✗ |
+| id1×70 | 1.22±0.22 | 0.96±0.17 | 1.30±0.25 | 0.99±0.20 | +0.08 | -0.25 | -0.31 | ✓ | ✓ |
+| id2×1 | 22.10±3.14 | 16.81±2.31 | 21.34±3.23 | 16.20±2.62 | -0.76 | -5.29 | -5.14 | ✓ | ✓ |
+
+训练损失：4 项里 4 项两 seed 都更低，其中 3 项差值在两个 seed 上都大于 seed 差。
+
+**结论（脚本按模板生成，阈值：两档各 ≥7/8 指标两 seed 同向更好且 min|效应| > |seed 差|）**
+
+**结论如实降级（未达事先阈值）**：两 seed 同向更好且差值大于 seed 差的指标数 512² 5/8、256² 6/8。两档都通过的指标：**LPIPS、内容损失(上游)、风格损失(上游)、style14、SSIM**（5 项）；只同向、差值未超过 seed 差：512² ArtFID、CFSD，256² 无；两 seed 不同向：512² FID，256² FID、ArtFID。基线 seed 0 vs seed 1 本身相差 LPIPS -5% / 内容 -7% / CFSD -6% / FID +6%（512²），即 seed 方差与 (c) 在 FID 族、CFSD 上的效应同量级。可写的结论：“2000 步同步数上，SAIN→IN 在 LPIPS、SSIM 与 VGG 族指标（内容/风格/style14）上于两个 seed 都更好，且差值大于两个基线 seed 之差；Inception 族（FID/ArtFID，800 vs 40 张、噪声大）两 seed 不同向，不作结论；CFSD 只在 256² 通过。”训练四项损失 4/4 两 seed 都更低（3/4 超过 seed 差；style 项基线 seed 1 末段 32.1 vs seed 0 25.3，seed 差 +6.8 大于 seed 0 上的效应 -3.1）。仍是 n=2 seed、2000 步（官方 200k 的 1%）；不推断收敛后的结论（论文 Table 2）。
+
 ## 7. 成本与事故
 | 项 | GPU 墙钟 |
 | --- | ---: |
@@ -236,11 +285,16 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 | st-r2-abl-c-ev-01 | ≈0.22 h（07:00:32Z 推；kernel 内 752 s；Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END） |
 | st-r2-abl-d-ev-01 | ≈0.35 h（07:15:46Z 推，07:40:02Z COMPLETE；kernel 内 1178 s） |
 | st-r2-eval-03 | ≈0.26 h（kernel 内 750 s） |
-| 合计（B） | ≈17.5 h（budgetH 18） |
+| st-r2-base-s1-01 | 2.24 h（08:52:41→11:06:54Z；kernel 日志 7959 s，训练 7709 s，2000 步 3.854 s/step，峰值 14.624 GB） |
+| st-r2-abl-c-s1-01 | 2.10 h（08:52:5xZ→10:58:52Z；kernel 日志 7326 s，训练 7204 s，2000 步 3.602 s/step，峰值 14.321 GB） |
+| st-r2-base-s1-ev-01 | 0.25 h（11:08:56→11:23:57Z；kernel 日志 786 s，评测 761 s） |
+| st-r2-abl-c-s1-ev-01 | 0.29 h（→11:26:05Z；kernel 日志 784 s，评测 759 s） |
+| 合计（B） | ≈22.4 h（budgetH 23；含 seed-1 成对复制 4 个 kernel ≈4.88 h） |
 - 事故：① `trainer.fit()` 结束后 Lightning 把模型搬回 CPU，kernel 内评测在 CPU 上跑（14 s/张）→ 被 timeout 杀，损失 1.1 h；修法：训练/评测分 kernel，fit 后显式 `.cuda()`。② 非 COMPLETE 版本的 kernel 输出不会挂载到下游 → eval-01 ERROR；修法：ckpt 另做私有 dataset（st-r2-train01-ckpt）。③ abl-e-01 双推（本地 push 只查本地状态文件，没查 Kaggle）；修法：`kag.py push` 先查 `kernels_status`，已存在即拒绝。④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。
 
 ## 8. 产出
-- 代码：`train/train_short.py`、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）
-- 数据/中间物：`train/raw`（无）；`train/state/*.json`；Kaggle 私有 dataset `st-r2-train01-ckpt`（model_only.pt 79 MB, step 6675）、`st-r2-abl-e01-ckpt`
-- 结果：`results/r2/train01_summary.json`、`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、`raw/st-r2-abl-e-01/`（losses/run/log/samples）、`train01_losses.svg`、`raw/st-r2-train-01/`（losses/run/samples/log）、`raw/st-r2-eval-02/`（json/jpg/log）、`st-r2-eval-02_summary.json`、`st-r2-eval-02_table.md`
-- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01（均私有，账号 oppenheimersith）
+- 代码：`train/train_short.py`（`--seed`）、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`（`--seed`）/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`（本文件 §6–§8 生成器）、`train/seed_pair.py`（成对 seed 表）、`train/mkpush.py`（GitHub 推送载荷，拒绝 raw/ 与二进制）、`train/gh_pull.py`（沙盒重启后从 GitHub 重建）
+- 数据/中间物：`train/raw`（无）；`train/state/*.json`；Kaggle 私有 dataset `st-r2-train01-ckpt` v2（model_only.pt 79 MB, step 6675 + `step_002000_model_only.pt`）、`st-r2-abl-e01-ckpt`、`st-r2-base-s1-ckpt`/`st-r2-abl-c-s1-ckpt`（占位 README）
+- 结果（`results/r2/` 顶层，均由脚本从 raw JSON 生成）：`REPORT.md`（本文件）、`train01_summary.json`、`train01_losses.svg`、`st-r2-eval-02_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、`abl_e_compare.json/_table.md/_curves.svg`、`abl_c_compare.json/_table.md/_curves.svg`、`abl_d_compare.json/_table.md/_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`st-r2-abl-{c,d,e}-ev-01_summary.json/_table.md`、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）、`seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`（成对 seed 复制总表，§6.7）、`st-r2-base-s1-ev-01_summary.json/_table.md`、`st-r2-abl-c-s1-ev-01_summary.json/_table.md`、`abl_c_s1_compare.json/_table.md/_curves.svg`、`base_s1_compare.json/_table.md/_curves.svg`
+- 原始物 `results/r2/raw/<slug>/`（run.json/losses.json/eval_report.json/metrics_*.json/samples/log）：由调度器抓取并提交（08:45Z 起的规则，NOTES §12），本方不再提交 raw/；本地副本用于生成上述顶层文件
+- Kaggle（均私有，账号 oppenheimersith）：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）

@@ -15,6 +15,10 @@ dec = J('raw/st-r2-abl-d-01/results/abl_d_decision.json'); base = J('train01_sum
 cmpC = J('abl_c_compare.json'); cmpD = J('abl_d_compare.json')
 ev = {s: J(f'{s}_summary.json') for s in ['st-r2-eval-02', 'st-r2-eval-03', 'st-r2-abl-c-ev-01', 'st-r2-abl-d-ev-01', 'st-r2-abl-e-ev-01']}
 rep = {s: J(f'raw/{s}/results/eval_report.json') for s in ['st-r2-eval-02', 'st-r2-eval-03', 'st-r2-abl-c-ev-01', 'st-r2-abl-d-ev-01']}
+S1 = {k: J(f'raw/{k}/results/run.json') for k in ['st-r2-base-s1-01', 'st-r2-abl-c-s1-01']}
+S1E = {k: J(f'raw/{k}/results/eval_report.json') for k in ['st-r2-base-s1-ev-01', 'st-r2-abl-c-s1-ev-01']}
+SP = J('seed_pair.json')
+haveS1 = all(S1.values()) and all(S1E.values()) and SP is not None
 def stage(s, res):
     r = rep.get(s)
     if not r: return {}
@@ -129,25 +133,52 @@ if '| st-r2-abl-c-01 | 1.978 h' not in R:
 e3cost = (f"≈{rep['st-r2-eval-03']['elapsedSec'] / 3600 + 0.05:.2f} h（kernel 内 {rep['st-r2-eval-03']['elapsedSec']:.0f} s）" if rep.get('st-r2-eval-03') else "待推（needH 0.35）")
 R = re.sub(r'\| st-r2-eval-03 \| .*? \|\n', f'| st-r2-eval-03 | {e3cost} |\n', R)
 tot = 0.5 + 8.3 + 0.1 + 0.30 + 1.56 + 1.2 + 0.3 + 1.978 + 2.474 + 0.22 + 0.35 + ((rep['st-r2-eval-03']['elapsedSec'] / 3600 + 0.05) if rep.get('st-r2-eval-03') else 0)
-R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH 18{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}） |\n- 事故：", R, count=1)
+# seed-1 成对复制 4 个 kernel（Kaggle 会话跨度，含启动/收尾；括号内 kernel 日志总秒数 / 训练秒数）
+S1SPAN = {'st-r2-base-s1-01': (2.24, '08:52:41→11:06:54Z'), 'st-r2-abl-c-s1-01': (2.10, '08:52:5xZ→10:58:52Z'), 'st-r2-base-s1-ev-01': (0.25, '11:08:56→11:23:57Z'), 'st-r2-abl-c-s1-ev-01': (0.29, '→11:26:05Z')}
+R = re.sub(r'\| st-r2-(base|abl-c)-s1(-ev)?-01 \| .*? \|\n', '', R)
+if haveS1:
+    def logsec(k):
+        p = os.path.join(O, f'raw/{k}/_session.log')
+        try: return json.load(open(p))[-1]['time']
+        except Exception: return float('nan')
+    rows = ''
+    for k, r in S1.items():
+        rows += f"| {k} | {S1SPAN[k][0]:.2f} h（{S1SPAN[k][1]}；kernel 日志 {logsec(k):.0f} s，训练 {r['trainSec']:.0f} s，{r['stepsDone']} 步 {r['secPerStep']} s/step，峰值 {r['peakMemGB']} GB） |\n"
+    for k, r in S1E.items():
+        rows += f"| {k} | {S1SPAN[k][0]:.2f} h（{S1SPAN[k][1]}；kernel 日志 {logsec(k):.0f} s，评测 {r['elapsedSec']:.0f} s） |\n"
+    R = re.sub(r'(\| st-r2-eval-03 \| .*? \|\n)', lambda m: m.group(1) + rows, R, count=1)
+    tot += sum(v[0] for v in S1SPAN.values())
+bud = 23 if haveS1 else 18
+R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH {bud}{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}{'；含 seed-1 成对复制 4 个 kernel ≈' + format(sum(v[0] for v in S1SPAN.values()), '.2f') + ' h' if haveS1 else ''}） |\n- 事故：", R, count=1)
 if '④ 沙盒重启' not in R:
     R = R.replace("详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。",
         "④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。")
-# §8 产出
-if 'abl_cd_table.md' not in R:
-    R = R.replace("`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、",
-        "`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、`abl_c_compare.json`/`abl_c_table.md`/`abl_c_curves.svg`、`abl_d_compare.json`/`abl_d_table.md`/`abl_d_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`raw/st-r2-abl-c-01/`、`raw/st-r2-abl-d-01/`（含 `abl_d_decision.json`、probe/main 日志、samples）、`raw/st-r2-abl-c-ev-01/`、`raw/st-r2-abl-d-ev-01/`、`st-r2-abl-{c,d}-ev-01_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）、")
-    R = R.replace("`train/overfit_test.py`/`collapse_test.py`（CPU 核查）", "`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`")
-    R = R.replace("- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01（均私有，账号 oppenheimersith）",
-        "- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03（均私有，账号 oppenheimersith）；dataset `st-r2-train01-ckpt` v2（+ step_002000_model_only.pt）")
+# §8 产出（整节重写）
+s1files = ("、`seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`（成对 seed 复制总表，§6.7）、`st-r2-base-s1-ev-01_summary.json/_table.md`、`st-r2-abl-c-s1-ev-01_summary.json/_table.md`、`abl_c_s1_compare.json/_table.md/_curves.svg`、`base_s1_compare.json/_table.md/_curves.svg`" if haveS1 else '')
+s1kag = ("、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）" if haveS1 else '')
+sec8txt = f"""## 8. 产出
+- 代码：`train/train_short.py`（`--seed`）、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`（`--seed`）/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`（本文件 §6–§8 生成器）、`train/seed_pair.py`（成对 seed 表）、`train/mkpush.py`（GitHub 推送载荷，拒绝 raw/ 与二进制）、`train/gh_pull.py`（沙盒重启后从 GitHub 重建）
+- 数据/中间物：`train/raw`（无）；`train/state/*.json`；Kaggle 私有 dataset `st-r2-train01-ckpt` v2（model_only.pt 79 MB, step 6675 + `step_002000_model_only.pt`）、`st-r2-abl-e01-ckpt`、`st-r2-base-s1-ckpt`/`st-r2-abl-c-s1-ckpt`（占位 README）
+- 结果（`results/r2/` 顶层，均由脚本从 raw JSON 生成）：`REPORT.md`（本文件）、`train01_summary.json`、`train01_losses.svg`、`st-r2-eval-02_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、`abl_e_compare.json/_table.md/_curves.svg`、`abl_c_compare.json/_table.md/_curves.svg`、`abl_d_compare.json/_table.md/_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`st-r2-abl-{{c,d,e}}-ev-01_summary.json/_table.md`、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）{s1files}
+- 原始物 `results/r2/raw/<slug>/`（run.json/losses.json/eval_report.json/metrics_*.json/samples/log）：由调度器抓取并提交（08:45Z 起的规则，NOTES §12），本方不再提交 raw/；本地副本用于生成上述顶层文件
+- Kaggle（均私有，账号 oppenheimersith）：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03{s1kag}
+"""
+k8 = R.index('\n## 8. ')
+R = R[:k8 + 1] + sec8txt
 # 页首状态行
-R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}。\n", R, count=1, flags=re.M)
+R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}{'；(c) 的 seed-1 成对复制训练+评测完成，结论如实降级（§6.7）' if haveS1 else ''}。\n", R, count=1, flags=re.M)
 
 # §0 补一句消融
-abl0 = "消融（全部单 seed、短程，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。"
-if '消融（全部单 seed、短程，§5–§6）' not in R:
+s1sent = ''
+if haveS1:
+    def npass(res):
+        rows = SP['eval'][str(res)]['rows']; return sum(1 for r in rows if r['consistentBetter'] and r['exceedsSeedDiff']), len(rows)
+    p5, n5 = npass(512); p2, n2 = npass(256)
+    s1sent = f"（c 已做 seed-1 成对复制：两 seed 上 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）都更好且差值大于两个基线 seed 之差；FID/ArtFID 两 seed 不同向、不作结论；CFSD 只在 256² 通过——通过事先判据 512² {p5}/{n5}、256² {p2}/{n2}，未达 ≥7/8，结论如实降级为“部分指标两 seed 一致”，§6.7）"
+abl0 = f"消融（{'短程；(c) 两 seed、其余单 seed' if haveS1 else '全部单 seed、短程'}，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛{s1sent}；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。"
+if not re.search(r'消融（[^）\n]*，§5–§6）：', R):
     i0 = R.index('\n## 1. '); R = R[:i0] + '\n' + abl0 + '\n' + R[i0:]
 else:
-    R = re.sub(r'消融（全部单 seed、短程，§5–§6）：[^\n]*', abl0, R, count=1)
+    R = re.sub(r'消融（[^）\n]*，§5–§6）：[^\n]*', lambda m: abl0, R, count=1)
 open(os.path.join(O, 'REPORT.md'), 'w').write(R)
-print('REPORT.md written', len(R), 'chars; eval-03', 'present' if rep.get('st-r2-eval-03') else 'absent')
+print('REPORT.md written', len(R), 'chars; eval-03', 'present' if rep.get('st-r2-eval-03') else 'absent', '; seed-1', 'present' if haveS1 else 'absent', '; total', round(tot, 2), 'h')

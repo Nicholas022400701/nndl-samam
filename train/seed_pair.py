@@ -91,8 +91,18 @@ if all(verdict[r][0] == 8 for r in verdict) and tAvail == 4:
     if ok:
         concl.append("**结论升级为“两 seed 一致”**：512² 与 256² 上 (c) 在 ≥7/8 指标上于两个 seed 都更好，且每项差值都大于基线 seed 0 vs seed 1 的差；训练四项损失同样两 seed 都更低（表见上）。仍是 n=2 seed、2000 步（官方 200k 的 1%）；不推断收敛后的结论（论文 Table 2）。")
     else:
-        bad = {r: [row['metric'] for row in out['eval'][r]['rows'] if not (row['consistentBetter'] and row['exceedsSeedDiff'])] for r in verdict}
-        concl.append(f"**结论如实降级**：两 seed 一致且差值大于 seed 差的指标数 512² {verdict['512'][2]}/8、256² {verdict['256'][2]}/8（不满足“≥7/8”）；不满足的项：512² {bad['512']}，256² {bad['256']}。写法：“(c) 在 2000 步同步数上多数指标更好，但 seed 间方差与效应量同量级，单独指标不作结论”；训练损失 {tCons}/4 两 seed 都更低（{tExceed}/4 超过 seed 差）。")
+        NAME = {k: n for k, n, _ in COLS}
+        ST = [r for r in trows if r['term'] == 'loss_style'][0]
+        passed = {r: [row['metric'] for row in out['eval'][r]['rows'] if row['consistentBetter'] and row['exceedsSeedDiff']] for r in verdict}
+        consOnly = {r: [row['metric'] for row in out['eval'][r]['rows'] if row['consistentBetter'] and not row['exceedsSeedDiff']] for r in verdict}
+        incons = {r: [row['metric'] for row in out['eval'][r]['rows'] if not row['consistentBetter']] for r in verdict}
+        both = [k for k, _, _ in COLS if k in passed['512'] and k in passed['256']]
+        fmtl = lambda ks: '、'.join(NAME[k] for k in ks) if ks else '无'
+        sd = {r: {row['metric']: row['seedDiff'] / row['base_s0'] * 100 for row in out['eval'][r]['rows'] if row['base_s0']} for r in verdict}
+        concl.append(f"**结论如实降级（未达事先阈值）**：两 seed 同向更好且差值大于 seed 差的指标数 512² {verdict['512'][2]}/8、256² {verdict['256'][2]}/8。"
+                     f"两档都通过的指标：**{fmtl(both)}**（{len(both)} 项）；只同向、差值未超过 seed 差：512² {fmtl(consOnly['512'])}，256² {fmtl(consOnly['256'])}；两 seed 不同向：512² {fmtl(incons['512'])}，256² {fmtl(incons['256'])}。"
+                     f"基线 seed 0 vs seed 1 本身相差 LPIPS {sd['512']['lpipsAlex']:+.0f}% / 内容 {sd['512']['contentUp']:+.0f}% / CFSD {sd['512']['cfsd']:+.0f}% / FID {sd['512']['fid']:+.0f}%（512²），即 seed 方差与 (c) 在 FID 族、CFSD 上的效应同量级。"
+                     f"可写的结论：“2000 步同步数上，SAIN→IN 在 LPIPS、SSIM 与 VGG 族指标（内容/风格/style14）上于两个 seed 都更好，且差值大于两个基线 seed 之差；Inception 族（FID/ArtFID，800 vs 40 张、噪声大）两 seed 不同向，不作结论；CFSD 只在 256² 通过。”训练四项损失 {tCons}/4 两 seed 都更低（{tExceed}/4 超过 seed 差；style 项基线 seed 1 末段 {ST['base_s1']:.1f} vs seed 0 {ST['base_s0']:.1f}，seed 差 {ST['seedDiff']:+.1f} 大于 seed 0 上的效应 {ST['effect_s0']:+.1f}）。仍是 n=2 seed、2000 步（官方 200k 的 1%）；不推断收敛后的结论（论文 Table 2）。")
 else:
     concl.append(f"（部分结果未到，暂不出结论；缺 {len(out['missing'])} 个文件。）")
 L += ["\n## 结论（脚本按模板生成，阈值：两档各 ≥7/8 指标两 seed 同向更好且 min|效应| > |seed 差|）\n"] + concl
@@ -102,6 +112,7 @@ json.dump(out, open(os.path.join(O, 'seed_pair.json'), 'w'), indent=1, ensure_as
 # 曲线
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    matplotlib.rcParams['font.family'] = ['Noto Sans SC', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
     fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
     sty = {('base', 0): ('tab:blue', '-', '基线 s0'), ('c', 0): ('tab:red', '-', '(c) SAIN→IN s0'), ('base', 1): ('tab:blue', '--', '基线 s1'), ('c', 1): ('tab:red', '--', '(c) SAIN→IN s1')}
     for ax, (key, name) in zip(axs, LOSS[:2]):
