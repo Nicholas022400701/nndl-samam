@@ -85,5 +85,18 @@
    "features/**"
   ],
   "note": "Reference-pool scan for the FID ranking of four networks (adaptive instance normalisation, transformer, state-space patch-8 and patch-4) at 512: the same 20 photographs x first 40 paintings of the seeded lab-subset ordering (800 images per network) scored against N_r = 40 / 200 / 1000 nested references and against a disjoint pool, plus a growing-set extension in a 1900 s time box and a 200-draw paired bootstrap. Pre-registered criterion: whether the ranking at N_r = 1000 matches the ranking at N_r = 40. Outputs artifacts/summary.json, table.md, report.md, fid_vs_references.svg; features/*.npy stay on Kaggle. Expected about 0.6 h of code; the timeout is twice that plus mounting."
+ },
+ {
+  "id": "lab-quartz-04",
+  "kernelDir": "common/kernels/lab-quartz-04",
+  "owner": "A",
+  "needH": 0.5,
+  "timeoutSec": 4200,
+  "deps": [],
+  "priority": 4,
+  "resume": false,
+  "adopt": false,
+  "fetchSkip": [],
+  "note": "Same-protocol evaluation of four networks (adaptive instance normalisation, transformer, state-space patch-8 and patch-4) on the public 20 x 40 evaluation images shipped by github.com/jiwoogit/StyleID (data/cnt + data/sty, cloned inside the kernel; counts and MD5 sums recorded first, abort if not 20 + 40). 800 pairs at 512, FID/ArtFID against the 40 paintings, per-pair LPIPS/SSIM/CFSD/VGG as in the earlier runs. Pre-registered criteria and readings are in the job module: (i) patch-8 within tolerance of its published row, (ii) transformer within tolerance of its published row, (iii) sign consistency of ours - published; both close -> image source, only transformer close -> weights, neither -> another protocol detail. Outputs artifacts/summary.json, table.md, report.md, pairs_<network>.json, comparison_grid.jpg. Expected about 0.55 h of code (four networks x 800 pairs + metric suite); only the two private weight datasets are mounted."
  }
 ]
