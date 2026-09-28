@@ -1,18 +1,28 @@
 % =====================================================================
-% nndl-samam · AI3003 NNDL course project · PROGRESS REPORT (Week 9) · SKELETON
+% nndl-samam · AI3003 NNDL course project · PROGRESS REPORT (Week 9, 5%) · SKELETON, NUMBERS FILLED
 % ---------------------------------------------------------------------
 % RULE (course requirement, applies to the final report and is followed here
 % too): AI-generated content <= 30%, similarity <= 20%. This file is a
 % SKELETON produced by agent D: the six sections the course asks for in the
 % progress report (a Abstract, b Introduction, c Related works, d Methodology,
-% e Progress/Current Status, f Next Steps and Plan), bullet cues, table
-% templates, figure placeholders and the bibliography. Running text is to be
-% written by team members; do not paste the bullets into prose.
+% e Progress/Current Status, f Next Steps and Plan), bullet cues, tables,
+% figure placeholders and the bibliography. Running text is to be written by
+% team members; do not paste the bullets into prose.
 %
-% Numbers: every number from OUR experiments is \todo{}; fill from
-% results/r1, results/r2, results/r3 and the 作战室 page section 8. Values
-% copied from the SaMam paper are wrapped in \pv{} and come from
-% paper/paper_facts.md (page-cited; checked against the CVF PDF 2026-09-27).
+% Numbers (filled 2026-09-28 by agent D):
+%   * every number from OUR experiments carries a "% src:" comment giving the
+%     file in the GitHub repository (Nicholas022400701/nndl-samam, branch main)
+%     and the commit it was read from (@2deadc3 = 2deadc3e27fbdfa8a35d735ae854b6468ae27c70,
+%     2026-09-28T16:17:45Z; @ba54c85 for app/NOTES.md). Nothing here is from memory.
+%   * \todo{} marks numbers that do not exist yet; the placeholder names the
+%     kernel that will produce them (second Kaggle account, "预计 09-29").
+%   * \pv{} = value transcribed from the SaMam paper (paper/paper_facts.md, page-cited).
+%   * \caveat{} = qualifier that MUST be carried into the written text, quoted
+%     verbatim (Chinese) from the 作战室 page §8 / results files. Translate, do not soften.
+%
+% Figures: the repository stores only SVG (GitHub MCP pushes text). Convert to
+% PDF before compiling: see paper/README.md ("图：SVG → PDF") or run
+% paper/figs/convert_svgs.sh. \figfile prints a red box if the PDF is missing.
 %
 % Build: cd paper/progress && latexmk -xelatex -bibtex main.tex   (XeLaTeX for xeCJK)
 % =====================================================================
@@ -22,6 +32,7 @@
 \setCJKmainfont{Noto Serif CJK SC}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{multirow}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -32,6 +43,7 @@
 \setlist{nosep}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newcommand{\pv}[1]{\textcolor{gray}{#1}}
+\newcommand{\caveat}[1]{\textcolor{orange!70!black}{\small\textsf{#1}}}
 \newcommand{\figfile}[2]{\IfFileExists{#1}{\includegraphics[width=#2]{#1}}{\fbox{\parbox[c][0.25\textheight][c]{\dimexpr#2-2\fboxsep-2\fboxrule\relax}{\centering\todo{figure not yet produced}\\[2pt]\texttt{\detokenize{#1}}}}}}
 \newcommand{\samam}{SaMam}
 \newcommand{\stytr}{StyTr$^2$}
@@ -51,8 +63,13 @@
 \begin{itemize}
   \item Object: \samam{}~\citep{liu2025samam}, CVPR 2025, Mamba-based arbitrary style transfer with a claimed global receptive field at linear cost.
   \item Plan: reproduce inference metrics with official weights; equal-budget component ablations and ERF analysis; apply to video (temporal consistency); benchmark latency/memory vs.\ resolution against AdaIN and \stytr{}.
-  \item Status at Week 9: reproduction metrics on a fixed COCO/WikiArt set \todo{ArtFID ours vs.\ paper \pv{26.305}}; ERF visualised; short training pilot \todo{K iterations} and \todo{one} ablation pilot done; video and efficiency pipelines \todo{status}.
-  \item Remaining: full ablation grid, video benchmark, scaling benchmark, report (plan in Table~\ref{tab:plan}).
+  \item Status at Week 9 (all on Kaggle T4, \texttt{mamba-ssm} CUDA scan):
+    official x8 weights on our 800-pair COCO/WikiArt set give ArtFID 36.89 at $512^2$ (paper Table~1: \pv{26.305}; different images, see Sec.~\ref{sec:repro-status}); % src: results/r1/metrics_table.md (x8_r512) @2deadc3
+    ERF measured at $256^2$/$512^2$ for \samam{}, VGG-19 and \stytr{} (Table~\ref{tab:erf});
+    short training run of 6675 steps ($3.3\%$ of the official $200$k) and four ablation runs (SAIN$\to$IN with 2 seeds, patch 4, no identity loss, identity switched off at step 500); % src: results/r2/train01_summary.json, results/r2/abl_cd_table.md, results/r2/seed_pair.md, results/r2/abl_e2.md @2deadc3
+    video benchmark on 5 DAVIS sequences: warping error \samam{} 0.00459 vs.\ \stytr{} 0.00738 vs.\ AdaIN 0.00910; % src: results/r3/REPORT.md §3 @2deadc3
+    latency scaling exponent of \samam{} (x8) 0.89 from $256^2$ to $2048^2$ (AdaIN 1.00; \stytr{} OOM from $1024^2$). % src: results/r3/REPORT.md §1 @2deadc3
+  \item Remaining: scan and LoE ablations, second-seed pairs, FID sample-size check, x4 efficiency/video counterpart, report (plan in Table~\ref{tab:plan}).
 \end{itemize}
 \end{abstract}
 
@@ -62,7 +79,7 @@
 \begin{itemize}
   \item Style transfer background~\citep{gatys2016image,huang2017adain,deng2022stytr2}; the receptive-field vs.\ cost trade-off the \samam{} paper starts from.
   \item State space models~\citep{gu2021s4,gu2023mamba} in vision~\citep{liu2024vmamba,zhu2024vim,guo2024mambair}; what \samam{} adds (S7 block, SAIN/SConv/SCM, zigzag scan, LoE).
-  \item Why reproduce it: unreleased evaluation set, paper/code protocol differences, ablations only under the full schedule, complexity measured at one resolution.
+  \item Why reproduce it: unreleased evaluation set, paper/code protocol differences (Sec.~\ref{sec:protocol-diff}), ablations only under the full schedule, complexity measured at one resolution.
   \item Research questions RQ1--RQ4 (reproducibility; component contributions; video temporal consistency; empirical complexity) and how they map to the course's ``analyse each component'' and ``apply to another application'' suggestions.
 \end{itemize}
 
@@ -92,77 +109,264 @@
 \caption{\samam{} architecture with the components we ablate. \todo{redraw; do not copy the paper's figure}}
 \label{fig:method}
 \end{figure}
+
 \subsection{Experimental design}
 \begin{itemize}
-  \item R1 reproduction: upstream commit \texttt{b0911ac}, official x8/x4 checkpoints; fixed evaluation list (COCO val2017~\citep{lin2014coco} $\times$ WikiArt~\citep{kagglepbn}); LPIPS/FID/ArtFID/CFSD + VGG losses + SSIM; MACs/latency/memory at $512^2$; ERF~\citep{luo2016erf}.
-  \item R2 short-schedule training and ablations: COCO/WikiArt subsets, code's input pipeline and optimiser, equal budget \todo{K} iterations; variants zigzag$\to$\todo{raster/cross}, no LoE, SAIN$\to$IN, patch 8 vs.\ 4, no identity loss.
-  \item R3 video: DAVIS 2017~\citep{ponttuset2017davis} sequences, frame-wise \samam{} vs.\ AdaIN vs.\ \stytr{}; warping error~\citep{ruder2016video} with RAFT~\citep{teed2020raft}; a simple stabilised variant.
-  \item R4 efficiency: $256\to2048$ px latency/memory/MACs, log--log slope.
-  \item Protocol differences vs.\ the paper (loss weights, iterations/schedule, input pipeline, patch size, evaluation images, hardware) --- three sentences; details in the final report.
+  \item R1 reproduction (done): upstream commit \texttt{b0911ac}, official \texttt{SaMam\_patchsize\_x8} and \texttt{x4} checkpoints; fixed evaluation list \texttt{results/r1/eval\_list.json} = first 20 COCO val2017~\citep{lin2014coco} images $\times$ 40 WikiArt~\citep{kagglepbn} images $=800$ pairs, stylised at $256^2$ and $512^2$; LPIPS (AlexNet), FID/ArtFID (ArtFID Inception, 2048-d), CFSD, VGG content/style losses (upstream definition), SSIM; MACs (\texttt{thop}, same call as upstream \texttt{MODEL/SaMam\_model.py}) and params; ERF~\citep{luo2016erf} on the same 20 content images. Kaggle T4, PyTorch 2.10.0+cu128, \texttt{mamba-ssm} 2.3.2.post1. % src: results/r1/metrics_table.md, results/r1/metrics_summary.json (env, fidNote, complexity) @2deadc3; mech/results.md @2deadc3
+  \item R2 short-schedule training and ablations (partly done): COCO train2017 subset 10k $\times$ WikiArt subset 10k (seed-0 sample), images pre-resized to $512^2$, RandomCrop $256$; official default model (patch 8, embed 256, d\_state 16); loss $7L_c+7L_s+70L_{id1}+1L_{id2}$, Adam, lr $10^{-4}/(1+2\times10^{-5}\,t)$, batch 8, fp32; \texttt{batched\_mamba} path (batched forward + CUDA scan, checked against the pure-PyTorch forward). % src: train/PROTOCOL.md @2deadc3
+    Baseline run time-boxed to 6675 steps; ablations compared at the common budget of 2000 steps ($=1\%$ of the official 200k); variants run so far: (c) SAIN$\to$IN (seeds 0 and 1, paired with baseline seeds 0 and 1), (d) patch 8$\to$4, (e) no identity loss, (e$'$) identity loss on for 500 steps then off; pending: (a) zigzag$\to$raster, (b) no LoE, second-seed pairs. % src: results/r2/abl_cd_table.md, results/r2/seed_pair.md, results/r2/abl_e2.md @2deadc3
+  \item R3 video (done, first pass): DAVIS 2017~\citep{ponttuset2017davis} val sequences blackswan, camel, cows, dog, kite-surf, 30 frames each at $856\times480$, 3 styles (style\_02/03/04, $512^2$ centre crop); frame-wise \samam{} x8 vs.\ AdaIN vs.\ \stytr{} (official weights); warping error~\citep{ruder2016video} with RAFT-Large~\citep{teed2020raft} flow and Ruder occlusion mask; two training-free stabilisations: +blend (pixel-level recursive blend with the warped previous output, $\alpha=0.5$, all three methods) and +feat (same blend on \samam{}'s pre-decoder tokens). % src: results/r3/REPORT.md §3, app/NOTES.md §3–4 @2deadc3/@ba54c85
+  \item R4 efficiency (done for x8): square inputs $256^2\to2048^2$, latency median of 10 runs after 3 warm-ups, peak memory, MACs (\texttt{thop} and \texttt{torch.utils.flop\_counter}); log--log slope of latency vs.\ pixels; high-resolution samples up to $4032\times3024$. % src: results/r3/REPORT.md §1–2, app/NOTES.md §7 @2deadc3/@ba54c85
+\end{itemize}
+
+\subsection{Differences from the paper's protocol}\label{sec:protocol-diff}
+% Facts from paper/paper_facts.md Sec. 9 (paper vs code) and train/PROTOCOL.md / results files (ours). Bullets only.
+\begin{itemize}
+  \item Paper vs.\ released code (five points, paper\_facts.md \S9): loss weights ($\lambda_s{=}10,\lambda_{id1}{=}1,\lambda_{id2}{=}50$ in Eq.~6 vs.\ \texttt{content 7 / style 7 / lambda1 70 / lambda2 1}); iterations (1M, lr halved every 0.25M vs.\ 200k with $10^{-4}/(1+2\times10^{-5}t)$); input pipeline (rescale to $256^2$ vs.\ Resize $512^2$ + RandomCrop $256^2$); downsampling (paper notation $4\times$ vs.\ default \texttt{patch-size 8}; two official checkpoints x8/x4); training hardware and time (given by neither). We follow the code, which produced the official weights. % src: paper/paper_facts.md §9 (page-cited); train/PROTOCOL.md 表 @2deadc3
+  \item Evaluation images: the paper's 20$\times$40 set is not released (p.~7); ours is a fixed public list. \caveat{图源不同（论文未写 800 对的来源），与 Table 1 不可直比，只能看量级} % src: 作战室 §8 R1 (verbatim); paper_facts.md
+  \item Model version and the paper's efficiency row: all our efficiency/video/high-resolution numbers are x8 --- \caveat{我的效率/视频/高分辨率全部是 x8，报告里必须标版本、不能并列}. Parameters: paper \pv{18.50}~M vs.\ our \texttt{numel} 19.77~M (x8) / 20.14~M (x4); \texttt{thop}'s own count (hooked standard layers only) 18.57~M (x8) / 18.94~M (x4), the missing 1.20~M being the bare \texttt{nn.Parameter}s inside SS2D. MACs: paper \pv{77.1}~G vs.\ \texttt{thop} 30.65~G (x8) / 103.86~G (x4), same call as upstream --- neither version matches. Fixed wording (supersedes the earlier ``Table~1 = x4'' reading): \caveat{参数量差最可能是统计口径（thop 不计非标准层），MACs 差尚未解释；C 的 lab-lynx-01 将在 GPU 上按上游 \_\_main\_\_ 同协议实测 x4/x8 两套口径（预计 09-29 凌晨）}; GPU numbers for both versions: \todo{lab-lynx-01, 预计 09-29}. % src: app/NOTES.md 16:20Z 节 (thop params x8 18.567783 M / x4 18.936551 M; thop MACs 128²×16 外推 x8 31.0 G / x4 104.2 G; “77.1 G 两个版本都对不上”) @eda87ac; results/r1/metrics_summary.json complexity @2deadc3; wording = coordinator message 2026-09-28 (supersedes the 15:00Z “Table 1 = x4” hypothesis)
+  \item FID sample size: \caveat{FID 是 800 张风格化 vs 仅 40 张风格图的 2048-d ArtFID-Inception 统计，N<5000 时 StyleID 的 art\_fid\_inf 退化为普通 FID，偏高且噪声大} --- sensitivity to $N$ is being measured: \todo{lab-quartz-01 (FID/ArtFID vs sample size; 预计 09-29)}. % src: 作战室 §8 R1 (verbatim); results/r1/metrics_summary.json fidNote @2deadc3
+  \item Training budget and seeds: 6675 steps (baseline) and 2000 steps (ablation comparisons) on a T4 vs.\ 200k on unstated hardware; \caveat{2000 步 = 官方 1\%，n=2 seed，不推断收敛后}; one seed for (d), (e), (e$'$). % src: results/r2/seed_pair.md 结论 @2deadc3
+  \item Efficiency hardware: T4 (ours) vs.\ RTX~3090 (paper); scan kernel \texttt{mamba-ssm} 2.3.2.post1 in both the benchmark and the video run, pure-PyTorch scan only as a reference row. % src: results/r3/REPORT.md §1 @2deadc3
 \end{itemize}
 
 % =====================================================================
 % (e) Progress / Current Status
-\section{Progress and current status}
+\section{Progress and current status}\label{sec:repro-status}
 \begin{table}[t]
-\centering\small
-\caption{Reproduction status at Week 9. Grey: \samam{} Table~1 (p.~6; 800 images, RTX~3090, $512^2$). Ours: \todo{N} images, \todo{GPU}.}
+\centering\footnotesize
+\caption{Reproduction with official weights (RQ1). Grey: \samam{} Table~1 (p.~6; 800 images, $512^2$, RTX~3090; patch size of the reported model not stated). Ours: 800 pairs (20 COCO val2017 $\times$ 40 WikiArt), Kaggle T4, \texttt{mamba-ssm} scan. MACs: \texttt{thop} on content $512^2$ + style $512^2$ (upstream protocol). Time: median latency of the full model (content + style branch) at $512^2$, 10 runs; $\dagger$ = per-pair time of the evaluation loop (st-r1-eval-01), not a benchmark. Params = \texttt{numel} of the loaded checkpoint. See the caveats below the table.}
 \label{tab:repro}
-\begin{tabular}{@{}llcccccc@{}}
+\begin{tabular}{@{}llccccccc@{}}
 \toprule
-Method & Source & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & MACs (G)$\downarrow$ & Time (s)$\downarrow$ \\
+Method & Setting & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & MACs (G)$\downarrow$ & Time (s)$\downarrow$ & Params (M) \\
 \midrule
-\samam{} & paper Tab.~1 & \pv{0.3884} & \pv{17.946} & \pv{26.305} & \pv{0.2703} & \pv{77.1} & \pv{0.034} \\
-\samam{} x8 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
-\samam{} x4 & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
-\stytr{} & paper Tab.~1 & \pv{0.4992} & \pv{25.204} & \pv{39.285} & \pv{0.4226} & \pv{1283.5} & \pv{0.385} \\
-\stytr{} & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
-AdaIN & ours, official ckpt & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} & \todo{} \\
+\samam{} & paper Tab.~1, $512^2$ & \pv{0.3884} & \pv{17.946} & \pv{26.305} & \pv{0.2703} & \pv{77.1} & \pv{0.034} & \pv{18.50} \\ % src: paper/paper_facts.md (Table 1, p.6)
+\samam{} x8 & ours, $512^2$ & 0.4695 & 24.11 & 36.89 & 0.1341 & 30.65 & 0.108 & 19.77 \\ % src: metrics results/r1/metrics_table.md x8_r512 @2deadc3; MACs/params results/r1/metrics_summary.json complexity patch 8 (thopGMACs 30.65, paramsM 19.772) @2deadc3; time results/r3/REPORT.md §1 samam:mamba "512² full ms" 108.4 @2deadc3 (eval-loop time 0.133 s/pair in metrics_table.md)
+\samam{} x8 & ours, $256^2$ & 0.4353 & 21.64 & 32.50 & 0.0684 & -- & 0.050$^\dagger$ & -- \\ % src: results/r1/metrics_table.md x8_r256 @2deadc3
+\samam{} x4 & ours, $512^2$ & 0.5327 & 21.28 & 34.15 & 0.1826 & 103.86 & 0.412$^\dagger$ & 20.14 \\ % src: results/r1/metrics_table.md x4_r512 @2deadc3; results/r1/metrics_summary.json complexity patch 4 (thopGMACs 103.86, paramsM 20.141) @2deadc3; benchmark latency of x4 pending lab-lynx-01
+\samam{} x4 & ours, $256^2$ & 0.4984 & 22.45 & 35.14 & 0.0890 & -- & 0.121$^\dagger$ & -- \\ % src: results/r1/metrics_table.md x4_r256 @2deadc3
+\samam{} x8 & ours, short training, step 6675, $512^2$ & 0.4796 & 21.24 & 32.90 & 0.1148 & (= x8) & -- & (= x8) \\ % src: results/r2/st-r2-eval-02_table.md / results/r2/abl_cd_table.md @2deadc3
+\midrule
+\stytr{} & paper Tab.~1, $512^2$ & \pv{0.4992} & \pv{25.204} & \pv{39.285} & \pv{0.4226} & \pv{1283.5} & \pv{0.385} & \pv{35.39} \\ % src: paper/paper_facts.md (Table 1, p.6)
+\stytr{} & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{not run on the 800-pair set; no kernel scheduled as of 09-28}} & 141.7 & 0.473 & 35.39 \\ % src: results/r3/summary.json bench.methods.stytr2.res.512 fullMacsThopG 141.7 / fullMs 472.9, paramsM 35.39 @2deadc3
+AdaIN & ours, official ckpt, $512^2$ & \multicolumn{4}{c}{\todo{not run on the 800-pair set; no kernel scheduled as of 09-28}} & 189.8 & 0.106 & 7.01 \\ % src: results/r3/summary.json bench.methods.adain.res.512 fullMacsThopG 189.8 / fullMs 106.0, paramsM 7.01 @2deadc3
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{itemize}
-  \item Done: environment and pinned upstream; official inference reproduced (Table~\ref{tab:repro}); evaluation list and metric code released; ERF figure (Fig.~\ref{fig:erf}).
-  \item Training pilot: \todo{K} iterations in \todo{h} GPU-h with the \todo{pure PyTorch / mamba-ssm} scan; loss curves (Fig.~\ref{fig:curves}); metrics vs.\ official weights \todo{}.
-  \item Ablation pilot: variant \todo{ID}, $\Delta$ArtFID \todo{} at equal budget.
-  \item Video/efficiency pipelines: \todo{status: implemented / first numbers}.
-  \item Problems met and how they were solved: \todo{mamba-ssm on Kaggle image; Google Drive rate limit; T4 memory} --- facts only.
+  \item Caveats to carry into the text (verbatim, 作战室 §8; our \samam{} rows and the paper's row in Table~\ref{tab:repro} are \emph{not} to be put in one ranking):
+    \caveat{我的效率/视频/高分辨率全部是 x8，报告里必须标版本、不能并列}\,;
+    \caveat{参数量差最可能是统计口径（thop 不计非标准层），MACs 差尚未解释；C 的 lab-lynx-01 将在 GPU 上按上游 \_\_main\_\_ 同协议实测 x4/x8 两套口径（预计 09-29 凌晨）}\,;
+    \caveat{图源不同（论文未写 800 对的来源），与 Table 1 不可直比，只能看量级}\,;
+    \caveat{FID 是 800 张风格化 vs 仅 40 张风格图的 2048-d ArtFID-Inception 统计，N<5000 时 StyleID 的 art\_fid\_inf 退化为普通 FID，偏高且噪声大}. % src: 作战室 §8 (C 15:00Z; A R1)
+  \item Reading of Table~\ref{tab:repro} (facts only): both official checkpoints land at ArtFID 32.5--36.9 on our set vs.\ \pv{26.305} in the paper; x8 is better than x4 on LPIPS/CFSD/SSIM at both resolutions, x4 is better on FID at $512^2$ (21.28 vs.\ 24.11); measured MACs for x8 (30.65~G) are $0.40\times$ the paper's \pv{77.1}~G and for x4 (103.86~G) $1.35\times$. % src: results/r1/metrics_table.md, results/r1/metrics_summary.json @2deadc3
+  \item Done: environment and pinned upstream; official inference reproduced (Table~\ref{tab:repro}); evaluation list and metric code in the repository; ERF (Table~\ref{tab:erf}, Fig.~\ref{fig:erf}); short training run (Table~\ref{tab:short}, Fig.~\ref{fig:curves}); four ablation runs (Table~\ref{tab:abl}); video (Table~\ref{tab:video}) and efficiency (Table~\ref{tab:eff}) first pass.
+\end{itemize}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Short-schedule training vs.\ the official x8 weights on the same 800 pairs (kernels st-r2-eval-02/03). Percentages are relative to the official weights. Content/style losses use the upstream definitions (VGG relu4\_1+relu5\_1 MSE; five-layer mean/std MSE); style14 = low-layer style loss.}
+\label{tab:short}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$512^2$} & \multicolumn{3}{c}{$256^2$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Metric & official x8 & step 6675 & step 2000 & official x8 & step 6675 & step 2000 \\
+\midrule
+LPIPS$\downarrow$ & 0.4695 & 0.4796 ($+2\%$) & 0.4977 ($+6\%$) & 0.4353 & 0.4586 ($+5\%$) & 0.4871 ($+12\%$) \\ % src: results/r2/st-r2-eval-02_table.md, results/r2/st-r2-eval-03_table.md @2deadc3
+FID$\downarrow$ & 24.11 & 21.24 ($-12\%$) & 22.92 ($-5\%$) & 21.64 & 23.36 ($+8\%$) & 23.75 ($+10\%$) \\ % src: same
+ArtFID$\downarrow$ & 36.89 & 32.90 ($-11\%$) & 35.82 ($-3\%$) & 32.50 & 35.53 ($+9\%$) & 36.80 ($+13\%$) \\ % src: same
+CFSD$\downarrow$ & 0.1341 & 0.1148 ($-14\%$) & 0.1237 ($-8\%$) & 0.0684 & 0.0601 ($-12\%$) & 0.0665 ($-3\%$) \\ % src: same
+Content loss$\downarrow$ & 1.156 & 1.692 ($+46\%$) & 2.145 ($+86\%$) & 1.322 & 1.835 ($+39\%$) & 2.295 ($+74\%$) \\ % src: same
+Style loss$\downarrow$ & 1.150 & 2.446 ($+113\%$) & 3.637 ($+216\%$) & 1.863 & 3.814 ($+105\%$) & 4.875 ($+162\%$) \\ % src: same
+style14$\downarrow$ & 0.453 & 1.395 ($+208\%$) & 2.530 ($+458\%$) & 0.577 & 1.938 ($+236\%$) & 3.001 ($+420\%$) \\ % src: same
+SSIM$\uparrow$ & 0.580 & 0.517 ($-11\%$) & 0.517 ($-11\%$) & 0.559 & 0.471 ($-16\%$) & 0.468 ($-16\%$) \\ % src: same
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Training run st-r2-train-01: 6675 steps (stopped by the kernel time box), batch 8, 53,400 image pairs $=3.3\%$ of the official $200\text{k}\times8$; 3.873~s/step, 25,850~s $=7.2$ GPU-h, peak 14.6~GB; seed 0. % src: results/r2/train01_summary.json @2deadc3
+  \item Loss (weighted terms content$\times7$, style$\times7$, id1$\times70$, id2$\times1$; 100-step means): steps 0--99 $=16.8/103.1/22.4/34.8$ (total 177.2) $\to$ last 100 steps $=12.5/19.6/0.62/14.3$ (total 47.0); still decreasing at the stop (Fig.~\ref{fig:curves}). % src: results/r2/train01_summary.json mean_steps_0_99 / mean_last_100 @2deadc3
+  \item Reading of Table~\ref{tab:short} (facts only): after 6675 steps the FID/ArtFID/CFSD at $512^2$ are already below the official weights' values on this set, while the VGG content/style losses are $1.5\times$--$3.1\times$ higher and SSIM lower; at $256^2$ FID/ArtFID are above the official values. The gap concentrates in the style statistics (style14 $3.1\times$ / $3.4\times$). % src: results/r2/st-r2-eval-02_table.md @2deadc3
+  \item In-kernel evaluation right after training failed (model left on CPU after \texttt{trainer.fit}: 272/800 images in 3840~s, kernel killed at the 8.3~h limit); evaluation moved to separate kernels. % src: results/r2/train01_summary.json evalInKernel @2deadc3
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_pilot_curves.pdf}{0.9\textwidth}
+\caption{Short-schedule training run st-r2-train-01: weighted content/style/identity losses and total vs.\ step (100-step means). Source: \texttt{results/r2/train01\_losses.svg} converted to PDF (see README).}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Ablations at equal step budget (RQ2), 800 pairs. Baseline = full model; ``s0/s1'' = seed (initialisation + data order; baseline and variant of the same seed share both). (c) SAIN$\to$IN: 2000 steps, batch 8. (d) patch 4: batch 8 ran out of memory on the T4, so batch 2, 2696 steps (5392 images); trend only. (e) no identity loss: 4048 steps; the output collapsed to a constant image. (e$'$): identity loss on for 500 steps then off, 1599 steps, training curves only (no evaluation). Losses as in Table~\ref{tab:short}.}
+\label{tab:abl}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & Variant (steps) & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & Content$\downarrow$ & Style$\downarrow$ & style14$\downarrow$ & SSIM$\uparrow$ \\
+\midrule
+\multirow{7}{*}{$512^2$}
+ & baseline s0 (2000) & 0.4977 & 22.92 & 35.82 & 0.1237 & 2.145 & 3.637 & 2.530 & 0.517 \\ % src: results/r2/seed_pair.md 512² 表 / results/r2/abl_cd_table.md @2deadc3
+ & (c) SAIN$\to$IN s0 (2000) & 0.4399 & 23.10 & 34.70 & 0.1136 & 1.687 & 2.917 & 1.832 & 0.575 \\ % src: results/r2/seed_pair.md 512² 表 @2deadc3
+ & baseline s1 (2000) & 0.4723 & 24.36 & 37.33 & 0.1164 & 1.994 & 3.728 & 2.566 & 0.536 \\ % src: results/r2/seed_pair.md 512² 表 @2deadc3
+ & (c) SAIN$\to$IN s1 (2000) & 0.4456 & 23.13 & 34.88 & 0.1113 & 1.671 & 3.031 & 1.926 & 0.587 \\ % src: results/r2/seed_pair.md 512² 表 @2deadc3
+ & (d) patch 4, batch 2 (2696) & 0.2427 & 30.62 & 39.29 & 0.0689 & 0.618 & 4.849 & 3.352 & 0.797 \\ % src: results/r2/abl_cd_table.md 512² @2deadc3
+ & (e) no identity loss (4048) & 0.9638 & 44.59 & 89.53 & 0.1612 & 2.087 & 13.440 & 9.989 & 0.402 \\ % src: results/r2/abl_cd_table.md 512² @2deadc3
+ & (e$'$) identity off after step 500 (1599) & \multicolumn{8}{c}{no evaluation (training curves only, Fig.~\ref{fig:e2}); \todo{eval not scheduled}} \\ % src: results/r2/abl_e2.md @2deadc3
+\midrule
+\multirow{6}{*}{$256^2$}
+ & baseline s0 (2000) & 0.4871 & 23.75 & 36.80 & 0.0665 & 2.295 & 4.875 & 3.001 & 0.468 \\ % src: results/r2/seed_pair.md 256² 表 @2deadc3
+ & (c) SAIN$\to$IN s0 (2000) & 0.4272 & 24.45 & 36.33 & 0.0593 & 1.814 & 4.287 & 2.384 & 0.541 \\ % src: results/r2/seed_pair.md 256² 表 @2deadc3
+ & baseline s1 (2000) & 0.4693 & 25.02 & 38.23 & 0.0625 & 2.115 & 5.418 & 3.412 & 0.500 \\ % src: results/r2/seed_pair.md 256² 表 @2deadc3
+ & (c) SAIN$\to$IN s1 (2000) & 0.4271 & 26.94 & 39.87 & 0.0580 & 1.784 & 4.409 & 2.498 & 0.558 \\ % src: results/r2/seed_pair.md 256² 表 @2deadc3
+ & (d) patch 4, batch 2 (2696) & 0.2400 & 25.13 & 32.40 & 0.0379 & 0.704 & 6.448 & 3.921 & 0.776 \\ % src: results/r2/abl_cd_table.md 256² @2deadc3
+ & (e) no identity loss (4048) & 0.9829 & 44.23 & 89.69 & 0.0830 & 2.112 & 16.860 & 12.341 & 0.344 \\ % src: results/r2/abl_cd_table.md 256² @2deadc3
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item (c) SAIN$\to$IN, paired-seed test (pre-registered criterion in \texttt{train/seed\_pair.py}: at each resolution $\geq 7/8$ metrics better on both seeds with $\min|\text{effect}|>|\text{baseline s1}-\text{s0}|$): $512^2$ 5/8, $256^2$ 6/8 $\Rightarrow$ criterion not met; the only statement allowed is \caveat{2000 步同步数上，SAIN$\to$IN 在 LPIPS、SSIM 与 VGG 族指标（内容/风格/style14）上于两个 seed 都更好，且差值大于两个基线 seed 之差；Inception 族（FID/ArtFID，800 vs 40 张、噪声大）两 seed 不同向，不作结论；CFSD 只在 256$^2$ 通过。} Baseline seed-to-seed differences at $512^2$: LPIPS $-5\%$, content $-7\%$, CFSD $-6\%$, FID $+6\%$. Training losses (Fig.~\ref{fig:seedpair}): all four terms lower on both seeds (3/4 beyond the seed difference). Cost: (c) 3.501~s/step, 14.32~GB vs.\ baseline 3.873~s/step, 14.62~GB. % src: results/r2/seed_pair.md 结论 (verbatim) @2deadc3; results/r2/abl_c_compare.json run.abl.secPerStep/peakMemGB @2deadc3
+  \item (d) patch 4: 3.146~s/step at batch 2, i.e.\ $3.25\times$ the per-image training cost of the baseline; inference 0.646 vs.\ 0.243~s/pair in the same evaluation kernel ($2.66\times$); the outputs keep the content almost unchanged (LPIPS 0.24, SSIM 0.80) with a much higher style loss --- \caveat{只作趋势，不能归因 patch size}（batch 2、2696 步，与基线不是等价预算）. % src: results/r2/abl_d_compare.json run.abl.secPerStep @2deadc3; results/r2/abl_cd_table.md 推理 s/对 @2deadc3; 作战室 §8 B (d)
+  \item (e) no identity loss: 1.316~s/step (one forward instead of three), 4048 steps; from the step-500 window on, content$\times7\approx13.9$--$14.1$ and style$\times7\approx95$--$102$ stay flat while the output is a constant image (Table~\ref{tab:abl}: LPIPS 0.96, style loss 13.4). Wording to use: \caveat{identity loss 在这里的角色是破对称/防止停在常数平台}（不写“不可或缺”）. % src: results/r2/abl_e_compare.json run.abl / atMarks @2deadc3; results/r2/abl_e2.md 表 (e) 列 @2deadc3; 作战室 §8 B (e)
+  \item (e$'$) identity on for steps 1--500 then off (st-r2-abl-e2-01, seed 0, 1599 steps / 3337~s, 2.087~s/step): no collapse after the switch (output std 0.19--0.20 throughout; end-window content$\times7$ 18.61 vs.\ the (e) plateau 13.87); end window content$\times7$ 18.61 vs.\ baseline s0 16.70 / s1 15.22 (seed difference 1.48), style$\times7$ 30.29 vs.\ 28.77 / 35.82; after the switch content$\times7$ changed by $-0.27$ (baselines $-2.50$ / $-2.92$), style$\times7$ by $-6.67$ ($-10.30$ / $-5.29$) $\Rightarrow$ ``intermediate'' by the pre-registered rule. Wording to use: \caveat{identity 项在这套代码/超参下的角色首先是破对称（把输出拉出常数平台）；脱离平台后去掉它，1099 步内不塌回，style 项沿基线，但 content 项停止下降——它可能持续贡献 content 保真；单 seed、一个切换点，作为假设记录，不作结论。} % src: results/r2/abl_e2.md (all numbers) @2deadc3; wording = results/r2/REPORT.md §6.8 via 作战室 §8
+  \item Not yet run (all second Kaggle account, \todo{预计 09-29}): (a) zigzag$\to$raster \todo{lab-maple-01}; (b) no LoE \todo{lab-maple-02}; second-seed pairs for the whole grid \todo{lab-otter-01/02/03/04}; (e$'$) seed 1 and switch at step 1000 \todo{lab-heron-01/02}; (e$''$) paper loss weights without identity \todo{lab-cedar-01}. % src: 作战室 §8 / orch/plan/*.json (job ids)
+  \item Reading limits (verbatim): \caveat{2000 步 = 官方 1\%，n=2 seed，不推断收敛后}; the paper's Table~2 numbers (\pv{SAIN$\to$IN: ArtFID 26.305$\to$30.112}) are for the 1M-iteration schedule and are not compared with ours numerically. % src: results/r2/seed_pair.md 结论 @2deadc3; paper/paper_facts.md Table 2
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_seed_pair_curves.pdf}{0.95\textwidth}
+\caption{(c) SAIN$\to$IN vs.\ baseline, seeds 0 and 1: weighted content/style/identity losses vs.\ step (100-step windows). Source: \texttt{results/r2/seed\_pair\_curves.svg}.}
+\label{fig:seedpair}
+\end{figure}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_abl_e2_curves.pdf}{0.95\textwidth}
+\caption{(e$'$) identity loss switched off at step 500 (vertical line) vs.\ baseline seeds 0/1 and (e): content$\times7$, style$\times7$ (100-step running means) and output pixel std (log axis). Source: \texttt{results/r2/abl\_e2\_curves.svg}.}
+\label{fig:e2}
+\end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Effective receptive field of the centre output w.r.t.\ the input (gradient magnitude, mean over the same 20 COCO content images; style input = paired WikiArt image). side@$p$ = side (px) of the smallest centred square holding a fraction $p$ of the gradient mass; in parentheses its ratio to the image side. ``enc'' = encoder output; ``full'' = final image; \stytr{} ``emb'' = patch embedding only. Kernels st-r1-eval-01 and st-r1-erf-stytr2-01.}
+\label{tab:erf}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$256^2$} & \multicolumn{2}{c}{$512^2$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model / tap & side@50\% & side@99\% & side@50\% & side@99\% \\
+\midrule
+VGG-19 relu4\_1 (AdaIN encoder) & 23 (0.09) & 57 (0.22) & 23 (0.05) & 57 (0.11) \\ % src: mech/results.md 表 vgg19_relu4_1_adain @2deadc3
+\samam{} x8, enc & 21 (0.08) & 247 (0.97) & 23 (0.05) & 491 (0.96) \\ % src: mech/results.md samam_x8_enc @2deadc3
+\samam{} x8, full & 67 (0.26) & 253 (0.99) & 117 (0.23) & 505 (0.99) \\ % src: mech/results.md samam_x8_full @2deadc3
+\samam{} x4, enc & 11 (0.04) & 241 (0.94) & 13 (0.03) & 481 (0.94) \\ % src: mech/results.md samam_x4_enc @2deadc3
+\samam{} x4, full & 111 (0.43) & 251 (0.98) & 223 (0.44) & 503 (0.98) \\ % src: mech/results.md samam_x4_full @2deadc3
+\stytr{}, emb & 11 (0.04) & 15 (0.06) & 11 (0.02) & 15 (0.03) \\ % src: mech/results.md stytr2_emb @2deadc3
+\stytr{}, content enc & 153 (0.60) & 255 (1.00) & 301 (0.59) & 509 (0.99) \\ % src: mech/results.md stytr2_enc @2deadc3
+\stytr{}, full & 43 (0.17) & 255 (1.00) & 47 (0.09) & 507 (0.99) \\ % src: mech/results.md stytr2_full @2deadc3
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item ERF facts (Table~\ref{tab:erf}, Fig.~\ref{fig:erf}): VGG-19's 99\% window is fixed in pixels (57--59 px at both resolutions); \samam{}'s 50\% window is small (enc 11--23 px) but its 99\% window is the whole image (ratio 0.94--0.99), with a centre peak plus cross-shaped long-range streaks along rows/columns (the four scan directions) --- global but anisotropic; \stytr{}'s content encoder spreads $\approx80\%$ of the mass almost uniformly (50\% window at $\approx0.6$ of the side at both resolutions, isotropic), while its full model is more local (43/47 px). Three architectures, three ERF shapes. Cost: \stytr{} $512^2$ full-model ERF needs 6.76~GB (explicit $4096\times4096$ attention); \samam{}/VGG runs took 31~s ($256^2$) and 66~s ($512^2$) for all 20 images. % src: mech/results.md 事实 @2deadc3; results/r1/metrics_summary.json runs.erf_256/erf_512 @2deadc3
+  \item Limits: gradient of one centre output w.r.t.\ the input, 20 images, one set of weights; not a statement about stylisation quality. % src: mech/results.md 局限 @2deadc3
 \end{itemize}
 \begin{figure}[t]
 \centering
 \figfile{../figs/r1_erf.pdf}{0.95\textwidth}
-\caption{Effective receptive field of the centre feature: \samam{} encoder vs.\ VGG-19 (AdaIN) vs.\ \stytr{}. \todo{agent A}}
+\caption{ERF maps at $512^2$ (log magnitude), top: encoder tap (VGG-19 / \samam{} x8 / \samam{} x4 / \stytr{}), bottom: full model. Source: \texttt{mech/figs/erf\_r512.svg}; cumulative curves in \texttt{mech/figs/erf\_cdf.svg}.}
 \label{fig:erf}
 \end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Video temporal consistency (RQ3): DAVIS 2017 val, 5 sequences $\times$ 30 frames $\times$ 3 styles, $856\times480$, official weights, \samam{} x8. Warping error = mean squared RGB difference (values in $[0,1]$) between $O_t$ and the RAFT-warped $O_{t-1}$ over non-occluded pixels (Ruder et al.\ mask); ``/input'' = ratio to the same error on the raw frames (0.00086). +blend: $\tilde O_t=O_t+\alpha M_t(\mathcal{W}_t(\tilde O_{t-1})-O_t)$, $\alpha=0.5$; +feat: same blend on \samam{}'s pre-decoder tokens. Time per frame is the median over 450 frames; for the variants it is the added cost.}
+\label{tab:video}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Stream & Warping error$\downarrow$ & /input & Content loss$\downarrow$ & Style loss$\downarrow$ & LPIPS$(O,C)\downarrow$ & ms/frame \\
+\midrule
+Input frames (floor) & 0.00086 & 1.00 & -- & -- & -- & -- \\ % src: results/r3/REPORT.md §3 / results/r3/summary.json video.summary.input @2deadc3
+AdaIN & 0.00910 & 10.55 & 2.111 & 1.164 & 0.608 & 96.3 \\ % src: results/r3/REPORT.md §3 adain @2deadc3
+\stytr{} & 0.00738 & 8.55 & 1.760 & 1.151 & 0.550 & 526.2 \\ % src: results/r3/REPORT.md §3 stytr2 @2deadc3
+\samam{} x8 (frame-wise) & 0.00459 & 5.32 & 1.231 & 1.313 & 0.466 & 139.0 \\ % src: results/r3/REPORT.md §3 samam @2deadc3
+\midrule
+AdaIN + blend & 0.00196 & 2.28 & 2.172 & 1.725 & 0.608 & $+0.9$ \\ % src: results/r3/REPORT.md §3 adain+blend @2deadc3
+\stytr{} + blend & 0.00159 & 1.84 & 1.666 & 1.580 & 0.536 & $+1.0$ \\ % src: results/r3/REPORT.md §3 stytr2+blend @2deadc3
+\samam{} x8 + blend & 0.00111 & 1.29 & 1.202 & 1.744 & 0.456 & $+0.8$ \\ % src: results/r3/REPORT.md §3 samam+blend @2deadc3
+\samam{} x8 + feat & 0.00213 & 2.47 & 1.415 & 1.808 & 0.521 & $+14.7$ \\ % src: results/r3/REPORT.md §3 samam+feat @2deadc3
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Video facts (Table~\ref{tab:video}, Fig.~\ref{fig:video}): frame-wise \samam{} has the lowest warping error of the three (38\% below \stytr{}, 50\% below AdaIN) and the lowest content loss / LPIPS, but the highest style loss (1.31 vs.\ 1.15/1.16); pixel blending removes most of the flicker for all three (to 1.3--2.3$\times$ the input floor) at the price of $+0.4$--$0.6$ in style loss; the feature-level blend (\samam{} only) sits in between. Fixing the style embedding across frames is bit-identical to recomputing it (the style branch depends on the style image only), so it is a saving, not a stabiliser. % src: results/r3/REPORT.md §3 @2deadc3; app/NOTES.md §4 @ba54c85
+  \item Per-frame ArtFID/CFSD and the frame-set FID are not in this run; the second-account video job recomputes them with different style images (drawn from the lab subset), so only rankings, not absolute values, will be comparable with Table~\ref{tab:video}: \todo{lab-tern-01, 预计 09-29}. % src: app/NOTES.md 16:20Z lab-tern-01 @ba54c85
+\end{itemize}
 \begin{figure}[t]
 \centering
-\figfile{../figs/r2_pilot_curves.pdf}{0.9\textwidth}
-\caption{Short-schedule training pilot: content/style/identity losses vs.\ iteration. \todo{agent B}}
-\label{fig:curves}
+\figfile{../figs/r3_video_stability.pdf}{0.9\textwidth}
+\caption{Warping error vs.\ style loss per stream (frame-wise and stabilised). Source: \texttt{results/r3/fig\_video\_stability.svg}.}
+\label{fig:video}
 \end{figure}
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Resolution scaling on the T4 (RQ4, kernel st-r3-bench-01): content-branch latency in ms (median of 10 after 3 warm-ups) / peak memory in MB; slope = least-squares slope of $\log$ latency vs.\ $\log$ pixels (1 = linear). \stytr{} has two points only. Full-model figures at $512^2$ (content + style branch): \samam{} x8 108.4~ms, \stytr{} 472.9~ms, AdaIN 106.0~ms $\Rightarrow$ \samam{}/\stytr{} latency ratio 0.233 (paper: \pv{0.034}/\pv{0.385} $=0.088$ on an RTX~3090). MACs at $512^2$ full, \texttt{thop} / \texttt{flop\_counter}: \samam{} x8 30.7 / 35.0~G, \stytr{} 141.7 / 399.2~G, AdaIN 189.8 / 189.8~G.}
+\label{tab:eff}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Method & $256^2$ & $512^2$ & $1024^2$ & $2048^2$ & slope (latency / memory) \\
+\midrule
+\samam{} x8, \texttt{mamba-ssm} scan & 35.4 / 127 & 84.7 / 243 & 322.8 / 704 & 1370.5 / 2552 & 0.89 / 0.73 \\ % src: results/r3/REPORT.md §1 samam:mamba @2deadc3; results/r3/summary.json bench.methods["samam:mamba"] @2deadc3
+\samam{} x8, pure-PyTorch chunked scan & 678.3 / 533 & 2786.4 / 1446 & 11127.6 / 5268 & OOM & 1.01 / 0.83 \\ % src: results/r3/summary.json bench.methods["samam:chunk"] @2deadc3
+AdaIN & 17.0 / 160 & 69.2 / 264 & 280.5 / 683 & 1075.2 / 2351 & 1.00 / 0.65 \\ % src: results/r3/summary.json bench.methods.adain @2deadc3
+\stytr{} & 71.8 / 530 & 363.5 / 1488 & OOM & OOM & 1.17 / 0.74 (2 points) \\ % src: results/r3/summary.json bench.methods.stytr2 @2deadc3
+\samam{} x4 & \multicolumn{4}{c}{\todo{lab-lynx-01 (x4 latency/memory/MACs 256--1024, 预计 09-29)}} & \todo{} \\ % expected source: results/r3/raw/lab-lynx-01/artifacts/summary.json via app/aggregate_lab.py
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item Efficiency facts (Table~\ref{tab:eff}, Fig.~\ref{fig:eff}): with the CUDA scan \samam{} x8's latency grows slightly sub-linearly in pixels over $256^2$--$2048^2$ (slope 0.89) and its memory slope is 0.73; AdaIN is linear (1.00); \stytr{} runs out of the 16~GB at $1024^2$. The pure-PyTorch scan is $33\times$ slower at $512^2$ and also OOMs at $2048^2$ because it materialises $(B,KC,L,N)$ tensors ($L=65536$ at $2048^2$, $\approx8.6$~GB each). Highest resolution reached on a $4032\times3024$ photo: \samam{} 4.66~s / 7.4~GB, AdaIN 3.15~s / 6.7~GB, \stytr{} OOM already at $2048\times1536$ (1.59~s / 9.7~GB at $1024\times768$). % src: results/r3/REPORT.md §1–2 @2deadc3; app/NOTES.md §6 @ba54c85
+  \item Version statement to keep next to every efficiency number: \caveat{我的效率/视频/高分辨率全部是 x8，报告里必须标版本、不能并列}; the paper's \pv{77.1}~G / \pv{18.50}~M / \pv{0.034}~s row is not assigned to a patch size here: \caveat{参数量差最可能是统计口径（thop 不计非标准层），MACs 差尚未解释；C 的 lab-lynx-01 将在 GPU 上按上游 \_\_main\_\_ 同协议实测 x4/x8 两套口径（预计 09-29 凌晨）}. % src: app/NOTES.md 16:20Z 节 (thop params x8 18.567783 M / x4 18.936551 M; thop MACs 128²×16 外推 x8 31.0 G / x4 104.2 G; “77.1 G 两个版本都对不上”) @eda87ac; results/r1/metrics_summary.json complexity @2deadc3; wording = coordinator message 2026-09-28 (supersedes the 15:00Z “Table 1 = x4” hypothesis)
+\end{itemize}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r3_efficiency.pdf}{0.95\textwidth}
+\caption{Latency and peak memory vs.\ pixels (log--log) on the T4 for \samam{} x8 (CUDA scan and pure-PyTorch scan), AdaIN and \stytr{}. Source: \texttt{results/r3/fig\_bench\_scaling.svg}.}
+\label{fig:eff}
+\end{figure}
+
+\begin{itemize}
+  \item Problems met and how they were solved (facts only):
+    \texttt{mamba-ssm} --- the official wheel (causal-conv1d 1.7.0 + mamba-ssm 2.3.2.post1, cu12/torch 2.10/cp312) installs in $\approx30$--60~s on the Kaggle image; CUDA scan vs.\ the repository's PyTorch scan agrees to max-abs $4.6\times10^{-5}$; % src: app/NOTES.md 08:20Z @ba54c85
+    T4 memory --- batch 8 at patch 4 OOMs, batch 2 used; baseline batch 8 at patch 8 peaks at 14.6~GB; % src: results/r2/abl_d_compare.json, results/r2/train01_summary.json @2deadc3
+    \stytr{} official code needed three compatibility shims (torchvision version test, \texttt{torch.\_six}, square-input assumption for 16:9 frames), implemented as wrappers without editing the third-party files; % src: app/NOTES.md §1 @ba54c85
+    Kaggle output size limit --- the $512^2$ x8 sample grid is not in the repository; % src: results/r1/metrics_table.md @2deadc3
+    GitHub tooling pushes text only --- figures are stored as SVG and converted to PDF at build time (README).
+\end{itemize}
 
 % =====================================================================
 % (f) Next Steps and Plan for Completion
 \section{Next steps and plan for completion}
 \begin{table}[h]
 \centering\small
-\caption{Plan to Week 14. Owners are team members (decided by the team).}
+\caption{Plan to Week 14. Owners are team members (decided by the team). Week-10 items are already queued on the second Kaggle account (job ids in brackets; results expected 09-29).}
 \label{tab:plan}
-\begin{tabular}{@{}llp{7.2cm}@{}}
+\begin{tabular}{@{}llp{9.2cm}@{}}
 \toprule
 Week & Owner & Deliverable \\
 \midrule
-10 & \todo{} & full ablation grid (\todo{6} variants) at equal budget; qualitative panels \\
-10--11 & \todo{} & video benchmark on \todo{n} DAVIS sequences; stabilised variant; warping-error table \\
-11 & \todo{} & resolution-scaling benchmark $256\to2048$; slope fit; high-res samples \\
-12 & \todo{} & final tables/figures frozen; report writing (each member own sections) \\
+10 & \todo{} & remaining ablations at 2000 steps: (a) zigzag$\to$raster [lab-maple-01], (b) no LoE [lab-maple-02], (e$''$) paper loss weights without identity [lab-cedar-01], (e$'$) seed 1 / switch 1000 [lab-heron-01/02]; second-seed pairs [lab-otter-01..04]; FID sample-size sensitivity [lab-quartz-01] \\
+10 & \todo{} & x4 counterpart for efficiency (params/MACs/latency) [lab-lynx-01]; video frame metrics incl.\ CFSD and set-level FID/ArtFID [lab-tern-01]; demonstration grids official vs.\ short-run checkpoints [lab-tern-02] \\
+11 & \todo{} & \stytr{}/AdaIN metrics on the 800-pair set (not scheduled yet; needed for the full Table~\ref{tab:repro}); ablation qualitative panels; decide on longer (c) runs if budget remains \\
+12 & \todo{} & final tables/figures frozen; report writing (each member own sections); method figure drawn \\
 13 & \todo{} & presentation rehearsal, demo recording; similarity and AI-content self-check \\
 14 & \todo{} & final report, code ZIP, submission \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{itemize}
-  \item Risks and fall-backs: GPU quota (reduce ablation iterations, keep variants); \texttt{mamba-ssm} unavailable (pure-PyTorch scan, state it in the efficiency section); \stytr{} weights unavailable (drop to AdaIN-only baseline).
+  \item Risks and fall-backs: GPU quota on the second account (reduce ablation iterations, keep variants; report 2000-step numbers only); FID noise at $N=800$ (report VGG-family metrics alongside; lab-quartz-01 quantifies the bias); unexplained MACs gap to the paper's Table~1 (report measured values with their protocol and version; never rank ours against the paper's row).
 \end{itemize}
 
 \bibliographystyle{plainnat}

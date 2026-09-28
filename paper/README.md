@@ -1,6 +1,10 @@
-# paper/ · 论文与文献（agent D 产出，2026-09-27）
+# paper/ · 论文与文献（agent D 产出，2026-09-27；2026-09-28 填入 GitHub 上已有的数字）
 
-## 状态：未编译
+## 状态：未编译；数字已按 GitHub main 填入
+
+- 2026-09-28：`progress/main.tex`（Week 9 进度报告）与 `final/main.tex` 里凡是 GitHub 上已有的数字都已填入。**每个数字旁有 `% src:` 注释**，写明仓库文件路径与读取时的 commit（`@2deadc3` = `2deadc3e27fbdfa8a35d735ae854b6468ae27c70`，2026-09-28T16:17:45Z；`app/NOTES.md` 用 `@ba54c85`）。没跑出的数仍是 `\todo{}`，占位文字写明将产出它的 kernel（第二账号 `lab-*`，预计 09-29）。
+- 新宏 `\caveat{}`（橙色无衬线）：从作战室 §8 / results 文件**原句照搬**的限定语（"效率/视频全是 x8、必须标版本"、参数量/MACs 口径差的固定措辞（协调者 09-28 修正：不再写"Table 1 = x4"）、图源不同、FID 800 vs 40 张、seed 成对结论降级措辞、identity 项措辞、"2000 步 = 官方 1%"）。写正文时翻译成英文即可，不得删、不得软化。
+- 正文段落仍然一个都没写（课程 AI ≤ 30% 规矩）。
 
 共享机器上没有 TeX 发行版，本目录的 `.tex` 没有编译过，只做了程序检查（`verify/check_tex.py`：括号配对、`\begin/\end` 配对、`\cite` 键全在 `refs.bib`、`\ref` 标签全有定义、bib 字段齐全）。写完后请在本地或 Overleaf 用 **XeLaTeX** 编译（作者名是中文，靠 `xeCJK`；pdfLaTeX 会报错）。
 
@@ -20,33 +24,49 @@ Overleaf：Compiler 选 XeLaTeX；`refs.bib` 在上一级目录，要么整个 `
 | `paper_facts.md` | SaMam 论文事实表，每条带页码：数据集与测试协议、指标定义、Table 1 全部 15 列、Table 2 组件消融、补充材料 Table III 容量消融、效率条件、训练细节、组件定义、**论文 vs 代码 5 处不一致**。A/B/C 对齐协议的依据。 |
 | `refs.bib` | 33 条参考文献，每条上方注释写明 2026-09-27 用什么一手记录核实（arXiv 摘要页 / Crossref DOI / PMLR / NeurIPS / CVF 页 / Kaggle 页）。核不到的没写。 |
 | `lit_notes.md` | 每篇一句话「对本文有什么用」+ 核法 + 链接；末尾列出未收录与有保留的条目（含 CVF/IEEE 页码差）。 |
-| `progress/main.tex` | Week 9 进度报告骨架：课程要求的 a–f 六节；复现表、方法图与 ERF/曲线占位、Week 10–14 计划表。 |
-| `final/main.tex` | Week 14 期末报告骨架：课程要求的 a–h 八节；方法图占位、复现表（论文 vs 官方权重 vs 短程训练）、消融配置表与结果表、视频时序一致性表、效率图与表占位、"与原论文协议差异"小节、数据集与代码节、成员贡献表。 |
+| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²）、短程训练 vs 官方表、消融表（基线/(c) 两 seed、(d)、(e)、(e′)）、ERF 表、视频表、效率表；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
+| `final/main.tex` | Week 14 期末报告骨架（结构未动，同一批数字已填）：课程要求的 a–h 八节；方法图占位、复现表、消融配置表与结果表（A/G/P/I 已填，B/C 待 lab-maple-01/02）、视频时序一致性表、效率表（x4 行待 lab-lynx-01）、"与原论文协议差异"小节、数据集与代码节、成员贡献表（人数未定，未动）。 |
 | `presentation_outline.md` | 12–15 分钟讲稿线，5 块每块 ≥2 分钟，每张幻灯一句话，附提问预案。 |
 | `verify/fetch_meta.py` | 文献核实脚本；`arxiv_meta.json`、`crossref_meta.json`、`fetch_meta.log` 是抓下来的一手记录。 |
 | `verify/check_tex.py` | `.tex`/`.bib` 静态检查脚本。 |
 | `upstream/`（不入 git） | CVF 正文与补充材料 PDF、pdftotext 文本、上游代码 6 个文件的快照。版权与体积原因只留本机。 |
-| `figs/` | 空目录。图由 A/B/C 产出后拷进来，文件名见下表；文件不存在时编译出红色占位框，不报错。 |
+| `figs/convert_svgs.sh` | 把仓库里的 SVG 图转成 `.tex` 引用的 PDF（见下节）。PDF 被 `.gitignore` 忽略，不进仓库。 |
+| `figs/` | 只放脚本；PDF 在本地生成。文件不存在时编译出红色占位框，不报错。 |
 | `course_project.txt` | 课程要求原文（PDF 转文本）。 |
 
 ## 数字与颜色约定
 
-- `\todo{}`（红）：我们自己实验的数字，一个都没填；填之前到 `results/r1–r3` 的 JSON 和作战室第 8 节核对。
+- `\todo{}`（红）：还没有的数字。占位文字写明预期来源（kernel id / 文件），例如 `\todo{lab-maple-01, 预计 09-29}`。已填的数字旁边一律有 `% src: <仓库路径> @<commit>` 注释；改数字必须同时改注释。
+- `\caveat{}`（橙）：必须带进正文的限定语，原句照搬，见上。
 - `\pv{}`（灰）：从 SaMam 论文抄录的数字，全部出自 `paper_facts.md`（带页码，2026-09-27 对着 CVF PDF 核过）。不要改；正文引用时写"论文报告"。
 - 论文没报的（AdaIN 任何定量数字、CFSD 公式、训练硬件/时长）在骨架里就是 `\todo{}` 或 `--`，不要补脑。
 
-## 图文件名约定（`\figfile` 引用的路径，相对 `figs/`）
+## 图：SVG → PDF（`\figfile` 引用的路径，相对 `figs/`）
 
-| 文件 | 来源 | 用在 |
+仓库里**只有 SVG**（GitHub MCP 只能推文本，位图与 PDF 不进仓库）。编译前在仓库根目录跑一次：
+
+```bash
+bash paper/figs/convert_svgs.sh
+# 等价的单条命令（三选一，按可用性）：
+rsvg-convert -f pdf -o paper/figs/r1_erf.pdf mech/figs/erf_r512.svg          # librsvg，矢量
+inkscape mech/figs/erf_r512.svg --export-type=pdf --export-filename=paper/figs/r1_erf.pdf   # 矢量
+magick -density 300 mech/figs/erf_r512.svg paper/figs/r1_erf.pdf              # ImageMagick，栅格化（共享机器上只有这个，已测通）
+```
+
+| `.tex` 里的文件 | 仓库里的 SVG 来源 | 用在 |
 | --- | --- | --- |
-| `method_overview.pdf` | 团队自绘（不能复制论文图） | progress/final 方法节 |
-| `r1_erf.pdf` | agent A，ERF 对比 | progress/final |
-| `r1_qualitative.pdf` | agent A（+B 短程模型一列） | final |
-| `r2_pilot_curves.pdf` | agent B，短程 pilot 曲线 | progress |
-| `r2_loss_curves.pdf` | agent B，全模型 + 消融曲线 | final |
-| `r3_video_frames.pdf` | agent C，连续帧与 warp 差 | final |
-| `r3_efficiency.pdf` | agent C，log–log 延迟/显存 | final |
-| `r3_highres.pdf` | agent C，高分辩率样例 | final |
+| `r1_erf.pdf` | `mech/figs/erf_r512.svg`（A；`r1_erf_r256.pdf` ← `erf_r256.svg`，`r1_erf_cdf.pdf` ← `erf_cdf.svg`） | progress/final |
+| `r2_pilot_curves.pdf` | `results/r2/train01_losses.svg`（B） | progress |
+| `r2_seed_pair_curves.pdf` | `results/r2/seed_pair_curves.svg`（B） | progress |
+| `r2_abl_e2_curves.pdf` | `results/r2/abl_e2_curves.svg`（B） | progress |
+| `r2_abl_{c,d,e}_curves.pdf` | `results/r2/abl_{c,d,e}_curves.svg`（B） | 备用 |
+| `r3_efficiency.pdf` | `results/r3/fig_bench_scaling.svg`（C） | progress/final |
+| `r3_video_stability.pdf` | `results/r3/fig_video_stability.svg`（C） | progress |
+| `method_overview.pdf` | 团队自绘（不能复制论文图），暂无 | progress/final 方法节 |
+| `r1_qualitative.pdf` | 暂无（A 的样例网格在 Kaggle 输出里；lab-tern-02 会出演示网格 JPEG） | final |
+| `r2_loss_curves.pdf` | 暂无（final 用：全模型 + 全部消融一图） | final |
+| `r3_video_frames.pdf` | 暂无（帧在 Kaggle 输出里，不进仓库） | final |
+| `r3_highres.pdf` | 暂无（4032×3024 样例在 st-r3-bench-01 输出里） | final |
 
 ## 写作规矩（来自 BRIEF 与课程要求）
 
