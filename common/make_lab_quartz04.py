@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import shutil
 import statistics
 import time
@@ -192,6 +193,34 @@ def stylise_all(model, wrapper: str, contents: list, styles: list, output_dir: P
             "peak_memory_mb": round(torch.cuda.max_memory_allocated() / 2 ** 20, 1) if device.type == "cuda" else None}
 
 
+def build_guarded(wrapper: str, repositories: dict, weights: dict, device: torch.device, checkpoint: Optional[str],
+                  use_cuda_scan: bool) -> tuple:
+    """Build one wrapper while protecting CUDA_VISIBLE_DEVICES.
+
+    One upstream repository overwrites that variable at import time (models/transformer.py sets it to "2, 3");
+    the CUDA runtime is already initialised so kernels keep running, but torch.cuda.device_count() re-parses the
+    variable and returns 0, which breaks every later torch.load(map_location="cuda"). The variable is restored to
+    its previous state right after the build and the device count is asserted, so a failure surfaces immediately.
+    """
+    before = os.environ.get("CUDA_VISIBLE_DEVICES")
+    try:
+        model = build_model(wrapper, repositories, weights, device, samam_checkpoint=checkpoint, use_cuda_scan=use_cuda_scan)
+    finally:
+        after = os.environ.get("CUDA_VISIBLE_DEVICES")
+        if before is None:
+            os.environ.pop("CUDA_VISIBLE_DEVICES", None)
+        else:
+            os.environ["CUDA_VISIBLE_DEVICES"] = before
+    count = torch.cuda.device_count() if device.type == "cuda" else 1
+    guard = {"visible_devices_before": before, "visible_devices_after_import": after,
+             "restored": os.environ.get("CUDA_VISIBLE_DEVICES") == before, "device_count_after_build": count}
+    if after != before:
+        logger.warning("%s import changed CUDA_VISIBLE_DEVICES from %r to %r; restored", wrapper, before, after)
+    if device.type == "cuda" and count < 1:
+        raise RuntimeError(f"torch.cuda.device_count() is {count} after building {wrapper}; CUDA_VISIBLE_DEVICES became {after!r}")
+    return model, guard
+
+
 def evaluate_network(key: str, repositories: dict, weights: dict, device: torch.device, use_cuda_scan: bool,
                      contents: list, styles: list, eval_list: Path, content_root: Path, style_root: Path,
                      metric_deadline: float) -> dict:
@@ -199,9 +228,9 @@ def evaluate_network(key: str, repositories: dict, weights: dict, device: torch.
     output_dir = TMP_ROOT / "stylised" / key
     wrapper = WRAPPER[key]
     checkpoint = weights[CHECKPOINT_KEY[key]] if key in CHECKPOINT_KEY else None
-    model = build_model(wrapper, repositories, weights, device, samam_checkpoint=checkpoint, use_cuda_scan=use_cuda_scan)
+    model, guard = build_guarded(wrapper, repositories, weights, device, checkpoint, use_cuda_scan)
     entry = {"label": LABELS[key], "parameters_m": round(model.parameter_count() / 1e6, 3),
-             "load_report": getattr(model, "load_report", None)}
+             "load_report": getattr(model, "load_report", None), "cuda_guard": guard}
     entry["stylise"] = stylise_all(model, wrapper, contents, styles, output_dir, device)
     logger.info("%s stylised: %s", key, entry["stylise"])
     del model
@@ -352,6 +381,10 @@ def main() -> dict:
                      "protocol": "public 20 x 40 evaluation images; short-side resize + centre crop to 512 for photograph and "
                                  "painting; PNG outputs; FID/ArtFID against the 40 paintings; per-pair VGG, LPIPS (AlexNet), SSIM, CFSD",
                      "environment": describe_environment(), "criteria": CRITERIA, "notes": [], "networks": {}}
+    # describe_environment() initialised CUDA; query the device count now so torch caches the true value before any
+    # upstream import can touch CUDA_VISIBLE_DEVICES, and record both for the log.
+    summary["environment"]["visible_devices"] = os.environ.get("CUDA_VISIBLE_DEVICES")
+    summary["environment"]["device_count"] = torch.cuda.device_count() if torch.cuda.is_available() else 0
 
     def save() -> None:
         summary["elapsed_seconds"] = round(time.time() - started, 1)
