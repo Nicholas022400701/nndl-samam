@@ -54,7 +54,7 @@ KERNELS = {
     "lab-tern-02": {
         "title": "Lab Tern 02",
         "datasets": ["lab-weights", "lab-ckpt-a", "lab-subset"],
-        "modules": ["environment", "style_models", "demo_job"],
+        "modules": ["environment", "style_models", "metrics_suite", "demo_job"],
         "job": "demo_job",
         "intro": (
             "This notebook is a visual demonstration of the state-space style transfer network. It stylises a handful "

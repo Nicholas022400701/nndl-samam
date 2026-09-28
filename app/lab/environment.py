@@ -132,8 +132,23 @@ def describe_environment() -> dict:
             "gpu": torch.cuda.get_device_name(0) if cuda else None, "python": sys.version.split()[0]}
 
 
+def json_default(value):
+    """Serialise the tensor, array and path values that end up in the summaries."""
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, (set, frozenset, tuple)):
+        return list(value)
+    if isinstance(value, torch.Tensor):
+        return value.detach().cpu().tolist()
+    if hasattr(value, "tolist"):  # numpy scalars and arrays
+        return value.tolist()
+    if hasattr(value, "item"):
+        return value.item()
+    return str(value)
+
+
 def write_json(path: Path, payload: dict) -> None:
     """Write a JSON file, creating the parent directory when needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as handle:
-        json.dump(payload, handle, indent=1)
+        json.dump(payload, handle, indent=1, default=json_default)

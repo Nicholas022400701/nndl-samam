@@ -197,18 +197,17 @@ def main() -> dict:
         torch.cuda.empty_cache()
         env.write_json(summary_path, summary)
 
-    x4 = summary["models"]["samam_x4"]
-    x8 = summary["models"]["samam_x8"]
-    summary["comparison"] = {
-        "paper": PAPER_REFERENCE,
-        "samam_x4": {"macs_g_full_512": x4["thop_full_512"].get("macs_g"), "params_m": x4["parameters_m"],
-                     "seconds_full_512": (x4["latency"]["full_512"].get("median_ms") or 0) / 1000},
-        "samam_x8": {"macs_g_full_512": x8["thop_full_512"].get("macs_g"), "params_m": x8["parameters_m"],
-                     "seconds_full_512": (x8["latency"]["full_512"].get("median_ms") or 0) / 1000},
-    }
+    summary["comparison"] = {"paper": PAPER_REFERENCE}
+    for name in ("samam_x4", "samam_x8"):
+        entry = summary["models"][name]
+        full = entry.get("latency", {}).get("full_512", {})
+        summary["comparison"][name] = {
+            "macs_g_full_512": entry.get("thop_full_512", {}).get("macs_g"), "params_m": entry["parameters_m"],
+            "params_m_thop": entry.get("thop_full_512", {}).get("params_m"),
+            "seconds_full_512": (full.get("median_ms") or 0) / 1000}
     summary["elapsed_seconds"] = round(time.time() - started, 1)
     env.write_json(summary_path, summary)
     for name, row in summary["comparison"].items():
-        log.info("%-9s MACs %6.2f G  params %6.2f M  full 512 %.4f s", name, row["macs_g_full_512"] or float("nan"),
-                 row["params_m"], row["seconds_full_512"])
+        log.info("%-9s MACs %6.2f G  params %6.2f M  full 512 %.4f s", name, row.get("macs_g_full_512") or float("nan"),
+                 row["params_m"], row.get("seconds_full_512") or float("nan"))
     return summary

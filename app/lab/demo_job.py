@@ -95,18 +95,31 @@ def choose_images(directory: Path, count: int, seed: int) -> list[Path]:
     return random.Random(seed).sample(files, count)
 
 
-def build_models(upstream: Path, weights: dict[str, str], device: torch.device, use_cuda_scan: bool) -> dict[str, SamamModel]:
-    """Load the released weights strictly and the short-run checkpoints leniently, recording what was found."""
+def build_models(upstream: Path, weights: dict[str, str], device: torch.device,
+                 use_cuda_scan: bool) -> tuple[dict[str, SamamModel], dict[str, dict]]:
+    """Load the released weights strictly and the short-run checkpoints leniently, recording what was found.
+
+    Returns the usable models and a report for every checkpoint, including the ones that were skipped.
+    """
     models: dict[str, SamamModel] = {}
+    reports: dict[str, dict] = {}
     for name, (weight_key, file_name) in CHECKPOINTS.items():
         path = weights[weight_key] if weight_key else env.find_file(file_name, must_exist=False)
         if path is None:
             log.warning("%s: %s is not attached; skipped", name, file_name)
+            reports[name] = {"status": "missing", "checkpoint": file_name}
             continue
-        model = SamamModel(upstream, str(path), device, patch_size=8, use_cuda_scan=use_cuda_scan, strict=weight_key is not None)
+        try:
+            model = SamamModel(upstream, str(path), device, patch_size=8, use_cuda_scan=use_cuda_scan,
+                               strict=weight_key is not None)
+        except Exception as error:  # a short-run checkpoint of another variant has differently shaped tensors
+            log.error("%s: %s could not be loaded (%s); skipped", name, file_name, str(error)[:200])
+            reports[name] = {"status": "incompatible", "checkpoint": env.short_path(path), "error": str(error)[:300]}
+            continue
         report = model.load_report
         report.update({"checkpoint": env.short_path(path), "variant": model.hyper_parameters.get("variant", "base"),
-                       "parameters": model.parameter_count()})
+                       "parameters": model.parameter_count(), "status": "loaded"})
+        reports[name] = report
         if report["missing_keys"]:
             log.error("%s: %d missing tensors, the checkpoint does not match the network; skipped", name, report["missing_keys"])
             report["status"] = "incompatible"
@@ -114,7 +127,7 @@ def build_models(upstream: Path, weights: dict[str, str], device: torch.device, 
         log.info("%s: step %s, variant %s, %d unexpected tensors", name, report["global_step"], report["variant"],
                  report["unexpected_keys"])
         models[name] = model
-    return models
+    return models, reports
 
 
 def main(config: Optional[DemoConfig] = None) -> dict:
@@ -134,12 +147,14 @@ def main(config: Optional[DemoConfig] = None) -> dict:
         raise FileNotFoundError("the content or the style images are not attached")
     contents = choose_images(content_dir, config.content_count, config.seed)
     styles = choose_images(style_dir, config.style_count, config.seed + 1)
-    models = build_models(repositories["SaMam"], weights, device, mamba["ok"])
+    models, load_reports = build_models(repositories["SaMam"], weights, device, mamba["ok"])
+    if not models:
+        raise RuntimeError("no checkpoint could be loaded")
     vgg = VggFeatures(weights["vgg"]).to(device)
     summary: dict = {"job": "demo", "environment": env.describe_environment(), "cuda_selective_scan": mamba,
                      "upstream_commit": env.REPOSITORIES["SaMam"][1], "config": asdict(config),
                      "inputs": {"content": [env.short_path(p) for p in contents], "style": [env.short_path(p) for p in styles]},
-                     "models": {name: model.load_report for name, model in models.items()}, "rows": [], "grids": []}
+                     "models": load_reports, "rows": [], "grids": []}
     summary_path = env.ARTIFACT_DIR / "summary.json"
     model_names = list(models)
     style_tensors = [load_square(path, config.style_resolution).to(device) for path in styles]
