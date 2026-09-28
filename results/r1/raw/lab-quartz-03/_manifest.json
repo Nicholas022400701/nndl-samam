@@ -1,0 +1,67 @@
+{
+ "fetchedAt": "2026-09-28T21:25:25Z",
+ "got": [
+  [
+   "artifacts/fid_vs_references.svg",
+   63758
+  ],
+  [
+   "artifacts/report.md",
+   3387
+  ],
+  [
+   "artifacts/summary.json",
+   15950
+  ],
+  [
+   "artifacts/table.md",
+   856
+  ]
+ ],
+ "kernelSec": 1988.184516884,
+ "listed": 14,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "artifacts/features/disjoint_references.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/lpips_adain.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/lpips_samam_x4.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/lpips_samam_x8.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/lpips_stytr2.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/scan_references.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/stylised_adain.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/stylised_samam_x4.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/stylised_samam_x8.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/stylised_stytr2.npy",
+   "fetchSkip"
+  ]
+ ],
+ "totalBytes": 1184802
+}

@@ -1,0 +1,35 @@
+{
+ "fetchedAt": "2026-09-28T21:25:24Z",
+ "got": [
+  [
+   "artifacts/losses.json",
+   94065
+  ],
+  [
+   "artifacts/previews/step_001000.jpg",
+   195964
+  ],
+  [
+   "artifacts/previews/step_001700.jpg",
+   205558
+  ],
+  [
+   "artifacts/summary.json",
+   1814
+  ]
+ ],
+ "kernelSec": 4568.675083382,
+ "listed": 6,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "artifacts/checkpoints/last.ckpt",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/checkpoints/model_only.pt",
+   "fetchSkip"
+  ]
+ ],
+ "totalBytes": 593952
+}
