@@ -58,7 +58,7 @@
 - 定量表（Table 1）：**20 张内容图 × 40 张风格图 = 800 张结果/方法**，报平均值（p.7 §4.2.2(1)）。内容/风格图具体来源与分辩率论文未给（合理推断来自 COCO/WikiArt，但论文没写，标"待核"）。
 - 基线结果获取：跑各方法官方代码、默认配置（p.7 §4.2）。
 - 效率（Table 1 说明）：Run time 与 MACs 在 **512×512 输出分辨率、单卡 NVIDIA RTX 3090** 上测（p.6）。DiffuseIT 与 VCT 不报 MACs（推理时训练）（p.7）。
-- 代码测试默认：风格图短边 resize 到 `--style-size 256` 再中心裁 256×256；内容图不缩放（code:TEST/test_image.py:48; dataset.py:32-46）。
+- 代码测试默认（`TEST/test_image.py`，上游 Chernobyllight/SaMam @b0911ac）：风格图 `--style-size` 默认 256（test_image.py:48–49，help 原文 "Style images are resized such that the smaller edge has this size"），变换 `TEST/test_utils.py:32–36` `style_transforms(size)` = `Compose([Resize(size), ToTensor()])` → 短边 256、保长宽比、**无中心裁**（test_utils.py:7 导入了 CenterCrop 但测试路径未用）；内容图 `TEST/test_utils.py:39–43` `content_transforms()` 只有 ToTensor → 原尺寸不缩放；输出 test_image.py:47 `--save-as` 默认 png，test_utils.py:19–23 `save()` = torchvision `save_image`，不 resize 回原尺寸，test_image.py:105 每对一文件 `{i:02}--{j:02}.png`；test_image.py:62 `--mamba-from-trion` 默认 1；:56 `--patch-size` 默认 8；:46 `--model_ckpt` 默认为作者本机私有路径 iteration_200000.ckpt（不可得）。中心裁只在训练/验证侧：`TRAIN/lightning_module/dataset.py:36`（style_transforms = Resize + CenterCrop）与 `datamodule.py:53`（val 内容 CenterCrop(256)）。对 512² 方图，短边 256 无裁剪与中心裁 256 结果相同，数字层面无影响。（2026-09-28 修正，quartz-05 登记 3a8af0b 之后：旧写法“再中心裁 256×256（code:TEST/test_image.py:48; dataset.py:32-46）”把训练侧 dataset.py 的变换误记为测试路径；A 指出，D 对 GitHub 上述四个文件 @b0911ac 逐行复核。）
 - ERF（S.5 §3.1）：随机 50 内容 + 50 风格，缩放到 256×256，生成 2500 张，对中心像素求平均 ERF，比较 AdaIN/AesPA/S2WAT/StyTr²/CAPVST/SaMam（S.6 Fig.III）。正文 Fig.6 展示 SaMam 训练前后 ERF（p.7）。
 - 用户研究（S.5 §3.4, Table II）：25 内容 × 25 风格 → 每人 25 组样本，40 人共 1000 票；三维度 content / style / overall。SaMam 得票 641/605/627。
 - Content leak 实验（S.5 §3.3, Fig.V–VI）：同一风格化反复 1、10、20 轮。
