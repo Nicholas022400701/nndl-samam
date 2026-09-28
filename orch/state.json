@@ -1,14 +1,87 @@
 {
  "jobs": {
+  "lab-cedar-01": {
+   "gpu": true,
+   "needH": 2.0,
+   "owner": "B",
+   "timeoutSec": 9400
+  },
+  "lab-heron-01": {
+   "gpu": true,
+   "needH": 1.0,
+   "owner": "B",
+   "timeoutSec": 4700
+  },
+  "lab-heron-02": {
+   "gpu": true,
+   "needH": 1.4,
+   "owner": "B",
+   "timeoutSec": 6600
+  },
   "lab-juniper-01": {
+   "endedAt": "2026-09-28T15:54:15Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetched": [
+    "artifacts/summary.json"
+   ],
+   "fetchedAt": "2026-09-28T15:54:19Z",
+   "fetchedBytes": 4449,
    "gpu": true,
    "kernelHash": "0f8ad3e36052",
+   "lastRunTime": "2026-09-28T15:34:12Z",
    "needH": 0.1,
    "owner": "E",
    "pushedAt": "2026-09-28T15:34:11Z",
-   "status": "PUSHED",
+   "skipped": [],
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T15:54:15Z",
    "timeoutSec": 900,
+   "version": 1,
+   "wallH": 0.023,
+   "wallSource": "kernel log"
+  },
+  "lab-maple-01": {
+   "gpu": true,
+   "needH": 2.5,
+   "owner": "B",
+   "timeoutSec": 11700
+  },
+  "lab-maple-02": {
+   "gpu": true,
+   "needH": 2.5,
+   "owner": "B",
+   "timeoutSec": 11700
+  },
+  "lab-otter-01": {
+   "gpu": true,
+   "kernelHash": "69cc87b62499",
+   "needH": 2.45,
+   "owner": "B",
+   "pushedAt": "2026-09-28T15:54:17Z",
+   "status": "PUSHED",
+   "timeoutSec": 11400,
    "version": 1
+  },
+  "lab-otter-02": {
+   "gpu": true,
+   "kernelHash": "c83b307b1086",
+   "needH": 2.25,
+   "owner": "B",
+   "pushedAt": "2026-09-28T15:54:19Z",
+   "status": "PUSHED",
+   "timeoutSec": 10500,
+   "version": 1
+  },
+  "lab-otter-03": {
+   "needH": 0.4,
+   "owner": "B",
+   "timeoutSec": 3300
+  },
+  "lab-otter-04": {
+   "needH": 0.4,
+   "owner": "B",
+   "timeoutSec": 3300
   },
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
@@ -18438,6 +18511,21 @@
    "hiddenGpu": false,
    "quotaRemainH": 30.0,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-juniper-01 COMPLETE",
+    "pushed lab-otter-01",
+    "pushed lab-otter-02",
+    "fetched lab-juniper-01 1 files"
+   ],
+   "at": "2026-09-28T15:54:15Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 29.976,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18482,5 +18570,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T15:34:08Z"
+ "updatedAt": "2026-09-28T15:54:15Z"
 }

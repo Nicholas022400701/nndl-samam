@@ -1,0 +1,28 @@
+{
+  "torch_version": "2.10.0+cu128",
+  "cuda_available": true,
+  "device_name": "Tesla T4",
+  "total_memory_gb": 15.6,
+  "matmul_4096_ms": 38.17,
+  "network_ok": true,
+  "mounts": {
+    "datasets": {
+      "file_count": 20015,
+      "total_mb": 3195.6,
+      "examples": [
+        "<u>/lab-ckpt-a/model_only.pt",
+        "<u>/lab-ckpt-a/step_002000_model_only.pt",
+        "<u>/lab-refnets/.done",
+        "<u>/lab-refnets/adain_decoder.pth",
+        "<u>/lab-refnets/raft_large_C_T_SKHT_V2-ff5fadd5.pth",
+        "<u>/lab-refnets/stytr2_decoder_iter_160000.pth",
+        "<u>/lab-refnets/stytr2_embedding_iter_160000.pth",
+        "<u>/lab-refnets/stytr2_transformer_iter_160000.pth",
+        "<u>/lab-refnets/vgg_normalised.pth",
+        "<u>/lab-subset/.done",
+        "<u>/lab-subset/data512/content/000000000034.jpg",
+        "<u>/lab-subset/data512/content/000000000071.jpg"
+      ]
+    }
+  }
+}

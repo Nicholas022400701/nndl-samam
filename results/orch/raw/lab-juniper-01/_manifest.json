@@ -1,0 +1,14 @@
+{
+ "fetchedAt": "2026-09-28T15:54:19Z",
+ "got": [
+  [
+   "artifacts/summary.json",
+   1008
+  ]
+ ],
+ "kernelSec": 84.08227771,
+ "listed": 1,
+ "sessionLog": true,
+ "skipped": [],
+ "totalBytes": 4449
+}
