@@ -105,7 +105,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T21:25:20Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T22:25:46Z",
+   "statusAt": "2026-09-28T22:26:14Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -323,7 +323,7 @@
    "owner": "C",
    "pushedAt": "2026-09-28T22:05:38Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T22:25:46Z",
+   "statusAt": "2026-09-28T22:26:14Z",
    "timeoutSec": 3300,
    "version": 1
   },
@@ -857,17 +857,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [
-    "fetched st-orch-test-01 3 files"
-   ],
-   "at": "2026-09-27T13:07:01Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 22.328,
-   "unknown": false
-  },
   {
    "actions": [
     "adopted st-r1-conc-01",
@@ -1950,6 +1939,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 18.789,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T22:26:14Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 18.773,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1994,5 +1993,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T22:25:46Z"
+ "updatedAt": "2026-09-28T22:26:14Z"
 }
