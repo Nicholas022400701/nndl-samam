@@ -7794,7 +7794,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T12:01:23Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T12:31:29Z",
+   "statusAt": "2026-09-28T12:46:33Z",
    "timeoutSec": 4200,
    "version": 1
   },
@@ -18203,6 +18203,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 0.953,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T12:46:33Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "hiddenGpu": false,
+   "quotaRemainH": 0.702,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18247,5 +18257,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T12:31:29Z"
+ "updatedAt": "2026-09-28T12:46:33Z"
 }
