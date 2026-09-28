@@ -1,0 +1,144 @@
+{
+ "config": {
+  "upstream": "/kaggle/tmp/upstream",
+  "vgg": "datasets/lab-weights/vgg_normalised.pth",
+  "checkpoint": "notebooks/lab-otter-01/artifacts/checkpoints/model_only.pt",
+  "output_dir": "/kaggle/working/artifacts",
+  "eval_list": "/kaggle/tmp/lab/eval_list.json",
+  "content_dir": "datasets/coco-2017-dataset/coco2017/val2017",
+  "style_dir": "datasets/wikiart",
+  "resolutions": "512,256",
+  "max_styles": 0,
+  "art_inception": "datasets/lab-weights/art_inception.pth",
+  "max_seconds": 2400.0,
+  "reserve_seconds": 150.0,
+  "grid": 6,
+  "scan_backend": "cuda",
+  "allow_torch_fallback": false,
+  "device": null
+ },
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "stages": {
+  "r512": {
+   "resolution": 512,
+   "n_content": 20,
+   "n_style": 40,
+   "n": 800,
+   "partial": false,
+   "stylize_seconds": 195.8,
+   "seconds_per_pair": 0.2448,
+   "peak_memory_gb": 0.402,
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": 2.13719,
+     "content_relu4_1": 0.96089,
+     "content_relu5_1": 1.1763,
+     "style_upstream": 4.07216,
+     "style_relu1_4": 2.91007,
+     "lpips_alex": 0.49723,
+     "ssim": 0.51724,
+     "cfsd": 0.12208
+    },
+    "set_level": {
+     "fid": 24.101190081471366,
+     "art_fid": 37.58226183822952,
+     "lpips_mean": 0.4972302793711424,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 324.7
+   }
+  },
+  "r256": {
+   "resolution": 256,
+   "n_content": 20,
+   "n_style": 40,
+   "n": 800,
+   "partial": false,
+   "stylize_seconds": 58.3,
+   "seconds_per_pair": 0.0729,
+   "peak_memory_gb": 5.898,
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": 2.25988,
+     "content_relu4_1": 1.01217,
+     "content_relu5_1": 1.24771,
+     "style_upstream": 5.42664,
+     "style_relu1_4": 3.46928,
+     "lpips_alex": 0.48427,
+     "ssim": 0.47225,
+     "cfsd": 0.06568
+    },
+    "set_level": {
+     "fid": 23.87332183850908,
+     "art_fid": 36.91865288489208,
+     "lpips_mean": 0.4842670844122767,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 86.0
+   }
+  }
+ },
+ "status": "done",
+ "elapsed_seconds": 690.2,
+ "checkpoint": "notebooks/lab-otter-01/artifacts/checkpoints/model_only.pt",
+ "global_step": 2000,
+ "hyper_parameters": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0,
+  "style_weight": 7.0,
+  "content_weight": 7.0,
+  "lambda1": 70.0,
+  "lambda2": 1.0,
+  "lr": 0.0001,
+  "identity": 1,
+  "identity_off_step": 0,
+  "variant": "base"
+ },
+ "model": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0
+ },
+ "variant": "base",
+ "replaced_modules": 0,
+ "missing_keys": [],
+ "unexpected_keys": [],
+ "parameters_m": 19.772,
+ "scan_backend": "cuda",
+ "scan_install": {
+  "status": "already installed",
+  "seconds": 0
+ },
+ "vgg": "datasets/lab-weights/vgg_normalised.pth",
+ "art_inception": "datasets/lab-weights/art_inception.pth",
+ "missing_content": [],
+ "missing_style": []
+}
