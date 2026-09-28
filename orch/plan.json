@@ -34,7 +34,7 @@
  "owners": {
   "B": {
    "budgetH": 18,
-   "maxConcurrent": 1,
+   "maxConcurrent": 2,
    "priority": 0,
    "resultsDir": "results/r2"
   },
@@ -47,7 +47,7 @@
   "C": {
    "budgetH": 5,
    "maxConcurrent": 1,
-   "priority": 1,
+   "priority": -1,
    "resultsDir": "results/r3"
   },
   "E": {
@@ -60,5 +60,5 @@
  "jobsFiles": "orch/plan/<owner>.json, one JSON array per owner (A/B/C/E); this file keeps only limits and owners, see orch/README.md",
  "accountNote": "2026-09-28T14:00Z: second Kaggle account (prefix lab-, see BRIEF-2.md); budgetSince makes the owner budgets count only runs pushed after the switch; old st- outputs stay under results/*/raw/",
  "jobs": [],
- "laneNote": "2026-09-28T16:5xZ: B.maxConcurrent 2->1 temporarily so that A/C short jobs (quartz-01, tern-01, lynx-01, tern-02; 2.8 h total) take the second GPU slot once otter-01/02 finish; coordinator restores 2 after tern-02 is pushed"
+ "laneNote": "2026-09-28T22:1xZ: B.maxConcurrent back to 2 (was 1 since 16:5xZ so that A/C short jobs could take the second slot); C.priority 1->-1 so that C's last two short jobs (lynx-01 0.4 h, tern-02 0.15 h) still go ahead of B's tail batch (maple-01, cedar-01, maple-03/04) whenever a slot frees; coordinator sets C.priority back to 1 after tern-02 is pushed"
 }
