@@ -1,0 +1,63 @@
+{
+ "fetchedAt": "2026-09-28T19:24:32Z",
+ "got": [
+  [
+   "artifacts/fig_bootstrap_fixed.svg",
+   10894
+  ],
+  [
+   "artifacts/fig_reference_scan.svg",
+   34019
+  ],
+  [
+   "artifacts/fig_subsample_fixed.svg",
+   14398
+  ],
+  [
+   "artifacts/fig_subsample_scan.svg",
+   17308
+  ],
+  [
+   "artifacts/report.md",
+   2356
+  ],
+  [
+   "artifacts/summary.json",
+   34364
+  ]
+ ],
+ "kernelSec": 1469.993313847,
+ "listed": 13,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "artifacts/features/disjoint_references.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/fixed_lpips.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/fixed_references.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/fixed_stylised.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/scan_lpips.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/scan_references.npy",
+   "fetchSkip"
+  ],
+  [
+   "artifacts/features/scan_stylised.npy",
+   "fetchSkip"
+  ]
+ ],
+ "totalBytes": 2231911
+}
