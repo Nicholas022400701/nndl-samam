@@ -476,7 +476,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T02:04:42Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T03:20:04Z",
+   "statusAt": "2026-09-28T03:35:09Z",
    "timeoutSec": 12600,
    "version": 1
   },
@@ -595,14 +595,17 @@
    "wallSource": "kernel log"
   },
   "st-r2-eval-02": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "12b7f4089981",
    "lastPushErrorAt": "2026-09-28T03:04:59Z",
+   "lastRunTime": "2026-09-28T03:20:08Z",
    "needH": 0.5,
    "owner": "B",
    "pushTries": 3,
    "pushedAt": "2026-09-28T03:20:06Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T03:35:09Z",
    "timeoutSec": 3600,
    "version": 1
   },
@@ -5358,6 +5361,15 @@
    "gpuBusy": 2,
    "quotaRemainH": 12.129,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T03:35:09Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "quotaRemainH": 11.627,
+   "unknown": false
   }
  ],
  "seen": {
@@ -5402,5 +5414,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T03:20:04Z"
+ "updatedAt": "2026-09-28T03:35:09Z"
 }
