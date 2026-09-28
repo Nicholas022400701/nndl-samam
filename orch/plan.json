@@ -2,7 +2,7 @@
  "prefix": "st-",
  "maxBusy": 2,
  "maxBusyCpu": 2,
- "minRemainH": 1,
+ "minRemainH": 0.4,
  "activeWindowH": 24,
  "maxTextMB": 20,
  "maxImgMB": 5,
