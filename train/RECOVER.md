@@ -28,3 +28,4 @@
 2. `python3 train/gh_pull.py <saved.json> <dest_dir>`（先从任意目录拉到 gh_pull.py 本体；它逐条 curl download_url，token 有效期只有几分钟，列目录后立刻拉）。
 3. 校验：`ls train | wc -l`（≥27）、`python3 -c "import train.ablate"`；`results/r2/raw/*/` 若缺，用 `kfetch.py` 从 Kaggle 输出重拉（COMPLETE 的 kernel 才能拉全）。
 4. 重新起 `watch2.py <未终态 slug…>`；不要重推任何 kernel（铁律）。
+5. **不要提交 `results/*/raw/<slug>/` 下任何文件**（调度器领地，08:45Z 规矩）；派生物放 `results/r2/` 或 `results/r2/local/`。推送用 `python3 mkpush.py <payload.json> <message> <paths…>`，它会拒绝 raw/ 路径并跑匿名正则。

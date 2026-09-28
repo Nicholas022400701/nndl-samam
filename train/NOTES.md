@@ -78,3 +78,4 @@
 - 本机 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀；一次只跑一个。
 - (d) 探针 vs 正式：探针 20 步 3.653 s/step，正式 2696 步均值 3.146（前几步含 cudnn/allocator 预热）；驱动用探针值预测步数偏保守 14%（2322 → 2696）。
 - 出数管线：`watch2.py <slugs>` 终态后 120 s → `post_eval.py`（评测）/ 训练 kernel 用 `kfetch.py` 拉 results/samples → `abl_compare.py --abl-batch`（按样本对齐）→ `abl_cd_table.py`（评测总表）→ `mkreport6.py`（REPORT §6/§7/§8 从 JSON 重写，可重复运行）。
+- **08:45Z 新规矩（协调者）：`results/*/raw/<slug>/` 归调度器。** 我 07:53Z/08:13Z 手工提交的 raw/ 副本（eval_report.json、_session.log）与调度器 fetch 的同名文件内容不同 → 调度器写回 rebase add/add 冲突 → 整轮丢弃（含 07:55Z“eval-03 pushed”的账目），08:31Z 轮没有发生，seed-1 训练晚推 ≈25 min。从此：watch2/kfetch 取回的副本只在本地用（仍落 raw/ 供脚本读，但**永不提交**）；要提交的派生物放 `results/r2/`（表/曲线/summary）或 `results/r2/local/<slug>/`；已提交的 raw/ 不删，等调度器版本覆盖后不再手改。推送一律走 `mkpush.py`（拒绝 raw/ 路径 + 匿名正则）。kag-sched 3fff1fa 起写回用 `git rebase -X theirs`，冲突时调度器副本赢。

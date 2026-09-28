@@ -105,6 +105,16 @@ sec6 = f"""## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与�
 - 局限：单 seed；探针 20 步的 s/step（{p2['secPerStep']}）比正式 {sD} 步均值（{runD['secPerStep']}）高 16%，预算预测偏保守（预测 {main['predictedSteps']} 步，实际 {sD}）。
 
 **(e) 去 identity loss**：见 §5（塌缩成常数输出；H1 真现象，CPU 核查通过）。"""
+sp = T('seed_pair.md')
+if sp:
+    body = '\n'.join(l for l in sp.split('\n') if not l.startswith('# '))
+    body = body.replace('\n## ', '\n**').replace('（800 对；效应', '**（800 对；效应')
+    body = re.sub(r'\n\*\*([^\n*]+)\n', lambda m: '\n**' + m.group(1) + '**\n', body)
+    sec6 += f"""
+
+### 6.7 (c) 的成对 seed 复制（协调者 08:25Z 决定；`train/seed_pair.py` 生成 `seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`；kernel `st-r2-base-s1-01` / `st-r2-abl-c-s1-01` + 评测 `st-r2-base-s1-ev-01` / `st-r2-abl-c-s1-ev-01`，plan commit a2c31f4）
+动机：(c) 是本组唯一与论文 Table 2 方向相反的结论，单 seed 不成立。设计：seed 1 只改初始化与数据顺序（`pl.seed_everything`），基线与 (c) 用同一 seed 成对；时间盒 2000 步 × 实测 s/step × 1.05（8133 / 7352 s），评测预算 2400 s。判据（事先定）：两档各 ≥7/8 指标在两个 seed 上同向更好，且 min|效应| > |基线 s1 − s0|，才写“两 seed 一致”，否则如实降级。
+{body.strip()}"""
 R = open(os.path.join(O, 'REPORT.md')).read()
 i = R.index('\n## 6. '); j = R.index('\n## 7. ')
 R = R[:i + 1] + sec6 + '\n' + R[j:]

@@ -19,7 +19,8 @@ def status(slug):
     except Exception as e:
         return ('NOT_PUSHED' if '404' in str(e) else 'ERR'), str(e)[:120]
 TERMINAL = {'COMPLETE', 'ERROR', 'CANCEL_ACKNOWLEDGED', 'CANCEL_REQUESTED'}
-JOBS = {'st-r2-abl-c-01': ('train', 'abl_c'), 'st-r2-abl-d-01': ('train', 'abl_d'), 'st-r2-abl-c-ev-01': ('eval', 'abl-c'), 'st-r2-abl-d-ev-01': ('eval', 'abl-d'), 'st-r2-eval-03': ('eval', 'base2k')}
+JOBS = {'st-r2-abl-c-01': ('train', 'abl_c'), 'st-r2-abl-d-01': ('train', 'abl_d'), 'st-r2-abl-c-ev-01': ('eval', 'abl-c'), 'st-r2-abl-d-ev-01': ('eval', 'abl-d'), 'st-r2-eval-03': ('eval', 'base2k'),
+        'st-r2-base-s1-01': ('train', 'base_s1'), 'st-r2-abl-c-s1-01': ('train', 'abl_c_s1'), 'st-r2-base-s1-ev-01': ('eval', 'base-s1'), 'st-r2-abl-c-s1-ev-01': ('eval', 'abl-c-s1')}
 if len(sys.argv) > 1:
     JOBS = {k: v for k, v in JOBS.items() if k in sys.argv[1:]}
 done = {s: False for s in JOBS}
