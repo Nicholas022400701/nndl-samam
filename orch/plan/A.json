@@ -70,5 +70,20 @@
   "adopt": false,
   "fetchSkip": [],
   "note": "Same-protocol evaluation of the two reference networks (adaptive instance normalisation, transformer) with released weights on the 800 pairs at 512 (LPIPS, FID, ArtFID, CFSD, content, style, SSIM), plus the state-space patch-8 weights as an anchor against the earlier run. Outputs artifacts/summary.json, table.md, report.md, pairs_<network>.json, comparison_grid.jpg. Expected about 0.55 h of code; the timeout leaves room for mounting the two public datasets."
+ },
+ {
+  "id": "lab-quartz-03",
+  "kernelDir": "common/kernels/lab-quartz-03",
+  "owner": "A",
+  "needH": 0.7,
+  "timeoutSec": 5040,
+  "deps": [],
+  "priority": 3,
+  "resume": false,
+  "adopt": false,
+  "fetchSkip": [
+   "features/**"
+  ],
+  "note": "Reference-pool scan for the FID ranking of four networks (adaptive instance normalisation, transformer, state-space patch-8 and patch-4) at 512: the same 20 photographs x first 40 paintings of the seeded lab-subset ordering (800 images per network) scored against N_r = 40 / 200 / 1000 nested references and against a disjoint pool, plus a growing-set extension in a 1900 s time box and a 200-draw paired bootstrap. Pre-registered criterion: whether the ranking at N_r = 1000 matches the ranking at N_r = 40. Outputs artifacts/summary.json, table.md, report.md, fid_vs_references.svg; features/*.npy stay on Kaggle. Expected about 0.6 h of code; the timeout is twice that plus mounting."
  }
 ]
