@@ -1,6 +1,6 @@
 # results/r2/REPORT.md — R2 短程训练复现（agent B）
 
-> 状态（03:55Z）：训练 kernel `st-r2-train-01` 完成；评测 kernel `st-r2-eval-02` 03:38Z COMPLETE，结果见 §3/§4；消融 (e) `st-r2-abl-e-01` 03:41Z COMPLETE——**去 identity loss 训练塌缩成常数输出**（H1 真现象 / H2 bug 核查见 §5），`st-r2-abl-e-ev-01` COMPLETE。
+> 状态（2026-09-28T07:52Z）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；基线 step 2000 评测 `st-r2-eval-03` 待调度器推出。
 > 唯一事实源仍是 war room §6/§8；本文件是 B 的产出汇总，数字均可在 `results/r2/raw/` 与 `train/state/` 复核。
 
 ## 0. 结论（一句话）
@@ -115,12 +115,89 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 - **事实 1**：在这套代码的默认初始化下，模型的初始输出本身就是近常数图（输出像素 std ≈1e-4；真模型与 tiny 模型、identity 0/1 都如此）。
 - **事实 2 / 结论（单种子、一套超参、短程）**：在这套代码的默认初始化与归一化 content loss 下，去掉 identity loss 后训练在 ≥4048 步（T4 1.5 h）内未离开初始的常数输出平台；identity 的像素重建项（×70）是把输出拉出平台的项（基线在第 ≈40 步脱离）。写法是"identity loss 在这里的角色是破对称/防止停在常数平台"，**不写"identity loss 不可或缺"这类一般性断言**。不能推断的：更长训练能否逃出、更小权重（论文 λid1=1/λid2=50）或只在前 N 步开 identity 是否足够——(e′) 前 500 步开、之后关，视周四余量决定。
 - 评测 `st-r2-abl-e-ev-01`（调度器推，COMPLETE，挂 abl-e-01 kernel 输出）——常数输出模型在同一 800 对上的指标（塌缩的量化旁证）：512² LPIPS 0.964 / FID 44.6 / ArtFID 89.5 / CFSD 0.161 / content(up) 2.087 / style(up) 13.44（官方 11.7×）/ SSIM 0.402；256² 0.983 / 44.2 / 89.7 / 0.083 / 2.112 / 16.86 / 0.344。文件 `st-r2-abl-e-ev-01_summary.json`、`_table.md`、`raw/st-r2-abl-e-ev-01/`。
-## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（进行中，04:46Z 起两条训练并行）
-协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44Z 轮推出，两条训练 04:46Z RUNNING），未手推。
-- **对齐原则**：与基线 `st-r2-train-01` 同协议（seed 0、lr 1e-4、crop 256、10k+10k 数据、mamba 核批量前向、identity 1），目标步数 2000 = 基线里程碑 `step_002000.ckpt`；基线 step 2000 的权重另评一份（`st-r2-eval-03`：从 train-01 输出单文件拉 `ckpt/step_002000.ckpt` 289 MB → 剥优化器 → `step_002000_model_only.pt` 79 MB → dataset `st-r2-train01-ckpt` v2）。三份评测同 800 对 / 512+256 / A 的 metrics.py（needH 0.35 each）。
-- **(c) `st-r2-abl-c-01`**：`--variant plainin`（`train/ablate/`：8 个 SRAdaIN 换成带 affine 的 `InstanceNorm2d`，忽略风格向量；参数 19.379 M vs 基线 19.772 M），2000 步 batch 8，时间盒 8700 s（预期 ≈7800 s），timeout 10800，needH 2.5。
-- **(d) `st-r2-abl-d-01`**：`--patch-size 4`（token 图 64×64，L=4096；参数 20.141 M），`train/abl_d_driver.py` 在 kernel 内先探针再正式训练（驱动预算 9000 s，timeout 10800，needH 2.6）。**探针实测（T4，04:5xZ，实时日志 `train/klog.py`）**：batch 8 → 第一步即 CUDA OOM（进程占 14.34 GiB / 14.56 GiB）；batch 4 → 20 步 6.702 s/step、峰值 15.21 GB（占 T4 15.63 GB 的 97%）→ 按 >14.9 GB 风险规则弃用；**batch 2 → 3.653 s/step、峰值 14.23 GB → 选用**；正式训练 `--iterations 8000 --max-seconds 8483`，预测 ≈2322 步（≈4644 张，目标 16000 张的 29%）→ **与基线 step 2000 不对齐**（同样本数只对应基线 ≈580 步，基线在该步无 ckpt，只能在 losses.json 上按样本数对齐比曲线；评测指标只能与基线 step 2000 作趋势对比，统计力弱）。每张样本耗时：patch 4 batch 4 1.68 s、batch 2 1.83 s vs 基线（patch 8 batch 8）0.484 s → **patch 4 每样本 ≈3.5–3.8×**（A 的 MACs 比 3.4×）。显存不随 batch 线性（b2 14.2 / b4 15.2 GB / b8 OOM）：SS2D 走梯度检查点，峰值由非检查点部分与临时张量主导。选 batch 2 与放行 batch 4（≈1240 步 × 4 = 4960 张）的样本吞吐几乎相同，代价是 batch 更小、梯度噪声更大——报告里按事实写"batch 2"。
-- 结果与对照表出数后填此节（预计训练 ≈07:30Z、评测 ≈08:30Z）。
+## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与评测；本节由 `train/mkreport6.py` 于 2026-09-28T07:52Z 从 `results/r2/*.json` 生成）
+协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44:50/52Z 推出，04:46Z RUNNING），未手推。训练 `st-r2-abl-c-01` 07:00Z 前 COMPLETE（GPU 墙钟 1.978 h），`st-r2-abl-d-01` 07:15:35Z COMPLETE（2.474 h）；评测 `st-r2-abl-c-ev-01`（07:00:32Z 推，kernel 内 752 s，Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END）、`st-r2-abl-d-ev-01`（07:15:46Z 推，07:40:02Z COMPLETE，kernel 内 1178 s）；基线 step 2000 评测 `st-r2-eval-03` **尚未出数**（plan 已登记，等调度器排到；出数后重跑 `train/abl_cd_table.py` 与本脚本，总表相对差列自动补齐）。
+
+### 6.1 设置与对齐原则
+- 与基线 `st-r2-train-01` 同协议：seed 0（同数据顺序）、lr 1e-4/(1+2e-5·it)、Resize 512→RandomCrop 256、10k+10k 子集、mamba_ssm 预编译核（`--mamba 2`）、identity loss 开（λ1 70 / λ2 1）、content 7 / style 7。目标步数 2000 = 基线里程碑 `step_002000.ckpt`；基线 step 2000 权重另评一份（`st-r2-eval-03`：从 train-01 输出拉 `ckpt/step_002000.ckpt` 289 MB → 剥优化器 → `step_002000_model_only.pt` 79 MB → dataset `st-r2-train01-ckpt` v2）。所有评测同一 800 对（20 内容 × 40 风格）/ 512² 与 256² / A 的 `common/metrics.py` / 同 T4。
+- **(c) `st-r2-abl-c-01`**：`--variant plainin`（`train/ablate/`：解码器 SAVSSM 块的 SAIN1 与 SS2D_Decoder 内的 SAIN 共 8 个 SRAdaIN 全部换成带 affine 的 `InstanceNorm2d`（丢弃风格向量生成的 γ/β），其余结构不变）；参数 19.379 M vs 基线 19.772 M（−0.393 M）。2000 步 batch 8，`--max-seconds 8700`，实际 7002 s 到 `max_steps` 停。
+- **(d) `st-r2-abl-d-01`**：`--patch-size 4`（token 图 64×64、L = 4096，基线 32×32、L = 1024）；参数 20.141 M。`train/abl_d_driver.py` 在 kernel 内先探针再正式训练（预算 9000 s，目标 16000 张 = 2000 步 × 8，batch 候选 8,4,2，每档 20 步，显存风险线 14.9 GB，`PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True`）。
+
+### 6.2 (d) 的显存/吞吐事实（T4 15.63 GB，`raw/st-r2-abl-d-01/results/abl_d_decision.json` 与 `probe_b*.log`）
+| batch | 结果（探针 20 步） | s/step | 峰值显存 | s/张 | 判定 |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 8 | **第一步即 CUDA OOM**（进程占 14.34 GiB / 14.56 GiB 可用） | — | — | — | 放不下 |
+| 4 | 20 步跑通 | 6.702 | 15.209 GB（97%） | 1.68 | 峰值 > 14.9 GB 风险线，弃用 |
+| 2 | 20 步跑通 | 3.653 | 14.229 GB | 1.83 | **选用** |
+| 基线 patch 8 | batch 8 | 3.873 | 14.624 GB | 0.484 | — |
+- **patch 4 在 16 GB 卡上连 batch 8 都放不下**（上游 SS2D 已走梯度检查点；显存不随 batch 线性：b2 14.229 / b4 15.209 GB / b8 OOM，峰值由非检查点部分与临时张量主导）。
+- 正式训练：batch 2，`--iterations 8000 --max-seconds 8483` → **2696 步 / 8480.6 s，3.146 s/step，峰值 14.229 GB，5392 张（目标 16000 张的 33.7%，基线 53.4k 张的 10.1%）**，`max_seconds` 停；末步 last.ckpt → `ckpt/model_only.pt`（评测用）。
+- 每张样本训练耗时：patch 4 batch 2 1.573 s、batch 4 1.68 s vs 基线 0.484 s → **≈3.25×（b2）/ 3.46×（b4）**（A 的 MACs 比 3.4×）。推理（评测 kernel，同 T4，mamba 核）：512² 0.6464 s/对 vs 基线 0.2434 s/对（**2.66×**），256² 0.1724 vs 0.0729（2.36×）；推理峰值显存 0.892 GB vs 0.402 GB。
+
+### 6.3 消融训练总表（`raw/*/results/run.json`）
+| 变体 | kernel | 步数 | 看过样本 | batch | s/step | s/张 | 训练峰值显存 | 参数量 | 停止原因 | GPU 墙钟 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| 基线（patch 8、SAIN、identity 开） | st-r2-train-01 | 6675 | 53,400 | 8 | 3.873 | 0.484 | 14.624 GB | 19.772 M | max_seconds 25920 | 8.3 h（含被杀的评测段 1.1 h） |
+| (c) SAIN→IN | st-r2-abl-c-01 | 2000 | 16,000 | 8 | 3.501 | 0.438 | 14.321 GB | 19.379 M | max_steps | 1.978 h |
+| (d) patch 4 | st-r2-abl-d-01 | 2696 | 5,392 | 2 | 3.146 | 1.573 | 14.229 GB | 20.141 M | max_seconds 8483 | 2.474 h（含探针 366 s） |
+| (e) 去 identity loss | st-r2-abl-e-01 | 4048 | 32,384 | 8 | 1.316 | 0.165 | 12.303 GB | 19.772 M | max_seconds | 1.56 h（+ 双推幽灵会话 ≈1.2 h） |
+（(e) 每步快是因为少了 identity 的两次额外前向；(c) 比基线快 9.6%/step，参数 −2.0%。）
+
+### 6.4 训练损失对比（加权项 content×7 / style×7，100 步窗均值；`abl_c_table.md`、`abl_d_table.md`、`abl_c_curves.svg`、`abl_d_curves.svg`）
+**(c) 同步数（2000 步，同 seed 同数据顺序）**
+| 步（±50） | 基线 content×7 | 消融 content×7 | 基线 style×7 | 消融 style×7 |
+| ---: | ---: | ---: | ---: | ---: |
+| 500 | 19.30 | 15.73 | 37.24 | 33.81 |
+| 1000 | 17.91 | 13.55 | 35.13 | 28.73 |
+| 1500 | 16.87 | 13.13 | 28.10 | 24.96 |
+| 末 100（1900–1999） | 15.88 | 12.64 | 25.27 | 22.21 |
+
+相同步数（2000 步）末 100 步：content -20.3%，style -12.1%（消融相对基线）；基线 3.873 s/step vs 消融 3.501 s/step；消融 = SAIN->IN。
+
+窗口内逐步波动：末 100 步 content 逐步 std 基线 0.70 / (c) 0.76，style 6.58 / 5.01（100 步均值的标准误 ≈ std/10），差值 content -3.23、style -3.06 远大于标准误——但只有 1 个 seed，跨 seed 方差未知。
+
+**(d) 同步数（2696 步）与按样本数对齐（5392 张 ≈ 基线 674 步）**
+| 步（±50） | 基线 content×7 | 消融 content×7 | 基线 style×7 | 消融 style×7 |
+| ---: | ---: | ---: | ---: | ---: |
+| 500 | 19.30 | 9.04 | 37.24 | 47.96 |
+| 1000 | 17.91 | 7.29 | 35.13 | 46.37 |
+| 1500 | 16.87 | 6.39 | 28.10 | 42.33 |
+| 2000 | 15.86 | 5.45 | 26.34 | 38.85 |
+| 末 100（2596–2695） | 15.02 | 5.22 | 25.07 | 32.82 |
+
+相同步数（2696 步）末 100 步：content -65.2%，style +30.9%（消融相对基线）；基线 3.873 s/step vs 消融 3.146 s/step；消融 = patch 4, batch 2。
+
+按样本数对齐（窗口 800 张；基线 batch 8，消融 batch 2）：
+| 已看样本 | 基线步 | 消融步 | 基线 content×7 | 消融 content×7 | 基线 style×7 | 消融 style×7 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1000 | 75–174 | 300–699 | 22.53 | 9.39 | 72.85 | 45.47 |
+| 2000 | 200–299 | 800–1199 | 21.24 | 7.22 | 46.89 | 43.23 |
+| 3000 | 325–424 | 1300–1699 | 20.27 | 6.38 | 41.60 | 44.22 |
+| 4000 | 450–549 | 1800–2199 | 19.30 | 5.64 | 37.24 | 40.43 |
+| 末 800 张（4592–5392） | | | 19.02 | 5.30 | 37.13 | 36.62 |
+
+相同样本数（5392 张）末 800 张：content -72.1%，style -1.4%（消融相对基线）。
+
+按样本对齐末段：基线 574–674 步 content 19.02±0.56 / style 37.13±11.85；(d) 2296–2696 步 content 5.30±1.18 / style 36.62±18.10（±为逐步 std）。
+
+### 6.5 评测总表（800 对，A 的 metrics.py，同 T4；`abl_cd_table.md` / `abl_cd_summary.json`；相对差以基线 step 2000 为参照）
+（`abl_cd_table.md` 未生成：等 `st-r2-eval-03` 出数后 `python3 train/abl_cd_table.py`）
+
+### 6.6 解读（每条带证据与局限；全部单 seed、短程）
+**(c) SAIN→IN**
+- 事实：同 seed、同数据顺序、同 2000 步下，(c) 的四项训练损失全程低于基线（500/1000/1500/末 100 步窗见上表；末 100 步 content 12.65 vs 15.87（-20.3%），style 22.21 vs 25.27（-12.1%），id1×70 0.96 vs 1.22，id2 16.81 vs 22.10）。
+- 事实：step 2000 权重评测 512² LPIPS 0.4399、FID 23.1、ArtFID 34.7、CFSD 0.1136、content(上游) 1.687、style(上游) 2.917、style14 1.832、SSIM 0.5751；对照基线 step 6675（多看 2.3× 样本）：LPIPS 0.4796、FID 21.24、ArtFID 32.90、style(上游) 2.446、style14 1.395、SSIM 0.517。
+- 读法：在 2000 步这个尺度上，去掉风格条件化归一化**没有让训练变差，反而更快下降**；可能的解释是 SAIN 的风格调制在早期更难拟合、IN 的固定 affine 更容易优化——这是假设，本组数据不能检验。论文 Table 2 的结论是关于收敛后的模型（200k 步）；本组只到 2000 步（官方的 1%），**不能推断 SAIN 在收敛时无用**。另：评测里的 style(上游)/style14 与训练 style 项同属 VGG 均值/方差族，不是独立证据；FID/ArtFID/CFSD 独立一些。
+- 局限：单 seed；2000 步；差异是否随训练拉长而反转未知；(c) 的 s/step 快 9.6% 是同一 kernel 类型不同会话的测量，未做 A/B 同卡复测。
+
+**(d) patch 4（batch 2，5.4k 张）vs 基线 patch 8（batch 8）**
+- 事实（训练）：同步数末 100 步 content 5.22 vs 15.02（-65.2%）、style 32.82 vs 25.07（+30.9%）；按样本数对齐（5392 张）末 800 张 content 5.30 vs 19.02（-72.1%）、style 36.62 vs 37.13（-1.4%）。
+- 事实（评测，step 2696）：512² LPIPS 0.2427、SSIM 0.7971、content(上游) 0.618、content41 0.266、style(上游) 4.849、style14 3.352、FID 30.62、ArtFID 39.29、CFSD 0.06891；样例 `raw/st-r2-abl-d-01/samples/step_002696.jpg` 与 `raw/st-r2-abl-d-ev-01/samples/eval_grid_abl-d_r256.jpg`：内容边缘清晰保留，只有轻微色调偏移，风格几乎没迁移。
+- 读法：**只能当趋势**。patch 4 的输出更贴内容、更少风格——与"更细 token（64×64）+ 极少样本（5.4k）"的早期训练状态一致；style 项按样本对齐时与基线几乎相同（36.62 vs 37.13），content/identity 项显著更低。
+- 混杂（不能归因于 patch size）：① batch 2 vs 8，lr 相同 → 每张样本 4× 更新次数；② 5.4k vs 53.4k 张（评测对比）/ vs 16k 张（step 2000 对比），评测只能与基线 step 2000 作粗对比，同样本数的基线 ≈674 步没有 ckpt；③ 细 token 可能同时让内容/identity 项更容易、风格项更难——本组数据无法拆开。可报告的硬事实是显存/吞吐：**16 GB 卡放不下 patch 4 × batch 8；每张训练耗时 ≈3.2×，512² 推理 ≈2.7×**。
+- 局限：单 seed；探针 20 步的 s/step（3.653）比正式 2696 步均值（3.146）高 16%，预算预测偏保守（预测 2322 步，实际 2696）。
+
+**(e) 去 identity loss**：见 §5（塌缩成常数输出；H1 真现象，CPU 核查通过）。
 
 ## 7. 成本与事故
 | 项 | GPU 墙钟 |
@@ -131,7 +208,8 @@ Kernel [st-r2-eval-02](https://www.kaggle.com/code/oppenheimersith/st-r2-eval-02
 | st-r2-eval-02 | 0.30 h（03:20:28→03:38:29Z；kernel 内 952 s） |
 | st-r2-abl-e-01 | v2 1.56 h（02:07:44→03:41:38Z，kernel 内 5463 s）+ v1 双推会话 ≈1.2 h（02:04:43Z 起，≈03:15Z 被网页停掉）（双推：调度器 02:04:43Z + 本方手推 02:07:44Z，两个会话并行，配额按 2× 计） |
 | st-r2-abl-e-ev-01 | ≈0.3 h（调度器 03:50Z 轮推，04:14Z 前 COMPLETE） |
-- 事故：① `trainer.fit()` 结束后 Lightning 把模型搬回 CPU，kernel 内评测在 CPU 上跑（14 s/张）→ 被 timeout 杀，损失 1.1 h；修法：训练/评测分 kernel，fit 后显式 `.cuda()`。② 非 COMPLETE 版本的 kernel 输出不会挂载到下游 → eval-01 ERROR；修法：ckpt 另做私有 dataset（st-r2-train01-ckpt）。③ abl-e-01 双推（本地 push 只查本地状态文件，没查 Kaggle）；修法：`kag.py push` 先查 `kernels_status`，已存在即拒绝。详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。
+| 合计（B） | ≈17.3 h（budgetH 18；不含待推的 eval-03） |
+- 事故：① `trainer.fit()` 结束后 Lightning 把模型搬回 CPU，kernel 内评测在 CPU 上跑（14 s/张）→ 被 timeout 杀，损失 1.1 h；修法：训练/评测分 kernel，fit 后显式 `.cuda()`。② 非 COMPLETE 版本的 kernel 输出不会挂载到下游 → eval-01 ERROR；修法：ckpt 另做私有 dataset（st-r2-train01-ckpt）。③ abl-e-01 双推（本地 push 只查本地状态文件，没查 Kaggle）；修法：`kag.py push` 先查 `kernels_status`，已存在即拒绝。④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。
 
 ## 8. 产出
 - 代码：`train/train_short.py`、`train/eval_ckpt.py`、`train/samam_ext.py`、`train/ablate/`、`train/mktrain.sh`/`mkeval.sh`/`mkabld.sh`/`mkkernel.py`、`train/abl_d_driver.py`、`train/post_eval.py`、`train/kfetch.py`、`train/watch.py`/`watch2.py`、`train/klog.py`（实时日志流）、`train/overfit_test.py`/`collapse_test.py`（CPU 核查）

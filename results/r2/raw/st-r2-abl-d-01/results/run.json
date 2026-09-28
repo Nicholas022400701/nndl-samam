@@ -1,8 +1,8 @@
 {
  "config": {
   "upstream": "/kaggle/working/SaMam",
-  "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
-  "data_tar": "/kaggle/input/notebooks/<u>/st-r2-data-01/data512.tar",
+  "vgg": "/kaggle/input/datasets/oppenheimersith/st-assets/vgg_normalised.pth",
+  "data_tar": "/kaggle/input/notebooks/oppenheimersith/st-r2-data-01/data512.tar",
   "content_dir": "/kaggle/tmp/data512/content",
   "style_dir": "/kaggle/tmp/data512/style",
   "extract_dir": "/kaggle/tmp/data512",

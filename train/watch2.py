@@ -20,6 +20,8 @@ def status(slug):
         return ('NOT_PUSHED' if '404' in str(e) else 'ERR'), str(e)[:120]
 TERMINAL = {'COMPLETE', 'ERROR', 'CANCEL_ACKNOWLEDGED', 'CANCEL_REQUESTED'}
 JOBS = {'st-r2-abl-c-01': ('train', 'abl_c'), 'st-r2-abl-d-01': ('train', 'abl_d'), 'st-r2-abl-c-ev-01': ('eval', 'abl-c'), 'st-r2-abl-d-ev-01': ('eval', 'abl-d'), 'st-r2-eval-03': ('eval', 'base2k')}
+if len(sys.argv) > 1:
+    JOBS = {k: v for k, v in JOBS.items() if k in sys.argv[1:]}
 done = {s: False for s in JOBS}
 seen, firstRunning = {}, {}
 t0 = time.time()

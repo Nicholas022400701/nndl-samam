@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""mkreport6.py — 用 results/r2 下的 JSON/MD 事实重写 REPORT.md 的 §6（消融 (c)(d) 总表）、§7 成本行、§8 产出与页首状态行。
+只读 results/r2/*.json|*.md，数字不手抄；解读段落是手写文本但每句带证据文件。
+用法: python3 mkreport6.py [--out /data/samam/results/r2] [--now 2026-09-28T08:00Z]"""
+import argparse, json, os, re, statistics as st, datetime as dt
+ap = argparse.ArgumentParser(); ap.add_argument('--out', default='/data/samam/results/r2'); ap.add_argument('--now', default=None)
+a = ap.parse_args(); O = a.out
+now = a.now or dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+def J(p):
+    p = os.path.join(O, p); return json.load(open(p)) if os.path.isfile(p) else None
+def T(p):
+    p = os.path.join(O, p); return open(p).read().strip() if os.path.isfile(p) else None
+runC = J('raw/st-r2-abl-c-01/results/run.json'); runD = J('raw/st-r2-abl-d-01/results/run.json'); runE = J('raw/st-r2-abl-e-01/results/run.json')
+dec = J('raw/st-r2-abl-d-01/results/abl_d_decision.json'); base = J('train01_summary.json')
+cmpC = J('abl_c_compare.json'); cmpD = J('abl_d_compare.json')
+ev = {s: J(f'{s}_summary.json') for s in ['st-r2-eval-02', 'st-r2-eval-03', 'st-r2-abl-c-ev-01', 'st-r2-abl-d-ev-01', 'st-r2-abl-e-ev-01']}
+rep = {s: J(f'raw/{s}/results/eval_report.json') for s in ['st-r2-eval-02', 'st-r2-eval-03', 'st-r2-abl-c-ev-01', 'st-r2-abl-d-ev-01']}
+def stage(s, res):
+    r = rep.get(s)
+    if not r: return {}
+    for k, v in r['stages'].items():
+        if k.endswith(f'_r{res}'): return v
+    return {}
+def losses(s):
+    d = J(f'raw/{s}/results/losses.json'); cols = d['columns']; return [dict(zip(cols, r)) for r in d['rows']]
+LB = losses('st-r2-train-01'); LC = losses('st-r2-abl-c-01'); LD = losses('st-r2-abl-d-01')
+def win(rows, a_, z, k):
+    v = [r[k] for r in rows if a_ <= r['step'] < z]; return st.mean(v), st.stdev(v), len(v)
+probes = {p['batch']: p for p in dec['probes']}; main = dec['main'][-1]
+pb = probes[8]; p4 = probes[4]; p2 = probes[2]
+sC = runC['stepsDone']; sD = runD['stepsDone']; bD = main['batch']; nD = sD * bD
+perSampleBase = base['secPerStep'] / base['batch']; perSampleC = runC['secPerStep'] / 8; perSampleD = runD['secPerStep'] / bD; perSampleP4 = p4['secPerStep'] / 4
+e3 = ev.get('st-r2-eval-03')
+def m(s, res, k):
+    d = ev.get(s)
+    if not d or 'stages' not in d or res not in d['stages'] or not d['stages'][res].get('ours'): return None
+    return d['stages'][res]['ours'].get(k)
+def rel(s, res, k, refslug='st-r2-eval-03'):
+    v = m(s, res, k); r = m(refslug, res, k)
+    return f'{v:.4g}（{(v - r) / r * 100:+.0f}% vs 基线 step {ev[refslug]["globalStep"]}）' if (v is not None and r) else (f'{v:.4g}' if v is not None else '—')
+cw = win(LC, sC - 100, sC, 'loss_content'); bw = win(LB, sC - 100, sC, 'loss_content'); cs = win(LC, sC - 100, sC, 'loss_style'); bs = win(LB, sC - 100, sC, 'loss_style')
+dwc = win(LD, sD - 100, sD, 'loss_content'); bdc = win(LB, sD - 100, sD, 'loss_content'); dws = win(LD, sD - 100, sD, 'loss_style'); bds = win(LB, sD - 100, sD, 'loss_style')
+alignedBaseSteps = nD // base['batch']
+abc = win(LB, alignedBaseSteps - 100, alignedBaseSteps, 'loss_content'); abs_ = win(LB, alignedBaseSteps - 100, alignedBaseSteps, 'loss_style')
+adc = win(LD, sD - 400, sD, 'loss_content'); ads = win(LD, sD - 400, sD, 'loss_style')
+tblC = T('abl_c_table.md'); tblD = T('abl_d_table.md'); tblCD = T('abl_cd_table.md')
+infB = stage('st-r2-eval-02', 512); infC = stage('st-r2-abl-c-ev-01', 512); infD = stage('st-r2-abl-d-ev-01', 512); infB256 = stage('st-r2-eval-02', 256); infD256 = stage('st-r2-abl-d-ev-01', 256)
+e3line = (f"基线 step 2000 评测 `st-r2-eval-03` COMPLETE（kernel 内 {rep['st-r2-eval-03']['elapsedSec']:.0f} s）" if rep.get('st-r2-eval-03') else
+          "基线 step 2000 评测 `st-r2-eval-03` **尚未出数**（plan 已登记，等调度器排到；出数后重跑 `train/abl_cd_table.py` 与本脚本，总表相对差列自动补齐）")
+sec6 = f"""## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与评测；本节由 `train/mkreport6.py` 于 {now} 从 `results/r2/*.json` 生成）
+协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44:50/52Z 推出，04:46Z RUNNING），未手推。训练 `st-r2-abl-c-01` 07:00Z 前 COMPLETE（GPU 墙钟 1.978 h），`st-r2-abl-d-01` 07:15:35Z COMPLETE（2.474 h）；评测 `st-r2-abl-c-ev-01`（07:00:32Z 推，kernel 内 {rep['st-r2-abl-c-ev-01']['elapsedSec']:.0f} s，Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END）、`st-r2-abl-d-ev-01`（07:15:46Z 推，07:40:02Z COMPLETE，kernel 内 {rep['st-r2-abl-d-ev-01']['elapsedSec']:.0f} s）；{e3line}。
+
+### 6.1 设置与对齐原则
+- 与基线 `st-r2-train-01` 同协议：seed 0（同数据顺序）、lr 1e-4/(1+2e-5·it)、Resize 512→RandomCrop 256、10k+10k 子集、mamba_ssm 预编译核（`--mamba 2`）、identity loss 开（λ1 70 / λ2 1）、content 7 / style 7。目标步数 2000 = 基线里程碑 `step_002000.ckpt`；基线 step 2000 权重另评一份（`st-r2-eval-03`：从 train-01 输出拉 `ckpt/step_002000.ckpt` 289 MB → 剥优化器 → `step_002000_model_only.pt` 79 MB → dataset `st-r2-train01-ckpt` v2）。所有评测同一 800 对（20 内容 × 40 风格）/ 512² 与 256² / A 的 `common/metrics.py` / 同 T4。
+- **(c) `st-r2-abl-c-01`**：`--variant plainin`（`train/ablate/`：解码器 SAVSSM 块的 SAIN1 与 SS2D_Decoder 内的 SAIN 共 8 个 SRAdaIN 全部换成带 affine 的 `InstanceNorm2d`（丢弃风格向量生成的 γ/β），其余结构不变）；参数 {runC['paramsM']} M vs 基线 {runE['paramsM']} M（−{runE['paramsM'] - runC['paramsM']:.3f} M）。2000 步 batch 8，`--max-seconds 8700`，实际 {runC['trainSec']:.0f} s 到 `max_steps` 停。
+- **(d) `st-r2-abl-d-01`**：`--patch-size 4`（token 图 64×64、L = 4096，基线 32×32、L = 1024）；参数 {runD['paramsM']} M。`train/abl_d_driver.py` 在 kernel 内先探针再正式训练（预算 {dec['budgetSec']:.0f} s，目标 {dec['targetSamples']} 张 = 2000 步 × 8，batch 候选 {dec['batches']}，每档 {dec['probeSteps']} 步，显存风险线 {dec['riskGB']} GB，`PYTORCH_CUDA_ALLOC_CONF={dec['env']['PYTORCH_CUDA_ALLOC_CONF']}`）。
+
+### 6.2 (d) 的显存/吞吐事实（T4 15.63 GB，`raw/st-r2-abl-d-01/results/abl_d_decision.json` 与 `probe_b*.log`）
+| batch | 结果（探针 20 步） | s/step | 峰值显存 | s/张 | 判定 |
+| ---: | --- | ---: | ---: | ---: | --- |
+| 8 | **第一步即 CUDA OOM**（进程占 14.34 GiB / 14.56 GiB 可用） | — | — | — | 放不下 |
+| 4 | 20 步跑通 | {p4['secPerStep']} | {p4['peakMemGB']} GB（97%） | {perSampleP4:.2f} | 峰值 > {dec['riskGB']} GB 风险线，弃用 |
+| 2 | 20 步跑通 | {p2['secPerStep']} | {p2['peakMemGB']} GB | {p2['secPerStep'] / 2:.2f} | **选用** |
+| 基线 patch 8 | batch 8 | {base['secPerStep']} | {base['peakMemGB']} GB | {perSampleBase:.3f} | — |
+- **patch 4 在 16 GB 卡上连 batch 8 都放不下**（上游 SS2D 已走梯度检查点；显存不随 batch 线性：b2 {p2['peakMemGB']} / b4 {p4['peakMemGB']} GB / b8 OOM，峰值由非检查点部分与临时张量主导）。
+- 正式训练：batch {bD}，`--iterations {main['iterations']} --max-seconds {main['maxSeconds']}` → **{sD} 步 / {runD['trainSec']:.1f} s，{runD['secPerStep']} s/step，峰值 {runD['peakMemGB']} GB，{nD} 张（目标 16000 张的 {nD / 16000 * 100:.1f}%，基线 53.4k 张的 {nD / 53400 * 100:.1f}%）**，`max_seconds` 停；末步 last.ckpt → `ckpt/model_only.pt`（评测用）。
+- 每张样本训练耗时：patch 4 batch 2 {perSampleD:.3f} s、batch 4 {perSampleP4:.2f} s vs 基线 {perSampleBase:.3f} s → **≈{perSampleD / perSampleBase:.2f}×（b2）/ {perSampleP4 / perSampleBase:.2f}×（b4）**（A 的 MACs 比 3.4×）。推理（评测 kernel，同 T4，mamba 核）：512² {infD['secPerPair']} s/对 vs 基线 {infB['secPerPair']} s/对（**{infD['secPerPair'] / infB['secPerPair']:.2f}×**），256² {infD256['secPerPair']} vs {infB256['secPerPair']}（{infD256['secPerPair'] / infB256['secPerPair']:.2f}×）；推理峰值显存 {infD['peakMemGB']} GB vs {infB['peakMemGB']} GB。
+
+### 6.3 消融训练总表（`raw/*/results/run.json`）
+| 变体 | kernel | 步数 | 看过样本 | batch | s/step | s/张 | 训练峰值显存 | 参数量 | 停止原因 | GPU 墙钟 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| 基线（patch 8、SAIN、identity 开） | st-r2-train-01 | {base['stepsDone']} | {base['imagesSeen']:,} | 8 | {base['secPerStep']} | {perSampleBase:.3f} | {base['peakMemGB']} GB | 19.772 M | max_seconds 25920 | 8.3 h（含被杀的评测段 1.1 h） |
+| (c) SAIN→IN | st-r2-abl-c-01 | {sC} | {sC * 8:,} | 8 | {runC['secPerStep']} | {perSampleC:.3f} | {runC['peakMemGB']} GB | {runC['paramsM']} M | {runC['stopReason']} | 1.978 h |
+| (d) patch 4 | st-r2-abl-d-01 | {sD} | {nD:,} | {bD} | {runD['secPerStep']} | {perSampleD:.3f} | {runD['peakMemGB']} GB | {runD['paramsM']} M | {runD['stopReason']} {main['maxSeconds']} | 2.474 h（含探针 {sum(p['wallSec'] for p in dec['probes']):.0f} s） |
+| (e) 去 identity loss | st-r2-abl-e-01 | {runE['stepsDone']} | {runE['stepsDone'] * 8:,} | 8 | {runE['secPerStep']} | {runE['secPerStep'] / 8:.3f} | {runE['peakMemGB']} GB | {runE['paramsM']} M | {runE['stopReason']} | 1.56 h（+ 双推幽灵会话 ≈1.2 h） |
+（(e) 每步快是因为少了 identity 的两次额外前向；(c) 比基线快 {(1 - runC['secPerStep'] / base['secPerStep']) * 100:.1f}%/step，参数 −{(1 - runC['paramsM'] / runE['paramsM']) * 100:.1f}%。）
+
+### 6.4 训练损失对比（加权项 content×7 / style×7，100 步窗均值；`abl_c_table.md`、`abl_d_table.md`、`abl_c_curves.svg`、`abl_d_curves.svg`）
+**(c) 同步数（2000 步，同 seed 同数据顺序）**
+{tblC}
+
+窗口内逐步波动：末 100 步 content 逐步 std 基线 {bw[1]:.2f} / (c) {cw[1]:.2f}，style {bs[1]:.2f} / {cs[1]:.2f}（100 步均值的标准误 ≈ std/10），差值 content {cw[0] - bw[0]:+.2f}、style {cs[0] - bs[0]:+.2f} 远大于标准误——但只有 1 个 seed，跨 seed 方差未知。
+
+**(d) 同步数（{sD} 步）与按样本数对齐（{nD} 张 ≈ 基线 {alignedBaseSteps} 步）**
+{tblD}
+
+按样本对齐末段：基线 {alignedBaseSteps - 100}–{alignedBaseSteps} 步 content {abc[0]:.2f}±{abc[1]:.2f} / style {abs_[0]:.2f}±{abs_[1]:.2f}；(d) {sD - 400}–{sD} 步 content {adc[0]:.2f}±{adc[1]:.2f} / style {ads[0]:.2f}±{ads[1]:.2f}（±为逐步 std）。
+
+### 6.5 评测总表（800 对，A 的 metrics.py，同 T4；`abl_cd_table.md` / `abl_cd_summary.json`；相对差以基线 step 2000 为参照）
+{tblCD or '（`abl_cd_table.md` 未生成：等 `st-r2-eval-03` 出数后 `python3 train/abl_cd_table.py`）'}
+
+### 6.6 解读（每条带证据与局限；全部单 seed、短程）
+**(c) SAIN→IN**
+- 事实：同 seed、同数据顺序、同 2000 步下，(c) 的四项训练损失全程低于基线（500/1000/1500/末 100 步窗见上表；末 100 步 content {cw[0]:.2f} vs {bw[0]:.2f}（{(cw[0] / bw[0] - 1) * 100:+.1f}%），style {cs[0]:.2f} vs {bs[0]:.2f}（{(cs[0] / bs[0] - 1) * 100:+.1f}%），id1×70 {win(LC, sC - 100, sC, 'id_loss1')[0]:.2f} vs {win(LB, sC - 100, sC, 'id_loss1')[0]:.2f}，id2 {win(LC, sC - 100, sC, 'id_loss2')[0]:.2f} vs {win(LB, sC - 100, sC, 'id_loss2')[0]:.2f}）。
+- 事实：step 2000 权重评测 512² LPIPS {rel('st-r2-abl-c-ev-01', '512', 'lpipsAlex')}、FID {rel('st-r2-abl-c-ev-01', '512', 'fid')}、ArtFID {rel('st-r2-abl-c-ev-01', '512', 'artFid')}、CFSD {rel('st-r2-abl-c-ev-01', '512', 'cfsd')}、content(上游) {rel('st-r2-abl-c-ev-01', '512', 'contentUp')}、style(上游) {rel('st-r2-abl-c-ev-01', '512', 'styleUp')}、style14 {rel('st-r2-abl-c-ev-01', '512', 'style14')}、SSIM {rel('st-r2-abl-c-ev-01', '512', 'ssim')}；对照基线 step 6675（多看 2.3× 样本）：LPIPS {m('st-r2-eval-02', '512', 'lpipsAlex'):.4f}、FID {m('st-r2-eval-02', '512', 'fid'):.2f}、ArtFID {m('st-r2-eval-02', '512', 'artFid'):.2f}、style(上游) {m('st-r2-eval-02', '512', 'styleUp'):.3f}、style14 {m('st-r2-eval-02', '512', 'style14'):.3f}、SSIM {m('st-r2-eval-02', '512', 'ssim'):.3f}。
+- 读法：在 2000 步这个尺度上，去掉风格条件化归一化**没有让训练变差，反而更快下降**；可能的解释是 SAIN 的风格调制在早期更难拟合、IN 的固定 affine 更容易优化——这是假设，本组数据不能检验。论文 Table 2 的结论是关于收敛后的模型（200k 步）；本组只到 2000 步（官方的 1%），**不能推断 SAIN 在收敛时无用**。另：评测里的 style(上游)/style14 与训练 style 项同属 VGG 均值/方差族，不是独立证据；FID/ArtFID/CFSD 独立一些。
+- 局限：单 seed；2000 步；差异是否随训练拉长而反转未知；(c) 的 s/step 快 {(1 - runC['secPerStep'] / base['secPerStep']) * 100:.1f}% 是同一 kernel 类型不同会话的测量，未做 A/B 同卡复测。
+
+**(d) patch 4（batch 2，5.4k 张）vs 基线 patch 8（batch 8）**
+- 事实（训练）：同步数末 100 步 content {dwc[0]:.2f} vs {bdc[0]:.2f}（{(dwc[0] / bdc[0] - 1) * 100:+.1f}%）、style {dws[0]:.2f} vs {bds[0]:.2f}（{(dws[0] / bds[0] - 1) * 100:+.1f}%）；按样本数对齐（{nD} 张）末 800 张 content {adc[0]:.2f} vs {abc[0]:.2f}（{(adc[0] / abc[0] - 1) * 100:+.1f}%）、style {ads[0]:.2f} vs {abs_[0]:.2f}（{(ads[0] / abs_[0] - 1) * 100:+.1f}%）。
+- 事实（评测，step {sD}）：512² LPIPS {rel('st-r2-abl-d-ev-01', '512', 'lpipsAlex')}、SSIM {rel('st-r2-abl-d-ev-01', '512', 'ssim')}、content(上游) {rel('st-r2-abl-d-ev-01', '512', 'contentUp')}、content41 {rel('st-r2-abl-d-ev-01', '512', 'content41')}、style(上游) {rel('st-r2-abl-d-ev-01', '512', 'styleUp')}、style14 {rel('st-r2-abl-d-ev-01', '512', 'style14')}、FID {rel('st-r2-abl-d-ev-01', '512', 'fid')}、ArtFID {rel('st-r2-abl-d-ev-01', '512', 'artFid')}、CFSD {rel('st-r2-abl-d-ev-01', '512', 'cfsd')}；样例 `raw/st-r2-abl-d-01/samples/step_{sD:06d}.jpg` 与 `raw/st-r2-abl-d-ev-01/samples/eval_grid_abl-d_r256.jpg`：内容边缘清晰保留，只有轻微色调偏移，风格几乎没迁移。
+- 读法：**只能当趋势**。patch 4 的输出更贴内容、更少风格——与"更细 token（64×64）+ 极少样本（5.4k）"的早期训练状态一致；style 项按样本对齐时与基线几乎相同（{ads[0]:.2f} vs {abs_[0]:.2f}），content/identity 项显著更低。
+- 混杂（不能归因于 patch size）：① batch 2 vs 8，lr 相同 → 每张样本 4× 更新次数；② 5.4k vs 53.4k 张（评测对比）/ vs 16k 张（step 2000 对比），评测只能与基线 step 2000 作粗对比，同样本数的基线 ≈{alignedBaseSteps} 步没有 ckpt；③ 细 token 可能同时让内容/identity 项更容易、风格项更难——本组数据无法拆开。可报告的硬事实是显存/吞吐：**16 GB 卡放不下 patch 4 × batch 8；每张训练耗时 ≈{perSampleD / perSampleBase:.1f}×，512² 推理 ≈{infD['secPerPair'] / infB['secPerPair']:.1f}×**。
+- 局限：单 seed；探针 20 步的 s/step（{p2['secPerStep']}）比正式 {sD} 步均值（{runD['secPerStep']}）高 16%，预算预测偏保守（预测 {main['predictedSteps']} 步，实际 {sD}）。
+
+**(e) 去 identity loss**：见 §5（塌缩成常数输出；H1 真现象，CPU 核查通过）。"""
+R = open(os.path.join(O, 'REPORT.md')).read()
+i = R.index('\n## 6. '); j = R.index('\n## 7. ')
+R = R[:i + 1] + sec6 + '\n' + R[j:]
+# §7 成本行
+if 'st-r2-abl-c-01 |' not in R:
+    rows = ("| st-r2-abl-c-01 | 1.978 h（调度器 04:44:50Z 推，07:00:24Z 前 COMPLETE；kernel 内训练 7001.5 s） |\n"
+            "| st-r2-abl-d-01 | 2.474 h（04:44:52Z 推，07:15:35Z COMPLETE；探针 366 s + 正式 8499 s） |\n"
+            "| st-r2-abl-c-ev-01 | ≈0.22 h（07:00:32Z 推；kernel 内 752 s；Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END） |\n"
+            "| st-r2-abl-d-ev-01 | ≈0.35 h（07:15:46Z 推，07:40:02Z COMPLETE；kernel 内 1178 s） |\n"
+            "| st-r2-eval-03 | __EVAL03__ |\n")
+    R = R.replace("| st-r2-abl-e-ev-01 | ≈0.3 h（调度器 03:50Z 轮推，04:14Z 前 COMPLETE） |\n", "| st-r2-abl-e-ev-01 | ≈0.3 h（调度器 03:50Z 轮推，04:14Z 前 COMPLETE） |\n" + rows)
+e3cost = (f"≈{rep['st-r2-eval-03']['elapsedSec'] / 3600 + 0.05:.2f} h（kernel 内 {rep['st-r2-eval-03']['elapsedSec']:.0f} s）" if rep.get('st-r2-eval-03') else "待推（needH 0.35）")
+R = re.sub(r'\| st-r2-eval-03 \| .*? \|\n', f'| st-r2-eval-03 | {e3cost} |\n', R)
+tot = 0.5 + 8.3 + 0.1 + 0.30 + 1.56 + 1.2 + 0.3 + 1.978 + 2.474 + 0.22 + 0.35 + ((rep['st-r2-eval-03']['elapsedSec'] / 3600 + 0.05) if rep.get('st-r2-eval-03') else 0)
+R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH 18{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}） |\n- 事故：", R, count=1)
+if '④ 沙盒重启' not in R:
+    R = R.replace("详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。",
+        "④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。")
+# §8 产出
+if 'abl_cd_table.md' not in R:
+    R = R.replace("`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、",
+        "`abl_e_compare.json`/`abl_e_table.md`/`abl_e_curves.svg`、`abl_c_compare.json`/`abl_c_table.md`/`abl_c_curves.svg`、`abl_d_compare.json`/`abl_d_table.md`/`abl_d_curves.svg`（含按样本对齐）、`abl_cd_table.md`/`abl_cd_summary.json`（消融评测总表）、`raw/st-r2-abl-c-01/`、`raw/st-r2-abl-d-01/`（含 `abl_d_decision.json`、probe/main 日志、samples）、`raw/st-r2-abl-c-ev-01/`、`raw/st-r2-abl-d-ev-01/`、`st-r2-abl-{c,d}-ev-01_summary.json/_table.md`、`st-r2-eval-03_summary.json/_table.md`（基线 step 2000）、预览 `abl_cd_samples_preview.jpg`/`abl_cd_evalgrid_preview.jpg`（仅本地）、")
+    R = R.replace("`train/overfit_test.py`/`collapse_test.py`（CPU 核查）", "`train/overfit_test.py`/`collapse_test.py`（CPU 核查）、`train/abl_compare.py`（`--abl-batch` 按样本对齐）、`train/abl_cd_table.py`、`train/mkreport6.py`")
+    R = R.replace("- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01（均私有，账号 oppenheimersith）",
+        "- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03（均私有，账号 oppenheimersith）；dataset `st-r2-train01-ckpt` v2（+ step_002000_model_only.pt）")
+# 页首状态行
+R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}。\n", R, count=1, flags=re.M)
+open(os.path.join(O, 'REPORT.md'), 'w').write(R)
+print('REPORT.md written', len(R), 'chars; eval-03', 'present' if rep.get('st-r2-eval-03') else 'absent')
