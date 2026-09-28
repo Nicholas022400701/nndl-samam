@@ -11,6 +11,7 @@
  "machine_shape": "NvidiaTeslaT4",
  "dataset_sources": [
   "oppenheimersith/st-assets",
+  "oppenheimersith/st-r2-abl-e01-ckpt",
   "awsaf49/coco-2017-dataset",
   "steubk/wikiart"
  ],
