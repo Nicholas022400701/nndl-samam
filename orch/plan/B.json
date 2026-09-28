@@ -277,7 +277,7 @@
   "id": "lab-heron-02",
   "kernelDir": "train/kernels/lab-heron-02",
   "owner": "B",
-  "needH": 1.55,
+  "needH": 1.4,
   "timeoutSec": 6600,
   "deps": [],
   "priority": 6,
@@ -316,5 +316,37 @@
   "priority": 9,
   "resume": true,
   "note": "P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 6800 s"
+ },
+ {
+  "id": "lab-maple-03",
+  "kernelDir": "train/kernels/lab-maple-03",
+  "owner": "B",
+  "needH": 0.4,
+  "timeoutSec": 3300,
+  "deps": [
+   "lab-maple-02"
+  ],
+  "priority": 10,
+  "resume": false,
+  "fetchSkip": [
+   "stylized/**"
+  ],
+  "note": "P3 evaluation of lab-maple-02 (no LoE): 20 x 40 pairs at 512 and 256, full metrics (registered 20:2xZ)"
+ },
+ {
+  "id": "lab-maple-04",
+  "kernelDir": "train/kernels/lab-maple-04",
+  "owner": "B",
+  "needH": 0.4,
+  "timeoutSec": 3300,
+  "deps": [
+   "lab-maple-01"
+  ],
+  "priority": 11,
+  "resume": false,
+  "fetchSkip": [
+   "stylized/**"
+  ],
+  "note": "P3 evaluation of lab-maple-01 (raster order): 20 x 40 pairs at 512 and 256, full metrics (registered 20:2xZ)"
  }
 ]

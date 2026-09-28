@@ -1,0 +1,553 @@
+{
+ "plateauContentE": 13.86792181,
+ "runs": [
+  {
+   "id": "e2-s0-off500",
+   "slug": "st-r2-abl-e2-01",
+   "seed": 0,
+   "off": 500,
+   "label": "(e′) s0 off@500（老号）",
+   "baseSame": "st-r2-train-01",
+   "baseOther": "st-r2-base-s1-01",
+   "steps": 1599,
+   "meta": {
+    "steps": 1599,
+    "trainSec": 3337.0,
+    "secPerStep": 2.087,
+    "peakGB": 14.624,
+    "stop": "max_seconds",
+    "iterations": 1700,
+    "maxSeconds": 3400.0,
+    "layout": "results"
+   },
+   "windows": [
+    {
+     "win": [
+      0,
+      99
+     ],
+     "base_same": {
+      "content": 16.8165613,
+      "contentStd": 2.6221750307402605,
+      "style": 103.1195709,
+      "styleStd": 22.317887235575252
+     },
+     "base_other": {
+      "content": 20.2460125,
+      "contentStd": 3.6978920353517526,
+      "style": 83.2974728,
+      "styleStd": 31.968988067277504
+     },
+     "e": {
+      "content": 15.3418125,
+      "contentStd": 1.985512139474538,
+      "style": 107.0751154,
+      "styleStd": 22.331326393363387
+     },
+     "e2": {
+      "content": 18.3869932,
+      "contentStd": 3.7537324525771774,
+      "style": 96.9284411,
+      "styleStd": 25.181987307486033,
+      "outStd": 0.08557147,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      400,
+      499
+     ],
+     "base_same": {
+      "content": 19.497485,
+      "contentStd": 0.5217162810727337,
+      "style": 37.8682192,
+      "styleStd": 10.499997018699979
+     },
+     "base_other": {
+      "content": 18.2336659,
+      "contentStd": 0.5251021868748956,
+      "style": 40.681583,
+      "styleStd": 13.089404663839623
+     },
+     "e": {
+      "content": 14.0758285,
+      "contentStd": 0.1398657427561058,
+      "style": 96.1384459,
+      "styleStd": 20.019367689742634
+     },
+     "e2": {
+      "content": 18.3788722,
+      "contentStd": 0.46993429377716034,
+      "style": 35.9961028,
+      "styleStd": 10.183268617976687,
+      "outStd": 0.20255466,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      500,
+      599
+     ],
+     "base_same": {
+      "content": 19.1961243,
+      "contentStd": 0.5654260037401586,
+      "style": 39.0685286,
+      "styleStd": 13.346100830990741
+     },
+     "base_other": {
+      "content": 18.1398756,
+      "contentStd": 0.5626163814711019,
+      "style": 41.1156139,
+      "styleStd": 15.23058028538716
+     },
+     "e": {
+      "content": 14.0347112,
+      "contentStd": 0.13033920438826396,
+      "style": 98.2892588,
+      "styleStd": 21.242638289259688
+     },
+     "e2": {
+      "content": 18.8789575,
+      "contentStd": 0.551679773658038,
+      "style": 36.9647601,
+      "styleStd": 12.446024004267509,
+      "outStd": 0.19340038,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      600,
+      799
+     ],
+     "base_same": {
+      "content": 18.6796477,
+      "contentStd": 0.6434156132825725,
+      "style": 36.2123625,
+      "styleStd": 11.509900402986121
+     },
+     "base_other": {
+      "content": 17.71426325,
+      "contentStd": 0.5928054612750503,
+      "style": 37.3149231,
+      "styleStd": 11.490780858501912
+     },
+     "e": {
+      "content": 13.93607295,
+      "contentStd": 0.0868149839543409,
+      "style": 99.0230562,
+      "styleStd": 20.89725085053081
+     },
+     "e2": {
+      "content": 18.98022945,
+      "contentStd": 0.5569263106558182,
+      "style": 35.32571795,
+      "styleStd": 10.778799598822363,
+      "outStd": 0.19481197,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      800,
+      1099
+     ],
+     "base_same": {
+      "content": 18.0317709,
+      "contentStd": 0.6190820367308894,
+      "style": 35.273686266666665,
+      "styleStd": 10.999676792042393
+     },
+     "base_other": {
+      "content": 17.2036493,
+      "contentStd": 0.6589538904508502,
+      "style": 36.68921246666667,
+      "styleStd": 10.772308192411423
+     },
+     "e": {
+      "content": 13.895803366666666,
+      "contentStd": 0.06501450103488404,
+      "style": 100.13895713333334,
+      "styleStd": 21.931201903686826
+     },
+     "e2": {
+      "content": 18.9370086,
+      "contentStd": 0.5172504817108831,
+      "style": 35.205557033333335,
+      "styleStd": 10.87532569333393,
+      "outStd": 0.19787881666666668,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      1499,
+      1598
+     ],
+     "base_same": {
+      "content": 16.6990565,
+      "contentStd": 0.609374346152045,
+      "style": 28.7712806,
+      "styleStd": 8.557653336736255
+     },
+     "base_other": {
+      "content": 15.2173053,
+      "contentStd": 0.6135728020200185,
+      "style": 35.8242593,
+      "styleStd": 9.840139161372479
+     },
+     "e": {
+      "content": 13.9279886,
+      "contentStd": 0.10572821223621748,
+      "style": 102.3079389,
+      "styleStd": 21.70346186841624
+     },
+     "e2": {
+      "content": 18.6097949,
+      "contentStd": 0.5035590876235605,
+      "style": 30.2906327,
+      "styleStd": 8.733288386119689,
+      "outStd": 0.19977772,
+      "identityOn": 0
+     }
+    }
+   ],
+   "verdict": "intermediate",
+   "lastWin": {
+    "e2": [
+     18.6097949,
+     30.2906327,
+     0.19977772
+    ],
+    "baseSame": [
+     16.6990565,
+     28.7712806
+    ],
+    "baseOther": [
+     15.2173053,
+     35.8242593
+    ]
+   },
+   "e2MinusBaseSame": {
+    "content": 1.9107383999999996,
+    "style": 1.519352099999999
+   },
+   "e2MinusBaseOther": {
+    "content": 3.392489600000001,
+    "style": -5.533626600000002
+   },
+   "seedDiffLastWin": {
+    "content": 1.4817512000000015,
+    "style": 7.052978700000001
+   },
+   "driftAfterOff": {
+    "base_same": {
+     "content": -2.4970678,
+     "style": -10.297248
+    },
+    "base_other": {
+     "content": -2.9225703000000003,
+     "style": -5.291354599999998
+    },
+    "e2": {
+     "content": -0.2691625999999978,
+     "style": -6.6741274
+    }
+   },
+   "preOff": {
+    "content": 18.3788722,
+    "contentStd": 0.46993429377716034,
+    "style": 35.9961028,
+    "styleStd": 10.183268617976687,
+    "outStd": 0.20255466,
+    "identityOn": 1
+   },
+   "postOff": {
+    "content": 18.8789575,
+    "contentStd": 0.551679773658038,
+    "style": 36.9647601,
+    "styleStd": 12.446024004267509,
+    "outStd": 0.19340038,
+    "identityOn": 0
+   }
+  },
+  {
+   "id": "heron01-s1-off500",
+   "slug": "lab-heron-01",
+   "seed": 1,
+   "off": 500,
+   "label": "(e′) s1 off@500（lab-heron-01）",
+   "baseSame": "st-r2-base-s1-01",
+   "baseOther": "st-r2-train-01",
+   "steps": 1700,
+   "meta": {
+    "steps": 1700,
+    "trainSec": 3238.6,
+    "secPerStep": 1.905,
+    "peakGB": 14.624,
+    "stop": "max_steps",
+    "iterations": 1700,
+    "maxSeconds": 3400.0,
+    "layout": "artifacts"
+   },
+   "windows": [
+    {
+     "win": [
+      0,
+      99
+     ],
+     "base_same": {
+      "content": 20.2460125,
+      "contentStd": 3.6978920353517526,
+      "style": 83.2974728,
+      "styleStd": 31.968988067277504
+     },
+     "base_other": {
+      "content": 16.8165613,
+      "contentStd": 2.6221750307402605,
+      "style": 103.1195709,
+      "styleStd": 22.317887235575252
+     },
+     "e": {
+      "content": 15.3418125,
+      "contentStd": 1.985512139474538,
+      "style": 107.0751154,
+      "styleStd": 22.331326393363387
+     },
+     "e2": {
+      "content": 19.9691286,
+      "contentStd": 3.618995631886306,
+      "style": 84.6686033,
+      "styleStd": 31.938418025067993,
+      "outStd": 0.12580373,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      400,
+      499
+     ],
+     "base_same": {
+      "content": 18.2336659,
+      "contentStd": 0.5251021868748956,
+      "style": 40.681583,
+      "styleStd": 13.089404663839623
+     },
+     "base_other": {
+      "content": 19.497485,
+      "contentStd": 0.5217162810727337,
+      "style": 37.8682192,
+      "styleStd": 10.499997018699979
+     },
+     "e": {
+      "content": 14.0758285,
+      "contentStd": 0.1398657427561058,
+      "style": 96.1384459,
+      "styleStd": 20.019367689742634
+     },
+     "e2": {
+      "content": 18.3088833,
+      "contentStd": 0.4987192781800138,
+      "style": 40.1553783,
+      "styleStd": 12.997056063970955,
+      "outStd": 0.20227414,
+      "identityOn": 1
+     }
+    },
+    {
+     "win": [
+      500,
+      599
+     ],
+     "base_same": {
+      "content": 18.1398756,
+      "contentStd": 0.5626163814711019,
+      "style": 41.1156139,
+      "styleStd": 15.23058028538716
+     },
+     "base_other": {
+      "content": 19.1961243,
+      "contentStd": 0.5654260037401586,
+      "style": 39.0685286,
+      "styleStd": 13.346100830990741
+     },
+     "e": {
+      "content": 14.0347112,
+      "contentStd": 0.13033920438826396,
+      "style": 98.2892588,
+      "styleStd": 21.242638289259688
+     },
+     "e2": {
+      "content": 18.9145972,
+      "contentStd": 0.5167219653047899,
+      "style": 40.1709968,
+      "styleStd": 13.84668091697906,
+      "outStd": 0.19780881,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      600,
+      799
+     ],
+     "base_same": {
+      "content": 17.71426325,
+      "contentStd": 0.5928054612750503,
+      "style": 37.3149231,
+      "styleStd": 11.490780858501912
+     },
+     "base_other": {
+      "content": 18.6796477,
+      "contentStd": 0.6434156132825725,
+      "style": 36.2123625,
+      "styleStd": 11.509900402986121
+     },
+     "e": {
+      "content": 13.93607295,
+      "contentStd": 0.0868149839543409,
+      "style": 99.0230562,
+      "styleStd": 20.89725085053081
+     },
+     "e2": {
+      "content": 18.81762655,
+      "contentStd": 0.5147885917974693,
+      "style": 35.66593095,
+      "styleStd": 10.463747578215976,
+      "outStd": 0.19760288,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      800,
+      1099
+     ],
+     "base_same": {
+      "content": 17.2036493,
+      "contentStd": 0.6589538904508502,
+      "style": 36.68921246666667,
+      "styleStd": 10.772308192411423
+     },
+     "base_other": {
+      "content": 18.0317709,
+      "contentStd": 0.6190820367308894,
+      "style": 35.273686266666665,
+      "styleStd": 10.999676792042393
+     },
+     "e": {
+      "content": 13.895803366666666,
+      "contentStd": 0.06501450103488404,
+      "style": 100.13895713333334,
+      "styleStd": 21.931201903686826
+     },
+     "e2": {
+      "content": 18.928484366666666,
+      "contentStd": 0.5320630388789181,
+      "style": 34.960692566666665,
+      "styleStd": 10.094603689867773,
+      "outStd": 0.19574267666666667,
+      "identityOn": 0
+     }
+    },
+    {
+     "win": [
+      1600,
+      1699
+     ],
+     "base_same": {
+      "content": 15.0797353,
+      "contentStd": 0.6191631601180612,
+      "style": 33.669449,
+      "styleStd": 10.18709018742835
+     },
+     "base_other": {
+      "content": 16.4573909,
+      "contentStd": 0.6876852835786853,
+      "style": 25.6848889,
+      "styleStd": 6.889987908105807
+     },
+     "e": {
+      "content": 13.8739985,
+      "contentStd": 0.05412505400888433,
+      "style": 97.6809699,
+      "styleStd": 23.42742910394706
+     },
+     "e2": {
+      "content": 18.5726616,
+      "contentStd": 0.5587761717310284,
+      "style": 31.707025,
+      "styleStd": 10.08375461137193,
+      "outStd": 0.1938461,
+      "identityOn": 0
+     }
+    }
+   ],
+   "verdict": "intermediate",
+   "lastWin": {
+    "e2": [
+     18.5726616,
+     31.707025,
+     0.1938461
+    ],
+    "baseSame": [
+     15.0797353,
+     33.669449
+    ],
+    "baseOther": [
+     16.4573909,
+     25.6848889
+    ]
+   },
+   "e2MinusBaseSame": {
+    "content": 3.4929263000000006,
+    "style": -1.9624239999999986
+   },
+   "e2MinusBaseOther": {
+    "content": 2.1152707,
+    "style": 6.022136100000001
+   },
+   "seedDiffLastWin": {
+    "content": 1.3776556000000006,
+    "style": 7.9845600999999995
+   },
+   "driftAfterOff": {
+    "base_same": {
+     "content": -3.0601403000000005,
+     "style": -7.446164899999999
+    },
+    "base_other": {
+     "content": -2.738733400000001,
+     "style": -13.3836397
+    },
+    "e2": {
+     "content": -0.34193559999999934,
+     "style": -8.463971799999996
+    }
+   },
+   "preOff": {
+    "content": 18.3088833,
+    "contentStd": 0.4987192781800138,
+    "style": 40.1553783,
+    "styleStd": 12.997056063970955,
+    "outStd": 0.20227414,
+    "identityOn": 1
+   },
+   "postOff": {
+    "content": 18.9145972,
+    "contentStd": 0.5167219653047899,
+    "style": 40.1709968,
+    "styleStd": 13.84668091697906,
+    "outStd": 0.19780881,
+    "identityOn": 0
+   }
+  }
+ ],
+ "missing": [
+  "lab-heron-02"
+ ],
+ "conclusion": "2 个 (e′) 运行（seed 0 off@500、seed 1 off@500）判定：intermediate / intermediate。**全部未塌回**（输出 std 全程 ≈0.19–0.20，(e) 塌缩时 1e-4；末窗 content×7 远离 (e) 平台）。关掉 identity 后 content×7 在每个运行里都基本停止下降（关后 Δ ≈ 0 至 −0.4），而同 seed 基线同期继续降 ≈2–3；style×7 沿基线同幅下降。措辞不变：identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 2 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1%）。"
+}
