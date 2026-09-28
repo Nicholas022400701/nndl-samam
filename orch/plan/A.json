@@ -98,5 +98,18 @@
   "adopt": false,
   "fetchSkip": [],
   "note": "Same-protocol evaluation of four networks (adaptive instance normalisation, transformer, state-space patch-8 and patch-4) on the public 20 x 40 evaluation images shipped by github.com/jiwoogit/StyleID (data/cnt + data/sty, cloned inside the kernel; counts and MD5 sums recorded first, abort if not 20 + 40). 800 pairs at 512, FID/ArtFID against the 40 paintings, per-pair LPIPS/SSIM/CFSD/VGG as in the earlier runs. Pre-registered criteria and readings are in the job module: (i) patch-8 within tolerance of its published row, (ii) transformer within tolerance of its published row, (iii) sign consistency of ours - published; both close -> image source, only transformer close -> weights, neither -> another protocol detail. Outputs artifacts/summary.json, table.md, report.md, pairs_<network>.json, comparison_grid.jpg. Expected about 0.55 h of code (four networks x 800 pairs + metric suite); only the two private weight datasets are mounted."
+ },
+ {
+  "id": "lab-quartz-05",
+  "kernelDir": "common/kernels/lab-quartz-05",
+  "owner": "A",
+  "needH": 0.6,
+  "timeoutSec": 4500,
+  "deps": [],
+  "priority": 5,
+  "resume": false,
+  "adopt": false,
+  "fetchSkip": [],
+  "note": "The two released state-space checkpoints (patch-8, patch-4) on the same public 20 x 40 evaluation images as lab-quartz-04 (github.com/jiwoogit/StyleID data/cnt + data/sty, cloned inside the kernel, counts + MD5 recorded, abort if not 20 + 40) under the upstream test script's default input protocol instead of the shared 512 protocol: style short side resized to 256 with no crop (TEST/test_image.py:48-49 --style-size default 256; TEST/test_utils.py:32-36 Compose([Resize(size), ToTensor()])), content at its original size (TEST/test_utils.py:39-43 ToTensor only), PNG output at content size, no resize back (TEST/test_image.py:47 --save-as png; TEST/test_utils.py:19-23 save_image; test_image.py:105 one file per pair), CUDA scan (test_image.py:62 --mamba-from-trion 1); all read back from the pinned checkout b0911ac at run time into summary.protocol (a failed check relabels the protocol a variant). Second protocol = content also resized to 256 (a variant). Only patch-8 / patch-4 run (the transformer and AdaIN rows are not re-run); FID reported twice per protocol (reference = the 40 paintings as files, and as the network saw them at 256). Pre-registered question (same tolerance as lab-quartz-04: |dLPIPS| <= 0.02 and |dFID| <= 2.0 and |dArtFID| <= 3.0): any tested protocol brings patch-8 within tolerance of the published row -> candidate (3b) protocol detail holds; none -> (3b) excluded over the tested protocols and the released-weights candidate (1) is the only remaining model-side explanation (private evaluation set excepted); patch-4 reported against the same row. Order: x8 default, x8 content-256, x4 default, x4 content-256; START box 3000 s, METRIC box 3900 s. Outputs artifacts/summary.json, table.md, report.md, pairs_<network>__<protocol>.json, comparison_grid.jpg. Component estimate about 2100-2400 s of code (0.6 h); the timeout is about twice that. Only the two private weight datasets are mounted."
  }
 ]
