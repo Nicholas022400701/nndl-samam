@@ -84,3 +84,10 @@
 - st-r3-video-01：12:29Z push → 12:52Z COMPLETE，kernel 墙钟 0.381 h（kernel 内 1191 s 计算 + 建环境）；105 条流（5 段 × 3 风格 × 7 流），856×480，未截断。本机 fetch 452 MB（含 frames/ 与 mp4，不进 GitHub）。
 - `aggregate.py`（纯本机，无 torch）→ results/r3/summary.json、REPORT.md、fig_bench_scaling.{png,svg}、fig_video_stability.{png,svg}。GitHub MCP 只能推文本，所以图以 svg 进仓库。
 - 13:30Z 规则更新（协调者 13:25Z 定，E 654a96d 已搬）：**以后新登记一律追加到 `orch/plan/C.json`**（JSON 数组，元素格式同原 plan.json 的 job；只我一人碰），plan.json 只剩 owners/上限/forbidden、jobs 为空；调度器（kag-sched 06ffd1f）合并 orch/plan/*.json（兼容读 orch/jobs/*.json），同 id 先读到的为准，一个 slug 只写一处。追加前先取 main 最新版，推前 list_commits 校 HEAD。改任何共享文件前先 list_commits 看 HEAD 再读最新内容。13:12–13:15Z 三人整文件 push_files 互相覆盖 plan.json 的事故由 B 在 1a8eab9 合并修复，我的 2 条完整。
+
+## 15:00Z 第二次沙箱重启（≈14:30Z）+ MACs/参数量口径核对（本机只读上游代码，无 GPU）
+- /data/samam/app 与 results/r3 再次丢失；一切已在 GitHub（app/ = c91ac9c，results/r3 JSON + svg），本机 15:00Z 重新拉回 app/ 11 个文件；frames/ 与 mp4 的本机副本没了，仍在 Kaggle 输出里。
+- **MACs 口径与上游一致**：上游 MODEL/SaMam_model.py `__main__` = `thop.profile(net, (c, s))`，c、s 各 (1,3,512,512)，`mamba_from_trion=1`，模型 nVSSMs=nSAVSSMs=nSAVSSGs=2、embed 256、**patch_size=8**——与我 bench 的 full/thop 口径逐项相同。我测 SaMam-x8 full thop 30.65 G、参数 19.77 M；论文 Table 1 77.1 G / 18.50 M。
+- **差异最可能来自模型版本（x4 vs x8）而非口径**：上游代码里 x4/x8 用不同解码器（`Decoder_NN_x4` vs `Decoder_NN`）、风格嵌入器 x4 多一层 `downscale2`，参数量本来就不同；x4 的 token 数是 x8 的 4 倍，Mamba 块 Linear 的 MACs 随之 ≈4×（估 60 G）+ 卷积 ≈15 G ≈ 77 G，与论文吻合。结论：论文 77.1 G / 18.50 M / 0.034 s 应对应 x4 模型；我的效率基准与视频/高分辨率全部用 x8（README 推荐的快版，A 实测 x4 纯 torch 640² 即 OOM、mamba 路径 ≈18 s/张含建模）。写报告时要标明版本，不能与论文并列。x4 的确切参数量需一次 torch 实例化（CPU 即可）——等新号切换完成后，与 x4 的效率/视频对照一并做（不额外占 GPU 预算太多：x4 512² mamba 延迟估 ≈4× x8 ≈ 0.35 s）。
+- StyTR² thop 141.7 G vs 论文 1283.5 G 则确实是口径：thop 不计 `torch.matmul` 注意力；torch 算子口径 399 G 仍低于论文，论文可能含 VGG 编码或不同尺寸，暂无法复算。
+- 新规则（协调者 14:58Z，BRIEF-2.md §4）：新号 peightrilzer；C 的 slug 代号池 tern/lynx（`lab-tern-01`…），notebook 而非 script，snake_case + PEP 8 + logging + artifacts/ + summary.json，禁止 st-/旧号用户名/旧 dataset 路径；dataset：peightrilzer/lab-weights（= st-assets）、lab-refnets（= st-baselines）。plan/C.json 登记要等"切换完成"。gen.py 需要改造成 notebook 生成器（待做）。
