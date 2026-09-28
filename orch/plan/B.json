@@ -207,5 +207,114 @@
   "resume": false,
   "adopt": false,
   "note": "(e') identity loss ON for the first 500 steps (lambda 70/1; step-for-step the baseline seed-0 trajectory) then OFF from step 501 (0/0); baseline protocol otherwise (patch 8, SAIN, batch 8, seed 0, lr 1e-4); --iterations 1700 --max-seconds 3400 (est. 500x3.87 + 1200x1.32 ~ 3520 s, so the time box may stop it below 1700 steps: report as-is); train only, no eval, ckpt last only; per-step output pixel std logged in losses.json (out_std, identity_on) to see whether the model falls back to the constant plateau (content x7 -> 13.87, std -> 1e-4) once identity is removed (coordinator 11:46Z)"
+ },
+ {
+  "id": "lab-otter-01",
+  "kernelDir": "train/kernels/lab-otter-01",
+  "owner": "B",
+  "needH": 2.45,
+  "timeoutSec": 11400,
+  "deps": [],
+  "priority": 1,
+  "resume": true,
+  "note": "P1 baseline seed 2, 2000 steps, identity on (pair of the seed-2 SAIN->IN run)"
+ },
+ {
+  "id": "lab-otter-02",
+  "kernelDir": "train/kernels/lab-otter-02",
+  "owner": "B",
+  "needH": 2.25,
+  "timeoutSec": 10500,
+  "deps": [],
+  "priority": 2,
+  "resume": true,
+  "note": "P1 ablation (c) SAIN->IN seed 2, 2000 steps, identity on"
+ },
+ {
+  "id": "lab-otter-03",
+  "kernelDir": "train/kernels/lab-otter-03",
+  "owner": "B",
+  "needH": 0.4,
+  "timeoutSec": 3300,
+  "deps": [
+   "lab-otter-01"
+  ],
+  "priority": 3,
+  "resume": false,
+  "note": "P1 evaluation of lab-otter-01 (baseline seed 2): 20 x 40 pairs at 512 and 256, full metrics",
+  "fetchSkip": [
+   "stylized/**"
+  ]
+ },
+ {
+  "id": "lab-otter-04",
+  "kernelDir": "train/kernels/lab-otter-04",
+  "owner": "B",
+  "needH": 0.4,
+  "timeoutSec": 3300,
+  "deps": [
+   "lab-otter-02"
+  ],
+  "priority": 4,
+  "resume": false,
+  "note": "P1 evaluation of lab-otter-02 (SAIN->IN seed 2): 20 x 40 pairs at 512 and 256, full metrics",
+  "fetchSkip": [
+   "stylized/**"
+  ]
+ },
+ {
+  "id": "lab-heron-01",
+  "kernelDir": "train/kernels/lab-heron-01",
+  "owner": "B",
+  "needH": 1.0,
+  "timeoutSec": 4700,
+  "deps": [],
+  "priority": 5,
+  "resume": true,
+  "note": "P2 (e') identity terms on for the first 500 steps then off, seed 1, up to 1700 steps in 3400 s"
+ },
+ {
+  "id": "lab-heron-02",
+  "kernelDir": "train/kernels/lab-heron-02",
+  "owner": "B",
+  "needH": 1.4,
+  "timeoutSec": 6600,
+  "deps": [],
+  "priority": 6,
+  "resume": true,
+  "note": "P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 4700 s"
+ },
+ {
+  "id": "lab-maple-02",
+  "kernelDir": "train/kernels/lab-maple-02",
+  "owner": "B",
+  "needH": 2.5,
+  "timeoutSec": 11700,
+  "deps": [],
+  "priority": 7,
+  "resume": true,
+  "note": "P3 ablation (b) without the LoE modules (replaced by identity), seed 0, 2000 steps"
+ },
+ {
+  "id": "lab-maple-01",
+  "kernelDir": "train/kernels/lab-maple-01",
+  "owner": "B",
+  "needH": 2.5,
+  "timeoutSec": 11700,
+  "deps": [],
+  "priority": 8,
+  "resume": true,
+  "note": "P3 ablation (a) plain raster scan order instead of the snake order, seed 0, 2000 steps"
+ },
+ {
+  "id": "lab-cedar-01",
+  "kernelDir": "train/kernels/lab-cedar-01",
+  "owner": "B",
+  "needH": 2.0,
+  "timeoutSec": 9400,
+  "deps": [],
+  "priority": 9,
+  "resume": true,
+  "note": "P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 6800 s"
  }
 ]
