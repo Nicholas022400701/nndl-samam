@@ -1,0 +1,132 @@
+{
+ "config": {
+  "upstream": "/kaggle/working/SaMam",
+  "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
+  "ckpt": "model_only.pt",
+  "out": "/kaggle/working",
+  "eval_list": "ext/eval_list.json",
+  "eval_res": "512,256",
+  "eval_nstyles": 0,
+  "eval_content_dir": null,
+  "eval_style_dir": null,
+  "metrics_py": "ext/metrics.py",
+  "art_inception": "art_inception.pth",
+  "max_seconds": 2400.0,
+  "metrics_timeout": 1200,
+  "reserve": 150,
+  "mamba": 2,
+  "tag": "abl-c-s1",
+  "grid": 6,
+  "device": null
+ },
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "stages": {
+  "abl-c-s1_r512": {
+   "res": 512,
+   "nContent": 20,
+   "nStyles": 40,
+   "n": 800,
+   "partial": false,
+   "stylizeSec": 205.8,
+   "secPerPair": 0.2573,
+   "peakMemGB": 0.399,
+   "metricsRc": 0,
+   "metricsTail": [
+    " 92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589   | 507M/548M [00:02<00:00, 242MB/s]",
+    " 97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 530M/548M [00:02<00:00, 243MB/s]",
+    "100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 548M/548M [00:02<00:00, 239MB/s]"
+   ],
+   "metricsSec": 329.7
+  },
+  "abl-c-s1_r256": {
+   "res": 256,
+   "nContent": 20,
+   "nStyles": 40,
+   "n": 800,
+   "partial": false,
+   "stylizeSec": 61.5,
+   "secPerPair": 0.0769,
+   "peakMemGB": 0.399,
+   "metricsRc": 0,
+   "metricsTail": [
+    "  warnings.warn(",
+    "/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.",
+    "  warnings.warn(msg)"
+   ],
+   "metricsSec": 93.9
+  }
+ },
+ "status": "done",
+ "elapsedSec": 758.8,
+ "inputMounts": [
+  "/kaggle/input/datasets",
+  "/kaggle/input/datasets/awsaf49",
+  "/kaggle/input/datasets/awsaf49/coco-2017-dataset",
+  "/kaggle/input/datasets/<u>",
+  "/kaggle/input/datasets/<u>/st-assets",
+  "/kaggle/input/datasets/<u>/st-r2-abl-c-s1-ckpt",
+  "/kaggle/input/datasets/steubk",
+  "/kaggle/input/datasets/steubk/wikiart",
+  "/kaggle/input/notebooks",
+  "/kaggle/input/notebooks/<u>",
+  "/kaggle/input/notebooks/<u>/st-r2-abl-c-s1-01"
+ ],
+ "ckpt": "/kaggle/input/notebooks/<u>/st-r2-abl-c-s1-01/ckpt/model_only.pt",
+ "globalStep": 2000,
+ "hyperParameters": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0,
+  "style_weight": 7.0,
+  "content_weight": 7.0,
+  "lambda1": 70.0,
+  "lambda2": 1.0,
+  "lr": 0.0001,
+  "identity": 1,
+  "variant": "plainin"
+ },
+ "model": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0
+ },
+ "variant": "plainin",
+ "nReplaced": 8,
+ "missingKeys": [],
+ "unexpectedKeys": [],
+ "paramsM": 19.379,
+ "mamba": 2,
+ "mambaInfo": {
+  "mamba": "installed",
+  "wheels": [
+   "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+   "https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+  ],
+  "sec": 58
+ },
+ "contentDir": "/kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017",
+ "styleDir": "/kaggle/input/datasets/steubk/wikiart",
+ "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
+ "artInception": "/kaggle/input/datasets/<u>/st-assets/art_inception.pth",
+ "missingContent": [],
+ "missingStyle": []
+}

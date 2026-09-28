@@ -1,0 +1,371 @@
+{
+ "version": "2026-09-27 v2 (40 styles, paper protocol 20x40=800)",
+ "content": {
+  "source": "MS-COCO val2017",
+  "kaggleDataset": "awsaf49/coco-2017-dataset",
+  "kaggleRoot": "/kaggle/input/coco-2017-dataset/coco2017/val2017",
+  "rule": "val2017 全部 5000 张按文件名升序取前 20 张（文件名来自官方 captions_val2017.json 的 images 列表）",
+  "files": [
+   "000000000139.jpg",
+   "000000000285.jpg",
+   "000000000632.jpg",
+   "000000000724.jpg",
+   "000000000776.jpg",
+   "000000000785.jpg",
+   "000000000802.jpg",
+   "000000000872.jpg",
+   "000000000885.jpg",
+   "000000001000.jpg",
+   "000000001268.jpg",
+   "000000001296.jpg",
+   "000000001353.jpg",
+   "000000001425.jpg",
+   "000000001490.jpg",
+   "000000001503.jpg",
+   "000000001532.jpg",
+   "000000001584.jpg",
+   "000000001675.jpg",
+   "000000001761.jpg"
+  ]
+ },
+ "style": {
+  "source": "WikiArt (Kaggle steubk/wikiart, 80042 张, 27 个流派目录)",
+  "kaggleDataset": "steubk/wikiart",
+  "kaggleRoot": "/kaggle/input/wikiart",
+  "rule": "把 classes.csv 全部 80042 个 filename 按 md5(filename) 十六进制升序排列，顺序扫过：第一轮每个流派目录只取第一张遇到的（27 个流派各 1 张），之后继续按同一顺序取每流派第 2 张，直到 40 张。纯确定性伪随机，未看图挑选；前 20 张与 v1 相同。",
+  "files": [
+   "Impressionism/max-liebermann_road-in-dutch-village-1885.jpg",
+   "Post_Impressionism/henri-martin_saint-cirq-lapopie-over-the-roofs.jpg",
+   "Realism/ivan-shishkin_forest-1893.jpg",
+   "Mannerism_Late_Renaissance/andrea-del-sarto_assumption-of-the-virgin-1529.jpg",
+   "Northern_Renaissance/mabuse_prince-hans-of-denmark-norway-and-sweden.jpg",
+   "Pop_Art/hiro-yamagata_grand-prix-1981.jpg",
+   "Expressionism/amedeo-modigliani_seated-nude-1917-2.jpg",
+   "Rococo/louise-elisabeth-vigee-le-brun_giuseppina-grassini-in-the-role-of-zaire-1804.jpg",
+   "Fauvism/georges-braque_antwerp-harbor-1905.jpg",
+   "Art_Nouveau_Modern/raphael-kirchner_on-holiday-1.jpg",
+   "Symbolism/gustav-klimt_pine-forest-ii.jpg",
+   "Romanticism/konstantin-makovsky_sunday-evening-in-the-village.jpg",
+   "Cubism/olexandr-archipenko_woman-with-umbrella-1919.jpg",
+   "High_Renaissance/pinturicchio_madonna-with-writing-child-1498.jpg",
+   "New_Realism/john-french-sloan_remember-the-spanish-leather-miner-self-caricature.jpg",
+   "Ukiyo_e/kitagawa-utamaro_a-scene-on-the-bridge-and-beld-1.jpg",
+   "Minimalism/martin-barre_76-77-c-147-5x140-1977.jpg",
+   "Baroque/joseph-wright_dressing-the-kitten.jpg",
+   "Naive_Art_Primitivism/arman-manookian_hawaiian-woman-1929.jpg",
+   "Contemporary_Realism/jamie-wyeth_portrait-of-orca-bates-1989.jpg",
+   "Pointillism/richard-gerstl_tree-with-ladder-1907.jpg",
+   "Abstract_Expressionism/paul-jenkins_not_detected_235694.jpg",
+   "Early_Renaissance/luca-signorelli_moses-s-testament-and-death-detail-1482-1.jpg",
+   "Color_Field_Painting/theodoros-stamos_double-aegean-sun-box-1968.jpg",
+   "Synthetic_Cubism/juan-gris_fantomas-1915.jpg",
+   "Action_painting/franz-kline_delaware-gap.jpg",
+   "Analytical_Cubism/georges-braque_the-candlestick-1911.jpg",
+   "Impressionism/john-atkinson-grimshaw_shipping-on-the-clyde.jpg",
+   "Color_Field_Painting/richard-diebenkorn_ocean-park-no-45.jpg",
+   "Realism/vincent-van-gogh_woman-by-a-hearth-1885.jpg",
+   "Expressionism/yiannis-tsaroychis_sketch-1.jpg",
+   "Baroque/artemisia-gentileschi_self-portrait-as-a-female-martyr-1615.jpg",
+   "Synthetic_Cubism/juan-gris_harlequin-at-table-1918.jpg",
+   "Post_Impressionism/paul-gauguin_still-life-with-apples-a-pear-and-a-ceramic-portrait-jug-1889-oil-on-panel-1889.jpg",
+   "Northern_Renaissance/albrecht-durer_the-four-apostles-1526.jpg",
+   "Abstract_Expressionism/hans-hofmann_pastorale-1958.jpg",
+   "Art_Nouveau_Modern/raphael-kirchner_girls-with-good-luck-charms.jpg",
+   "Rococo/fyodor-rokotov_portrait-of-an-unknown-man-1.jpg",
+   "Minimalism/fernando-lanhas_0-42-69-1969.jpg",
+   "Mannerism_Late_Renaissance/titian_pope-paul-iii-1546.jpg"
+  ],
+  "meta": [
+   {
+    "file": "Impressionism/max-liebermann_road-in-dutch-village-1885.jpg",
+    "artist": "max liebermann",
+    "genreDir": "Impressionism",
+    "width": 1796,
+    "height": 1382
+   },
+   {
+    "file": "Post_Impressionism/henri-martin_saint-cirq-lapopie-over-the-roofs.jpg",
+    "artist": "henri martin",
+    "genreDir": "Post_Impressionism",
+    "width": 1412,
+    "height": 1382
+   },
+   {
+    "file": "Realism/ivan-shishkin_forest-1893.jpg",
+    "artist": "ivan shishkin",
+    "genreDir": "Realism",
+    "width": 2169,
+    "height": 1381
+   },
+   {
+    "file": "Mannerism_Late_Renaissance/andrea-del-sarto_assumption-of-the-virgin-1529.jpg",
+    "artist": "andrea del sarto",
+    "genreDir": "Mannerism_Late_Renaissance",
+    "width": 1382,
+    "height": 2196
+   },
+   {
+    "file": "Northern_Renaissance/mabuse_prince-hans-of-denmark-norway-and-sweden.jpg",
+    "artist": "mabuse",
+    "genreDir": "Northern_Renaissance",
+    "width": 1382,
+    "height": 1906
+   },
+   {
+    "file": "Pop_Art/hiro-yamagata_grand-prix-1981.jpg",
+    "artist": "hiro yamagata",
+    "genreDir": "Pop_Art",
+    "width": 1902,
+    "height": 1382
+   },
+   {
+    "file": "Expressionism/amedeo-modigliani_seated-nude-1917-2.jpg",
+    "artist": "amedeo modigliani",
+    "genreDir": "Expressionism",
+    "width": 1382,
+    "height": 2256
+   },
+   {
+    "file": "Rococo/louise-elisabeth-vigee-le-brun_giuseppina-grassini-in-the-role-of-zaire-1804.jpg",
+    "artist": "louise elisabeth vigee le brun",
+    "genreDir": "Rococo",
+    "width": 1382,
+    "height": 1915
+   },
+   {
+    "file": "Fauvism/georges-braque_antwerp-harbor-1905.jpg",
+    "artist": "georges braque",
+    "genreDir": "Fauvism",
+    "width": 1681,
+    "height": 1382
+   },
+   {
+    "file": "Art_Nouveau_Modern/raphael-kirchner_on-holiday-1.jpg",
+    "artist": "raphael kirchner",
+    "genreDir": "Art_Nouveau_Modern",
+    "width": 1382,
+    "height": 2110
+   },
+   {
+    "file": "Symbolism/gustav-klimt_pine-forest-ii.jpg",
+    "artist": "gustav klimt",
+    "genreDir": "Symbolism",
+    "width": 1384,
+    "height": 1382
+   },
+   {
+    "file": "Romanticism/konstantin-makovsky_sunday-evening-in-the-village.jpg",
+    "artist": "konstantin makovsky",
+    "genreDir": "Romanticism",
+    "width": 1382,
+    "height": 1804
+   },
+   {
+    "file": "Cubism/olexandr-archipenko_woman-with-umbrella-1919.jpg",
+    "artist": "olexandr archipenko",
+    "genreDir": "Cubism",
+    "width": 1382,
+    "height": 1773
+   },
+   {
+    "file": "High_Renaissance/pinturicchio_madonna-with-writing-child-1498.jpg",
+    "artist": "pinturicchio",
+    "genreDir": "High_Renaissance",
+    "width": 1382,
+    "height": 1896
+   },
+   {
+    "file": "New_Realism/john-french-sloan_remember-the-spanish-leather-miner-self-caricature.jpg",
+    "artist": "john french sloan",
+    "genreDir": "New_Realism",
+    "width": 1382,
+    "height": 1825
+   },
+   {
+    "file": "Ukiyo_e/kitagawa-utamaro_a-scene-on-the-bridge-and-beld-1.jpg",
+    "artist": "kitagawa utamaro",
+    "genreDir": "Ukiyo_e",
+    "width": 1382,
+    "height": 2130
+   },
+   {
+    "file": "Minimalism/martin-barre_76-77-c-147-5x140-1977.jpg",
+    "artist": "martin barre",
+    "genreDir": "Minimalism",
+    "width": 1382,
+    "height": 1446
+   },
+   {
+    "file": "Baroque/joseph-wright_dressing-the-kitten.jpg",
+    "artist": "joseph wright",
+    "genreDir": "Baroque",
+    "width": 1382,
+    "height": 1790
+   },
+   {
+    "file": "Naive_Art_Primitivism/arman-manookian_hawaiian-woman-1929.jpg",
+    "artist": "arman manookian",
+    "genreDir": "Naive_Art_Primitivism",
+    "width": 1382,
+    "height": 1748
+   },
+   {
+    "file": "Contemporary_Realism/jamie-wyeth_portrait-of-orca-bates-1989.jpg",
+    "artist": "jamie wyeth",
+    "genreDir": "Contemporary_Realism",
+    "width": 1382,
+    "height": 1747
+   },
+   {
+    "file": "Pointillism/richard-gerstl_tree-with-ladder-1907.jpg",
+    "artist": "richard gerstl",
+    "genreDir": "Pointillism",
+    "width": 1382,
+    "height": 2368
+   },
+   {
+    "file": "Abstract_Expressionism/paul-jenkins_not_detected_235694.jpg",
+    "artist": "paul jenkins",
+    "genreDir": "Abstract_Expressionism",
+    "width": 1845,
+    "height": 1382
+   },
+   {
+    "file": "Early_Renaissance/luca-signorelli_moses-s-testament-and-death-detail-1482-1.jpg",
+    "artist": "luca signorelli",
+    "genreDir": "Early_Renaissance",
+    "width": 1382,
+    "height": 1926
+   },
+   {
+    "file": "Color_Field_Painting/theodoros-stamos_double-aegean-sun-box-1968.jpg",
+    "artist": "theodoros stamos",
+    "genreDir": "Color_Field_Painting",
+    "width": 3004,
+    "height": 1382
+   },
+   {
+    "file": "Synthetic_Cubism/juan-gris_fantomas-1915.jpg",
+    "artist": "juan gris",
+    "genreDir": "Synthetic_Cubism",
+    "width": 1754,
+    "height": 1381
+   },
+   {
+    "file": "Action_painting/franz-kline_delaware-gap.jpg",
+    "artist": "franz kline",
+    "genreDir": "Action_painting",
+    "width": 1382,
+    "height": 1842
+   },
+   {
+    "file": "Analytical_Cubism/georges-braque_the-candlestick-1911.jpg",
+    "artist": "georges braque",
+    "genreDir": "Analytical_Cubism",
+    "width": 1382,
+    "height": 1685
+   },
+   {
+    "file": "Impressionism/john-atkinson-grimshaw_shipping-on-the-clyde.jpg",
+    "artist": "john atkinson grimshaw",
+    "genreDir": "Impressionism",
+    "width": 2324,
+    "height": 1382
+   },
+   {
+    "file": "Color_Field_Painting/richard-diebenkorn_ocean-park-no-45.jpg",
+    "artist": "richard diebenkorn",
+    "genreDir": "Color_Field_Painting",
+    "width": 1382,
+    "height": 1772
+   },
+   {
+    "file": "Realism/vincent-van-gogh_woman-by-a-hearth-1885.jpg",
+    "artist": "vincent van gogh",
+    "genreDir": "Realism",
+    "width": 1382,
+    "height": 1658
+   },
+   {
+    "file": "Expressionism/yiannis-tsaroychis_sketch-1.jpg",
+    "artist": "yiannis tsaroychis",
+    "genreDir": "Expressionism",
+    "width": 1382,
+    "height": 1842
+   },
+   {
+    "file": "Baroque/artemisia-gentileschi_self-portrait-as-a-female-martyr-1615.jpg",
+    "artist": "artemisia gentileschi",
+    "genreDir": "Baroque",
+    "width": 1382,
+    "height": 1853
+   },
+   {
+    "file": "Synthetic_Cubism/juan-gris_harlequin-at-table-1918.jpg",
+    "artist": "juan gris",
+    "genreDir": "Synthetic_Cubism",
+    "width": 1382,
+    "height": 2125
+   },
+   {
+    "file": "Post_Impressionism/paul-gauguin_still-life-with-apples-a-pear-and-a-ceramic-portrait-jug-1889-oil-on-panel-1889.jpg",
+    "artist": "paul gauguin",
+    "genreDir": "Post_Impressionism",
+    "width": 1828,
+    "height": 1382
+   },
+   {
+    "file": "Northern_Renaissance/albrecht-durer_the-four-apostles-1526.jpg",
+    "artist": "albrecht durer",
+    "genreDir": "Northern_Renaissance",
+    "width": 1382,
+    "height": 1771
+   },
+   {
+    "file": "Abstract_Expressionism/hans-hofmann_pastorale-1958.jpg",
+    "artist": "hans hofmann",
+    "genreDir": "Abstract_Expressionism",
+    "width": 1382,
+    "height": 1745
+   },
+   {
+    "file": "Art_Nouveau_Modern/raphael-kirchner_girls-with-good-luck-charms.jpg",
+    "artist": "raphael kirchner",
+    "genreDir": "Art_Nouveau_Modern",
+    "width": 2176,
+    "height": 1382
+   },
+   {
+    "file": "Rococo/fyodor-rokotov_portrait-of-an-unknown-man-1.jpg",
+    "artist": "fyodor rokotov",
+    "genreDir": "Rococo",
+    "width": 1382,
+    "height": 1729
+   },
+   {
+    "file": "Minimalism/fernando-lanhas_0-42-69-1969.jpg",
+    "artist": "fernando lanhas",
+    "genreDir": "Minimalism",
+    "width": 2042,
+    "height": 1382
+   },
+   {
+    "file": "Mannerism_Late_Renaissance/titian_pope-paul-iii-1546.jpg",
+    "artist": "titian",
+    "genreDir": "Mannerism_Late_Renaissance",
+    "width": 1382,
+    "height": 1752
+   }
+  ]
+ },
+ "prep": "stylize_r1.py / metrics.py：content 与 style 都 Resize(短边=res)+CenterCrop(res)，res ∈ {256, 512}；官方 test_image.py 的口径不同（content 原尺寸、style 短边 256 不裁）。",
+ "pairs": "20 内容 × 40 风格 = 800 对/模型/分辨率（与论文 Table 1 协议同规模；图源论文未写，我们用 COCO val2017 + WikiArt，不可与论文数字直接比）",
+ "protocol": {
+  "paperTable1": "20 content × 40 style = 800 stylized, LPIPS(stylized,content) / FID(stylized set, style set) / ArtFID=(1+LPIPS)(1+FID) / CFSD, efficiency at 512×512 (paper_facts.md §5–7)",
+  "mainRes": 512,
+  "alsoRes": [
+   256
+  ],
+  "styleIdEval": "github.com/jiwoogit/StyleID evaluation/eval_artfid.py: LPIPS=lpips alex on 2x-1, FID=ArtFID Inception3 (art_inception.pth, Resize(512)+ToTensor, 2048-d features), CFSD=KL between softmax patch self-similarity of torchvision vgg19 features[:12] (relu3_1) of stylized vs content, ImageNet-normalized, no resize"
+ }
+}
