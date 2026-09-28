@@ -7,6 +7,7 @@
 - 只写 PDF/代码里能逐字对上的内容。论文没写的一律写"论文未给"。所有数字均由 pdftotext 文本复核，Table 1 十五列逐列对齐核过。
 - 论文与代码不一致处集中在第 9 节，是 A/B/C 对齐协议时必须先看的部分。
 - 转文本：`pdftotext -layout`（poppler）。2026-09-27 由 agent D 核实。
+- StyleID 原文（§11 用）：CVF Open Access PDF `paper/upstream/styleid_cvf.pdf`（openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf；11 页，论文集 8795–8805，PDF 第 k 页 = 8794+k），下文写 **SID p.k**；arXiv 2312.09008v2（2024-03-20）`paper/upstream/styleid_arxiv.pdf` 的 Table 1 数字与 CVF 版逐位相同。§11 于 2026-09-28 由 agent D 补。
 
 ## 1. 出版信息（p.1, p.9–11）
 - 题目：SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer。作者 Hongda Liu, Longguang Wang, Ye Zhang, Ziru Yu, Yulan Guo（通讯）。单位：中山大学深圳校区；空军航空大学。（p.1）
@@ -64,7 +65,7 @@
 
 ## 6. 评价指标定义（p.6 §4.1）
 - 协议沿用 StyleID [6]。
-- **LPIPS ↓**：衡量内容保真（stylized vs content）。骨干网络（AlexNet/VGG）论文未给 → 以 StyleID 官方评测代码为准，待核。
+- **LPIPS ↓**：衡量内容保真（stylized vs content）。骨干网络（AlexNet/VGG）论文未给 → 以 StyleID 官方评测代码为准，待核。（2026-09-28 补：StyleID 原文 SID p.6 写 LPIPS 用 AlexNet 特征空间，见 §11.5；SaMam 论文本身仍未给。）
 - **FID ↓**：衡量风格相似（stylized 集合 vs style 集合）。
 - **ArtFID ↓ = (1 + LPIPS) × (1 + FID)**（p.6，出自 Wright & Ommer [54]）。
 - **CFSD ↓**（content feature structural distance）：额外内容保真指标，"衡量图像 patch 之间的空间相关性"；**公式论文未给**，定义在 StyleID 论文，实现以 StyleID 官方代码为准。注意 Table 2、Table III 表头把它误排成 "CSFD"（p.7, S.6），同一指标。
@@ -136,3 +137,55 @@ Table III（结构容量消融，S.6；C/E/N 未标者 = 256/512/16）：
 - 效率对比：论文条件是 512×512 输出、RTX 3090、MACs（不是 FLOPs）；我们在 T4 上测，绝对时间不可比，只比相对比例与随分辩率的增长趋势。
 - B 的消融：论文 Table 2 已覆盖 zigzag/LoE/S7/SConv/SCM/SAIN；我们只能做短程训练，数字不可与 Table 2 直接比，只比同一短程协议下的相对变化。identity loss、patch 4/8 是论文没做的。
 - C 的视频应用：论文完全没有视频实验，也没有时序一致性指标；这是纯增量。
+
+## 11. Table 1 基线行 vs StyleID 原文的逐位对比（2026-09-28 补；协调者 20:4xZ 核对任务，A 的 gap_attribution.md §3 候选 4）
+
+只报逐位对比与页码，不解释差异来源。SaMam 页码 = 正文 CVF PDF（p.6 = 论文集 28473，p.7 = 28474）；StyleID 页码 = SID p.k（见文件头）。两份 StyleID PDF 均 `pdftotext -layout` 复核。
+
+### 11.1 问题 ①：SaMam Table 1 的 StyleID 行 vs StyleID 自报值 —— **4/4 指标不同，0 格逐位相同**
+| 指标 | SaMam Table 1 "StyleID [6]" 列（p.6） | StyleID Table 1 "Ours"（SID p.6） | 差（SaMam − StyleID） |
+|---|---|---|---|
+| LPIPS↓ | 0.4803 | 0.5055 | −0.0252 |
+| FID↓ | 24.488 | 18.131 | +6.357 |
+| ArtFID↓ | 37.730 | 28.801 | +8.929 |
+| CFSD↓ | 0.3132 | 0.2281 | +0.0851 |
+- StyleID 自己的 Table 3 配置 A "Ours (γ = 0.75, default)" = ArtFID 28.80 / FID 18.13 / LPIPS 0.505（SID p.8），与其 Table 1 一致（四舍五入）。
+- 两行各自满足 ArtFID = (1+LPIPS)(1+FID)：1.4803 × 25.488 = 37.730；1.5055 × 19.131 = 28.802 → 不是转录错位，是两组不同的测量值。
+
+### 11.2 问题 ②：SaMam Table 1 的 StyTR² 行 vs StyleID Table 1 的 StyTR2 列 —— **4/4 不同，0 格相同**
+| 指标 | SaMam "StyTr2 [8]"（p.6） | StyleID "StyTR2"（SID p.6） | 差 |
+|---|---|---|---|
+| LPIPS↓ | 0.4992 | 0.5445 | −0.0453 |
+| FID↓ | 25.204 | 18.890 | +6.314 |
+| ArtFID↓ | 39.285 | 30.720 | +8.565 |
+| CFSD↓ | 0.4226 | 0.3011 | +0.1215 |
+- 同样各自自洽：1.4992 × 26.204 = 39.285；1.5445 × 19.890 = 30.720。
+
+### 11.3 两表共有的全部 6 个基线（引用同一原始论文；SaMam 引号 / StyleID 引号）：**24 格 0 格逐位相同**
+ArtFlow An et al. [1 / 1]、StyTR² Deng et al. [8 / 9]、AesPA-Net Hong et al. [22 / 16]、EFDM Zhang et al. [60 / 51]、DiffuseIT Kwon & Ye [29 / 22]、StyleID Chung et al. [6 / Ours]。格式 LPIPS / FID / ArtFID / CFSD；差 = SaMam − StyleID。
+| 方法 | SaMam Table 1（p.6） | StyleID Table 1（SID p.6） | 差 | FID 比 |
+|---|---|---|---|---|
+| AesPA(-Net) | 0.4050 / 20.236 / 29.837 / 0.3291 | 0.5135 / 19.760 / 31.420 / 0.2464 | −0.1085 / +0.476 / −1.583 / +0.0827 | ×1.02 |
+| EFDM | 0.5252 / 34.834 / 54.655 / 0.3391 | 0.6430 / 20.062 / 34.605 / 0.3346 | −0.1178 / +14.772 / +20.050 / +0.0045 | ×1.74 |
+| StyTR² | 0.4992 / 25.204 / 39.285 / 0.4226 | 0.5445 / 18.890 / 30.720 / 0.3011 | −0.0453 / +6.314 / +8.565 / +0.1215 | ×1.33 |
+| ArtFlow | 0.5671 / 29.199 / 47.325 / 0.3125 | 0.5562 / 21.252 / 34.630 / 0.2920 | +0.0109 / +7.947 / +12.695 / +0.0205 | ×1.37 |
+| DiffuseIT | 0.6954 / 37.172 / 64.702 / 0.7294 | 0.6921 / 23.065 / 40.721 / 0.3428 | +0.0033 / +14.107 / +23.981 / +0.3866 | ×1.61 |
+| StyleID | 0.4803 / 24.488 / 37.730 / 0.3132 | 0.5055 / 18.131 / 28.801 / 0.2281 | −0.0252 / +6.357 / +8.929 / +0.0851 | ×1.35 |
+- 名字相近但不是同一篇、不配对：SaMam 的 UCAST [61]（Zhang et al. 2023）vs StyleID 的 CAST（Zhang et al. 2022）。AdaIN 只在 StyleID 表里（SaMam 无 AdaIN 数字，见 §7）。
+- 事实性推论（不涉及原因）：CFSD 是 StyleID 提出的指标（SID p.6 原句 "we additionally introduce Content Feature Structural Distance (CFSD)"），2024 年以前的基线论文不可能自报 CFSD；Table 1 里 2024 年前基线的 CFSD 若非重测，唯一可抄来源是 StyleID 的表，而两表 CFSD 无一格相同。
+
+### 11.4 问题 ③：SaMam 正文对基线数字来源的措辞（逐字）
+- p.7 §4.2 首段："We obtain the results of the methods by following their official code with default configurations."
+- p.7 §4.2.2 (1) Stylization Quality："We collect 20 content images and 40 style images to synthesize 800 stylized images for each method and show their average metric scores in Table 1."
+- p.6 §4.1 Evaluation Metrics："Following the protocol of StyleID [6], we use ArtFID [54] and content feature structural distance (CFSD) as metrics."
+- 正文 PDF 全文与 Table 1 标题均无"数字引自原论文 / reported in / taken from"之类表述（grep reported in / taken from / from their paper / borrow：0 命中）。
+- SaMam **没有**说明其 20 + 40 张图是否就是 StyleID 的那一组（§5 已记"来源未写"）——查不到。
+
+### 11.5 StyleID 一侧的协议原句与公开评测图（供 A 对照）
+- SID p.6："All input images are center-cropped to 512 × 512 resolution. Also, for quantitative comparison, we randomly selected 20 content and 40 style images from each dataset, yielding 800 stylized images as StyTR2 [9] has done."
+- SID p.6："We employ the publicly available implementations of all baselines, using their recommended configurations."
+- SID p.6（CFSD 段）："since LPIPS utilizes the feature space of AlexNet [20] pre-trained for classification task on ImageNet" → StyleID 协议的 LPIPS 是 AlexNet 骨干（补 §6 的"待核"：与我们 metrics.py 的 LPIPS(alex) 同骨干）。
+- StyleID 仓库 github.com/jiwoogit/StyleID（README @ d4ea655）公开了评测用的 20 张内容图 `data/cnt/00–19.png` 与 40 张风格图 `data/sty/00–39.png`（README 原句："For a quantitative evaluation, we incorporate a set of randomly selected inputs from MS-COCO and WikiArt in './data' directory." … "(40 styles, 20 contents -> 800 style images, 800 content images)"），评测脚本用 matthias-wright/art-fid（`evaluation/eval_artfid.py`）。是否与 SaMam 所用的 800 张相同：SaMam 论文未写，查不到。
+
+### 11.6 结论（只陈述核到的事实）
+SaMam Table 1 的 StyleID 行与 StyTR² 行**不是** StyleID 论文自报值的转抄（0/8 格相同；6 个共有基线 0/24 格相同），SaMam 正文明确写基线结果来自"跑官方代码、默认配置"、在其自己的 800 张上算平均 → 按论文自述，Table 1 内 SaMam 行与各基线行是同集、同协议。SaMam 的 800 张是否即 StyleID 公开的 800 张：论文未写。
