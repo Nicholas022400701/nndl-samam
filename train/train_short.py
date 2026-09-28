@@ -25,6 +25,7 @@ ap.add_argument('--prev-results', default=None, help='续训时上一段的 resu
 ap.add_argument('--variant', default='base', choices=['base', 'raster', 'noloe', 'plainin'])
 ap.add_argument('--patch-size', type=int, default=8)
 ap.add_argument('--identity', type=int, default=1)
+ap.add_argument('--identity-off-step', type=int, default=0, help='>0: global_step < N 时 identity 开（λ1/λ2 照常），从第 N+1 步（global_step>=N）起关（两项恒为 0）；(e′) 用 500。0 = 不切换')
 ap.add_argument('--style-weight', type=float, default=7.0)
 ap.add_argument('--content-weight', type=float, default=7.0)
 ap.add_argument('--lambda1', type=float, default=70.0)
@@ -94,11 +95,13 @@ class ShortModel(LightningModel):
         else:
             one = self.model
         Ics = one(c, s)
-        Icc, Iss = (one(c, c), one(s, s)) if self.identity else (None, None)
+        useId = bool(self.identity) and (a.identity_off_step <= 0 or self.global_step < a.identity_off_step)
+        Icc, Iss = (one(c, c), one(s, s)) if useId else (None, None)
         lc, ls, l1, l2 = samam_ext.lossTerms(self.loss_func, Ics, c, s, Icc, Iss)
         lc, ls, l1, l2 = self.content_weight * lc, self.style_weight * ls, self.lambda1 * l1, self.lambda2 * l2
         loss = lc + ls + l1 + l2
-        self.hist.append([self.global_step, round(lc.item(), 5), round(ls.item(), 5), round(l1.item(), 5), round(l2.item(), 5)])
+        outStd = Ics.detach().flatten(1).std(1).mean().item()  # 输出像素 std（每样本 C×H×W 上的 std，批均值）；常数图 ≈ 0
+        self.hist.append([self.global_step, round(lc.item(), 5), round(ls.item(), 5), round(l1.item(), 5), round(l2.item(), 5), round(outStd, 6), int(useId)])
         self.log_dict({'loss_content': lc, 'loss_style': ls, 'id_loss1': l1, 'id_loss2': l2, 'loss': loss}, prog_bar=True)
         return loss
 mk = dict(nVSSMs=2, nSAVSSMs=2, nSAVSSGs=2, embed_dim=a.embed_dim, patch_size=a.patch_size, representation_dim=64, d_state=a.d_state, expand=2., compress_ratio=8, squeeze_factor=8, mamba_from_trion=int(a.mamba == 1), style_weight=a.style_weight, content_weight=a.content_weight, lambda1=a.lambda1, lambda2=a.lambda2, lr=a.lr, identity=a.identity, variant=a.variant)
@@ -139,7 +142,7 @@ class Periodic(pl.Callback):
         os.replace(p + '.tmp', p)
     def flush(self):
         with open(os.path.join(resDir, 'losses.json'), 'w') as f:
-            json.dump({'columns': ['step', 'loss_content', 'loss_style', 'id_loss1', 'id_loss2'], 'rows': prevHist + model.hist}, f)
+            json.dump({'columns': ['step', 'loss_content', 'loss_style', 'id_loss1', 'id_loss2', 'out_std', 'identity_on'], 'rows': prevHist + model.hist}, f)
     def on_train_batch_end(self, trainer, plm, outputs, batch, batch_idx):
         g = trainer.global_step
         if g % 100 == 0:

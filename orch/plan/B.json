@@ -195,5 +195,17 @@
   "resume": false,
   "adopt": false,
   "note": "800 pairs 512+256 full metrics of st-r2-abl-c-s1-01 model_only.pt (kernel output; dataset st-r2-abl-c-s1-ckpt placeholder as fallback); eval budget 2400 s"
+ },
+ {
+  "id": "st-r2-abl-e2-01",
+  "kernelDir": "train/kernels/st-r2-abl-e2-01",
+  "owner": "B",
+  "needH": 1.0,
+  "timeoutSec": 4200,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "(e') identity loss ON for the first 500 steps (lambda 70/1; step-for-step the baseline seed-0 trajectory) then OFF from step 501 (0/0); baseline protocol otherwise (patch 8, SAIN, batch 8, seed 0, lr 1e-4); --iterations 1700 --max-seconds 3400 (est. 500x3.87 + 1200x1.32 ~ 3520 s, so the time box may stop it below 1700 steps: report as-is); train only, no eval, ckpt last only; per-step output pixel std logged in losses.json (out_std, identity_on) to see whether the model falls back to the constant plateau (content x7 -> 13.87, std -> 1e-4) once identity is removed (coordinator 11:46Z)"
  }
 ]
