@@ -30,6 +30,8 @@ R = open(os.path.join(O, 'REPORT.md')).read()
 SP3, E3 = J('seed_pair3.json'), J('abl_e3_summary.json'); sp3md, e3md = T('seed_pair3.md'), T('abl_e3.md')
 state = json.load(open(STATE)) if os.path.isfile(STATE) else {'jobs': {}}
 jobs = {k: v for k, v in state.get('jobs', {}).items() if k.startswith('lab-') and any(x in k for x in ('otter', 'heron', 'maple', 'cedar'))}
+# 新号消融（tag, 标签, 训练 slug, 评测 slug）；abl_<tag>_train.json 存在才进 §0/§6.11
+ABL = [('b', '(b) 去 LoE（noloe）', 'lab-maple-02', 'lab-maple-03'), ('a', '(a) 光栅扫描序（raster）', 'lab-maple-01', 'lab-maple-04')]
 # ---- §0 ----
 s0 = ''
 if SP3:
@@ -38,6 +40,11 @@ if SP3:
 if E3 and E3.get('runs'):
     vs = ' / '.join(f"seed {r['seed']} off@{r['off']} → {r['verdict']}" for r in E3['runs'])
     s0 += f"；(e′) 多运行（{vs}）：全部未塌回、style 沿基线、content 关后停止下降——同一句假设措辞，现在有 {len(E3['runs'])} 个运行支持，仍不是收敛后结论（§6.10）"
+for t, lab, slug, ev in ABL:
+    js = J(f'abl_{t}_train.json')
+    if js:
+        ew = js['endWindow']; c = ew['loss_content']; nb = sum(1 for k in ew if ew[k]['beyondSeedNoise'])
+        s0 += f"；{lab}（`{slug}`，seed 0，2000 步）训练末窗 content×7 {c['run']:.2f} vs 同 seed 基线 {c['bases'][0]:.2f}（Δ {c['delta']:+.2f}，三 seed 极差 {c['baseRange']:.2f}，{'超出' if c['beyondSeedNoise'] else '未超出'} seed 噪声），4 项中 {nb} 项超出噪声；{js['meta']['secPerStep']} s/step、{js['meta']['peakGB']} GB、{js['meta']['paramsM']} M（基线 3.87/14.62/19.77）；评测等 `{ev}`（§6.11）"
 if s0: R = block(R, 's0', f"- 新号补充（{now}）：{s0}。", r'^## 1\. ')
 # ---- §6.9 / §6.10 ----
 sec = ''
@@ -52,6 +59,15 @@ if e3md and E3:
 判据与 §6.8 完全相同（塌回 / 沿基线 / 中间态，事先写死）；每个 (e′) 运行与**同 seed** 的基线同步数比较，另一 seed 的基线作 seed 噪声参照。
 {body(e3md)}
 """
+# ---- §6.11 新号消融训练曲线（(b) 去 LoE；(a) 光栅出数后自动加入）----
+have = [(t, lab, slug, ev, J(f'abl_{t}_train.json'), T(f'abl_{t}_train.md')) for t, lab, slug, ev, in ABL]
+have = [h for h in have if h[4] and h[5]]
+if have:
+    sec += f"""### 6.11 新号消融的训练曲线对照（{'、'.join(f'{lab} `{slug}`' for _, lab, slug, _, _, _ in have)}；`train/lab/abl_train_compare.py` 生成 `abl_<tag>_train.md`/`.json`/`_curves.svg`）
+设计：每个消融运行与同 seed 基线（老号 `st-r2-train-01` seed 0）同步数窗口比较，另两个 seed 的基线（`st-r2-base-s1-01`、新号 `lab-otter-01`）给三 seed 极差作噪声尺度，`lab-heron-02`（新号 seed 0，identity 前 1000 步开）作同号同 seed 的前 1000 步参照，(c) SAIN→IN 三 seed 作已知效应量级参照。判据同 §6.9 的训练损失部分：末窗 |Δ| > 基线三 seed 极差且落在基线区间之外 → 超出 seed 噪声。训练损失只是训练目标的取值；评测结论等各自的评测 kernel（{'、'.join(f'`{ev}`' for _, _, _, ev, _, _ in have)}）出数。
+"""
+    for t, lab, slug, ev, js, md in have:
+        sec += body(md) + '\n\n'
 if sec: R = block(R, 'sec6', sec, r'^## 7\. ')
 # ---- §7 新号成本 ----
 rows = ["### 7.1 新号（peightrilzer，`lab-` 前缀，B 预算 18 h，budgetSince 09-28 14:00Z；墙钟 = 调度器 state 的 wallH，kernel 内秒数来自 artifacts/summary.json）", "", "| kernel | 墙钟 | 内容 |", "| --- | --- | --- |"]
@@ -73,7 +89,7 @@ for k in sorted(jobs, key=lambda k: jobs[k].get('pushedAt') or 'z'):
 rows.append(f"| 合计（新号 B，已完成） | ≈{tot:.2f} h / 18 | 老号累计 ≈23.4 h / 24 见上表 |")
 R = block(R, 'sec7', '\n'.join(rows), r'^## 8\. ')
 # ---- §8 新号产出 ----
-files = "- 新号（§6.9–6.10）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：" + '、'.join(sorted(jobs)) + "。"
+files = "- 新号（§6.9–6.10）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/lab/abl_train_compare.py`（消融训练曲线对照）、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_b_train.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：" + '、'.join(sorted(jobs)) + "。"
 R = block(R, 'sec8', files, r'\Z', before=True) if '## 8. ' in R else R
 open(os.path.join(O, 'REPORT.md'), 'w').write(R)
 print('REPORT.md written', len(R), 'chars; jobs', len(jobs), 'total lab wallH', round(tot, 3))
