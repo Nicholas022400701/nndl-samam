@@ -66,15 +66,15 @@ AdaIN 不在论文 Table 1，无法做同样的检验（paper_facts §7：论文
 **判定：不同量级。** 若差距只是协议（图源、参考池规模、预处理、LPIPS 骨干），两网应一起平移——CFSD 正是这样（两网都降一半以上，是我们自写口径与论文口径的差）；但 LPIPS 上 SaMam 的偏移是 StyTR² 的 2.3×，FID / ArtFID 上 StyTR² 在我们的集上**比论文更好**而 SaMam **差得多**。可以粗分：LPIPS 的共同部分 ≈ +0.035 归协议（图源 / 预处理），SaMam 多出的 ≈ +0.045 与 FID 上相对 StyTR² 多出的 ≈ +10 另有原因。候选（都是假设，按可检验性排序，未检验前不写进结论）：
 
 1. **发布的 x8 权重 ≠ Table 1 报告的模型**。论文写 λs = 10、1M 迭代、“4×”下采样；x8 ckpt 的 hyper_parameters 是 style_weight 7 / 200k / patch 8（README 默认）；x4 ckpt 是 style_weight 10 / batch 4 / 400k / 2 GPU，更接近论文描述。但 R1 的 x4@512 = LPIPS 0.5327 / FID 21.28 / ArtFID 34.15 / CFSD 0.1826：FID 比 x8 好 2.8，LPIPS 反而差 0.06，**两个公开 ckpt 都复现不出论文行**。可检验：把 x4 放进同 session 与三网并排（≈ 0.15 h）。
-2. **FID 排序是否随参考池规模翻转**。论文若用大参考池而我们用 40 张，绝对值差可解释（§1B），但三网**排序**是否也随 N_r 变化只有做了才知道。可检验：`lab-quartz-03`——三网在 quartz-01 的风格池上做 N_r = 40 / 200 / 1000 扫描（20 内容 × N_r，≈ 0.5–0.6 h，A 预算余 3.05 h）。**这是唯一能把“不成立”改判为“取决于参考池”的实验**。
+2. **FID 排序是否随参考池规模翻转**。论文若用大参考池而我们用 40 张，绝对值差可解释（§1B），但三网**排序**是否也随 N_r 变化只有做了才知道。可检验：`lab-quartz-03`——三网在 quartz-01 的风格池上做 N_r = 40 / 200 / 1000 扫描（20 内容 × N_r，≈ 0.5–0.6 h，A 预算余 3.05 h）。**这是唯一能把“不成立”改判为“取决于参考池”的实验**。→ **已登记（20:4xZ，协调者批准，GitHub d034025，A.json 第 7 条）**：四网 adain / stytr2 / samam_x8 / samam_x4，同 quartz-01 的 seed-0 池顺序（前 1000 张嵌套参考、1000–1999 disjoint 池）与同 20 张 R1 内容，每网 20 × 前 40 画 = 800 张，对 N_r = 40 / 200 / 1000 与 disjoint 池各算 FID / ArtFID；growing-set 扩展（K = 40..100，时间盒 1900 s）；paired bootstrap 200 次。**预注册判据（写进 notebook 首格与 A.json note，不事后挑）：四网 FID 排序在 N_r = 1000 下是否与 N_r = 40 一致；三对方向 samam_x8 < stytr2、samam_x8 < adain、samam_x4 < samam_x8 预先写死。** 顺带覆盖候选 1 的“x4 并排”。
 3. **评测集 / 预处理**。论文的 800 对来源与分辩率未写；SaMam 的 LPIPS 随分辩率升高（R1 x8：0.435@256 → 0.470@512），StyTR² / AdaIN 的分辩率敏感性我们没测。部分可检验：同协议 @256 三网（≈ 0.3 h），低优先级。
-4. **论文基线行是否由作者在同一集上重测**。若 Table 1 基线数字抄自各自论文 / StyleID 而非同集重测，“同协议应一起平移”的前提就不成立。可由 D 核：论文 Table 1 的 StyleID 行 0.4803 / 24.488 / 37.730 与 StyleID 论文自报值是否一致（A 记忆中 StyleID 自报 ArtFID ≈ 28.8 / FID ≈ 18.1 / LPIPS ≈ 0.51，若属实则 SaMam 作者确实重测了，前提成立——**待 D 核对原文，A 不确定**）。
+4. **论文基线行是否由作者在同一集上重测**。若 Table 1 基线数字抄自各自论文 / StyleID 而非同集重测，“同协议应一起平移”的前提就不成立。可由 D 核：论文 Table 1 的 StyleID 行 0.4803 / 24.488 / 37.730 与 StyleID 论文自报值是否一致。**D 已核（20:3xZ，`paper/paper_facts.md` §11，GitHub 1c96089）→ 候选 4 排除，前提成立**：SaMam Table 1（CVF p.6）的 StyleID 行 LPIPS 0.4803 / FID 24.488 / ArtFID 37.730 / CFSD 0.3132 vs StyleID 自报 Table 1（CVF p.6；arXiv 2312.09008v2 相同）0.5055 / 18.131 / 28.801 / 0.2281，4/4 不同，两行各自满足 ArtFID = (1+LPIPS)(1+FID)，不是转录错位；StyTR² 行 0.4992 / 25.204 / 39.285 / 0.4226 vs StyleID 表中 StyTR² 0.5445 / 18.890 / 30.720 / 0.3011，4/4 不同；两表共有的 6 个基线（ArtFlow、StyTR²、AesPA-Net、EFDM、DiffuseIT、StyleID）24 格 0 格相同，SaMam − StyleID 的 FID 全为正（+0.48 … +14.77，比值 1.02–1.74）、CFSD 全为正、LPIPS 4 负 2 正；CFSD 是 StyleID 提出的，2024 年前的基线不可能自报。SaMam 正文 p.7 §4.2 原句：“We obtain the results of the methods by following their official code with default configurations.”；§4.2.2：“We collect 20 content images and 40 style images to synthesize 800 stylized images for each method and show their average metric scores in Table 1.” 全文无“引自原论文”表述。→ 基线是作者同集重测，“同协议应一起平移”按论文自述成立；SaMam 一侧的额外差幅仍要靠候选 1–3 解释。**附带线索**：SaMam 表相对 StyleID 表 FID 系统性偏高而 LPIPS 不然，说明两文的参考池 / 图源不同——与 §1B“FID 绝对值随参考池 14–28”一致。StyleID 的 20 内容 + 40 风格评测图公开在 jiwoogit/StyleID `data/cnt/00–19.png`、`data/sty/00–39.png`（README @d4ea655：randomly selected inputs from MS-COCO and WikiArt；协议 center-crop 512²；LPIPS AlexNet；评测用 matthias-wright/art-fid `evaluation/eval_artfid.py`）；SaMam 是否用的正是这 800 张论文未写。**可选后续**：在这公开的 20 × 40 上跑三网（≈ 0.5 h）是唯一能与论文行“同图源”对拍的实验——**未登记，等协调者定**。
 5. 不可检验：论文的评测集若与 SaMam 训练分布更近（三网都用 COCO + WikiArt 训练，我们的集也来自这两者，所以我们这边没有明显的不对称）。
 
 ## 4. 哪些量取决于参考池、哪些不
 
 - **强烈取决于参考池规模**：FID、ArtFID 的绝对值（SaMam：N_r 40 → 1000 时 28.4 → 14.4，−14；ArtFID −20）；“选哪 40 张” ±2–4。任何与论文 17.9 / 26.3 的绝对比较在不知论文 N_r 时无意义。
-- **可能取决于参考池（未测）**：三网 FID / ArtFID 的排序（§3 候选 2）。
+- **可能取决于参考池（未测，lab-quartz-03 在测）**：三网 FID / ArtFID 的排序（§3 候选 2）。
 - **不取决于参考池**：LPIPS（N_r 40 → 1000 时 0.442–0.449 不动）、CFSD、SSIM、内容 / 风格损失——全是逐对指标；因此 §2 前两行的“成立”与 §3 的 LPIPS 差幅不受参考池影响。
 - **不取决于风格化张数 N_s**：800 张已饱和（800 → ∞ 只再降 0.12），论文的 800 与我们的 800 在这一点上对等。
 
@@ -91,8 +91,8 @@ AdaIN 不在论文 Table 1，无法做同样的检验（paper_facts §7：论文
 ## 6. 建议写法与后续
 
 - 终稿 Table 1：我们的三行（AdaIN / SaMam x8 / StyTR²，同协议）并排 + 论文两行灰色（SaMam / StyTR²）；正文一句：“同协议下 SaMam 内容保真最好（LPIPS / SSIM / CFSD / 内容损失，800 对成对胜率 ≥ 76%，LPIPS / SSIM ≥ 96%），风格统计与 FID / ArtFID 不占优；论文的 FID / ArtFID 排序未在我们的图源与 40 张参考协议下复现；FID 绝对值随参考池规模在 14–28 之间变动（40 → 1000 张），与论文 17.9 的差不能解读”。
-- 建议补一个 kernel `lab-quartz-03`（三网 × N_r 40 / 200 / 1000，同池同内容，可顺带并排 x4；≈ 0.6 h）——把 §2 的两个“不成立（未测）”定性为“不成立”或“取决于参考池”。A 预算：已用 0.948 / 4 h。**未登记，等协调者定。**
-- D 核对 §3 候选 4（StyleID 自报值 vs Table 1 StyleID 行）。
+- `lab-quartz-03`（四网 × N_r 40 / 200 / 1000，同池同内容，x4 并排；≈ 0.6 h）——把 §2 的两个“不成立（未测）”定性为“不成立”或“取决于参考池”。**已登记 d034025（20:4xZ），判据预注册见 §3 候选 2；取回后与 quartz-01 x8 的 `fid_fixed_800_vs_first_references` 对拍作链接，更新 §2 / §4。** A 预算：已用 0.948 / 4 h，quartz-03 预计 +0.6。
+- ~~D 核对 §3 候选 4~~ 已核（1c96089）：候选 4 排除，见 §3。可选：StyleID 公开 20 × 40 评测图上跑三网（≈ 0.5 h，未登记）。
 
 ## 7. 文件
 
