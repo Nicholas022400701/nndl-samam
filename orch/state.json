@@ -105,7 +105,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T21:25:20Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T22:46:24Z",
+   "statusAt": "2026-09-28T23:06:44Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -289,9 +289,13 @@
   },
   "lab-quartz-05": {
    "gpu": true,
+   "kernelHash": "462ef0403f3b",
    "needH": 0.6,
    "owner": "A",
-   "timeoutSec": 4500
+   "pushedAt": "2026-09-28T23:06:47Z",
+   "status": "PUSHED",
+   "timeoutSec": 4500,
+   "version": 1
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -315,14 +319,25 @@
    "wallSource": "kernel log"
   },
   "lab-tern-02": {
+   "endedAt": "2026-09-28T23:06:44Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T23:06:50Z",
+   "fetchedBytes": 2487807,
+   "fetchedN": 6,
    "gpu": true,
    "kernelHash": "718a8416e53b",
+   "lastRunTime": "2026-09-28T22:46:28Z",
    "needH": 0.15,
    "owner": "C",
    "pushedAt": "2026-09-28T22:46:27Z",
-   "status": "PUSHED",
+   "skippedN": 10,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T23:06:44Z",
    "timeoutSec": 1500,
-   "version": 1
+   "version": 1,
+   "wallH": 0.076,
+   "wallSource": "kernel log"
   },
   "lab-tern-03": {
    "endedAt": "2026-09-28T22:46:24Z",
@@ -875,15 +890,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [],
-   "at": "2026-09-27T16:11:54Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 19.247,
-   "unknown": false
-  },
   {
    "actions": [],
    "at": "2026-09-27T16:26:58Z",
@@ -1949,6 +1955,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 18.336,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-tern-02 COMPLETE",
+    "pushed lab-quartz-05",
+    "fetched lab-tern-02 6 files"
+   ],
+   "at": "2026-09-28T23:06:44Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 17.921,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1993,5 +2013,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T22:46:24Z"
+ "updatedAt": "2026-09-28T23:06:44Z"
 }

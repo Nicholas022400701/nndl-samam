@@ -1,0 +1,1265 @@
+{
+ "job": "demo",
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "python": "3.12.13",
+  "device_count": 2,
+  "runtime_device_count": 2,
+  "visible_devices": null
+ },
+ "cuda_selective_scan": {
+  "ok": true,
+  "version": "2.3.2.post1",
+  "seconds": 75.0,
+  "error": ""
+ },
+ "upstream_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+ "config": {
+  "content_count": 4,
+  "style_count": 3,
+  "resolutions": [
+   256,
+   512,
+   1024
+  ],
+  "style_resolution": 512,
+  "seed": 7,
+  "tile_width": 192,
+  "grid_quality": 88,
+  "full_resolution_samples": 2
+ },
+ "inputs": {
+  "content": [
+   "lab-subset/data512/content/000000308089.jpg",
+   "lab-subset/data512/content/000000142674.jpg",
+   "lab-subset/data512/content/000000378659.jpg",
+   "lab-subset/data512/content/000000045335.jpg"
+  ],
+  "style": [
+   "lab-subset/data512/style/Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg",
+   "lab-subset/data512/style/Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901.jpg",
+   "lab-subset/data512/style/Post_Impressionism__edouard-cortes_les-halles.jpg"
+  ]
+ },
+ "models": {
+  "official_x8": {
+   "missing_keys": 0,
+   "unexpected_keys": 0,
+   "global_step": 200000,
+   "checkpoint": "lab-weights/SaMam_patchsize_x8.ckpt",
+   "variant": "base",
+   "parameters": 19772007,
+   "status": "loaded"
+  },
+  "short_run_step_6675": {
+   "missing_keys": 0,
+   "unexpected_keys": 0,
+   "global_step": 6675,
+   "checkpoint": "lab-ckpt-a/model_only.pt",
+   "variant": "base",
+   "parameters": 19772007,
+   "status": "loaded"
+  },
+  "short_run_step_2000": {
+   "missing_keys": 0,
+   "unexpected_keys": 0,
+   "global_step": 2000,
+   "checkpoint": "lab-ckpt-a/step_002000_model_only.pt",
+   "variant": "base",
+   "parameters": 19772007,
+   "status": "loaded"
+  }
+ },
+ "rows": [
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 74.46217399990473,
+   "content_only_ms": 39.40323500000886,
+   "content_upstream": 1.0978635251522064,
+   "style_upstream": 1.185534231364727
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 67.76947499997732,
+   "content_only_ms": 35.59166299999106,
+   "content_upstream": 0.8910099267959595,
+   "style_upstream": 1.0952989347279072
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 62.342872000044736,
+   "content_only_ms": 33.27720999993744,
+   "content_upstream": 0.8765665590763092,
+   "style_upstream": 0.9582981094717979
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 60.03626000006079,
+   "content_only_ms": 31.593894000025102,
+   "content_upstream": 1.234861135482788,
+   "style_upstream": 1.2665970176458359
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 59.25129100000959,
+   "content_only_ms": 31.293980999976156,
+   "content_upstream": 1.0583844780921936,
+   "style_upstream": 1.2902689427137375
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 61.34091199999148,
+   "content_only_ms": 32.22421500004202,
+   "content_upstream": 0.8419585227966309,
+   "style_upstream": 1.1364432498812675
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 59.296553000081076,
+   "content_only_ms": 31.155463000004602,
+   "content_upstream": 0.74111407995224,
+   "style_upstream": 1.1933280676603317
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 60.323670000002494,
+   "content_only_ms": 30.18020299998625,
+   "content_upstream": 1.033002108335495,
+   "style_upstream": 1.3988905251026154
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 59.755239999958576,
+   "content_only_ms": 32.3205820000112,
+   "content_upstream": 0.9244300127029419,
+   "style_upstream": 1.0979044511914253
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 60.3059420000136,
+   "content_only_ms": 30.24672999993072,
+   "content_upstream": 0.6887007355690002,
+   "style_upstream": 1.0004261583089828
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 61.256447999994634,
+   "content_only_ms": 31.042514000091614,
+   "content_upstream": 0.7681733071804047,
+   "style_upstream": 1.1557609736919403
+  },
+  {
+   "model": "official_x8",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 61.83326399991529,
+   "content_only_ms": 31.66994799994427,
+   "content_upstream": 0.7599119544029236,
+   "style_upstream": 1.3882697224617004
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 57.92146499993578,
+   "content_only_ms": 30.215191000024788,
+   "content_upstream": 1.5874593257904053,
+   "style_upstream": 2.045742489397526
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 59.439364000013484,
+   "content_only_ms": 30.835826999918936,
+   "content_upstream": 1.5644108057022095,
+   "style_upstream": 1.5829088389873505
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 58.68066200002886,
+   "content_only_ms": 30.727347999913945,
+   "content_upstream": 1.6094791293144226,
+   "style_upstream": 1.5971407443284988
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 60.00894699991477,
+   "content_only_ms": 30.323630999987472,
+   "content_upstream": 1.5064113140106201,
+   "style_upstream": 2.821617990732193
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 59.361082000009446,
+   "content_only_ms": 31.293194999989282,
+   "content_upstream": 1.6712416410446167,
+   "style_upstream": 1.8994050845503807
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 62.32527199995275,
+   "content_only_ms": 31.331546999922466,
+   "content_upstream": 1.7240492105484009,
+   "style_upstream": 1.1313181146979332
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 60.624539000059485,
+   "content_only_ms": 31.159660999946936,
+   "content_upstream": 1.7068748474121094,
+   "style_upstream": 1.142978586256504
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 58.53698100008842,
+   "content_only_ms": 30.99183400001948,
+   "content_upstream": 1.5045469999313354,
+   "style_upstream": 2.2064345702528954
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 58.63382999996247,
+   "content_only_ms": 31.196898000075635,
+   "content_upstream": 1.5660544633865356,
+   "style_upstream": 1.9054277539253235
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 60.45897700005298,
+   "content_only_ms": 31.086863000041376,
+   "content_upstream": 1.7144997715950012,
+   "style_upstream": 1.2540576457977295
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 58.885543999963375,
+   "content_only_ms": 30.548361999990448,
+   "content_upstream": 1.6298365592956543,
+   "style_upstream": 1.7708238512277603
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 63.047105999999076,
+   "content_only_ms": 30.491783000002215,
+   "content_upstream": 1.405408263206482,
+   "style_upstream": 2.1719264686107635
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 55.98421399997733,
+   "content_only_ms": 31.240859000035925,
+   "content_upstream": 2.048506736755371,
+   "style_upstream": 2.234718754887581
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 60.17117999999755,
+   "content_only_ms": 30.70288799995069,
+   "content_upstream": 2.083367884159088,
+   "style_upstream": 2.262042999267578
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 60.087392000014006,
+   "content_only_ms": 30.832471999929112,
+   "content_upstream": 2.2438257932662964,
+   "style_upstream": 1.7617824524641037
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 60.2658389999533,
+   "content_only_ms": 30.803096999989066,
+   "content_upstream": 2.172773838043213,
+   "style_upstream": 2.6076474487781525
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 58.596421999936865,
+   "content_only_ms": 30.733418000068013,
+   "content_upstream": 2.0828460454940796,
+   "style_upstream": 2.6652989387512207
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 59.571545000039805,
+   "content_only_ms": 30.810116999987258,
+   "content_upstream": 2.2205371856689453,
+   "style_upstream": 2.0924835056066513
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 60.19973200000095,
+   "content_only_ms": 30.72896700007277,
+   "content_upstream": 2.204884111881256,
+   "style_upstream": 2.2887541353702545
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 60.22127000005639,
+   "content_only_ms": 30.207007000058184,
+   "content_upstream": 2.1394472122192383,
+   "style_upstream": 2.534256488084793
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 56.57455100003972,
+   "content_only_ms": 30.45386700000563,
+   "content_upstream": 2.021932363510132,
+   "style_upstream": 2.9532555639743805
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 60.25786200007133,
+   "content_only_ms": 31.11326700002337,
+   "content_upstream": 2.1479605436325073,
+   "style_upstream": 3.097044885158539
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 60.827888999938295,
+   "content_only_ms": 30.858566999995674,
+   "content_upstream": 2.1758341789245605,
+   "style_upstream": 3.367119997739792
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 256,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 60.37911299995358,
+   "content_only_ms": 31.05705100006162,
+   "content_upstream": 2.124970555305481,
+   "style_upstream": 3.3679697513580322
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 109.54497400007313,
+   "content_only_ms": 84.56826700000875,
+   "content_upstream": 1.0989338159561157,
+   "style_upstream": 0.7941148653626442
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 114.96594100003676,
+   "content_only_ms": 86.18695599989223,
+   "content_upstream": 0.9288257956504822,
+   "style_upstream": 0.7866122480481863
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 113.94008299998859,
+   "content_only_ms": 85.659896000152,
+   "content_upstream": 0.8676199316978455,
+   "style_upstream": 0.7275281101465225
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 114.87680200002615,
+   "content_only_ms": 84.13675800011333,
+   "content_upstream": 1.2144790887832642,
+   "style_upstream": 0.8347226791083813
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 114.1588650000358,
+   "content_only_ms": 85.69168799999716,
+   "content_upstream": 1.023766964673996,
+   "style_upstream": 1.051417350769043
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 115.54283399982523,
+   "content_only_ms": 84.94069999983367,
+   "content_upstream": 0.8879284858703613,
+   "style_upstream": 0.8182417750358582
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 114.33372400006192,
+   "content_only_ms": 85.02782699997624,
+   "content_upstream": 0.7402554750442505,
+   "style_upstream": 0.8248180598020554
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 119.86247400000138,
+   "content_only_ms": 84.66853400000218,
+   "content_upstream": 0.9231814444065094,
+   "style_upstream": 1.0913097560405731
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.79206200010594,
+   "content_only_ms": 84.57315800001197,
+   "content_upstream": 1.0487552881240845,
+   "style_upstream": 0.9218915738165379
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 113.50212600018494,
+   "content_only_ms": 84.21263199988971,
+   "content_upstream": 0.8125312328338623,
+   "style_upstream": 0.7334069926291704
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.6921019999354,
+   "content_only_ms": 86.68930599992564,
+   "content_upstream": 0.7683510184288025,
+   "style_upstream": 0.8040882255882025
+  },
+  {
+   "model": "official_x8",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.768783000045,
+   "content_only_ms": 83.64656699995976,
+   "content_upstream": 0.7618421018123627,
+   "style_upstream": 1.137619212269783
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 109.21050600018134,
+   "content_only_ms": 88.73305699989942,
+   "content_upstream": 1.3535288572311401,
+   "style_upstream": 1.849710337817669
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 114.09015999993244,
+   "content_only_ms": 86.74189199996363,
+   "content_upstream": 1.4989482164382935,
+   "style_upstream": 1.3842795640230179
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 113.56616500006567,
+   "content_only_ms": 87.51958400011972,
+   "content_upstream": 1.6100006103515625,
+   "style_upstream": 1.2643487975001335
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 113.80297400000927,
+   "content_only_ms": 84.10319299991897,
+   "content_upstream": 1.132303237915039,
+   "style_upstream": 2.3770155161619186
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 115.08063500014032,
+   "content_only_ms": 83.99542799998017,
+   "content_upstream": 1.459203064441681,
+   "style_upstream": 1.6920441687107086
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 112.92159200002061,
+   "content_only_ms": 86.1910959999932,
+   "content_upstream": 1.6596273183822632,
+   "style_upstream": 0.9389153942465782
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 114.87839300002634,
+   "content_only_ms": 84.2680329999439,
+   "content_upstream": 1.7097800374031067,
+   "style_upstream": 0.8816543072462082
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 114.92297499989945,
+   "content_only_ms": 84.55626099998881,
+   "content_upstream": 1.2258581519126892,
+   "style_upstream": 1.8204302042722702
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 113.444194000067,
+   "content_only_ms": 85.56899599989265,
+   "content_upstream": 1.4194525480270386,
+   "style_upstream": 1.9404117241501808
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.07247400006781,
+   "content_only_ms": 84.61262099990563,
+   "content_upstream": 1.6527705788612366,
+   "style_upstream": 1.25764998793602
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 113.03758600001856,
+   "content_only_ms": 85.38410699998167,
+   "content_upstream": 1.6451281309127808,
+   "style_upstream": 1.4833223521709442
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.84016500003236,
+   "content_only_ms": 87.53415499995754,
+   "content_upstream": 1.0981712341308594,
+   "style_upstream": 2.049729995429516
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 108.82508600002438,
+   "content_only_ms": 85.27150200006872,
+   "content_upstream": 1.7504171133041382,
+   "style_upstream": 2.221935674548149
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 114.2885159999878,
+   "content_only_ms": 83.8105089999317,
+   "content_upstream": 1.961911141872406,
+   "style_upstream": 1.9631939381361008
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 116.37808000000405,
+   "content_only_ms": 84.96169299996836,
+   "content_upstream": 2.1692683696746826,
+   "style_upstream": 1.6611877083778381
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 115.65449700015051,
+   "content_only_ms": 84.22849999988102,
+   "content_upstream": 1.8495572805404663,
+   "style_upstream": 2.385968342423439
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 115.6728700000258,
+   "content_only_ms": 85.2038939999602,
+   "content_upstream": 1.8177856802940369,
+   "style_upstream": 2.512328788638115
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 117.0344560000558,
+   "content_only_ms": 84.4685119998303,
+   "content_upstream": 2.107455611228943,
+   "style_upstream": 2.0212187469005585
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 113.19779999985258,
+   "content_only_ms": 85.70263899991915,
+   "content_upstream": 2.1604896783828735,
+   "style_upstream": 2.059776335954666
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 115.14945699991586,
+   "content_only_ms": 85.19876800005477,
+   "content_upstream": 1.804465115070343,
+   "style_upstream": 2.463807061314583
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 117.64142899983199,
+   "content_only_ms": 85.77996199983318,
+   "content_upstream": 1.7435956001281738,
+   "style_upstream": 3.030023902654648
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.290568999877,
+   "content_only_ms": 85.87586900011956,
+   "content_upstream": 2.018648386001587,
+   "style_upstream": 3.031456708908081
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 114.72528099989177,
+   "content_only_ms": 83.99044299994785,
+   "content_upstream": 2.1424713134765625,
+   "style_upstream": 3.242583453655243
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 512,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 116.52393999997912,
+   "content_only_ms": 85.72749599989038,
+   "content_upstream": 1.7982563376426697,
+   "style_upstream": 3.4537346959114075
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 353.2370269999774,
+   "content_only_ms": 327.6000930000009,
+   "content_upstream": 1.223596453666687,
+   "style_upstream": 0.6893726512789726
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 354.076379000162,
+   "content_only_ms": 334.01115100014067,
+   "content_upstream": 0.9626777172088623,
+   "style_upstream": 0.6753510162234306
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 355.3477140001178,
+   "content_only_ms": 330.62735999988035,
+   "content_upstream": 0.7945072948932648,
+   "style_upstream": 0.6436745189130306
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 354.4826219999777,
+   "content_only_ms": 329.3587959999513,
+   "content_upstream": 1.2102108597755432,
+   "style_upstream": 0.7819000035524368
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 353.0175890000464,
+   "content_only_ms": 329.2448070001228,
+   "content_upstream": 1.3226597905158997,
+   "style_upstream": 0.8609412424266338
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 353.3921799999007,
+   "content_only_ms": 326.3665930001025,
+   "content_upstream": 0.9807663559913635,
+   "style_upstream": 0.7743188217282295
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 360.4343899999094,
+   "content_only_ms": 324.5335569999952,
+   "content_upstream": 0.666265457868576,
+   "style_upstream": 0.7687585391104221
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 349.62503900010233,
+   "content_only_ms": 324.5876309999858,
+   "content_upstream": 1.0143511295318604,
+   "style_upstream": 0.9849960431456566
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 353.0292110001483,
+   "content_only_ms": 329.7296289999849,
+   "content_upstream": 1.5573985576629639,
+   "style_upstream": 0.9030211232602596
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 374.7792209999261,
+   "content_only_ms": 327.3149310000463,
+   "content_upstream": 1.1254297494888306,
+   "style_upstream": 0.7549445927143097
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 349.7985849999168,
+   "content_only_ms": 324.8312480000095,
+   "content_upstream": 0.945708155632019,
+   "style_upstream": 0.7821089848876
+  },
+  {
+   "model": "official_x8",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 349.2267569999967,
+   "content_only_ms": 329.61034899994957,
+   "content_upstream": 1.1871499419212341,
+   "style_upstream": 1.0240061692893505
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 350.07737500018266,
+   "content_only_ms": 323.79224800001793,
+   "content_upstream": 1.4047282338142395,
+   "style_upstream": 1.470939077436924
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 356.7519440000524,
+   "content_only_ms": 324.6199320001324,
+   "content_upstream": 1.3049185872077942,
+   "style_upstream": 1.2105660624802113
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 355.55634600018493,
+   "content_only_ms": 325.8649960000639,
+   "content_upstream": 1.266880989074707,
+   "style_upstream": 1.0480469837784767
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 352.40664100001595,
+   "content_only_ms": 327.3339229999692,
+   "content_upstream": 0.9421044588088989,
+   "style_upstream": 1.9695620089769363
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 360.72319400000197,
+   "content_only_ms": 332.8161930000988,
+   "content_upstream": 1.5444160103797913,
+   "style_upstream": 1.5167602002620697
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 352.77415799987466,
+   "content_only_ms": 336.5078839999569,
+   "content_upstream": 1.4801759123802185,
+   "style_upstream": 0.9094822630286217
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 355.8433079999759,
+   "content_only_ms": 324.5616340000197,
+   "content_upstream": 1.359862208366394,
+   "style_upstream": 0.7675925195217133
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 349.77137200007746,
+   "content_only_ms": 322.24498899995524,
+   "content_upstream": 1.0131187736988068,
+   "style_upstream": 1.3872747421264648
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 349.18445200014503,
+   "content_only_ms": 324.37610800002403,
+   "content_upstream": 1.5783581733703613,
+   "style_upstream": 2.3647322058677673
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 350.5916519998209,
+   "content_only_ms": 332.2066979999363,
+   "content_upstream": 1.5335288047790527,
+   "style_upstream": 1.4722939729690552
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 350.95929400017667,
+   "content_only_ms": 352.9893939999056,
+   "content_upstream": 1.366990089416504,
+   "style_upstream": 1.4532796666026115
+  },
+  {
+   "model": "short_run_step_6675",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 354.04184000003625,
+   "content_only_ms": 330.04452299996956,
+   "content_upstream": 0.9922227561473846,
+   "style_upstream": 2.1169279143214226
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 357.71607599986055,
+   "content_only_ms": 323.5976880000635,
+   "content_upstream": 1.5519877076148987,
+   "style_upstream": 2.2828877568244934
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 367.0391410000775,
+   "content_only_ms": 332.44406200014964,
+   "content_upstream": 1.7182550430297852,
+   "style_upstream": 1.9634734988212585
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 355.43614799985335,
+   "content_only_ms": 331.86182700001154,
+   "content_upstream": 1.908088207244873,
+   "style_upstream": 1.6318057477474213
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight",
+   "full_ms": 356.9302340001741,
+   "content_only_ms": 323.14098300003025,
+   "content_upstream": 1.4249039888381958,
+   "style_upstream": 2.5554260909557343
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 355.6122330001017,
+   "content_only_ms": 323.8970510001309,
+   "content_upstream": 1.6981399059295654,
+   "style_upstream": 2.648895740509033
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 355.1128209999206,
+   "content_only_ms": 331.8591550000747,
+   "content_upstream": 1.920518159866333,
+   "style_upstream": 2.1611717492341995
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 375.364098999853,
+   "content_only_ms": 324.06062499990185,
+   "content_upstream": 1.9091933965682983,
+   "style_upstream": 2.036379247903824
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901",
+   "full_ms": 351.298738999958,
+   "content_only_ms": 327.17165700000805,
+   "content_upstream": 1.398309350013733,
+   "style_upstream": 2.528195559978485
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000308089",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 355.25408700004846,
+   "content_only_ms": 326.6412439998021,
+   "content_upstream": 1.5697649717330933,
+   "style_upstream": 3.8885651230812073
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000142674",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 353.0675259999043,
+   "content_only_ms": 325.77786100000594,
+   "content_upstream": 1.7961440086364746,
+   "style_upstream": 3.4047054052352905
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000378659",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 352.70551600001454,
+   "content_only_ms": 326.99282900011895,
+   "content_upstream": 1.878607153892517,
+   "style_upstream": 3.3726834058761597
+  },
+  {
+   "model": "short_run_step_2000",
+   "resolution": 1024,
+   "content": "000000045335",
+   "style": "Post_Impressionism__edouard-cortes_les-halles",
+   "full_ms": 359.1944600000261,
+   "content_only_ms": 328.35789199998544,
+   "content_upstream": 1.3716206550598145,
+   "style_upstream": 4.038944602012634
+  }
+ ],
+ "grids": [
+  {
+   "file": "grids/overview_256.jpg",
+   "resolution": 256,
+   "pixels": [
+    1920,
+    1068
+   ]
+  },
+  {
+   "file": "grids/overview_512.jpg",
+   "resolution": 512,
+   "pixels": [
+    1920,
+    1068
+   ]
+  },
+  {
+   "file": "grids/overview_1024.jpg",
+   "resolution": 1024,
+   "pixels": [
+    1920,
+    1068
+   ]
+  },
+  {
+   "file": "grids/full_1024_000000308089_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg",
+   "resolution": 1024,
+   "model": "official_x8"
+  },
+  {
+   "file": "grids/full_1024_000000142674_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg",
+   "resolution": 1024,
+   "model": "official_x8"
+  }
+ ],
+ "table": {
+  "official_x8": {
+   "256": {
+    "full_ms": 62.331175083329526,
+    "content_only_ms": 32.49996983332911,
+    "content_upstream": 0.9096646954615911,
+    "style_upstream": 1.1805850320185225,
+    "n": 12
+   },
+   "512": {
+    "full_ms": 114.58173083336003,
+    "content_only_ms": 85.00019074998022,
+    "content_upstream": 0.9230392202734947,
+    "style_upstream": 0.8771475707180798,
+    "n": 12
+   },
+   "1024": {
+    "full_ms": 355.0372261666818,
+    "content_only_ms": 328.15134541668084,
+    "content_upstream": 1.082560122013092,
+    "style_upstream": 0.8036161422108611,
+    "n": 12
+   }
+  },
+  "short_run_step_6675": {
+   "256": {
+    "full_ms": 59.826980749998405,
+    "content_only_ms": 30.850178333319416,
+    "content_upstream": 1.5991893609364827,
+    "style_upstream": 1.7941485115637381,
+    "n": 12
+   },
+   "512": {
+    "full_ms": 113.65565158337176,
+    "content_only_ms": 85.76736858329544,
+    "content_upstream": 1.4553976655006409,
+    "style_upstream": 1.5782926958054304,
+    "n": 12
+   },
+   "1024": {
+    "full_ms": 353.22346466671206,
+    "content_only_ms": 329.7798768333375,
+    "content_upstream": 1.3156087497870128,
+    "style_upstream": 1.4739548014476895,
+    "n": 12
+   }
+  },
+  "short_run_step_2000": {
+   "256": {
+    "full_ms": 59.42808408333159,
+    "content_only_ms": 30.795131416681443,
+    "content_upstream": 2.1389072040716806,
+    "style_upstream": 2.60269791012009,
+    "n": 12
+   },
+   "512": {
+    "full_ms": 114.94849841663306,
+    "content_only_ms": 85.01831558328377,
+    "content_upstream": 1.9436934689680736,
+    "style_upstream": 2.503934613118569,
+    "n": 12
+   },
+   "1024": {
+    "full_ms": 357.89425666664937,
+    "content_only_ms": 327.1502395000236,
+    "content_upstream": 1.678794379035632,
+    "style_upstream": 2.709427827348312,
+    "n": 12
+   }
+  }
+ },
+ "elapsed_seconds": 225.6
+}
