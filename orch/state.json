@@ -2,7 +2,7 @@
  "jobs": {
   "lab-cedar-01": {
    "gpu": true,
-   "needH": 2.0,
+   "needH": 2.1,
    "owner": "B",
    "timeoutSec": 9400
   },
@@ -28,12 +28,15 @@
    "wallSource": "kernel log"
   },
   "lab-heron-02": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "f0688b8122f6",
+   "lastRunTime": "2026-09-28T20:04:45Z",
    "needH": 1.4,
    "owner": "B",
    "pushedAt": "2026-09-28T20:04:45Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T20:24:56Z",
    "timeoutSec": 6600,
    "version": 1
   },
@@ -60,21 +63,35 @@
   },
   "lab-lynx-01": {
    "gpu": true,
+   "kernelHash": "84364f323074",
    "needH": 0.4,
    "owner": "C",
-   "timeoutSec": 2400
+   "pushedAt": "2026-09-28T20:24:59Z",
+   "status": "PUSHED",
+   "timeoutSec": 2400,
+   "version": 1
   },
   "lab-maple-01": {
    "gpu": true,
-   "needH": 2.5,
+   "needH": 2.3,
    "owner": "B",
-   "timeoutSec": 11700
+   "timeoutSec": 9900
   },
   "lab-maple-02": {
    "gpu": true,
-   "needH": 2.5,
+   "needH": 2.3,
    "owner": "B",
-   "timeoutSec": 11700
+   "timeoutSec": 9900
+  },
+  "lab-maple-03": {
+   "needH": 0.4,
+   "owner": "B",
+   "timeoutSec": 3300
+  },
+  "lab-maple-04": {
+   "needH": 0.4,
+   "owner": "B",
+   "timeoutSec": 3300
   },
   "lab-otter-01": {
    "endedAt": "2026-09-28T18:23:46Z",
@@ -203,14 +220,25 @@
    "wallSource": "kernel log"
   },
   "lab-tern-01": {
+   "endedAt": "2026-09-28T20:24:56Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T20:24:59Z",
+   "fetchedBytes": 26282,
+   "fetchedN": 0,
    "gpu": true,
    "kernelHash": "db9c5a45bf98",
+   "lastRunTime": "2026-09-28T20:04:47Z",
    "needH": 0.75,
    "owner": "C",
    "pushedAt": "2026-09-28T20:04:46Z",
-   "status": "PUSHED",
+   "skippedN": 14,
+   "status": "ERROR",
+   "statusAt": "2026-09-28T20:24:56Z",
    "timeoutSec": 3300,
-   "version": 1
+   "version": 1,
+   "wallH": 0.074,
+   "wallSource": "kernel log"
   },
   "lab-tern-02": {
    "gpu": true,
@@ -1774,6 +1802,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 22.867,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-tern-01 ERROR",
+    "pushed lab-lynx-01",
+    "fetched lab-tern-01 0 files"
+   ],
+   "at": "2026-09-28T20:24:56Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 22.456,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1818,5 +1860,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T20:04:41Z"
+ "updatedAt": "2026-09-28T20:24:56Z"
 }

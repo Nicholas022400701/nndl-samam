@@ -1,0 +1,66 @@
+{
+ "fetchedAt": "2026-09-28T20:24:59Z",
+ "got": [],
+ "kernelSec": 267.988224587,
+ "listed": 14,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "lab/__init__.py",
+   "type"
+  ],
+  [
+   "lab/__pycache__/__init__.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/environment.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/inception_artfid.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/metrics_suite.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/optical_flow.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/style_models.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/video_job.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/environment.py",
+   "type"
+  ],
+  [
+   "lab/inception_artfid.py",
+   "type"
+  ],
+  [
+   "lab/metrics_suite.py",
+   "type"
+  ],
+  [
+   "lab/optical_flow.py",
+   "type"
+  ],
+  [
+   "lab/style_models.py",
+   "type"
+  ],
+  [
+   "lab/video_job.py",
+   "type"
+  ]
+ ],
+ "totalBytes": 26282
+}
