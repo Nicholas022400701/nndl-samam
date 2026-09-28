@@ -9,3 +9,6 @@
 5. 每次 push/fetch 后（会话内）把 `train/state/*.json`、`train/PROTOCOL.md`、`results/r2/raw/*/results/*.json`、`results/r2/runs/*.json` 推 GitHub。
 
 **09-28 00:50Z 补充**：`download_url` 里的 token 只有几分钟有效，必须"列一个目录 → 立刻 curl 该目录全部文件"，分目录进行（train/、train/ablate、train/state、train/kernels/<slug>、common/、common/vendor、results/r1/eval_list.json 直接 get_file_contents 取文本）。评测 kernel：`bash mkeval.sh <evalSlug> <trainSlug>` → `python3 kag.py push <evalSlug> --timeout 3600` → 在 orch/plan/B.json 登记为 adopt（needH 0.5）。训练 kernel：`bash mktrain.sh <slug> --identity 0 --no-eval --max-sec 5400` → 登记（timeout 7200，needH 2.0）由调度器推。协调者 00:35Z 手拉的 train-01 全量输出在本机 /tmp/t1/（含 ckpt，1.2 GB，不进 GitHub）。
+
+**02:15Z 铁律（协调者）**：orch/plan/B.json 里的条目只由调度器推。确要手推：先把该条目 adopt:true 提交并 push 到 GitHub → 再 kaggle push，绝不反过来。`kag.py push` 现在推前先问 Kaggle 该 slug 是否已存在，存在一律拒绝（--force 也不放行）。02:07Z 事故：调度器 02:04:43Z 已推 st-r2-abl-e-01，我 02:07:44Z 又推一版 → 同一 kernel 两个会话并行（旧版幽灵占槽、配额 2×）。
+**Kaggle 事实**：kernel_sources 指向的 kernel 若最新版本不是 COMPLETE（如 st-r2-train-01 CANCEL），其输出**不会挂载**到下游 kernel（st-r2-eval-01 因此 ERROR：ckpt not found，而 API 能下载到该文件）。要给下游用的 ckpt 做成 dataset（`kaggle datasets create -p dsets/<name> --dir-mode skip`，本例 st-r2-train01-ckpt：model_only.pt 79 MB + run.json + losses.json）。单文件拉取：`KaggleApi().kernels_output(kernel, path, file_pattern=r'ckpt/model_only\.pt$')`。

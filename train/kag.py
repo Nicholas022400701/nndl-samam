@@ -72,6 +72,16 @@ def cmdPush(a):
         sys.exit(f'{kdir} 不存在')
     if os.path.exists(statePath(a.slug)) and not a.force:
         sys.exit(f'{a.slug} 已经 push 过（{statePath(a.slug)}），slug 必须唯一；确要重推加 --force')
+    # 02:07Z 双推事故：调度器 02:04Z 已推 st-r2-abl-e-01，本机只查了 state 文件又推了一版 → 两个会话并行烧配额。此后先问 Kaggle：slug 已存在一律拒绝（--force 也不放行，重推=新版本=幽灵会话）
+    try:
+        kdir0 = os.path.join(here, 'kernels', a.slug)
+        meta0 = json.load(open(os.path.join(kdir0, 'kernel-metadata.json')))
+        r0 = api().kernels_status(meta0["id"])
+        sys.exit(f"{a.slug} 已存在于 Kaggle（status {str(getattr(r0, 'status', r0)).split('.')[-1]}），禁止重推：登记在 orch/plan/B.json 的条目只由调度器推；手推前必须先 adopt:true 提交 GitHub")
+    except SystemExit:
+        raise
+    except Exception:
+        pass  # 404/不存在 → 可推
     k = api()
     q = quota(k)
     print('quota before:', json.dumps(q))

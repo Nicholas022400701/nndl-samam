@@ -6,7 +6,7 @@ import argparse, glob, json, os, subprocess, sys, time
 ap = argparse.ArgumentParser()
 ap.add_argument('--upstream', required=True)
 ap.add_argument('--vgg', required=True)
-ap.add_argument('--ckpt', default='model_only.pt', help='文件名（在 /kaggle/input 下找）或路径；找不到退路 last.ckpt')
+ap.add_argument('--ckpt', default='model_only.pt', help='文件名（在 /kaggle/input 下找）或路径；找不到退路 last.ckpt。两种格式都行：model_only.pt（state_dict 键 model.*）或 Lightning last.ckpt（多 loss_func.* 键，过滤掉）')
 ap.add_argument('--out', required=True)
 ap.add_argument('--eval-list', required=True)
 ap.add_argument('--eval-res', default='512,256', help='先跑的先落盘；论文主分辩率 512 放前面')
@@ -41,6 +41,12 @@ def dump():
     with open(os.path.join(resDir, 'eval_report.json'), 'w') as f:
         json.dump(report, f, indent=1)
 dump()
+# ---- 输入挂载诊断（st-r2-eval-01 教训：kernel_sources 指向的 st-r2-train-01 版本是 CANCEL 态，Kaggle 没有挂载它的输出，ckpt "not found"；改为把 ckpt 做成 dataset 挂载）
+if os.path.isdir('/kaggle/input'):
+    ents = sorted(glob.glob('/kaggle/input/*') + glob.glob('/kaggle/input/*/*') + glob.glob('/kaggle/input/*/*/*'))
+    ents = [e for e in ents if not any(seg in e for seg in ('/coco2017/', '/wikiart/'))]
+    print('input mounts', len(ents), ents[:60], flush=True)
+    report['inputMounts'] = ents[:60]
 # ---- ckpt
 def findCkpt(name):
     if os.path.isfile(name):

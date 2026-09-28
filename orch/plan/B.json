@@ -7,17 +7,32 @@
   "timeoutSec": 29880,
   "deps": [],
   "priority": 0,
-  "resume": false
+  "resume": false,
+  "adopt": true
  },
  {
   "id": "st-r2-eval-01",
   "kernelDir": "train/kernels/st-r2-eval-01",
   "owner": "B",
+  "needH": 0.1,
+  "timeoutSec": 3600,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": true,
+  "abandoned": true,
+  "note": "ERROR: kernel_sources 指向的 st-r2-train-01 是 CANCEL 态版本，输出未挂载 -> ckpt not found；由 st-r2-eval-02 用 dataset 挂 ckpt 替代"
+ },
+ {
+  "id": "st-r2-eval-02",
+  "kernelDir": "train/kernels/st-r2-eval-02",
+  "owner": "B",
   "needH": 0.5,
   "timeoutSec": 3600,
   "deps": [],
   "priority": 0,
-  "resume": false
+  "resume": false,
+  "adopt": false
  },
  {
   "id": "st-r2-abl-e-01",
@@ -27,7 +42,8 @@
   "timeoutSec": 7200,
   "deps": [],
   "priority": 1,
-  "resume": true
+  "resume": false,
+  "adopt": true
  },
  {
   "id": "st-r2-abl-e-ev-01",
@@ -39,7 +55,8 @@
    "st-r2-abl-e-01"
   ],
   "priority": 1,
-  "resume": false
+  "resume": false,
+  "adopt": false
  },
  {
   "id": "st-r2-speed-01",
@@ -49,7 +66,8 @@
   "timeoutSec": 1800,
   "deps": [],
   "priority": 5,
-  "resume": false
+  "resume": false,
+  "adopt": true
  },
  {
   "id": "st-r2-data-01",
@@ -59,6 +77,7 @@
   "timeoutSec": 36000,
   "deps": [],
   "priority": 5,
-  "resume": false
+  "resume": false,
+  "adopt": true
  }
 ]

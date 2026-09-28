@@ -1,0 +1,15 @@
+{
+ "slug": "st-r2-abl-e-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r2-abl-e-01",
+ "pushedAt": "2026-09-28T02:07:43Z",
+ "timeout": 7200,
+ "quotaBefore": {
+  "usedH": 15.611,
+  "remainH": 14.389,
+  "allowedH": 30.0,
+  "reservedH": 0.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "status": "pushed"
+}
