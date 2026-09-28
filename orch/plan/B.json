@@ -79,5 +79,69 @@
   "priority": 5,
   "resume": false,
   "adopt": true
+ },
+ {
+  "id": "st-r2-abl-c-01",
+  "kernelDir": "train/kernels/st-r2-abl-c-01",
+  "owner": "B",
+  "needH": 2.5,
+  "timeoutSec": 10800,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "(c) SAIN->plain IN (--variant plainin), 2000 steps aligned with baseline step_002000, batch 8 seed 0; train time box 8700 s (expected ~7800 s at ~3.9 s/step)"
+ },
+ {
+  "id": "st-r2-abl-d-01",
+  "kernelDir": "train/kernels/st-r2-abl-d-01",
+  "owner": "B",
+  "needH": 2.6,
+  "timeoutSec": 10800,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "(d) patch 4 vs 8: ext/abl_d_driver.py probes 20 steps at batch 8 (->4->2 on OOM), then trains min(16000 samples, remaining box) ; driver budget 9000 s; decision in results/abl_d_decision.json"
+ },
+ {
+  "id": "st-r2-abl-c-ev-01",
+  "kernelDir": "train/kernels/st-r2-abl-c-ev-01",
+  "owner": "B",
+  "needH": 0.35,
+  "timeoutSec": 3600,
+  "deps": [
+   "st-r2-abl-c-01"
+  ],
+  "priority": 1,
+  "resume": false,
+  "adopt": false,
+  "note": "800 pairs 512+256 full metrics of st-r2-abl-c-01 model_only.pt (kernel output; dataset st-r2-abl-c01-ckpt placeholder as fallback)"
+ },
+ {
+  "id": "st-r2-abl-d-ev-01",
+  "kernelDir": "train/kernels/st-r2-abl-d-ev-01",
+  "owner": "B",
+  "needH": 0.35,
+  "timeoutSec": 3600,
+  "deps": [
+   "st-r2-abl-d-01"
+  ],
+  "priority": 1,
+  "resume": false,
+  "adopt": false,
+  "note": "800 pairs 512+256 full metrics of st-r2-abl-d-01 model_only.pt (kernel output; dataset st-r2-abl-d01-ckpt placeholder as fallback)"
+ },
+ {
+  "id": "st-r2-eval-03",
+  "kernelDir": "train/kernels/st-r2-eval-03",
+  "owner": "B",
+  "needH": 0.35,
+  "timeoutSec": 3600,
+  "deps": [],
+  "priority": 2,
+  "resume": false,
+  "adopt": false,
+  "note": "baseline st-r2-train-01 at step 2000 (step_002000_model_only.pt from dataset st-r2-train01-ckpt v2), same 800-pair 512+256 metrics; lower priority than the two trainings"
  }
 ]

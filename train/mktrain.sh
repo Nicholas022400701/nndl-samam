@@ -1,13 +1,14 @@
 #!/bin/bash
-# 用法: bash mktrain.sh <slug> [--resume <prevSlug>] [--variant raster|noloe|plainin] ；读 state/protocol.json 生成训练 kernel 目录 kernels/<slug>/
+# 用法: bash mktrain.sh <slug> [--resume <prevSlug>] [--variant raster|noloe|plainin] [--identity 0|1] [--no-eval] [--max-sec S] [--iters N] ；读 state/protocol.json 生成训练 kernel 目录 kernels/<slug>/（--iters/--max-sec 覆盖 protocol 的步数/时间盒，消融对齐基线 step_002000 用 --iters 2000）
 set -e
 cd "$(dirname "$0")"
 slug=$1; shift
-resume=""; variant="base"; identity=1; noeval=0; maxSecOverride=""
-while [ $# -gt 0 ]; do case "$1" in --resume) resume=$2; shift 2;; --variant) variant=$2; shift 2;; --identity) identity=$2; shift 2;; --no-eval) noeval=1; shift;; --max-sec) maxSecOverride=$2; shift 2;; *) echo "bad arg $1"; exit 1;; esac; done
+resume=""; variant="base"; identity=1; noeval=0; maxSecOverride=""; itersOverride=""
+while [ $# -gt 0 ]; do case "$1" in --resume) resume=$2; shift 2;; --variant) variant=$2; shift 2;; --identity) identity=$2; shift 2;; --no-eval) noeval=1; shift;; --max-sec) maxSecOverride=$2; shift 2;; --iters) itersOverride=$2; shift 2;; *) echo "bad arg $1"; exit 1;; esac; done
 read batch iters maxSec ablMaxSec mamba ckpt < <(python3 -c "import json; p=json.load(open('state/protocol.json')); print(p['batch'], p['iterations'], p['trainMaxSec'], p['ablMaxSec'], p.get('mamba', 0), int(bool(p.get('ckptGrad', True))))")
 { [ "$variant" != "base" ] || [ "$identity" != "1" ]; } && maxSec=$ablMaxSec
 [ -n "$maxSecOverride" ] && maxSec=$maxSecOverride
+[ -n "$itersOverride" ] && iters=$itersOverride
 cmd="python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations $iters --batch-size $batch --max-seconds $maxSec --seed 0 --num-workers 3 --variant $variant --identity $identity --mamba $mamba --auto-resume 1"
 [ "$ckpt" = "0" ] && cmd="$cmd --no-ckpt-grad"
 kernels="oppenheimersith/st-r2-data-01"
