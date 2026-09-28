@@ -1,7 +1,7 @@
 {
  "config": {
   "upstream": "/kaggle/working/SaMam",
-  "vgg": "/kaggle/input/datasets/oppenheimersith/st-assets/vgg_normalised.pth",
+  "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
   "ckpt": "model_only.pt",
   "out": "/kaggle/working",
   "eval_list": "ext/eval_list.json",
@@ -65,16 +65,16 @@
   "/kaggle/input/datasets",
   "/kaggle/input/datasets/awsaf49",
   "/kaggle/input/datasets/awsaf49/coco-2017-dataset",
-  "/kaggle/input/datasets/oppenheimersith",
-  "/kaggle/input/datasets/oppenheimersith/st-assets",
-  "/kaggle/input/datasets/oppenheimersith/st-r2-abl-d01-ckpt",
+  "/kaggle/input/datasets/<u>",
+  "/kaggle/input/datasets/<u>/st-assets",
+  "/kaggle/input/datasets/<u>/st-r2-abl-d01-ckpt",
   "/kaggle/input/datasets/steubk",
   "/kaggle/input/datasets/steubk/wikiart",
   "/kaggle/input/notebooks",
-  "/kaggle/input/notebooks/oppenheimersith",
-  "/kaggle/input/notebooks/oppenheimersith/st-r2-abl-d-01"
+  "/kaggle/input/notebooks/<u>",
+  "/kaggle/input/notebooks/<u>/st-r2-abl-d-01"
  ],
- "ckpt": "/kaggle/input/notebooks/oppenheimersith/st-r2-abl-d-01/ckpt/model_only.pt",
+ "ckpt": "/kaggle/input/notebooks/<u>/st-r2-abl-d-01/ckpt/model_only.pt",
  "globalStep": 2696,
  "hyperParameters": {
   "nVSSMs": 2,
@@ -125,8 +125,8 @@
  },
  "contentDir": "/kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017",
  "styleDir": "/kaggle/input/datasets/steubk/wikiart",
- "vgg": "/kaggle/input/datasets/oppenheimersith/st-assets/vgg_normalised.pth",
- "artInception": "/kaggle/input/datasets/oppenheimersith/st-assets/art_inception.pth",
+ "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
+ "artInception": "/kaggle/input/datasets/<u>/st-assets/art_inception.pth",
  "missingContent": [],
  "missingStyle": []
 }

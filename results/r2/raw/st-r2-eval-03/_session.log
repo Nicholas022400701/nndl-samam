@@ -11,14 +11,14 @@
 ,{"stream_name":"stdout","time":19.028118414,"data":"$ pip install -q scikit-image 2\u003e\u00261 | tail -2\n"}
 ,{"stream_name":"stdout","time":22.259803651,"data":"setup done 21s\n"}
 ,{"stream_name":"stdout","time":22.259847954,"data":"$ python ext/eval_ckpt.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --ckpt step_002000_model_only.pt --out /kaggle/working --eval-list ext/eval_list.json --eval-res 512,256 --metrics-py ext/metrics.py --art-inception art_inception.pth --max-seconds 2700 --mamba 2 --tag base2k\n"}
-,{"stream_name":"stdout","time":30.487104035,"data":"input mounts 8 ['/kaggle/input/datasets', '/kaggle/input/datasets/awsaf49', '/kaggle/input/datasets/awsaf49/coco-2017-dataset', '/kaggle/input/datasets/oppenheimersith', '/kaggle/input/datasets/oppenheimersith/st-assets', '/kaggle/input/datasets/oppenheimersith/st-r2-train01-ckpt', '/kaggle/input/datasets/steubk', '/kaggle/input/datasets/steubk/wikiart']\n"}
-,{"stream_name":"stdout","time":31.912576108,"data":"ckpt /kaggle/input/datasets/oppenheimersith/st-r2-train01-ckpt/step_002000_model_only.pt step 2000 keys 186\n"}
+,{"stream_name":"stdout","time":30.487104035,"data":"input mounts 8 ['/kaggle/input/datasets', '/kaggle/input/datasets/awsaf49', '/kaggle/input/datasets/awsaf49/coco-2017-dataset', '/kaggle/input/datasets/<u>', '/kaggle/input/datasets/<u>/st-assets', '/kaggle/input/datasets/<u>/st-r2-train01-ckpt', '/kaggle/input/datasets/steubk', '/kaggle/input/datasets/steubk/wikiart']\n"}
+,{"stream_name":"stdout","time":31.912576108,"data":"ckpt /kaggle/input/datasets/<u>/st-r2-train01-ckpt/step_002000_model_only.pt step 2000 keys 186\n"}
 ,{"stream_name":"stdout","time":84.201811457,"data":"mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl'], 'sec': 52}\n"}
 ,{"stream_name":"stdout","time":84.825346058,"data":"-----------init SaMam model-----------\n"}
 ,{"stream_name":"stdout","time":84.825375732,"data":"inference by torch, much more slower\n"}
 ,{"stream_name":"stdout","time":84.825381007,"data":"upsample: 8\n"}
 ,{"stream_name":"stdout","time":84.825385408,"data":"model on cuda params 19.772 M\n"}
-,{"stream_name":"stdout","time":84.842735948,"data":"eval dirs /kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017 /kaggle/input/datasets/steubk/wikiart vgg /kaggle/input/datasets/oppenheimersith/st-assets/vgg_normalised.pth artInception /kaggle/input/datasets/oppenheimersith/st-assets/art_inception.pth\n"}
+,{"stream_name":"stdout","time":84.842735948,"data":"eval dirs /kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017 /kaggle/input/datasets/steubk/wikiart vgg /kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth artInception /kaggle/input/datasets/<u>/st-assets/art_inception.pth\n"}
 ,{"stream_name":"stdout","time":85.157303348,"data":"pairs 20 x 40 missing [] []\n"}
 ,{"stream_name":"stdout","time":104.5378546,"data":"----------------------------\n"}
 ,{"stream_name":"stdout","time":104.537891292,"data":"now in style embedder style feature size is:  ( 8 , 8 ) resize to ( 4 , 4 )\n"}
