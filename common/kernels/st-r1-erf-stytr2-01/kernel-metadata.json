@@ -1,0 +1,20 @@
+{
+ "id": "oppenheimersith/st-r1-erf-stytr2-01",
+ "title": "st-r1-erf-stytr2-01",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "oppenheimersith/st-baselines",
+  "awsaf49/coco-2017-dataset",
+  "steubk/wikiart"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}
