@@ -34,14 +34,16 @@ while not all(done.values()) and time.time() - t0 < 4 * 3600:
             done[slug] = True
             say(slug, 'terminal ->', 'post-processing')
             if slug == 'st-r2-eval-02':
+                time.sleep(120)  # 刚 COMPLETE 时调度器也在拉，错开防 429
                 r = subprocess.run([sys.executable, 'post_eval.py', '--slug', slug, '--tag', 'short'], capture_output=True, text=True)
                 say('post_eval rc', r.returncode, (r.stdout + r.stderr)[-1500:])
             else:
                 tmp = '/data/samam/tmp_able'
                 os.makedirs(tmp, exist_ok=True)
                 try:
-                    got = api.kernels_output(f'{U}/{slug}', tmp, file_pattern=r'(ckpt/model_only\.pt|results/run\.json|results/losses\.json|[^/]*\.log)$')
-                    say('pulled', got if not hasattr(got, '__len__') else len(got))
+                    from kfetch import fetchMatching
+                    got, pages = fetchMatching(api, f'{U}/{slug}', tmp, r'(ckpt/model_only\.pt|results/run\.json|results/losses\.json|[^/]*\.log)$')
+                    say('pulled', len(got), 'files in', pages, 'pages')
                 except Exception as e:
                     say('pull error', repr(e)[:300])
                 dst = 'dsets/st-r2-abl-e01-ckpt'

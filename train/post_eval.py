@@ -13,16 +13,13 @@ ap.add_argument('--user', default='oppenheimersith')
 a = ap.parse_args()
 raw = os.path.join(a.out, 'raw', a.slug)
 os.makedirs(raw, exist_ok=True)
+from kfetch import fetchMatching
 if not a.no_fetch:
     from kaggle.api.kaggle_api_extended import KaggleApi
     api = KaggleApi(); api.authenticate()
     t = time.time()
-    got = api.kernels_output(f'{a.user}/{a.slug}', raw, file_pattern=r'(results/[^/]*\.json|samples/[^/]*\.jpg|[^/]*\.log|[^/]*\.txt)$')
-    print('fetched', len(got) if hasattr(got, '__len__') else got, f'{time.time() - t:.0f}s', flush=True)
-    try:  # kernel 日志（stdout）单独拉
-        log = api.kernels_output(f'{a.user}/{a.slug}', raw, file_pattern=r'\.log$')
-    except Exception as e:
-        print('log pull', repr(e)[:200])
+    got, pages = fetchMatching(api, f'{a.user}/{a.slug}', raw, r'(results/[^/]*\.json|samples/[^/]*\.jpg|[^/]*\.log|[^/]*\.txt)$')
+    print('fetched', len(got), 'files in', pages, 'pages', f'{time.time() - t:.0f}s', flush=True)
 print('raw files:', sorted(os.path.relpath(p, raw) for p in glob.glob(os.path.join(raw, '**', '*'), recursive=True) if os.path.isfile(p)))
 rep = None
 for p in glob.glob(os.path.join(raw, '**', 'eval_report.json'), recursive=True):
