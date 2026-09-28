@@ -266,7 +266,42 @@ def demo_section(demo: dict) -> tuple[list[str], dict]:
     lines.append("")
     lines.append("- 网格：" + "，".join(g["file"] for g in demo.get("grids", [])) + "（results/r3/raw/lab-tern-02/artifacts/）。")
     lines.append(f"- 内容 {', '.join(demo.get('inputs', {}).get('content', []))}；风格 {', '.join(demo.get('inputs', {}).get('style', []))}。")
+    lines += demo_readings(demo, table)
     return lines, table
+
+
+def demo_readings(demo: dict, table: dict) -> list[str]:
+    """Short-run checkpoints relative to the official one, per resolution, plus latency parity (same architecture)."""
+    lines = []
+    reference = table.get("official_x8")
+    if not reference:
+        return lines
+    for name, per_resolution in table.items():
+        if name == "official_x8":
+            continue
+        parts = []
+        for resolution, values in per_resolution.items():
+            ref = reference.get(resolution)
+            if not ref or not values.get("content_upstream") or not ref.get("content_upstream"):
+                continue
+            parts.append(f"{resolution}²：content ×{values['content_upstream'] / ref['content_upstream']:.2f}，style ×{values['style_upstream'] / ref['style_upstream']:.2f}")
+        step = demo.get("models", {}).get(name, {}).get("global_step")
+        if parts:
+            lines.append(f"- {name}（step {step}）相对官方 x8 的 VGG 距离：" + "；".join(parts) + "。")
+    spreads = []
+    for resolution in reference:
+        values = [per_resolution.get(resolution, {}).get("full_ms") for per_resolution in table.values()]
+        values = [v for v in values if v]
+        if len(values) > 1:
+            spreads.append(f"{resolution}² {min(values):.1f}–{max(values):.1f} ms")
+    if spreads:
+        lines.append("- 三个 checkpoint 结构相同，full 延迟只差测量噪声：" + "，".join(spreads) + "（每格 1 次，先 warm-up；1024² 是 512² 内容图上采样，风格图固定 512²）。")
+    official = reference.get("512", {})
+    if official.get("full_ms"):
+        lines.append(f"- 官方 x8 512² 单次 full {official['full_ms']:.1f} ms / content-only {official.get('content_only_ms', 0):.1f} ms，与 lynx-01 的 30 次中位（见 §2）同量级；"
+                     f"官方 x8 的 style_upstream 随分辨率下降（{'，'.join(f'{r}² {fmt(v.get('style_upstream'))}' for r, v in reference.items())}），content_upstream 略升"
+                     f"（{'，'.join(f'{r}² {fmt(v.get('content_upstream'))}' for r, v in reference.items())}）。")
+    return lines
 
 
 def figure_video(table: dict, path: Path) -> None:

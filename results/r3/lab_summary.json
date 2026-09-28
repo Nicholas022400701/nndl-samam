@@ -303,6 +303,144 @@
    }
   }
  },
+ "demo": {
+  "table": {
+   "official_x8": {
+    "256": {
+     "full_ms": 62.331175083329526,
+     "content_only_ms": 32.49996983332911,
+     "content_upstream": 0.9096646954615911,
+     "style_upstream": 1.1805850320185225,
+     "n": 12
+    },
+    "512": {
+     "full_ms": 114.58173083336003,
+     "content_only_ms": 85.00019074998022,
+     "content_upstream": 0.9230392202734947,
+     "style_upstream": 0.8771475707180798,
+     "n": 12
+    },
+    "1024": {
+     "full_ms": 355.0372261666818,
+     "content_only_ms": 328.15134541668084,
+     "content_upstream": 1.082560122013092,
+     "style_upstream": 0.8036161422108611,
+     "n": 12
+    }
+   },
+   "short_run_step_6675": {
+    "256": {
+     "full_ms": 59.826980749998405,
+     "content_only_ms": 30.850178333319416,
+     "content_upstream": 1.5991893609364827,
+     "style_upstream": 1.7941485115637381,
+     "n": 12
+    },
+    "512": {
+     "full_ms": 113.65565158337176,
+     "content_only_ms": 85.76736858329544,
+     "content_upstream": 1.4553976655006409,
+     "style_upstream": 1.5782926958054304,
+     "n": 12
+    },
+    "1024": {
+     "full_ms": 353.22346466671206,
+     "content_only_ms": 329.7798768333375,
+     "content_upstream": 1.3156087497870128,
+     "style_upstream": 1.4739548014476895,
+     "n": 12
+    }
+   },
+   "short_run_step_2000": {
+    "256": {
+     "full_ms": 59.42808408333159,
+     "content_only_ms": 30.795131416681443,
+     "content_upstream": 2.1389072040716806,
+     "style_upstream": 2.60269791012009,
+     "n": 12
+    },
+    "512": {
+     "full_ms": 114.94849841663306,
+     "content_only_ms": 85.01831558328377,
+     "content_upstream": 1.9436934689680736,
+     "style_upstream": 2.503934613118569,
+     "n": 12
+    },
+    "1024": {
+     "full_ms": 357.89425666664937,
+     "content_only_ms": 327.1502395000236,
+     "content_upstream": 1.678794379035632,
+     "style_upstream": 2.709427827348312,
+     "n": 12
+    }
+   }
+  },
+  "models": {
+   "official_x8": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 200000,
+    "checkpoint": "lab-weights/SaMam_patchsize_x8.ckpt",
+    "variant": "base",
+    "parameters": 19772007,
+    "status": "loaded"
+   },
+   "short_run_step_6675": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 6675,
+    "checkpoint": "lab-ckpt-a/model_only.pt",
+    "variant": "base",
+    "parameters": 19772007,
+    "status": "loaded"
+   },
+   "short_run_step_2000": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 2000,
+    "checkpoint": "lab-ckpt-a/step_002000_model_only.pt",
+    "variant": "base",
+    "parameters": 19772007,
+    "status": "loaded"
+   }
+  },
+  "grids": [
+   {
+    "file": "grids/overview_256.jpg",
+    "resolution": 256,
+    "pixels": [
+     1920,
+     1068
+    ]
+   },
+   {
+    "file": "grids/overview_512.jpg",
+    "resolution": 512,
+    "pixels": [
+     1920,
+     1068
+    ]
+   },
+   {
+    "file": "grids/overview_1024.jpg",
+    "resolution": 1024,
+    "pixels": [
+     1920,
+     1068
+    ]
+   },
+   {
+    "file": "grids/full_1024_000000308089_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg",
+    "resolution": 1024,
+    "model": "official_x8"
+   },
+   {
+    "file": "grids/full_1024_000000142674_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg",
+    "resolution": 1024,
+    "model": "official_x8"
+   }
+  ]
+ },
  "cross_check": {
   "samam": {
    "content_only_512_ms": 85.78442850000556,
@@ -325,6 +463,7 @@
  },
  "sources": {
   "video": "lab-tern-03",
-  "speed": "lab-lynx-01"
+  "speed": "lab-lynx-01",
+  "demo": "lab-tern-02"
  }
 }

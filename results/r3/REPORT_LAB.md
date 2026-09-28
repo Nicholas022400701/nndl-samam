@@ -67,6 +67,31 @@ warping error 按序列（3 种风格平均）与按风格（5 条序列平均�
 
 ![speed](fig_lab_speed.svg)
 
+## 3. 演示（lab-tern-02，第二账号）
+
+- official_x8：lab-weights/SaMam_patchsize_x8.ckpt，step 200000，variant base，missing 0 / unexpected 0，参数 19.772 M
+- short_run_step_6675：lab-ckpt-a/model_only.pt，step 6675，variant base，missing 0 / unexpected 0，参数 19.772 M
+- short_run_step_2000：lab-ckpt-a/step_002000_model_only.pt，step 2000，variant base，missing 0 / unexpected 0，参数 19.772 M
+
+| 模型 | 分辨率 | full ms | content-only ms | content_upstream | style_upstream | n |
+|---|---|---|---|---|---|---|
+| official_x8 | 256 | 62.3 | 32.5 | 0.910 | 1.181 | 12 |
+| official_x8 | 512 | 114.6 | 85.0 | 0.923 | 0.877 | 12 |
+| official_x8 | 1024 | 355.0 | 328.2 | 1.083 | 0.804 | 12 |
+| short_run_step_6675 | 256 | 59.8 | 30.9 | 1.599 | 1.794 | 12 |
+| short_run_step_6675 | 512 | 113.7 | 85.8 | 1.455 | 1.578 | 12 |
+| short_run_step_6675 | 1024 | 353.2 | 329.8 | 1.316 | 1.474 | 12 |
+| short_run_step_2000 | 256 | 59.4 | 30.8 | 2.139 | 2.603 | 12 |
+| short_run_step_2000 | 512 | 114.9 | 85.0 | 1.944 | 2.504 | 12 |
+| short_run_step_2000 | 1024 | 357.9 | 327.2 | 1.679 | 2.709 | 12 |
+
+- 网格：grids/overview_256.jpg，grids/overview_512.jpg，grids/overview_1024.jpg，grids/full_1024_000000308089_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg，grids/full_1024_000000142674_Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg（results/r3/raw/lab-tern-02/artifacts/）。
+- 内容 lab-subset/data512/content/000000308089.jpg, lab-subset/data512/content/000000142674.jpg, lab-subset/data512/content/000000378659.jpg, lab-subset/data512/content/000000045335.jpg；风格 lab-subset/data512/style/Impressionism__claude-monet_valley-of-the-creuse-afternoon-sunlight.jpg, lab-subset/data512/style/Post_Impressionism__albert-marquet_farmyard-at-la-percaillerie-normandy-1901.jpg, lab-subset/data512/style/Post_Impressionism__edouard-cortes_les-halles.jpg。
+- short_run_step_6675（step 6675）相对官方 x8 的 VGG 距离：256²：content ×1.76，style ×1.52；512²：content ×1.58，style ×1.80；1024²：content ×1.22，style ×1.83。
+- short_run_step_2000（step 2000）相对官方 x8 的 VGG 距离：256²：content ×2.35，style ×2.20；512²：content ×2.11，style ×2.85；1024²：content ×1.55，style ×3.37。
+- 三个 checkpoint 结构相同，full 延迟只差测量噪声：256² 59.4–62.3 ms，512² 113.7–114.9 ms，1024² 353.2–357.9 ms（每格 1 次，先 warm-up；1024² 是 512² 内容图上采样，风格图固定 512²）。
+- 官方 x8 512² 单次 full 114.6 ms / content-only 85.0 ms，与 lynx-01 的 30 次中位（见 §2）同量级；官方 x8 的 style_upstream 随分辨率下降（256² 1.181，512² 0.877，1024² 0.804），content_upstream 略升（256² 0.910，512² 0.923，1024² 1.083）。
+
 ## 4. 交叉核对：lynx-01 的 content-only 延迟 → tern-03 的 ms/帧
 
 - 视频帧 480×856 = 1.567 × 512²；视频作业每帧只跑 content 分支（风格嵌入缓存），所以按像素线性外推 content-only 512² 的中位延迟。
