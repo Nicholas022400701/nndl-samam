@@ -57,5 +57,18 @@
    "features/**"
   ],
   "note": "FID/ArtFID sample-size sensitivity for the released patch-8 weights at 512: (1) the same 800 pairs as the earlier evaluation, subsampled N_s with the 40 references plus bootstrap; (2) nested reference scan 40 -> 1000 paintings from lab-subset with 20 x N_r stylised images (time box 3800 s) and a disjoint reference pool. Outputs artifacts/summary.json, report.md, SVG figures."
+ },
+ {
+  "id": "lab-quartz-02",
+  "kernelDir": "common/kernels/lab-quartz-02",
+  "owner": "A",
+  "needH": 0.7,
+  "timeoutSec": 4800,
+  "deps": [],
+  "priority": 2,
+  "resume": false,
+  "adopt": false,
+  "fetchSkip": [],
+  "note": "Same-protocol evaluation of the two reference networks (adaptive instance normalisation, transformer) with released weights on the 800 pairs at 512 (LPIPS, FID, ArtFID, CFSD, content, style, SSIM), plus the state-space patch-8 weights as an anchor against the earlier run. Outputs artifacts/summary.json, table.md, report.md, pairs_<network>.json, comparison_grid.jpg. Expected about 0.55 h of code; the timeout leaves room for mounting the two public datasets."
  }
 ]
