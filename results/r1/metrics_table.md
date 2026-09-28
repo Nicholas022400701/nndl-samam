@@ -19,5 +19,5 @@
 
 ## 样例图在哪（09-28 修订）
 
-- 风格化样例图（每配置 20 张 content×style 对 + 拼图）只以真二进制存在于调度器取回的 `results/r1/raw/st-r1-eval-01/samples/`（grid_x4_r256 / grid_x4_r512 / grid_x8_r256 与对应逐对目录，字节数与 Kaggle 输出一致）；`grid_x8_r512_mamba.jpg` 与 `x8_r512_mamba/` 逐对图撞上每 kernel ≤20 MB 取回上限未入库，需要时请调度器补取或用 kaggle CLI 从 st-r1-eval-01 输出下载。
+- 风格化样例图（每配置 20 张 content×style 对 + 拼图）只以真二进制存在于调度器取回的 `results/r1/raw/st-r1-eval-01/samples/`（grid_x4_r256 / grid_x4_r512 / grid_x8_r256 与对应逐对目录，字节数与 Kaggle 输出一致）；**x8@512 的 grid/逐对图仅在 Kaggle 输出 samples/，仓内无**（`grid_x8_r512_mamba.jpg` 2.48 MB + `x8_r512_mamba/` 20 张 1.5 MB 撞上每 kernel ≤20 MB 取回上限；协调者 12:10Z 定本周不补取，D 写报告真需要 teaser 时由协调者做一次定向补取；Kaggle 输出永存，不会丢）。
 - 早先 results/r1 下的 samples/、samples_teaser_r512.jpg、official_samples_grid_x8_mamba.jpg、official_samples_sel/*.jpg 是经 MCP 推上来的 base64 文本假图，已于 09-28 全部删除（67e73dc、dc97e63、74afcdc、bde842c…58de9ea）。GitHub MCP 只能推文本，位图一律不再经它入库。
