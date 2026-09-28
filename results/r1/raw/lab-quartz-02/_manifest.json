@@ -1,0 +1,38 @@
+{
+ "fetchedAt": "2026-09-28T20:04:50Z",
+ "got": [
+  [
+   "artifacts/comparison_grid.jpg",
+   159458
+  ],
+  [
+   "artifacts/pairs_adain.json",
+   484769
+  ],
+  [
+   "artifacts/pairs_samam.json",
+   484516
+  ],
+  [
+   "artifacts/pairs_stytr2.json",
+   484930
+  ],
+  [
+   "artifacts/report.md",
+   1745
+  ],
+  [
+   "artifacts/summary.json",
+   7213
+  ],
+  [
+   "artifacts/table.md",
+   886
+  ]
+ ],
+ "kernelSec": 1944.914883585,
+ "listed": 7,
+ "sessionLog": true,
+ "skipped": [],
+ "totalBytes": 1898004
+}

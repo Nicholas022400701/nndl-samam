@@ -7,23 +7,35 @@
    "timeoutSec": 9400
   },
   "lab-heron-01": {
+   "endedAt": "2026-09-28T20:04:41Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T20:04:48Z",
+   "fetchedBytes": 588864,
+   "fetchedN": 4,
    "gpu": true,
    "kernelHash": "f6032d8da181",
    "lastRunTime": "2026-09-28T19:04:15Z",
    "needH": 1.0,
    "owner": "B",
    "pushedAt": "2026-09-28T19:04:15Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T19:44:36Z",
+   "skippedN": 2,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T20:04:41Z",
    "timeoutSec": 4700,
-   "version": 1
+   "version": 1,
+   "wallH": 0.948,
+   "wallSource": "kernel log"
   },
   "lab-heron-02": {
    "gpu": true,
+   "kernelHash": "f0688b8122f6",
    "needH": 1.4,
    "owner": "B",
-   "timeoutSec": 6600
+   "pushedAt": "2026-09-28T20:04:45Z",
+   "status": "PUSHED",
+   "timeoutSec": 6600,
+   "version": 1
   },
   "lab-juniper-01": {
    "endedAt": "2026-09-28T15:54:15Z",
@@ -170,23 +182,35 @@
    "wallSource": "kernel log"
   },
   "lab-quartz-02": {
+   "endedAt": "2026-09-28T20:04:41Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T20:04:50Z",
+   "fetchedBytes": 1898004,
+   "fetchedN": 7,
    "gpu": true,
    "kernelHash": "64bd215a3d43",
    "lastRunTime": "2026-09-28T19:24:30Z",
    "needH": 0.7,
    "owner": "A",
    "pushedAt": "2026-09-28T19:24:30Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T19:44:36Z",
+   "skippedN": 0,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T20:04:41Z",
    "timeoutSec": 4800,
-   "version": 1
+   "version": 1,
+   "wallH": 0.54,
+   "wallSource": "kernel log"
   },
   "lab-tern-01": {
    "gpu": true,
+   "kernelHash": "db9c5a45bf98",
    "needH": 0.75,
    "owner": "C",
-   "timeoutSec": 3300
+   "pushedAt": "2026-09-28T20:04:46Z",
+   "status": "PUSHED",
+   "timeoutSec": 3300,
+   "version": 1
   },
   "lab-tern-02": {
    "gpu": true,
@@ -1733,6 +1757,23 @@
    "hiddenGpu": false,
    "quotaRemainH": 23.348,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-heron-01 COMPLETE",
+    "lab-quartz-02 COMPLETE",
+    "pushed lab-heron-02",
+    "pushed lab-tern-01",
+    "fetched lab-heron-01 4 files",
+    "fetched lab-quartz-02 7 files"
+   ],
+   "at": "2026-09-28T20:04:41Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 22.867,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1777,5 +1818,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T19:44:36Z"
+ "updatedAt": "2026-09-28T20:04:41Z"
 }
