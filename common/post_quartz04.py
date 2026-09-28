@@ -88,6 +88,14 @@ def build(s: dict, q02: Optional[dict]) -> tuple[dict, str, list[str]]:
         L.append(f"- {LABELS.get(key, key)} − StyleID 自表同名行（同图源、StyleID 管道）：" + "，".join(f"{m} {sfmt(v, 4 if m in ('lpips_alex', 'cfsd') else 3)}" for m, v in close["deltas"].items()) +
                  f"；容差内 {close['within_tolerance']}")
     L.append("")
+    # §0b post-hoc reading (hand-written by A after the run, 09-28 22:1xZ; the pre-registered readings above are untouched)
+    L += ["## 0b. 事后归结（A 手写，判据读数在上，不改动）", "",
+          "1. **最重的事实是附加锚**：同图源上我们的 StyTR² 与 StyleID 自表的 StyTR² 行 LPIPS / CFSD 四位全同（0.5445 / 0.3011）、FID +0.26、ArtFID +0.40。即 B 的 metrics_suite（LPIPS AlexNet、CFSD 按 StyleID 描述实现）与 StyleID 的评测协议一致，FID 的 +0.26 是 Inception 特征实现差的量级。此前把“CFSD 三网比论文低 50–63%”归为“自写口径差”是**错判**：quartz-04 − quartz-02 四网 ΔCFSD 都是 +0.13–0.15（§2），CFSD 的差是图源效应，不是口径。",
+          "2. **SaMam 论文自己的 StyTR² 行（0.4992 / 25.204 / 39.285 / 0.4226）谁也复现不出**：与 StyleID 自表（0.5445 / 18.890 / 30.720 / 0.3011）和我们（0.5445 / 19.15 / 31.12 / 0.3011）都相距 |ΔFID| ≈ 6、|ΔCFSD| ≈ 0.12。论文的 800 对 / 参考池 ≠ StyleID 公开集（paper_facts §11 已核：论文自述基线是同集重测）。",
+          "3. **图源效应是共同平移**（§2）：换到 StyleID 图源后四网 FID −1.2 … −2.7、ArtFID −1.9 … −3.5、CFSD +0.13 … +0.15、LPIPS −0.007 … +0.017，SaMam x8 与 StyTR² 的差型（LPIPS 优 0.06、FID 差 2.2、ArtFID 差 2.0）与 quartz-02 / 03 相同；x8 在公开图源上离论文行仍差 LPIPS +0.096 / FID +3.4 / ArtFID +6.8。",
+          "4. 归结到候选：(3) 图源分两层——在能拿到的公开图源上它**不**解释 SaMam 侧的差幅；论文私有集无法测，不能排除。(1) “发布 x8 ≠ 报告模型”保留、不升级为结论（两个公开 ckpt 都不靠近论文行，x4 只有 FID 落在容差内）。(4) 已排除。“我们的评测有问题”划掉（附加锚）。",
+          "5. **CFSD 单独看**：x8 的 CFSD 0.2880 离论文 0.2703 只差 +0.018 而 LPIPS 差 +0.096——未解释，与 (1)(3) 两种假设相容：CFSD 只看 patch 自相似结构、对纹理 / 色彩偏移不敏感、动态范围窄（四网 0.288–0.325）而 LPIPS 宽（0.48–0.61）；且论文的 StyTR² CFSD 0.4226 比 StyleID / 我们的 0.3011 高 0.12，与一次图源平移的量级（+0.13–0.15）相当，x8 CFSD 靠近论文可能是图源平移与模型差反向抵消的巧合，**不能当作结构复现的证据**；论文 CFSD 列不宜用我们的管线解读。",
+          "6. 若按“共同平移”粗分解（用论文 StyTR² 行 − 公开集 StyTR²：LPIPS −0.045 / FID +6.05 / ArtFID +8.2 当作论文图源相对公开集的平移），SaMam 模型侧残差（我们的 x8 + 平移 − 论文 x8）≈ LPIPS +0.05 / FID +9.4 / ArtFID +15.0；同法算 CFSD 残差 +0.14，是四网量程（0.288–0.325）的 4 倍、与 LPIPS 残差（+10%）不成比例——共同平移假设在 CFSD 列上不自洽（也就是第 5 条的“抵消”），故这一分解只给量级，不作结论。", ""]
     # §1 table
     L += ["## 1. 四网同协议表（StyleID 图源）", "",
           "| 网络 | LPIPS | FID | ArtFID | CFSD | SSIM | 内容损失 | 风格损失 | 前向 s | 峰值 MB | 参数 M | n |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -128,7 +136,7 @@ def build(s: dict, q02: Optional[dict]) -> tuple[dict, str, list[str]]:
     L.append("")
     # §4 qualifiers
     L += ["## 4. 限定语与 notes", "",
-          "- 图源与论文/StyleID 协议相同（20 内容 + 40 风格 = 800 对，中心裁 512²），但论文是否用的正是这 800 张未写（paper_facts §11.4）；我们的管道（B 的 metrics_suite：LPIPS AlexNet、FID art_inception 40 张参考、CFSD 自写）不是 StyleID 的 eval_artfid.py。",
+          "- 图源与论文/StyleID 协议相同（20 内容 + 40 风格 = 800 对，中心裁 512²），但论文是否用的正是这 800 张未写（paper_facts §11.4）；我们的管道（B 的 metrics_suite：LPIPS AlexNet、FID art_inception 40 张参考、CFSD 按 StyleID 描述实现）不是 StyleID 的 eval_artfid.py 代码本身，但在同图源上对 StyTR² 逐位复现了 StyleID 自表的 LPIPS 0.5445 与 CFSD 0.3011（四位全同），FID 只差 +0.26（Inception 特征实现差量级）——即我们的 LPIPS / CFSD 口径与 StyleID 一致，可与 StyleID 表直比；与 SaMam 论文表能否直比取决于论文的图源，仍未知。",
           "- 权重：SaMam x8 / x4 官方 ckpt；StyTR² 官方 iter_160000；AdaIN 官方 release decoder。单卡 T4 单次运行。",
           f"- CUDA 守卫：{ {k: (e.get('cuda_guard') or {}).get('device_count_after_build') for k, e in nets.items()} }（每网建模后 device_count；导入是否改动环境变量见 summary.networks.KEY.cuda_guard）。"]
     for note in s.get("notes", []):
