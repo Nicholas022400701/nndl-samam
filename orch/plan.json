@@ -13,7 +13,8 @@
   "*.npy",
   "*.pt",
   "*.ckpt",
-  "*.tar"
+  "*.tar",
+  "SaMam/**"
  ],
  "forbidden": [
   "nicholas",
