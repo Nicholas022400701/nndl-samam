@@ -24,8 +24,8 @@ Overleaf：Compiler 选 XeLaTeX；`refs.bib` 在上一级目录，要么整个 `
 | `paper_facts.md` | SaMam 论文事实表，每条带页码：数据集与测试协议、指标定义、Table 1 全部 15 列、Table 2 组件消融、补充材料 Table III 容量消融、效率条件、训练细节、组件定义、**论文 vs 代码 5 处不一致**。A/B/C 对齐协议的依据。 |
 | `refs.bib` | 33 条参考文献，每条上方注释写明 2026-09-27 用什么一手记录核实（arXiv 摘要页 / Crossref DOI / PMLR / NeurIPS / CVF 页 / Kaggle 页）。核不到的没写。 |
 | `lit_notes.md` | 每篇一句话「对本文有什么用」+ 核法 + 链接；末尾列出未收录与有保留的条目（含 CVF/IEEE 页码差）。 |
-| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²；StyTR²/AdaIN 两行 + 同 session 的 x8 锚行已由 lab-quartz-02 填，512² only；FID 排序 vs 参考池规模表 `tab:pool` 已由 lab-quartz-03 填：四网 × N_r 40/200/1000 首/未用参考 + 参数 + 前向时间；FID 样本量敏感性数字已由 lab-quartz-01 填；StyleID 公开 20×40 图源上的四网表 `tab:styleid`（含论文两行、StyleID 自表 StyTR² 行、图源效应 Δ 行）已由 lab-quartz-04 填）、短程训练 vs 官方表、消融表（基线/(c) 三 seed 含新号 seed 2、(d)、(e)、(e′)）、(e′) 三运行表 `tab:e3`、ERF 表、视频表、效率表；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
-| `final/main.tex` | Week 14 期末报告骨架（结构未动，同一批数字已填）：课程要求的 a–h 八节；方法图占位、复现表、消融配置表与结果表（A/G/P/I 已填，B/C 待 lab-maple-01/02）、视频时序一致性表、效率表（x4 行待 lab-lynx-01）、"与原论文协议差异"小节（lab-quartz-03 / quartz-01 只写一句数字 + 限定语，四网参考池表只放在 progress；lab-quartz-04 一句判据读数 + 归因原句 caveat，表只放 progress）、数据集与代码节、成员贡献表（人数未定，未动）。 |
+| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²；StyTR²/AdaIN 两行 + 同 session 的 x8 锚行已由 lab-quartz-02 填，512² only；FID 排序 vs 参考池规模表 `tab:pool` 已由 lab-quartz-03 填：四网 × N_r 40/200/1000 首/未用参考 + 参数 + 前向时间；FID 样本量敏感性数字已由 lab-quartz-01 填；StyleID 公开 20×40 图源上的四网表 `tab:styleid`（含论文两行、StyleID 自表 StyTR² 行、图源效应 Δ 行）已由 lab-quartz-04 填）、短程训练 vs 官方表、消融表（基线/(c) 三 seed 含新号 seed 2、(d)、(e)、(e′)）、(e′) 三运行表 `tab:e3`、ERF 表、视频表（已换成 lab-tern-03 的 7 流 + 输入帧，含 CFSD/FID/ArtFID；老号 st-r3-video-01 只作排序稳定性核对）、效率表（x4/x8 lab-lynx-01 行已填）+ 新表 `tab:size`（参数量/MACs/延迟 vs 论文行，lab-lynx-01）、演示要点（lab-tern-02，官方 vs 短程 ckpt）；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
+| `final/main.tex` | Week 14 期末报告骨架（结构未动，同一批数字已填）：课程要求的 a–h 八节；方法图占位、复现表、消融配置表与结果表（A/G/P/I 已填，B/C 待 lab-maple-01/02）、视频时序一致性表（lab-tern-03）、效率表（x4/x8 lab-lynx-01 行已填）+ `tab:size`、演示图 `fig:qual` 指向 lab-tern-02 网格、"与原论文协议差异"小节（lab-quartz-03 / quartz-01 只写一句数字 + 限定语，四网参考池表只放在 progress；lab-quartz-04 一句判据读数 + 归因原句 caveat，表只放 progress）、数据集与代码节、成员贡献表（人数未定，未动）。 |
 | `presentation_outline.md` | 12–15 分钟讲稿线，5 块每块 ≥2 分钟，每张幻灯一句话，附提问预案。 |
 | `verify/fetch_meta.py` | 文献核实脚本；`arxiv_meta.json`、`crossref_meta.json`、`fetch_meta.log` 是抓下来的一手记录。 |
 | `verify/check_tex.py` | `.tex`/`.bib` 静态检查脚本。 |
@@ -61,7 +61,10 @@ magick -density 300 mech/figs/erf_r512.svg paper/figs/r1_erf.pdf              # 
 | `r2_abl_e2_curves.pdf` | `results/r2/abl_e2_curves.svg`（B） | progress |
 | `r2_abl_{c,d,e}_curves.pdf` | `results/r2/abl_{c,d,e}_curves.svg`（B） | 备用 |
 | `r3_efficiency.pdf` | `results/r3/fig_bench_scaling.svg`（C） | progress/final |
-| `r3_video_stability.pdf` | `results/r3/fig_video_stability.svg`（C） | progress |
+| `r3_video_stability.pdf` | `results/r3/fig_video_stability.svg`（C，老号 st-r3-video-01；progress 已改用下一行） | — |
+| `r3_video_quality.pdf` | `results/r3/fig_lab_video_quality.svg`（C，lab-tern-03） | progress |
+| `r3_speed.pdf` | `results/r3/fig_lab_speed.svg`（C，lab-lynx-01；表注引用，未插图） | — |
+| `r3_demo_grid.jpg` | `results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg`（C，lab-tern-02；脚本直接复制） | final |
 | `method_overview.pdf` | 团队自绘（不能复制论文图），暂无 | progress/final 方法节 |
 | `r1_qualitative.pdf` | 暂无（A 的样例网格在 Kaggle 输出里；lab-tern-02 会出演示网格 JPEG） | final |
 | `r2_loss_curves.pdf` | 暂无（final 用：全模型 + 全部消融一图） | final |

@@ -20,6 +20,8 @@ declare -A MAP=(
   [r2_abl_e_curves.pdf]=results/r2/abl_e_curves.svg
   [r3_efficiency.pdf]=results/r3/fig_bench_scaling.svg
   [r3_video_stability.pdf]=results/r3/fig_video_stability.svg
+  [r3_video_quality.pdf]=results/r3/fig_lab_video_quality.svg
+  [r3_speed.pdf]=results/r3/fig_lab_speed.svg
 )
 convert_one() {  # $1 = svg, $2 = pdf
   if command -v rsvg-convert >/dev/null 2>&1; then rsvg-convert -f pdf -o "$2" "$1"
@@ -33,5 +35,8 @@ for pdf in "${!MAP[@]}"; do
   if [ -f "$svg" ]; then convert_one "$svg" "$OUT/$pdf"; echo "$svg -> $OUT/$pdf"
   else echo "missing $svg (skipped)"; fi
 done
+# Raster demo grid used by final/main.tex (fig:qual): copied as is.
+GRID=results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg
+if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/r3_demo_grid.jpg"; else echo "missing $GRID (skipped)"; fi
 # Not produced by any script yet: method_overview.pdf (team drawing), r1_qualitative.pdf,
 # r2_loss_curves.pdf (final: all variants in one figure), r3_video_frames.pdf, r3_highres.pdf.
