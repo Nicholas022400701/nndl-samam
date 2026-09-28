@@ -79,7 +79,29 @@ KERNELS = {
             "checkpoint provenance in `artifacts/summary.json`."
         ),
     },
+    "lab-lynx-02": {
+        "title": "Lab Lynx 02",
+        "datasets": ["lab-weights"],
+        "modules": ["environment", "checkpoint_job"],
+        "job": "checkpoint_job",
+        "gpu": False,
+        "pip": None,
+        "intro": (
+            "This notebook reads the training metadata stored in the two released checkpoints of the state-space style "
+            "transfer network on the CPU: the Lightning version, epoch and step counters, the loop progress counters, "
+            "the optimizer and scheduler state, the saved hyper-parameters and the size of the state dict. It also "
+            "records, with file and line numbers, the training defaults of the pinned upstream code and places the "
+            "saved hyper-parameters next to them. No tensor contents are stored; everything goes to "
+            "`artifacts/summary.json`."
+        ),
+    },
 }
+CPU_CHECK = """import os
+
+import torch
+
+print("torch:", torch.__version__, "| CUDA available:", torch.cuda.is_available(), "| CPUs:", os.cpu_count())
+"""
 GPU_CHECK = """import os
 import subprocess
 
@@ -101,6 +123,7 @@ MODULE_NOTES = {
     "video_job": "The video job itself.",
     "speed_job": "The measurement job itself.",
     "demo_job": "The demonstration job itself.",
+    "checkpoint_job": "The checkpoint metadata job itself.",
 }
 
 
@@ -125,11 +148,13 @@ def module_source(name: str) -> str:
 def build(slug: str) -> Path:
     """Write the notebook and its metadata; raise if a forbidden token appears anywhere."""
     spec = KERNELS[slug]
-    cells = [cell("markdown", spec["intro"]),
-             cell("code", GPU_CHECK),
-             cell("code", PIP),
-             cell("code", "from pathlib import Path\n\nPath(\"lab\").mkdir(exist_ok=True)\n"),
-             cell("code", "%%writefile lab/__init__.py\n\"\"\"Shared modules of this notebook.\"\"\"\n")]
+    gpu = spec.get("gpu", True)
+    pip = spec.get("pip", PIP)
+    cells = [cell("markdown", spec["intro"]), cell("code", GPU_CHECK if gpu else CPU_CHECK)]
+    if pip:
+        cells.append(cell("code", pip))
+    cells += [cell("code", "from pathlib import Path\n\nPath(\"lab\").mkdir(exist_ok=True)\n"),
+              cell("code", "%%writefile lab/__init__.py\n\"\"\"Shared modules of this notebook.\"\"\"\n")]
     for name in spec["modules"]:
         cells.append(cell("markdown", MODULE_NOTES[name]))
         cells.append(cell("code", f"%%writefile lab/{name}.py\n" + module_source(name)))
@@ -140,10 +165,12 @@ def build(slug: str) -> Path:
                                              "language_info": {"name": "python", "version": "3.11"}},
                 "nbformat": 4, "nbformat_minor": 5}
     metadata = {"id": f"{ACCOUNT}/{slug}", "title": spec["title"], "code_file": "main.ipynb", "language": "python",
-                "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
-                "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
-                "dataset_sources": [d if "/" in d else f"{ACCOUNT}/{d}" for d in spec["datasets"]],
-                "competition_sources": [], "kernel_sources": [], "model_sources": []}
+                "kernel_type": "notebook", "is_private": True, "enable_gpu": gpu, "enable_tpu": False,
+                "enable_internet": True}
+    if gpu:
+        metadata["machine_shape"] = "NvidiaTeslaT4"
+    metadata.update({"dataset_sources": [d if "/" in d else f"{ACCOUNT}/{d}" for d in spec["datasets"]],
+                     "competition_sources": [], "kernel_sources": [], "model_sources": []})
     notebook_text = json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"
     metadata_text = json.dumps(metadata, indent=1) + "\n"
     for label, text in (("notebook", notebook_text), ("metadata", metadata_text)):

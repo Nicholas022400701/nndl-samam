@@ -67,5 +67,17 @@
   "priority": 1,
   "resume": false,
   "note": "re-run of lab-tern-01 (same video temporal consistency job: three networks, flow-guided pixel and feature blends, per-frame VGG/LPIPS/CFSD, set-level FID and ArtFID) with the CUDA_VISIBLE_DEVICES fix; frames stay on Kaggle, only artifacts/ comes back"
+ },
+ {
+  "id": "lab-lynx-02",
+  "kernelDir": "app/kernels/lab-lynx-02",
+  "owner": "C",
+  "needH": 0.05,
+  "timeoutSec": 900,
+  "deps": [],
+  "priority": 1,
+  "resume": false,
+  "gpu": false,
+  "note": "CPU only, no GPU: metadata of the two released checkpoints (Lightning counters under loops, epoch and global_step, optimizer step range and parameter groups, scheduler state, saved hyper-parameters, state-dict size) next to the upstream training defaults recorded with file and line numbers; no tensors stored, no conclusions drawn in the kernel"
  }
 ]
