@@ -72,7 +72,7 @@ def short_path(path: Path) -> str:
     return "/".join(parts)
 
 
-def find_input(name: str, max_depth: int = 4) -> Path:
+def find_input(name: str, max_depth: int = 6) -> Path:
     """Locate a file or directory by name under the input root without assuming the mount layout."""
     for depth in range(1, max_depth + 1):
         pattern = "/".join(["*"] * (depth - 1) + [name])

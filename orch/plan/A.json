@@ -48,7 +48,7 @@
   "kernelDir": "common/kernels/lab-quartz-01",
   "owner": "A",
   "needH": 1.5,
-  "timeoutSec": 7000,
+  "timeoutSec": 9000,
   "deps": [],
   "priority": 1,
   "resume": false,
