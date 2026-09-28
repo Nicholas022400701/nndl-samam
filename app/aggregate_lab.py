@@ -49,7 +49,7 @@ def video_section(video: dict) -> tuple[list[str], dict]:
     config = video.get("config", {})
     lines.append(f"- 序列 {', '.join(config.get('sequences', []))} × {config.get('frames_per_sequence')} 帧，短边 {config.get('short_side')}，"
                  f"风格 {', '.join(video.get('styles', []))}（lab-subset data512/style，seed {config.get('seed')}），α = {config.get('alpha')}，"
-                 f"帧尺寸 {video.get('frame_size')}，{video.get('environment', {}).get('gpu')}，CUDA 选择性扫描 {video.get('cuda_selective_scan', {}).get('ok')}；"
+                 f"帧尺寸 {video.get('frame_size')}，{video.get('environment', {}).get('gpu') or 'CPU'}，CUDA 选择性扫描 {video.get('cuda_selective_scan', {}).get('ok')}；"
                  f"截断 {video.get('truncated')}，kernel 内 {video.get('elapsed_seconds')} s。")
     lines.append(f"- 输入帧 warping error（光流误差下限）{fmt(_mean([s['warping_error'] for s in video.get('sequences', {}).values()]), 5)}；"
                  f"老号同指标 0.00086（风格图不同，帧相同）。")
@@ -88,7 +88,7 @@ def _mean(values: list) -> Optional[float]:
 def speed_section(speed: dict) -> tuple[list[str], dict]:
     models = speed.get("models", {})
     lines = ["## 2. 参数量 / MACs / 延迟：x4 与 x8 对照论文（lab-lynx-01，第二账号）", ""]
-    lines.append(f"- {speed.get('environment', {}).get('gpu')}，torch {speed.get('environment', {}).get('torch')}，CUDA 选择性扫描 "
+    lines.append(f"- {speed.get('environment', {}).get('gpu') or 'CPU'}，torch {speed.get('environment', {}).get('torch')}，CUDA 选择性扫描 "
                  f"{speed.get('cuda_selective_scan', {}).get('ok')}；协议：{speed.get('protocol', {}).get('counts')}；延迟 {speed.get('protocol', {}).get('latency')}。")
     lines.append("")
     lines.append("| 模型 | 参数 numel (M) | thop params (M) | thop MACs full 512² (G) | flop counter MACs (G) | full 256² ms | full 512² ms | full 1024² ms | content-only 512² ms | 峰值 MB @512² full |")
@@ -127,6 +127,9 @@ def demo_section(demo: dict) -> tuple[list[str], dict]:
     lines = ["## 3. 演示（lab-tern-02，第二账号）", ""]
     models = demo.get("models", {})
     for name, report in models.items():
+        if report.get("status") in ("missing", "incompatible"):
+            lines.append(f"- {name}：{report.get('checkpoint')} — {report.get('status')}（{str(report.get('error', ''))[:120]}），跳过")
+            continue
         lines.append(f"- {name}：{report.get('checkpoint')}，step {report.get('global_step')}，variant {report.get('variant')}，"
                      f"missing {report.get('missing_keys')} / unexpected {report.get('unexpected_keys')}，参数 {fmt((report.get('parameters') or 0) / 1e6)} M")
     lines.append("")
