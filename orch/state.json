@@ -18326,6 +18326,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 0.494,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T13:31:46Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 0.494,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18370,5 +18380,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T13:16:42Z"
+ "updatedAt": "2026-09-28T13:31:46Z"
 }
