@@ -68,19 +68,19 @@
   "id": "lab-heron-02",
   "kernelDir": "train/kernels/lab-heron-02",
   "owner": "B",
-  "needH": 1.4,
+  "needH": 1.55,
   "timeoutSec": 6600,
   "deps": [],
   "priority": 6,
   "resume": true,
-  "note": "P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 4700 s"
+  "note": "P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 5300 s"
  },
  {
   "id": "lab-maple-02",
   "kernelDir": "train/kernels/lab-maple-02",
   "owner": "B",
-  "needH": 2.5,
-  "timeoutSec": 11700,
+  "needH": 2.3,
+  "timeoutSec": 9900,
   "deps": [],
   "priority": 7,
   "resume": true,
@@ -90,8 +90,8 @@
   "id": "lab-maple-01",
   "kernelDir": "train/kernels/lab-maple-01",
   "owner": "B",
-  "needH": 2.5,
-  "timeoutSec": 11700,
+  "needH": 2.3,
+  "timeoutSec": 9900,
   "deps": [],
   "priority": 8,
   "resume": true,
@@ -101,11 +101,11 @@
   "id": "lab-cedar-01",
   "kernelDir": "train/kernels/lab-cedar-01",
   "owner": "B",
-  "needH": 2.0,
+  "needH": 2.1,
   "timeoutSec": 9400,
   "deps": [],
   "priority": 9,
   "resume": true,
-  "note": "P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 6800 s"
+  "note": "P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 7300 s"
  }
 ]

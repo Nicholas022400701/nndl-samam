@@ -35,8 +35,11 @@ FORBIDDEN = re.compile(
 TRAIN_MODULES = ["__init__.py", "ssm_ops.py", "variants.py", "train_job.py"]
 EVAL_MODULES = ["__init__.py", "ssm_ops.py", "variants.py", "metrics_suite.py", "inception_artfid.py", "eval_job.py"]
 
-# Wall-time boxes come from the measured speeds: 3.873 s/step with the identity terms on (2000 steps -> 8133 s with a
-# 5 % margin), 1.35 s/step with them off, and 2400 s for a full 20 x 40 evaluation at 512 and 256.
+# Wall-time boxes come from the measured speeds. Old account: 3.873 s/step with the identity terms on (2000 steps ->
+# 8133 s with a 5 % margin) and 1.316 s/step with them off. New account (lab-otter-01/02): 3.766 s/step for the
+# baseline and 3.526 s/step for the SAIN->IN variant, 2.13 h / 2.00 h wall for 2000 steps, 0.21-0.24 h for a full
+# 20 x 40 evaluation at 512 and 256 (2400 s box). The needH values of the unpushed entries were corrected on
+# 2026-09-28T20:10Z from these measurements; the identity-off boxes got a 10 % margin over 1.316 s/step.
 JOBS: list[dict] = [
     dict(slug="lab-otter-01", kind="train", need_h=2.45, timeout_sec=11400, priority=1, deps=[],
          note="P1 baseline seed 2, 2000 steps, identity on (pair of the seed-2 SAIN->IN run)",
@@ -54,20 +57,20 @@ JOBS: list[dict] = [
          note="P2 (e') identity terms on for the first 500 steps then off, seed 1, up to 1700 steps in 3400 s",
          args=["--iterations", "1700", "--seed", "1", "--variant", "base", "--identity", "1",
                "--identity-off-step", "500", "--max-seconds", "3400"]),
-    dict(slug="lab-heron-02", kind="train", need_h=1.4, timeout_sec=6600, priority=6, deps=[],
-         note="P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 4700 s",
+    dict(slug="lab-heron-02", kind="train", need_h=1.55, timeout_sec=6600, priority=6, deps=[],
+         note="P2 (e') identity terms on for the first 1000 steps then off, seed 0, up to 1700 steps in 5300 s",
          args=["--iterations", "1700", "--seed", "0", "--variant", "base", "--identity", "1",
-               "--identity-off-step", "1000", "--max-seconds", "4700"]),
-    dict(slug="lab-maple-02", kind="train", need_h=2.5, timeout_sec=11700, priority=7, deps=[],
+               "--identity-off-step", "1000", "--max-seconds", "5300"]),
+    dict(slug="lab-maple-02", kind="train", need_h=2.3, timeout_sec=9900, priority=7, deps=[],
          note="P3 ablation (b) without the LoE modules (replaced by identity), seed 0, 2000 steps",
          args=["--iterations", "2000", "--seed", "0", "--variant", "noloe", "--identity", "1", "--max-seconds", "8133"]),
-    dict(slug="lab-maple-01", kind="train", need_h=2.5, timeout_sec=11700, priority=8, deps=[],
+    dict(slug="lab-maple-01", kind="train", need_h=2.3, timeout_sec=9900, priority=8, deps=[],
          note="P3 ablation (a) plain raster scan order instead of the snake order, seed 0, 2000 steps",
          args=["--iterations", "2000", "--seed", "0", "--variant", "raster", "--identity", "1", "--max-seconds", "8133"]),
-    dict(slug="lab-cedar-01", kind="train", need_h=2.0, timeout_sec=9400, priority=9, deps=[],
-         note="P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 6800 s",
+    dict(slug="lab-cedar-01", kind="train", need_h=2.1, timeout_sec=9400, priority=9, deps=[],
+         note="P4 (e'') fine-tune from the released x8 weights with the identity terms removed, seed 0, up to 5000 steps in 7300 s",
          args=["--iterations", "5000", "--seed", "0", "--variant", "base", "--identity", "0",
-               "--init-weights", "SaMam_patchsize_x8.ckpt", "--max-seconds", "6800"]),
+               "--init-weights", "SaMam_patchsize_x8.ckpt", "--max-seconds", "7300"]),
     dict(slug="lab-maple-03", kind="eval", need_h=0.4, timeout_sec=3300, priority=10, deps=["lab-maple-02"],
          note="P3 evaluation of lab-maple-02 (no LoE); optional, register only if budget allows",
          train_slug="lab-maple-02", register=False),
