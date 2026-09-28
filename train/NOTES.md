@@ -64,3 +64,10 @@
 - 调度器规则（sched.py）：候选 = 所有 plan 里未 pushedAt 的 spec（含 state.jobs[*].spec 里保存的 resume 派生作业）；按 owner priority → job priority 排序；跳过 adopt:true、deps 未 COMPLETE、kernelCheck（metadata id、code_file、forbidden 正则）失败 → blocked；再看 owner maxConcurrent、全局 maxBusy=2、quota 投影（remain − reserveH ≥ max(minRemainH 3, needH)）、owner budget（usedH + needH ≤ budgetH）；推前先 kernels_status 探测已存在 → 直接 adopt。usedH：终态取 wallH（kernel log 秒数；CANCEL 取 max(log, timeoutSec)），运行中取 max(已过小时, needH)。
 - 两个隐患已报 E/协调者：① state.jobs 条目的 needH/timeoutSec 用 setdefault 只在首次见到 id 时写入（abl-e-01 记成 3.1/12600，plan 是 2.0/7200；推送用的是 spec 的 7200）；② 20:58Z 自动生成的 resume 作业 st-r2-train-01-r1（7.8 h）仍是活候选，只被预算挡着。
 - 本方工具：`watch.py`（后台，每 180 s 查 eval-02/abl-e-01，终态自动 post_eval / 拉 ckpt）、`post_eval.py`（只拉 json/jpg/log，对比 A 的 R1 x8 表，出 `results/r2/<slug>_summary.json` + `<slug>_table.md`）。
+
+## 11. 04:30–05:00Z：(c) SAIN→IN 与 (d) patch 4 上线；Kaggle 三条新事实
+- 调度：plan/B.json +5 条（commit 9904688，04:44:01Z）：st-r2-abl-c-01（plainin，2000 步，box 8700 s，needH 2.5）、st-r2-abl-d-01（patch 4，`abl_d_driver.py` 探针→正式，驱动预算 9000 s，needH 2.6）、st-r2-abl-c-ev-01 / st-r2-abl-d-ev-01（deps 各自训练，needH 0.35，占位 dataset st-r2-abl-c01-ckpt / st-r2-abl-d01-ckpt 兜底）、st-r2-eval-03（基线 step 2000，dataset st-r2-train01-ckpt v2 的 step_002000_model_only.pt，priority 2）。04:44Z 那轮就推出了两条训练（04:46Z RUNNING）。
+- **实时日志流可用**（E 03:58Z 探针证实、本方 `klog.py` 实装）：`get_kernel_session_logs_stream(user_name, kernel_slug)` 在 RUNNING 时返回 text/event-stream（每行 `data: {...}`），结束后返回持久化 JSON；1 次请求就能看到探针/决策/每 100 步的 loss 打印。比等 COMPLETE 早 2 h 知道 s/step。
+- **patch 4 在 T4 上的真值**（04:5xZ 探针）：batch 8 第一步 OOM（14.34/14.56 GiB）；batch 4 6.702 s/step、峰值 15.21 GB（97%）；batch 2 3.653 s/step、峰值 14.23 GB。每张 1.68–1.83 s vs 基线 0.484 s（3.5–3.8×，A 的 MACs 比 3.4×）。显存不随 batch 线性（检查点后的峰值由非检查点部分/临时张量主导）。驱动选了 batch 2 × min(8000 步, 8483 s) ≈ 2322 步 ≈ 4644 张。
+- `kernels_output`（kaggle 2.2.4）只拉第一页 20 个文件不翻页 → 新 kernel 输出 > 20 个文件时必须用 `kfetch.fetchMatching` 分页；刚 COMPLETE 时与调度器同时 list 会 429 → 后处理先 sleep 120 s。
+- 沙箱只有 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀（overfit_test 100 步 id1 段 04:37Z 被杀，04:47Z 单独重跑）。

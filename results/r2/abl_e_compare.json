@@ -782,5 +782,6 @@
  "relDiffLastCommon": {
   "content": -1.0,
   "style": 346.5
- }
+ },
+ "label": "no identity loss"
 }
