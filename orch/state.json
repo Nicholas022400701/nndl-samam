@@ -476,7 +476,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T02:04:42Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T02:19:47Z",
+   "statusAt": "2026-09-28T02:34:50Z",
    "timeoutSec": 12600,
    "version": 1
   },
@@ -596,8 +596,11 @@
   },
   "st-r2-eval-02": {
    "gpu": true,
+   "lastPushError": "Maximum batch GPU session count of 2 reached.",
+   "lastPushErrorAt": "2026-09-28T02:34:50Z",
    "needH": 0.5,
    "owner": "B",
+   "pushTries": 1,
    "timeoutSec": 3600
   },
   "st-r2-speed-01": {
@@ -1133,6 +1136,9 @@
    "wallSource": "kernel log"
   },
   "st-r2-train-01-r1": {
+   "blocked": "kernel-metadata.json missing",
+   "blockedAt": "2026-09-28T02:34:50Z",
+   "blockedHash": null,
    "gpu": true,
    "needH": 7.8,
    "owner": "B",
@@ -5309,6 +5315,17 @@
    "gpuBusy": 1,
    "quotaRemainH": 13.986,
    "unknown": false
+  },
+  {
+   "actions": [
+    "blocked st-r2-train-01-r1"
+   ],
+   "at": "2026-09-28T02:34:50Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 13.485,
+   "unknown": false
   }
  ],
  "seen": {
@@ -5353,5 +5370,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T02:19:47Z"
+ "updatedAt": "2026-09-28T02:34:50Z"
 }
