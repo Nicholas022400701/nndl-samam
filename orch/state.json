@@ -2,9 +2,13 @@
  "jobs": {
   "lab-cedar-01": {
    "gpu": true,
+   "kernelHash": "6050ad78ab62",
    "needH": 2.1,
    "owner": "B",
-   "timeoutSec": 9400
+   "pushedAt": "2026-09-28T23:47:06Z",
+   "status": "PUSHED",
+   "timeoutSec": 9400,
+   "version": 1
   },
   "lab-heron-01": {
    "endedAt": "2026-09-28T20:04:41Z",
@@ -91,12 +95,15 @@
    "wallSource": "kernel log"
   },
   "lab-maple-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "2e17ade32597",
+   "lastRunTime": "2026-09-28T23:26:58Z",
    "needH": 2.3,
    "owner": "B",
    "pushedAt": "2026-09-28T23:26:57Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T23:47:03Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -301,17 +308,25 @@
    "wallSource": "kernel log"
   },
   "lab-quartz-05": {
+   "endedAt": "2026-09-28T23:47:03Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T23:47:09Z",
+   "fetchedBytes": 2005928,
+   "fetchedN": 8,
    "gpu": true,
    "kernelHash": "462ef0403f3b",
    "lastRunTime": "2026-09-28T23:06:49Z",
    "needH": 0.6,
    "owner": "A",
    "pushedAt": "2026-09-28T23:06:47Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T23:26:54Z",
+   "skippedN": 0,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T23:47:03Z",
    "timeoutSec": 4500,
-   "version": 1
+   "version": 1,
+   "wallH": 0.501,
+   "wallSource": "kernel log"
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -906,15 +921,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [],
-   "at": "2026-09-27T16:27:17Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 18.99,
-   "unknown": false
-  },
   {
    "actions": [],
    "at": "2026-09-27T16:42:23Z",
@@ -1990,6 +1996,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 17.299,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-quartz-05 COMPLETE",
+    "pushed lab-cedar-01",
+    "fetched lab-quartz-05 8 files"
+   ],
+   "at": "2026-09-28T23:47:03Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 16.798,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2034,5 +2054,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T23:26:54Z"
+ "updatedAt": "2026-09-28T23:47:03Z"
 }

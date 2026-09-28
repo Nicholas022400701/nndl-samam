@@ -1,0 +1,1393 @@
+{
+ "started_at": "2026-09-28T23:07:38Z",
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "python": "3.12.13",
+  "visible_devices": null,
+  "device_count": 2
+ },
+ "criteria": {
+  "question": "does any tested input protocol bring the released patch-8 weights within tolerance of the published row (LPIPS 0.3884, FID 17.946, ArtFID 26.305)?",
+  "tolerance": {
+   "lpips_alex": 0.02,
+   "fid": 2.0,
+   "art_fid": 3.0
+  },
+  "readings_per_protocol": "each protocol is judged twice, with FID against the paintings as files and against the paintings as the network saw them (256); any close reading counts as close",
+  "readings": {
+   "protocol_detail_holds": "candidate (3b) holds: a protocol variant reproduces the published row with the released weights",
+   "protocol_detail_excluded": "candidate (3b) is excluded over the tested protocols (style 512 from the previous notebook, upstream default, content 256); with the image source already tested, the released-weights candidate (1) is the only remaining model-side explanation, a private evaluation set excepted",
+   "incomplete": "not every planned patch-8 protocol finished; the exclusion only covers the protocols listed"
+  },
+  "x4": "the patch-4 checkpoint is reported against the same published row under every protocol; if it is close while patch-8 is not, the reported model is closer to the patch-4 release under that protocol"
+ },
+ "notes": [],
+ "configurations": {
+  "samam_x8__upstream_default": {
+   "network": "samam_x8",
+   "protocol": "upstream_default",
+   "label": "state-space network, released patch-8 weights",
+   "parameters_m": 19.772,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 200000
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.12585513148500027,
+    "forward_seconds_median": 0.12558383649999882,
+    "wall_seconds": 192.3,
+    "peak_memory_mb": 251.0,
+    "output_size": [
+     512,
+     512
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.2096171638695523,
+      "std": 0.4221634873777353,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.5400916356174276,
+      "std": 0.19924474525834315,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.6695255282521247,
+      "std": 0.22707057354765314,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.9501021353446413,
+      "std": 1.2490585673873473,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 1.1318486913584638,
+      "std": 0.9363042913350785,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.46500111573841424,
+      "std": 0.1354037476638146,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.5499193629063666,
+      "std": 0.13134222490393496,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.292553531229496,
+      "std": 0.2637815123521709,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 21.13772742026034,
+     "art_fid": 32.43179537059429,
+     "lpips_mean": 0.46500111573841424,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 313.7,
+    "set_level_inputs": {
+     "fid": 21.729188904614873,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the upstream style transform (short side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   }
+  },
+  "samam_x8__content_256": {
+   "network": "samam_x8",
+   "protocol": "content_256",
+   "label": "state-space network, released patch-8 weights",
+   "parameters_m": 19.772,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 200000
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.04713032548625321,
+    "forward_seconds_median": 0.046793445499929476,
+    "wall_seconds": 59.4,
+    "peak_memory_mb": 127.3,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.152938786773011,
+      "std": 0.4211310927446954,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.48112909875810145,
+      "std": 0.18851584714669364,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.6718096880149096,
+      "std": 0.23593613636760097,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.7373721129621844,
+      "std": 0.7603760591272346,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.5054507702763658,
+      "std": 0.266639165174218,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.38941716730594633,
+      "std": 0.11792402244082602,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.6028742238134146,
+      "std": 0.12995841553864265,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.08946397877123673,
+      "std": 0.09635229489532236,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 19.19626781285737,
+     "art_fid": 28.061041214692548,
+     "lpips_mean": 0.38941716730594633,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 85.4,
+    "set_level_inputs": {
+     "fid": 19.978110258278647,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the upstream style transform (short side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   }
+  },
+  "samam_x4__upstream_default": {
+   "network": "samam_x4",
+   "protocol": "upstream_default",
+   "label": "state-space network, released patch-4 weights",
+   "parameters_m": 20.141,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 400000
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.3584244039925008,
+    "forward_seconds_median": 0.35527605950005636,
+    "wall_seconds": 369.3,
+    "peak_memory_mb": 720.7,
+    "output_size": [
+     512,
+     512
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.3643364504724742,
+      "std": 0.41869341956804024,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.5875618611462414,
+      "std": 0.19241939088180043,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.7767745893262327,
+      "std": 0.23031459935587903,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.6107500480290036,
+      "std": 1.0923676332358285,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.9566071691538673,
+      "std": 0.8464852168979702,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.5179442132078111,
+      "std": 0.1272460715627265,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.5071120578981936,
+      "std": 0.12551760857195515,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.3312388297636062,
+      "std": 0.2921349074415395,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 19.224277805844004,
+     "art_fid": 30.699325461688073,
+     "lpips_mean": 0.5179442132078111,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 310.8,
+    "set_level_inputs": {
+     "fid": 19.57775321269453,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the upstream style transform (short side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   }
+  },
+  "samam_x4__content_256": {
+   "network": "samam_x4",
+   "protocol": "content_256",
+   "label": "state-space network, released patch-4 weights",
+   "parameters_m": 20.141,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 400000
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.11812725538000109,
+    "forward_seconds_median": 0.11764473550010734,
+    "wall_seconds": 115.1,
+    "peak_memory_mb": 250.1,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.3401478160172702,
+      "std": 0.40487162453440084,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.5397886462882161,
+      "std": 0.1770428102579666,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.800359169729054,
+      "std": 0.2312666508657175,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.145976981583517,
+      "std": 0.5179687068657659,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.2648575528967194,
+      "std": 0.15510005716740613,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.4486010769568384,
+      "std": 0.111056671303202,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.5432197404652834,
+      "std": 0.1251792666811847,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.10150989499525168,
+      "std": 0.10285556814996584,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 20.57861474069305,
+     "art_fid": 31.25880455260466,
+     "lpips_mean": 0.4486010769568384,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 87.3,
+    "set_level_inputs": {
+     "fid": 20.618613780744283,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the upstream style transform (short side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   }
+  }
+ },
+ "image_source": {
+  "repository": "https://github.com/jiwoogit/StyleID",
+  "pinned": "d4ea655",
+  "head_commit": "d4ea655dc1f7b19e0eac9553ad087132d18bb96f",
+  "counts": {
+   "content": 20,
+   "style": 40
+  },
+  "expected_counts": {
+   "content": 20,
+   "style": 40
+  },
+  "files": {
+   "content": [
+    {
+     "name": "00.png",
+     "md5": "f87b339282f43e33ec66d076aa93cee9",
+     "width": 512,
+     "height": 512,
+     "bytes": 379421
+    },
+    {
+     "name": "01.png",
+     "md5": "730fe5a0123d2078e3ef9f03f45d4d99",
+     "width": 512,
+     "height": 512,
+     "bytes": 356480
+    },
+    {
+     "name": "02.png",
+     "md5": "21071d77b84b774abe04085985ce2ad7",
+     "width": 512,
+     "height": 512,
+     "bytes": 417225
+    },
+    {
+     "name": "03.png",
+     "md5": "02251f885904d5c1710853a56f170d7d",
+     "width": 512,
+     "height": 512,
+     "bytes": 590135
+    },
+    {
+     "name": "04.png",
+     "md5": "d41d2a3ae974896b4cf71c5973ac2095",
+     "width": 512,
+     "height": 512,
+     "bytes": 456876
+    },
+    {
+     "name": "05.png",
+     "md5": "15d340d97e2feb489a0cadae40851f1c",
+     "width": 512,
+     "height": 512,
+     "bytes": 426167
+    },
+    {
+     "name": "06.png",
+     "md5": "70045199d804ec24f5ad7804a5e6e698",
+     "width": 512,
+     "height": 512,
+     "bytes": 303489
+    },
+    {
+     "name": "07.png",
+     "md5": "9d627ed3c285450db86c553b2aae13df",
+     "width": 512,
+     "height": 512,
+     "bytes": 472514
+    },
+    {
+     "name": "08.png",
+     "md5": "7af2fd28c60d616c39a2349f6bdedb64",
+     "width": 512,
+     "height": 512,
+     "bytes": 370842
+    },
+    {
+     "name": "09.png",
+     "md5": "ec66217f36b5cafcadae75d0ab44d45f",
+     "width": 512,
+     "height": 512,
+     "bytes": 329516
+    },
+    {
+     "name": "10.png",
+     "md5": "38b3e167378c01f777fad8eda2203c60",
+     "width": 512,
+     "height": 512,
+     "bytes": 182772
+    },
+    {
+     "name": "11.png",
+     "md5": "f0fa1991f16c9880e76f4f7cbe18131c",
+     "width": 512,
+     "height": 512,
+     "bytes": 577742
+    },
+    {
+     "name": "12.png",
+     "md5": "f7752dc269d1f188f73122a15eeb1a9c",
+     "width": 512,
+     "height": 512,
+     "bytes": 458690
+    },
+    {
+     "name": "13.png",
+     "md5": "91f42a8447f6199dce764164e96e3538",
+     "width": 512,
+     "height": 512,
+     "bytes": 511206
+    },
+    {
+     "name": "14.png",
+     "md5": "8b8e4547484c40c48586ed381892e0d2",
+     "width": 512,
+     "height": 512,
+     "bytes": 435121
+    },
+    {
+     "name": "15.png",
+     "md5": "e9f7440a9257ddcc0b476fcd12553f73",
+     "width": 512,
+     "height": 512,
+     "bytes": 543512
+    },
+    {
+     "name": "16.png",
+     "md5": "f6f72d830dc5b95aa2bdafaf5ccdf060",
+     "width": 512,
+     "height": 512,
+     "bytes": 443657
+    },
+    {
+     "name": "17.png",
+     "md5": "113a4f86bf49f2274f7550f9ea07d9a5",
+     "width": 512,
+     "height": 512,
+     "bytes": 507459
+    },
+    {
+     "name": "18.png",
+     "md5": "2e599aaff5fcb58575493c99623cdb54",
+     "width": 512,
+     "height": 512,
+     "bytes": 393148
+    },
+    {
+     "name": "19.png",
+     "md5": "28e0d023e9e357d9839082f48b3115a0",
+     "width": 512,
+     "height": 512,
+     "bytes": 474426
+    }
+   ],
+   "style": [
+    {
+     "name": "00.png",
+     "md5": "d1551ecdd504f958e95436d50809ae16",
+     "width": 512,
+     "height": 512,
+     "bytes": 399742
+    },
+    {
+     "name": "01.png",
+     "md5": "b041de4d51de9db1e011186c31dcd8e0",
+     "width": 512,
+     "height": 512,
+     "bytes": 482932
+    },
+    {
+     "name": "02.png",
+     "md5": "beba4142ca55eb00225cd1d372c5f413",
+     "width": 512,
+     "height": 512,
+     "bytes": 449937
+    },
+    {
+     "name": "03.png",
+     "md5": "6c3a418efd7334571e33dd980851480a",
+     "width": 512,
+     "height": 512,
+     "bytes": 535799
+    },
+    {
+     "name": "04.png",
+     "md5": "b955af03a7f5ff22d608258726d9b144",
+     "width": 512,
+     "height": 512,
+     "bytes": 460099
+    },
+    {
+     "name": "05.png",
+     "md5": "9fb1b2e17b6c5534e63e69581df4e159",
+     "width": 512,
+     "height": 512,
+     "bytes": 559904
+    },
+    {
+     "name": "06.png",
+     "md5": "f233202f03e5c854bc161e11a6677824",
+     "width": 512,
+     "height": 512,
+     "bytes": 393457
+    },
+    {
+     "name": "07.png",
+     "md5": "44377d47a8af97c4c92ef389787be84b",
+     "width": 512,
+     "height": 512,
+     "bytes": 588849
+    },
+    {
+     "name": "08.png",
+     "md5": "e3316eec581535f42dc736696eea6352",
+     "width": 512,
+     "height": 512,
+     "bytes": 559209
+    },
+    {
+     "name": "09.png",
+     "md5": "5f53543d1a3b3b887dfade5d6f833984",
+     "width": 512,
+     "height": 512,
+     "bytes": 585883
+    },
+    {
+     "name": "10.png",
+     "md5": "2b7d6f64f2140f35b0d37175fb8fc49d",
+     "width": 512,
+     "height": 512,
+     "bytes": 441730
+    },
+    {
+     "name": "11.png",
+     "md5": "0537c2773c679e71f5d4ef15f052241e",
+     "width": 512,
+     "height": 512,
+     "bytes": 298033
+    },
+    {
+     "name": "12.png",
+     "md5": "a00c509806ff7bfdaddf6fcb17a0bd28",
+     "width": 512,
+     "height": 512,
+     "bytes": 634120
+    },
+    {
+     "name": "13.png",
+     "md5": "b0ec41344df9b252be2add67f350fd2d",
+     "width": 512,
+     "height": 512,
+     "bytes": 608459
+    },
+    {
+     "name": "14.png",
+     "md5": "da6fb05c16b18681ba9c2588b2c7137c",
+     "width": 512,
+     "height": 512,
+     "bytes": 273749
+    },
+    {
+     "name": "15.png",
+     "md5": "234ef84bcd75626c4e54696a801fdaa6",
+     "width": 512,
+     "height": 512,
+     "bytes": 300690
+    },
+    {
+     "name": "16.png",
+     "md5": "1a0f7191a4538038cb9812587309970b",
+     "width": 512,
+     "height": 512,
+     "bytes": 258189
+    },
+    {
+     "name": "17.png",
+     "md5": "4753b19181114584cc1aa222087885ad",
+     "width": 512,
+     "height": 512,
+     "bytes": 420902
+    },
+    {
+     "name": "18.png",
+     "md5": "b409f71cff6eac45128147bc832b3fef",
+     "width": 512,
+     "height": 512,
+     "bytes": 346891
+    },
+    {
+     "name": "19.png",
+     "md5": "1f0fb2941c7655bdbb2b76162f4e96a2",
+     "width": 512,
+     "height": 512,
+     "bytes": 554846
+    },
+    {
+     "name": "20.png",
+     "md5": "9e21a121c8ab578165a140b7ed6ca9a0",
+     "width": 512,
+     "height": 512,
+     "bytes": 636324
+    },
+    {
+     "name": "21.png",
+     "md5": "3f712554a980733379972753545cb447",
+     "width": 512,
+     "height": 512,
+     "bytes": 393750
+    },
+    {
+     "name": "22.png",
+     "md5": "ce4585e1bd1224f4652aa2de00006a24",
+     "width": 512,
+     "height": 512,
+     "bytes": 625588
+    },
+    {
+     "name": "23.png",
+     "md5": "3f7e9331a8ce6794ce74ed6b1fb31ad6",
+     "width": 512,
+     "height": 512,
+     "bytes": 495011
+    },
+    {
+     "name": "24.png",
+     "md5": "68e8e1605a958de6d247a3ba0091f149",
+     "width": 512,
+     "height": 512,
+     "bytes": 326887
+    },
+    {
+     "name": "25.png",
+     "md5": "aa2b2fcef8a65a213c371fdfedd649bc",
+     "width": 512,
+     "height": 512,
+     "bytes": 523316
+    },
+    {
+     "name": "26.png",
+     "md5": "6a885dd4edebf4b403f75a33a8ca5792",
+     "width": 512,
+     "height": 512,
+     "bytes": 601958
+    },
+    {
+     "name": "27.png",
+     "md5": "bfc4c827fa0e59551be62fe35f01fef2",
+     "width": 512,
+     "height": 512,
+     "bytes": 510579
+    },
+    {
+     "name": "28.png",
+     "md5": "cdfd737b6a861b7cd9143bf97eeb2146",
+     "width": 512,
+     "height": 512,
+     "bytes": 241992
+    },
+    {
+     "name": "29.png",
+     "md5": "3314942fc2bd98db6690c7954f35b935",
+     "width": 512,
+     "height": 512,
+     "bytes": 270588
+    },
+    {
+     "name": "30.png",
+     "md5": "c42a176af5003853d7efc799c41c018d",
+     "width": 512,
+     "height": 512,
+     "bytes": 580607
+    },
+    {
+     "name": "31.png",
+     "md5": "ccf2eb05db333c07309b7b4109a9877a",
+     "width": 512,
+     "height": 512,
+     "bytes": 512464
+    },
+    {
+     "name": "32.png",
+     "md5": "8f3ffb46e185bbcbf09d6fea8945793d",
+     "width": 512,
+     "height": 512,
+     "bytes": 543949
+    },
+    {
+     "name": "33.png",
+     "md5": "12931c5210f4a22e4a76a82ee6e34298",
+     "width": 512,
+     "height": 512,
+     "bytes": 419405
+    },
+    {
+     "name": "34.png",
+     "md5": "19f577e39ea8e8bf8024b9260ba734e6",
+     "width": 512,
+     "height": 512,
+     "bytes": 466446
+    },
+    {
+     "name": "35.png",
+     "md5": "f7d3001d0d28f0dfd35bbcc57dec04f7",
+     "width": 512,
+     "height": 512,
+     "bytes": 368057
+    },
+    {
+     "name": "36.png",
+     "md5": "f13de9d0b810458b6ffb46586d598808",
+     "width": 512,
+     "height": 512,
+     "bytes": 488928
+    },
+    {
+     "name": "37.png",
+     "md5": "1d08977348359af62ced6d96482f14de",
+     "width": 512,
+     "height": 512,
+     "bytes": 461079
+    },
+    {
+     "name": "38.png",
+     "md5": "edec21eefa001cbc80b9a09366f4b1ac",
+     "width": 512,
+     "height": 512,
+     "bytes": 475671
+    },
+    {
+     "name": "39.png",
+     "md5": "8849a87f42185329be7f47301546d816",
+     "width": 512,
+     "height": 512,
+     "bytes": 306303
+    }
+   ]
+  },
+  "all_512_square": true,
+  "status": "ok"
+ },
+ "elapsed_seconds": 1770.0,
+ "mamba_kernels": {
+  "ok": true,
+  "version": "2.3.2.post1",
+  "seconds": 72.9,
+  "error": ""
+ },
+ "protocol": {
+  "upstream": {
+   "repository": "https://github.com/Chernobyllight/SaMam",
+   "pinned_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+   "head_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+   "items": [
+    {
+     "item": "style size",
+     "file": "TEST/test_image.py",
+     "lines": [
+      48,
+      49
+     ],
+     "expect": [
+      "'--style-size'",
+      "default=256",
+      "smaller edge"
+     ],
+     "claim": "--style-size, int, default 256: style images are resized so that the smaller edge has this size",
+     "text": [
+      "    parser.add_argument('--style-size', type=int, default=256,",
+      "                        help='Style images are resized such that the smaller edge has this size. Any size is allowed')"
+     ],
+     "verified": true
+    },
+    {
+     "item": "style transform",
+     "file": "TEST/test_utils.py",
+     "lines": [
+      32,
+      36
+     ],
+     "expect": [
+      "def style_transforms(size=256)",
+      "Resize(size=size)",
+      "ToTensor()"
+     ],
+     "claim": "Compose([Resize(size=size), ToTensor()]): aspect ratio kept, no crop (CenterCrop is imported on line 7 but not used by the test path)",
+     "text": [
+      "def style_transforms(size=256):",
+      "    # any style input size is allowed",
+      "    return Compose([",
+      "        Resize(size=size),  # Resize to keep aspect ratio",
+      "        ToTensor()])"
+     ],
+     "verified": true
+    },
+    {
+     "item": "content transform",
+     "file": "TEST/test_utils.py",
+     "lines": [
+      39,
+      43
+     ],
+     "expect": [
+      "def content_transforms()",
+      "ToTensor()"
+     ],
+     "claim": "content images are only converted to tensors: no resize, original size",
+     "text": [
+      "def content_transforms():",
+      "    # min_size is optional as content images have no size restrictions",
+      "    transforms = []",
+      "    transforms.append(ToTensor())",
+      "    return Compose(transforms)"
+     ],
+     "verified": true
+    },
+    {
+     "item": "output format",
+     "file": "TEST/test_image.py",
+     "lines": [
+      47,
+      47
+     ],
+     "expect": [
+      "'--save-as'",
+      "default='png'"
+     ],
+     "claim": "--save-as default png",
+     "text": [
+      "    parser.add_argument('--save-as', type=str, default='png')"
+     ],
+     "verified": true
+    },
+    {
+     "item": "output saving",
+     "file": "TEST/test_utils.py",
+     "lines": [
+      19,
+      23
+     ],
+     "expect": [
+      "def save(",
+      "save_image("
+     ],
+     "claim": "torchvision save_image of the model output; the output keeps the content size and is not resized back",
+     "text": [
+      "def save(img_tensor, file):",
+      "    if img_tensor.ndim == 4:",
+      "        assert len(img_tensor) == 1",
+      "",
+      "    save_image(img_tensor, str(file))"
+     ],
+     "verified": true
+    },
+    {
+     "item": "output naming",
+     "file": "TEST/test_image.py",
+     "lines": [
+      105,
+      105
+     ],
+     "expect": [
+      "save(output",
+      "{i:02}--{j:02}"
+     ],
+     "claim": "one PNG per (content i, style j) pair",
+     "text": [
+      "                test_utils.save(output, output_dir.joinpath(f'{i:02}--{j:02}.{ext}'))"
+     ],
+     "verified": true
+    },
+    {
+     "item": "scan implementation",
+     "file": "TEST/test_image.py",
+     "lines": [
+      62,
+      62
+     ],
+     "expect": [
+      "'--mamba-from-trion'",
+      "default=1"
+     ],
+     "claim": "CUDA selective scan by default; this run matches it when the kernels install",
+     "text": [
+      "    parser.add_argument('--mamba-from-trion', type=int, default=1)"
+     ],
+     "verified": true
+    },
+    {
+     "item": "patch size",
+     "file": "TEST/test_image.py",
+     "lines": [
+      56,
+      56
+     ],
+     "expect": [
+      "'--patch-size'",
+      "default=8"
+     ],
+     "claim": "patch size 8 is the script default (the released patch-8 checkpoint); the patch-4 checkpoint is a variant on this item",
+     "text": [
+      "    parser.add_argument('--patch-size', type=int, default=8)"
+     ],
+     "verified": true
+    },
+    {
+     "item": "checkpoint",
+     "file": "TEST/test_image.py",
+     "lines": [
+      46,
+      46
+     ],
+     "expect": [
+      "'--model_ckpt'",
+      "iteration_200000.ckpt"
+     ],
+     "claim": "the default is a private local path and cannot be obtained; the released checkpoints are used instead (variant on this item)",
+     "text": [
+      "    parser.add_argument('--model_ckpt', type=str, default='/home/liuhd/SaMam_upload/checkpoint/iteration_200000.ckpt')"
+     ],
+     "verified": true
+    }
+   ],
+   "all_verified": true
+  },
+  "protocols": {
+   "upstream_default": {
+    "kind": "upstream default",
+    "content": "original",
+    "style": 256,
+    "metric_resolution": 512,
+    "description": "content untouched (the source images are 512 x 512), style short side resized to 256 without crop, PNG output at content size"
+   },
+   "content_256": {
+    "kind": "variant",
+    "content": 256,
+    "style": 256,
+    "metric_resolution": 256,
+    "description": "content short side also resized to 256 (not an upstream default), style as above, PNG output at 256"
+   }
+  },
+  "style_size": 256,
+  "forward": "upstream two-input forward SaMam.forward(content, style) through the shared wrapper's forward_full; output clamped to [0, 1], saved as 8-bit PNG at model output size",
+  "scan": "CUDA selective scan when the kernels install (matches the upstream default), otherwise the pure torch path",
+  "fid_references": {
+   "files": "the 40 paintings as files (512 x 512); Inception input Resize(512)",
+   "inputs": "the 40 paintings after the upstream style transform (short side 256), saved as PNG; Inception input Resize(512)"
+  },
+  "metric_suite": "shared suite: per-pair LPIPS (AlexNet), SSIM, CFSD, VGG content / style at the protocol's metric resolution (512 or 256); FID / ArtFID set-level",
+  "differences_from_upstream_script": [
+   "released checkpoints instead of the private default checkpoint path",
+   "the patch-4 checkpoint (a variant on the patch-size default)",
+   "the content_256 protocol (a variant, not a default)",
+   "metrics are ours, not part of the upstream script"
+  ]
+ },
+ "inputs": {
+  "content_root": "content",
+  "style_root": "style",
+  "weights": {
+   "samam_x8": "lab-weights/SaMam_patchsize_x8.ckpt",
+   "samam_x4": "lab-weights/SaMam_patchsize_x4.ckpt",
+   "vgg": "lab-refnets/vgg_normalised.pth",
+   "art_inception": "lab-weights/art_inception.pth"
+  },
+  "eval_list": {
+   "content": [
+    "cnt_00.png",
+    "cnt_01.png",
+    "cnt_02.png",
+    "cnt_03.png",
+    "cnt_04.png",
+    "cnt_05.png",
+    "cnt_06.png",
+    "cnt_07.png",
+    "cnt_08.png",
+    "cnt_09.png",
+    "cnt_10.png",
+    "cnt_11.png",
+    "cnt_12.png",
+    "cnt_13.png",
+    "cnt_14.png",
+    "cnt_15.png",
+    "cnt_16.png",
+    "cnt_17.png",
+    "cnt_18.png",
+    "cnt_19.png"
+   ],
+   "style": [
+    "sty_00.png",
+    "sty_01.png",
+    "sty_02.png",
+    "sty_03.png",
+    "sty_04.png",
+    "sty_05.png",
+    "sty_06.png",
+    "sty_07.png",
+    "sty_08.png",
+    "sty_09.png",
+    "sty_10.png",
+    "sty_11.png",
+    "sty_12.png",
+    "sty_13.png",
+    "sty_14.png",
+    "sty_15.png",
+    "sty_16.png",
+    "sty_17.png",
+    "sty_18.png",
+    "sty_19.png",
+    "sty_20.png",
+    "sty_21.png",
+    "sty_22.png",
+    "sty_23.png",
+    "sty_24.png",
+    "sty_25.png",
+    "sty_26.png",
+    "sty_27.png",
+    "sty_28.png",
+    "sty_29.png",
+    "sty_30.png",
+    "sty_31.png",
+    "sty_32.png",
+    "sty_33.png",
+    "sty_34.png",
+    "sty_35.png",
+    "sty_36.png",
+    "sty_37.png",
+    "sty_38.png",
+    "sty_39.png"
+   ]
+  },
+  "style_input_sizes": [
+   [
+    256,
+    256
+   ]
+  ],
+  "content_sizes": {
+   "256": [
+    [
+     256,
+     256
+    ]
+   ],
+   "original": [
+    [
+     512,
+     512
+    ]
+   ]
+  }
+ },
+ "criteria_result": {
+  "headline": {
+   "samam_x8__upstream_default": {
+    "lpips_alex": 0.46500111573841424,
+    "fid": 21.13772742026034,
+    "art_fid": 32.43179537059429,
+    "cfsd": 0.292553531229496,
+    "fid_inputs": 21.729188904614873,
+    "art_fid_inputs": 33.29828710508997,
+    "ssim": 0.5499193629063666,
+    "content_upstream": 1.2096171638695523,
+    "style_upstream": 1.9501021353446413,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x8__content_256": {
+    "lpips_alex": 0.38941716730594633,
+    "fid": 19.19626781285737,
+    "art_fid": 28.061041214692548,
+    "cfsd": 0.08946397877123673,
+    "fid_inputs": 19.978110258278647,
+    "art_fid_inputs": 29.147346530489333,
+    "ssim": 0.6028742238134146,
+    "content_upstream": 1.152938786773011,
+    "style_upstream": 1.7373721129621844,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4__upstream_default": {
+    "lpips_alex": 0.5179442132078111,
+    "fid": 19.224277805844004,
+    "art_fid": 30.699325461688073,
+    "cfsd": 0.3312388297636062,
+    "fid_inputs": 19.57775321269453,
+    "art_fid_inputs": 31.23588141002811,
+    "ssim": 0.5071120578981936,
+    "content_upstream": 1.3643364504724742,
+    "style_upstream": 1.6107500480290036,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4__content_256": {
+    "lpips_alex": 0.4486010769568384,
+    "fid": 20.57861474069305,
+    "art_fid": 31.25880455260466,
+    "cfsd": 0.10150989499525168,
+    "fid_inputs": 20.618613780744283,
+    "art_fid_inputs": 31.316747205100114,
+    "ssim": 0.5432197404652834,
+    "content_upstream": 1.3401478160172702,
+    "style_upstream": 1.145976981583517,
+    "n": 800,
+    "partial": false
+   }
+  },
+  "readings": {
+   "samam_x8__upstream_default": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.07660111573841422,
+      "fid": 3.1917274202603387,
+      "art_fid": 6.126795370594287,
+      "cfsd": 0.022253531229496026
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.07660111573841422,
+      "fid": 3.783188904614871,
+      "art_fid": 6.993287105089969,
+      "cfsd": 0.022253531229496026
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x8__content_256": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 1.2502678128573699,
+      "art_fid": 1.756041214692548,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": true,
+      "art_fid": true
+     },
+     "close": true
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 2.032110258278646,
+      "art_fid": 2.8423465304893334,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": false,
+      "art_fid": true
+     },
+     "close": false
+    }
+   },
+   "samam_x4__upstream_default": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.12954421320781112,
+      "fid": 1.2782778058440023,
+      "art_fid": 4.394325461688073,
+      "cfsd": 0.060938829763606206
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": true,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.12954421320781112,
+      "fid": 1.6317532126945302,
+      "art_fid": 4.93088141002811,
+      "cfsd": 0.060938829763606206
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": true,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x4__content_256": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.6326147406930502,
+      "art_fid": 4.953804552604659,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.672613780744282,
+      "art_fid": 5.011747205100114,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   }
+  },
+  "prior_style_512": {
+   "samam_x8": {
+    "deltas": {
+     "lpips_alex": 0.09609999999999996,
+     "fid": 3.383999999999997,
+     "art_fid": 6.844999999999999,
+     "cfsd": 0.017699999999999994
+    },
+    "within_tolerance": {
+     "lpips_alex": false,
+     "fid": false,
+     "art_fid": false
+    },
+    "close": false
+   },
+   "samam_x4": {
+    "deltas": {
+     "lpips_alex": 0.16160000000000002,
+     "fid": 1.8739999999999988,
+     "art_fid": 5.965000000000003,
+     "cfsd": 0.054800000000000015
+    },
+    "within_tolerance": {
+     "lpips_alex": false,
+     "fid": true,
+     "art_fid": false
+    },
+    "close": false
+   }
+  },
+  "protocol_effect_vs_style_512": {
+   "samam_x8": {
+    "lpips_alex": -0.019498884261585747,
+    "fid": -0.19227257973965806,
+    "art_fid": -0.7182046294057116,
+    "cfsd": 0.004553531229496033
+   },
+   "samam_x4": {
+    "lpips_alex": -0.0320557867921889,
+    "fid": -0.5957221941559965,
+    "art_fid": -1.5706745383119305,
+    "cfsd": 0.006138829763606191
+   }
+  },
+  "content_256_effect": {
+   "samam_x8": {
+    "lpips_alex": -0.0755839484324679,
+    "fid": -1.9414596074029689,
+    "art_fid": -4.370754155901739,
+    "cfsd": -0.20308955245825927
+   },
+   "samam_x4": {
+    "lpips_alex": -0.06934313625097277,
+    "fid": 1.354336934849048,
+    "art_fid": 0.5594790909165859,
+    "cfsd": -0.22972893476835451
+   }
+  },
+  "x8_close_by_protocol": {
+   "samam_x8__upstream_default": false,
+   "samam_x8__content_256": true
+  },
+  "x4_close_by_protocol": {
+   "samam_x4__upstream_default": false,
+   "samam_x4__content_256": false
+  },
+  "x8_any_close": true,
+  "x4_any_close": false,
+  "reading": {
+   "case": "protocol_detail_holds",
+   "text": "candidate (3b) holds: a protocol variant reproduces the published row with the released weights",
+   "tested_x8_protocols": [
+    "samam_x8__content_256",
+    "samam_x8__upstream_default"
+   ]
+  }
+ },
+ "comparison_grid": "comparison_grid.jpg",
+ "finished_at": "2026-09-28T23:37:08Z"
+}
