@@ -1,5 +1,15 @@
 {
  "jobs": {
+  "lab-juniper-01": {
+   "gpu": true,
+   "kernelHash": "0f8ad3e36052",
+   "needH": 0.1,
+   "owner": "E",
+   "pushedAt": "2026-09-28T15:34:11Z",
+   "status": "PUSHED",
+   "timeoutSec": 900,
+   "version": 1
+  },
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
    "failureMessage": "",
@@ -18416,6 +18426,18 @@
    "hiddenGpu": false,
    "quotaRemainH": 30.0,
    "unknown": false
+  },
+  {
+   "actions": [
+    "pushed lab-juniper-01"
+   ],
+   "at": "2026-09-28T15:34:08Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "hiddenGpu": false,
+   "quotaRemainH": 30.0,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18460,5 +18482,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T15:13:59Z"
+ "updatedAt": "2026-09-28T15:34:08Z"
 }
