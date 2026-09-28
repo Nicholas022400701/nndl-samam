@@ -33,6 +33,13 @@ warping error 按序列（3 种风格平均）与按风格（5 条序列平均�
 | stytr2 | 0.00470 | 0.00466 | 0.00482 | 0.00797 | 0.01141 | 0.00573 | 0.01110 | 0.00330 |
 | stytr2+blend | 0.00103 | 0.00091 | 0.00093 | 0.00169 | 0.00261 | 0.00118 | 0.00236 | 0.00076 |
 
+逐格（序列 × 风格，共 15 格）的 warping error 排序，不是边际均值：
+- samam 低于 stytr2 与 adain：15/15。
+- stytr2 低于 adain：14/15，例外 cows × Rococo（samam 0.00043，samam+feat 0.00019，samam+blend 0.00011，adain 0.00152，adain+blend 0.00034，stytr2 0.00246，stytr2+blend 0.00048）。
+- samam+blend 低于 stytr2+blend 与 adain+blend：14/15，例外 kite-surf × Cubism（samam 0.00796，samam+feat 0.00460，samam+blend 0.00176，adain 0.00939，adain+blend 0.00196，stytr2 0.00808，stytr2+blend 0.00173）。
+- 每种方法 +blend 低于其平面流：15/15。
+- samam+feat 低于 samam：15/15。
+
 ![video](fig_lab_video_quality.svg)
 
 ## 2. 参数量 / MACs / 延迟：x4 与 x8 对照论文（lab-lynx-01，第二账号）

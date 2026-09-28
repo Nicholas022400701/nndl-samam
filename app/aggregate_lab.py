@@ -108,7 +108,44 @@ def video_section(video: dict) -> tuple[list[str], dict]:
             if name in breakdown:
                 table[name]["warping_error_by_sequence"] = breakdown[name]["by_sequence"]
                 table[name]["warping_error_by_style"] = breakdown[name]["by_style"]
+        cells = _cell_orderings(video)
+        if cells:
+            lines.append("")
+            lines.append("逐格（序列 × 风格，共 %d 格）的 warping error 排序，不是边际均值：" % cells["n"])
+            for label, entry in cells["checks"].items():
+                exceptions = "，例外 " + "；".join(f"{q} × {st}（{detail}）" for q, st, detail in entry["exceptions"]) if entry["exceptions"] else ""
+                lines.append(f"- {label}：{entry['holds']}/{cells['n']}{exceptions}。")
+            table["_cell_orderings"] = cells
     return lines, table
+
+
+def _cell_orderings(video: dict) -> dict:
+    """Per (sequence, style) cell: which pairwise orderings of the stream warping errors hold, with the exceptions listed."""
+    cells: dict = {}
+    for run in video.get("runs", []):
+        cells.setdefault((run["sequence"], run["style"].split("__")[0]), {})[run["stream"]] = run.get("warping_error")
+    if not cells:
+        return {}
+    checks = {
+        "samam 低于 stytr2 与 adain": lambda v: v["samam"] < v["stytr2"] and v["samam"] < v["adain"],
+        "stytr2 低于 adain": lambda v: v["stytr2"] < v["adain"],
+        "samam+blend 低于 stytr2+blend 与 adain+blend": lambda v: v["samam+blend"] < v["stytr2+blend"] and v["samam+blend"] < v["adain+blend"],
+        "每种方法 +blend 低于其平面流": lambda v: all(v[m + "+blend"] < v[m] for m in ("samam", "adain", "stytr2")),
+        "samam+feat 低于 samam": lambda v: v["samam+feat"] < v["samam"],
+    }
+    result = {"n": len(cells), "checks": {}}
+    for label, predicate in checks.items():
+        holds, exceptions = 0, []
+        for (sequence, style), values in sorted(cells.items()):
+            try:
+                if predicate(values):
+                    holds += 1
+                else:
+                    exceptions.append((sequence, style, "，".join(f"{k} {fmt(v, 5)}" for k, v in values.items() if k in ("samam", "stytr2", "adain", "samam+blend", "stytr2+blend", "adain+blend", "samam+feat"))))
+            except KeyError:
+                continue
+        result["checks"][label] = {"holds": holds, "exceptions": exceptions}
+    return result
 
 
 def _breakdown(video: dict) -> dict:
