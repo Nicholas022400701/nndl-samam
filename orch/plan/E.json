@@ -8,5 +8,16 @@
   "deps": [],
   "priority": 0,
   "resume": false
+ },
+ {
+  "id": "st-orch-test-02",
+  "kernelDir": "orch/kernels/st-orch-test-02",
+  "owner": "E",
+  "needH": 0.07,
+  "timeoutSec": 600,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": true
  }
 ]
