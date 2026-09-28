@@ -1,0 +1,537 @@
+{
+ "source": "results/r1/raw/lab-quartz-05/artifacts/summary.json",
+ "started_at": "2026-09-28T23:07:38Z",
+ "finished_at": "2026-09-28T23:37:08Z",
+ "elapsed_seconds": 1770.0,
+ "image_source": {
+  "repository": "https://github.com/jiwoogit/StyleID",
+  "head_commit": "d4ea655dc1f7b19e0eac9553ad087132d18bb96f",
+  "counts": {
+   "content": 20,
+   "style": 40
+  },
+  "all_512_square": true,
+  "status": "ok"
+ },
+ "upstream": {
+  "repository": "https://github.com/Chernobyllight/SaMam",
+  "pinned_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "head_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "all_verified": true
+ },
+ "evidence": [
+  {
+   "item": "style size",
+   "file": "TEST/test_image.py",
+   "lines": [
+    48,
+    49
+   ],
+   "verified": true,
+   "claim": "--style-size, int, default 256: style images are resized so that the smaller edge has this size",
+   "text": [
+    "    parser.add_argument('--style-size', type=int, default=256,",
+    "                        help='Style images are resized such that the smaller edge has this size. Any size is allowed')"
+   ]
+  },
+  {
+   "item": "style transform",
+   "file": "TEST/test_utils.py",
+   "lines": [
+    32,
+    36
+   ],
+   "verified": true,
+   "claim": "Compose([Resize(size=size), ToTensor()]): aspect ratio kept, no crop (CenterCrop is imported on line 7 but not used by the test path)",
+   "text": [
+    "def style_transforms(size=256):",
+    "    # any style input size is allowed",
+    "    return Compose([",
+    "        Resize(size=size),  # Resize to keep aspect ratio",
+    "        ToTensor()])"
+   ]
+  },
+  {
+   "item": "content transform",
+   "file": "TEST/test_utils.py",
+   "lines": [
+    39,
+    43
+   ],
+   "verified": true,
+   "claim": "content images are only converted to tensors: no resize, original size",
+   "text": [
+    "def content_transforms():",
+    "    # min_size is optional as content images have no size restrictions",
+    "    transforms = []",
+    "    transforms.append(ToTensor())",
+    "    return Compose(transforms)"
+   ]
+  },
+  {
+   "item": "output format",
+   "file": "TEST/test_image.py",
+   "lines": [
+    47,
+    47
+   ],
+   "verified": true,
+   "claim": "--save-as default png",
+   "text": [
+    "    parser.add_argument('--save-as', type=str, default='png')"
+   ]
+  },
+  {
+   "item": "output saving",
+   "file": "TEST/test_utils.py",
+   "lines": [
+    19,
+    23
+   ],
+   "verified": true,
+   "claim": "torchvision save_image of the model output; the output keeps the content size and is not resized back",
+   "text": [
+    "def save(img_tensor, file):",
+    "    if img_tensor.ndim == 4:",
+    "        assert len(img_tensor) == 1",
+    "",
+    "    save_image(img_tensor, str(file))"
+   ]
+  },
+  {
+   "item": "output naming",
+   "file": "TEST/test_image.py",
+   "lines": [
+    105,
+    105
+   ],
+   "verified": true,
+   "claim": "one PNG per (content i, style j) pair",
+   "text": [
+    "                test_utils.save(output, output_dir.joinpath(f'{i:02}--{j:02}.{ext}'))"
+   ]
+  },
+  {
+   "item": "scan implementation",
+   "file": "TEST/test_image.py",
+   "lines": [
+    62,
+    62
+   ],
+   "verified": true,
+   "claim": "CUDA selective scan by default; this run matches it when the kernels install",
+   "text": [
+    "    parser.add_argument('--mamba-from-trion', type=int, default=1)"
+   ]
+  },
+  {
+   "item": "patch size",
+   "file": "TEST/test_image.py",
+   "lines": [
+    56,
+    56
+   ],
+   "verified": true,
+   "claim": "patch size 8 is the script default (the released patch-8 checkpoint); the patch-4 checkpoint is a variant on this item",
+   "text": [
+    "    parser.add_argument('--patch-size', type=int, default=8)"
+   ]
+  },
+  {
+   "item": "checkpoint",
+   "file": "TEST/test_image.py",
+   "lines": [
+    46,
+    46
+   ],
+   "verified": true,
+   "claim": "the default is a private local path and cannot be obtained; the released checkpoints are used instead (variant on this item)",
+   "text": [
+    "    parser.add_argument('--model_ckpt', type=str, default='/home/liuhd/SaMam_upload/checkpoint/iteration_200000.ckpt')"
+   ]
+  }
+ ],
+ "protocols": {
+  "upstream_default": {
+   "kind": "upstream default",
+   "content": "original",
+   "style": 256,
+   "metric_resolution": 512,
+   "description": "content untouched (the source images are 512 x 512), style short side resized to 256 without crop, PNG output at content size"
+  },
+  "content_256": {
+   "kind": "variant",
+   "content": 256,
+   "style": 256,
+   "metric_resolution": 256,
+   "description": "content short side also resized to 256 (not an upstream default), style as above, PNG output at 256"
+  }
+ },
+ "rows": {
+  "samam_x8__upstream_default": {
+   "lpips_alex": 0.46500111573841424,
+   "fid": 21.13772742026034,
+   "art_fid": 32.43179537059429,
+   "cfsd": 0.292553531229496,
+   "fid_inputs": 21.729188904614873,
+   "art_fid_inputs": 33.29828710508997,
+   "ssim": 0.5499193629063666,
+   "content_upstream": 1.2096171638695523,
+   "style_upstream": 1.9501021353446413,
+   "n": 800,
+   "partial": false
+  },
+  "samam_x8__content_256": {
+   "lpips_alex": 0.38941716730594633,
+   "fid": 19.19626781285737,
+   "art_fid": 28.061041214692548,
+   "cfsd": 0.08946397877123673,
+   "fid_inputs": 19.978110258278647,
+   "art_fid_inputs": 29.147346530489333,
+   "ssim": 0.6028742238134146,
+   "content_upstream": 1.152938786773011,
+   "style_upstream": 1.7373721129621844,
+   "n": 800,
+   "partial": false
+  },
+  "samam_x4__upstream_default": {
+   "lpips_alex": 0.5179442132078111,
+   "fid": 19.224277805844004,
+   "art_fid": 30.699325461688073,
+   "cfsd": 0.3312388297636062,
+   "fid_inputs": 19.57775321269453,
+   "art_fid_inputs": 31.23588141002811,
+   "ssim": 0.5071120578981936,
+   "content_upstream": 1.3643364504724742,
+   "style_upstream": 1.6107500480290036,
+   "n": 800,
+   "partial": false
+  },
+  "samam_x4__content_256": {
+   "lpips_alex": 0.4486010769568384,
+   "fid": 20.57861474069305,
+   "art_fid": 31.25880455260466,
+   "cfsd": 0.10150989499525168,
+   "fid_inputs": 20.618613780744283,
+   "art_fid_inputs": 31.316747205100114,
+   "ssim": 0.5432197404652834,
+   "content_upstream": 1.3401478160172702,
+   "style_upstream": 1.145976981583517,
+   "n": 800,
+   "partial": false
+  }
+ },
+ "prior_style_512": {
+  "samam_x8": {
+   "lpips_alex": 0.4845445507764816,
+   "fid": 21.332063666419838,
+   "art_fid": 33.15294342357703,
+   "cfsd": 0.2879850166477263,
+   "ssim": 0.5434221749380231,
+   "content_upstream": 1.1870100904908032,
+   "style_upstream": 1.2193437803594862,
+   "n": 800,
+   "partial": false,
+   "forward_seconds": 0.13082186549499994,
+   "peak_memory_mb": 258.6,
+   "parameters_m": 19.772
+  },
+  "samam_x4": {
+   "lpips_alex": 0.5500426438078284,
+   "fid": 19.821522723839685,
+   "art_fid": 32.27424813096524,
+   "cfsd": 0.32509217142127456,
+   "ssim": 0.45947617752477526,
+   "content_upstream": 1.3343008027784526,
+   "style_upstream": 1.2928262923925649,
+   "n": 800,
+   "partial": false,
+   "forward_seconds": 0.40616078098249686,
+   "peak_memory_mb": 750.7,
+   "parameters_m": 20.141
+  }
+ },
+ "paper_row": {
+  "lpips_alex": 0.3884,
+  "fid": 17.946,
+  "art_fid": 26.305,
+  "cfsd": 0.2703
+ },
+ "criteria": {
+  "question": "does any tested input protocol bring the released patch-8 weights within tolerance of the published row (LPIPS 0.3884, FID 17.946, ArtFID 26.305)?",
+  "tolerance": {
+   "lpips_alex": 0.02,
+   "fid": 2.0,
+   "art_fid": 3.0
+  },
+  "readings_per_protocol": "each protocol is judged twice, with FID against the paintings as files and against the paintings as the network saw them (256); any close reading counts as close",
+  "readings": {
+   "protocol_detail_holds": "candidate (3b) holds: a protocol variant reproduces the published row with the released weights",
+   "protocol_detail_excluded": "candidate (3b) is excluded over the tested protocols (style 512 from the previous notebook, upstream default, content 256); with the image source already tested, the released-weights candidate (1) is the only remaining model-side explanation, a private evaluation set excepted",
+   "incomplete": "not every planned patch-8 protocol finished; the exclusion only covers the protocols listed"
+  },
+  "x4": "the patch-4 checkpoint is reported against the same published row under every protocol; if it is close while patch-8 is not, the reported model is closer to the patch-4 release under that protocol"
+ },
+ "criteria_result": {
+  "headline": {
+   "samam_x8__upstream_default": {
+    "lpips_alex": 0.46500111573841424,
+    "fid": 21.13772742026034,
+    "art_fid": 32.43179537059429,
+    "cfsd": 0.292553531229496,
+    "fid_inputs": 21.729188904614873,
+    "art_fid_inputs": 33.29828710508997,
+    "ssim": 0.5499193629063666,
+    "content_upstream": 1.2096171638695523,
+    "style_upstream": 1.9501021353446413,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x8__content_256": {
+    "lpips_alex": 0.38941716730594633,
+    "fid": 19.19626781285737,
+    "art_fid": 28.061041214692548,
+    "cfsd": 0.08946397877123673,
+    "fid_inputs": 19.978110258278647,
+    "art_fid_inputs": 29.147346530489333,
+    "ssim": 0.6028742238134146,
+    "content_upstream": 1.152938786773011,
+    "style_upstream": 1.7373721129621844,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4__upstream_default": {
+    "lpips_alex": 0.5179442132078111,
+    "fid": 19.224277805844004,
+    "art_fid": 30.699325461688073,
+    "cfsd": 0.3312388297636062,
+    "fid_inputs": 19.57775321269453,
+    "art_fid_inputs": 31.23588141002811,
+    "ssim": 0.5071120578981936,
+    "content_upstream": 1.3643364504724742,
+    "style_upstream": 1.6107500480290036,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4__content_256": {
+    "lpips_alex": 0.4486010769568384,
+    "fid": 20.57861474069305,
+    "art_fid": 31.25880455260466,
+    "cfsd": 0.10150989499525168,
+    "fid_inputs": 20.618613780744283,
+    "art_fid_inputs": 31.316747205100114,
+    "ssim": 0.5432197404652834,
+    "content_upstream": 1.3401478160172702,
+    "style_upstream": 1.145976981583517,
+    "n": 800,
+    "partial": false
+   }
+  },
+  "readings": {
+   "samam_x8__upstream_default": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.07660111573841422,
+      "fid": 3.1917274202603387,
+      "art_fid": 6.126795370594287,
+      "cfsd": 0.022253531229496026
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.07660111573841422,
+      "fid": 3.783188904614871,
+      "art_fid": 6.993287105089969,
+      "cfsd": 0.022253531229496026
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x8__content_256": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 1.2502678128573699,
+      "art_fid": 1.756041214692548,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": true,
+      "art_fid": true
+     },
+     "close": true
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 2.032110258278646,
+      "art_fid": 2.8423465304893334,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": false,
+      "art_fid": true
+     },
+     "close": false
+    }
+   },
+   "samam_x4__upstream_default": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.12954421320781112,
+      "fid": 1.2782778058440023,
+      "art_fid": 4.394325461688073,
+      "cfsd": 0.060938829763606206
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": true,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.12954421320781112,
+      "fid": 1.6317532126945302,
+      "art_fid": 4.93088141002811,
+      "cfsd": 0.060938829763606206
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": true,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x4__content_256": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.6326147406930502,
+      "art_fid": 4.953804552604659,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.672613780744282,
+      "art_fid": 5.011747205100114,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   }
+  },
+  "prior_style_512": {
+   "samam_x8": {
+    "deltas": {
+     "lpips_alex": 0.09609999999999996,
+     "fid": 3.383999999999997,
+     "art_fid": 6.844999999999999,
+     "cfsd": 0.017699999999999994
+    },
+    "within_tolerance": {
+     "lpips_alex": false,
+     "fid": false,
+     "art_fid": false
+    },
+    "close": false
+   },
+   "samam_x4": {
+    "deltas": {
+     "lpips_alex": 0.16160000000000002,
+     "fid": 1.8739999999999988,
+     "art_fid": 5.965000000000003,
+     "cfsd": 0.054800000000000015
+    },
+    "within_tolerance": {
+     "lpips_alex": false,
+     "fid": true,
+     "art_fid": false
+    },
+    "close": false
+   }
+  },
+  "protocol_effect_vs_style_512": {
+   "samam_x8": {
+    "lpips_alex": -0.019498884261585747,
+    "fid": -0.19227257973965806,
+    "art_fid": -0.7182046294057116,
+    "cfsd": 0.004553531229496033
+   },
+   "samam_x4": {
+    "lpips_alex": -0.0320557867921889,
+    "fid": -0.5957221941559965,
+    "art_fid": -1.5706745383119305,
+    "cfsd": 0.006138829763606191
+   }
+  },
+  "content_256_effect": {
+   "samam_x8": {
+    "lpips_alex": -0.0755839484324679,
+    "fid": -1.9414596074029689,
+    "art_fid": -4.370754155901739,
+    "cfsd": -0.20308955245825927
+   },
+   "samam_x4": {
+    "lpips_alex": -0.06934313625097277,
+    "fid": 1.354336934849048,
+    "art_fid": 0.5594790909165859,
+    "cfsd": -0.22972893476835451
+   }
+  },
+  "x8_close_by_protocol": {
+   "samam_x8__upstream_default": false,
+   "samam_x8__content_256": true
+  },
+  "x4_close_by_protocol": {
+   "samam_x4__upstream_default": false,
+   "samam_x4__content_256": false
+  },
+  "x8_any_close": true,
+  "x4_any_close": false,
+  "reading": {
+   "case": "protocol_detail_holds",
+   "text": "candidate (3b) holds: a protocol variant reproduces the published row with the released weights",
+   "tested_x8_protocols": [
+    "samam_x8__content_256",
+    "samam_x8__upstream_default"
+   ]
+  }
+ },
+ "notes": [],
+ "cuda_guard": {
+  "samam_x8__upstream_default": 2,
+  "samam_x8__content_256": 2,
+  "samam_x4__upstream_default": 2,
+  "samam_x4__content_256": 2
+ },
+ "errors": {}
+}
