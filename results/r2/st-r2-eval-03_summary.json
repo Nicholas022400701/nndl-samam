@@ -1,0 +1,106 @@
+{
+ "slug": "st-r2-eval-03",
+ "tag": "base2k",
+ "ckpt": "/kaggle/input/datasets/oppenheimersith/st-r2-train01-ckpt/step_002000_model_only.pt",
+ "globalStep": 2000,
+ "status": "done",
+ "inputMounts": [
+  "/kaggle/input/datasets",
+  "/kaggle/input/datasets/awsaf49",
+  "/kaggle/input/datasets/awsaf49/coco-2017-dataset",
+  "/kaggle/input/datasets/oppenheimersith",
+  "/kaggle/input/datasets/oppenheimersith/st-assets",
+  "/kaggle/input/datasets/oppenheimersith/st-r2-train01-ckpt",
+  "/kaggle/input/datasets/steubk",
+  "/kaggle/input/datasets/steubk/wikiart"
+ ],
+ "mamba": 2,
+ "env": null,
+ "stages": {
+  "512": {
+   "ours": {
+    "contentUp": 2.1454319811612366,
+    "content41": 0.9668048163503409,
+    "content51": 1.178627164810896,
+    "styleUp": 3.6370993811637162,
+    "style14": 2.529502616543323,
+    "lpipsAlex": 0.49774246776476505,
+    "ssim": 0.5167775577679277,
+    "cfsd": 0.12366355231497436,
+    "fid": 22.91832350616665,
+    "artFid": 35.82348887292203,
+    "n": 800
+   },
+   "ref": {
+    "lpipsAlex": 0.4695391993504018,
+    "fid": 24.105880341633842,
+    "artFid": 36.894075296231584,
+    "cfsd": 0.13410798178054392,
+    "contentUp": 1.1564037399366498,
+    "styleUp": 1.1500668986164966,
+    "content41": 0.5113795905001461,
+    "style14": 0.4530216676578857,
+    "ssim": 0.5800887504033745,
+    "sec": 0.13291534394875357,
+    "peakMemMB": 255.5509375
+   },
+   "stylizeSec": 203.3,
+   "secPerPair": 0.2541,
+   "peakMemGB": 0.402,
+   "n": 800,
+   "partial": false,
+   "error": null,
+   "skipped": null,
+   "metricsRc": 0,
+   "metricsSec": 328.3
+  },
+  "256": {
+   "ours": {
+    "contentUp": 2.294538982510567,
+    "content41": 1.0327074951678514,
+    "content51": 1.2618314873427152,
+    "styleUp": 4.875014415506739,
+    "style14": 3.000742789034266,
+    "lpipsAlex": 0.4871001599356532,
+    "ssim": 0.4677763120085001,
+    "cfsd": 0.06646612019510939,
+    "fid": 23.74662404758425,
+    "artFid": 36.800708579030015,
+    "n": 800
+   },
+   "ref": {
+    "lpipsAlex": 0.4352861178293824,
+    "fid": 21.644897027316045,
+    "artFid": 32.501906342982565,
+    "cfsd": 0.0684474402689375,
+    "contentUp": 1.3217712304368616,
+    "styleUp": 1.8630778940825257,
+    "content41": 0.5613949748128653,
+    "style14": 0.5769565091340337,
+    "ssim": 0.5593590901046991,
+    "sec": 0.050189883507497514,
+    "peakMemMB": 126.57328125
+   },
+   "stylizeSec": 61.9,
+   "secPerPair": 0.0774,
+   "peakMemGB": 0.402,
+   "n": 800,
+   "partial": false,
+   "error": null,
+   "skipped": null,
+   "metricsRc": 0,
+   "metricsSec": 93.0
+  }
+ },
+ "ref": "x8 (A R1 st-r1-eval-01)",
+ "paperTable1": {
+  "lpips": 0.3884,
+  "fid": 17.946,
+  "artFid": 26.305,
+  "cfsd": 0.2703,
+  "sec": 0.034,
+  "paramsM": 18.5,
+  "gmacs": 77.1,
+  "note": "CVPR 2025 Table 1 / 效率表：20 内容 × 40 风格 = 800 张（图源未写），512×512，RTX 3090；见 paper/paper_facts.md"
+ }
+}

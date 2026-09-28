@@ -22,3 +22,9 @@
 - 在跑：st-r2-abl-c-01 / st-r2-abl-d-01（04:46Z RUNNING，≈07:20–07:35Z 结束）→ 调度器自动推 st-r2-abl-c-ev-01 / st-r2-abl-d-ev-01 / st-r2-eval-03。后台 `watch2.py`（state/watch2.log）终态自动：训练 → kfetch 拉 results/*.json + samples/*.jpg + log 到 results/r2/raw/<slug>/ 并跑 `abl_compare.py --abl <slug> --name abl_c|abl_d`；评测 → `post_eval.py --slug <slug> --tag abl-c|abl-d|base2k`。
 - 沙箱重启后重做：`export KAGGLE_API_TOKEN=$(cat /data/samam/secrets/kaggle_token); nohup python3 watch2.py > state/watch2.out 2>&1 &`；看实时日志 `python3 klog.py <slug> --seconds 30`；三份评测齐后 `python3 abl_cd_table.py`（→ results/r2/abl_cd_table.md）；(d) 曲线按样本数对齐 `python3 abl_compare.py --abl st-r2-abl-d-01 --name abl_d`（batch 从 run.json 自动读）。
 - 若训练 kernel 非 COMPLETE：`kfetch.fetchMatching(api, 'oppenheimersith/<slug>', dsets/st-r2-abl-X01-ckpt, r'(ckpt/model_only\.pt|results/.*\.json)$')` → `kaggle datasets version -p dsets/st-r2-abl-X01-ckpt -m ... --dir-mode skip` → 把 plan 里对应 ev 条目的 deps 清空（list_commits 校 HEAD 后只改自己的 B.json）。
+
+## 07:20Z 补充（第三次重启后实测可用的最快路径）
+1. GitHub MCP `get_file_contents`（owner Nicholas022400701, repo nndl-samam, path train 或 results/r2 及子目录）→ `save_tool_result_to_file` 存 JSON。
+2. `python3 train/gh_pull.py <saved.json> <dest_dir>`（先从任意目录拉到 gh_pull.py 本体；它逐条 curl download_url，token 有效期只有几分钟，列目录后立刻拉）。
+3. 校验：`ls train | wc -l`（≥27）、`python3 -c "import train.ablate"`；`results/r2/raw/*/` 若缺，用 `kfetch.py` 从 Kaggle 输出重拉（COMPLETE 的 kernel 才能拉全）。
+4. 重新起 `watch2.py <未终态 slug…>`；不要重推任何 kernel（铁律）。

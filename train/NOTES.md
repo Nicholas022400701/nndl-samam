@@ -71,3 +71,10 @@
 - **patch 4 在 T4 上的真值**（04:5xZ 探针）：batch 8 第一步 OOM（14.34/14.56 GiB）；batch 4 6.702 s/step、峰值 15.21 GB（97%）；batch 2 3.653 s/step、峰值 14.23 GB。每张 1.68–1.83 s vs 基线 0.484 s（3.5–3.8×，A 的 MACs 比 3.4×）。显存不随 batch 线性（检查点后的峰值由非检查点部分/临时张量主导）。驱动选了 batch 2 × min(8000 步, 8483 s) ≈ 2322 步 ≈ 4644 张。
 - `kernels_output`（kaggle 2.2.4）只拉第一页 20 个文件不翻页 → 新 kernel 输出 > 20 个文件时必须用 `kfetch.fetchMatching` 分页；刚 COMPLETE 时与调度器同时 list 会 429 → 后处理先 sleep 120 s。
 - 沙箱只有 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀（overfit_test 100 步 id1 段 04:37Z 被杀，04:47Z 单独重跑）。
+
+## 12. 07:15Z 第三次沙箱重启 → 07:22Z 恢复；(c)(d) 出数（07:00–08:1xZ）
+- 重启把 `/data` 还原到旧快照（train/ 与 results/r2 回到几小时前）。恢复法：GitHub MCP `get_file_contents` 列目录（fields name/type/size/download_url）→ `save_tool_result_to_file` → `python3 train/gh_pull.py <saved.json> <dest>` 立刻 curl 全部文件（download_url 里的 token 短命，列完必须马上拉）。27 + 10 个文件 5 min 恢复，Kaggle 侧无影响（kernel 都在跑）。教训同 BRIEF §5：结果文件生成后立刻推 GitHub，本机只当缓存。
+- Kaggle 状态滞后：abl-c-ev-01 日志 07:14Z END_OF_LOG，`kernels_status` 07:37Z 才 COMPLETE（≈20 min）；abl-d-ev-01 无滞后。等终态时以状态为准，但可用 `klog.py` 先看日志判断是否已结束。
+- 本机 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀；一次只跑一个。
+- (d) 探针 vs 正式：探针 20 步 3.653 s/step，正式 2696 步均值 3.146（前几步含 cudnn/allocator 预热）；驱动用探针值预测步数偏保守 14%（2322 → 2696）。
+- 出数管线：`watch2.py <slugs>` 终态后 120 s → `post_eval.py`（评测）/ 训练 kernel 用 `kfetch.py` 拉 results/samples → `abl_compare.py --abl-batch`（按样本对齐）→ `abl_cd_table.py`（评测总表）→ `mkreport6.py`（REPORT §6/§7/§8 从 JSON 重写，可重复运行）。

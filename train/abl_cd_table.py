@@ -8,6 +8,7 @@ ap.add_argument('--out', default='/data/samam/results/r2')
 a = ap.parse_args()
 ROWS = [('官方 x8（200k×8）', 'st-r2-eval-02', 'ref'), ('基线 step 6675（53.4k 张）', 'st-r2-eval-02', 'ours'), ('基线 step 2000（16k 张）', 'st-r2-eval-03', 'ours'),
         ('(c) SAIN→IN，2000 步 batch 8', 'st-r2-abl-c-ev-01', 'ours'), ('(d) patch 4，batch 2', 'st-r2-abl-d-ev-01', 'ours'), ('(e) 去 identity loss，4048 步', 'st-r2-abl-e-ev-01', 'ours')]
+SAMPLES = {'st-r2-eval-02': ('53.4k', 8), 'st-r2-eval-03': ('16k', 8), 'st-r2-abl-c-ev-01': ('16k', 8), 'st-r2-abl-d-ev-01': ('5.4k', 2), 'st-r2-abl-e-ev-01': ('32.4k', 8)}
 COLS = [('lpipsAlex', 'LPIPS↓'), ('fid', 'FID↓'), ('artFid', 'ArtFID↓'), ('cfsd', 'CFSD↓'), ('contentUp', '内容损失(上游)↓'), ('styleUp', '风格损失(上游 5 层)↓'), ('style14', 'style14(低层)↓'), ('ssim', 'SSIM↑')]
 def load(slug):
     p = os.path.join(a.out, f'{slug}_summary.json')
@@ -19,7 +20,7 @@ for res in ('512', '256'):
     ref2k = None
     if S.get('st-r2-eval-03') and 'stages' in S['st-r2-eval-03']:
         ref2k = S['st-r2-eval-03']['stages'].get(res, {}).get('ours')
-    lines += [f'\n**{res}²（800 对）**\n', '| 配置 | ' + ' | '.join(c[1] for c in COLS) + ' | 步 | 推理 s/对 |', '| --- | ' + ' | '.join('---:' for _ in COLS) + ' | ---: | ---: |']
+    lines += [f'\n**{res}²（800 对）**\n', '| 配置 | ' + ' | '.join(c[1] for c in COLS) + ' | 步 | 样本 | batch | 推理 s/对 |', '| --- | ' + ' | '.join('---:' for _ in COLS) + ' | ---: | ---: | ---: | ---: |']
     for label, slug, which in ROWS:
         d = S.get(slug)
         if not d or 'stages' not in d or res not in d['stages']:
@@ -38,8 +39,9 @@ for res in ('512', '256'):
                 cell += f" ({(v - ref2k[k]) / ref2k[k] * 100:+.0f}%)"
             cells.append(cell)
         step = d.get('globalStep') if which == 'ours' else '200k'
+        smp, bs = (SAMPLES.get(slug, ('?', '?')) if which == 'ours' else ('1.6M', 8))
         sec = st.get('secPerPair') if which == 'ours' else m.get('sec')
-        lines.append(f'| {label} | ' + ' | '.join(cells) + f" | {step} | {sec if sec is None else f'{sec:.3f}'} |")
+        lines.append(f'| {label} | ' + ' | '.join(cells) + f" | {step} | {smp} | {bs} | {sec if sec is None else f'{sec:.3f}'} |")
         out['rows'].append({'res': res, 'label': label, 'slug': slug, 'which': which, 'globalStep': step, 'metrics': {k: m.get(k) for k, _ in COLS}})
 txt = '\n'.join(lines).strip() + '\n'
 open(os.path.join(a.out, 'abl_cd_table.md'), 'w').write(txt)

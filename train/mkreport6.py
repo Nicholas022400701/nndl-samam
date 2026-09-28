@@ -93,7 +93,8 @@ sec6 = f"""## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与�
 **(c) SAIN→IN**
 - 事实：同 seed、同数据顺序、同 2000 步下，(c) 的四项训练损失全程低于基线（500/1000/1500/末 100 步窗见上表；末 100 步 content {cw[0]:.2f} vs {bw[0]:.2f}（{(cw[0] / bw[0] - 1) * 100:+.1f}%），style {cs[0]:.2f} vs {bs[0]:.2f}（{(cs[0] / bs[0] - 1) * 100:+.1f}%），id1×70 {win(LC, sC - 100, sC, 'id_loss1')[0]:.2f} vs {win(LB, sC - 100, sC, 'id_loss1')[0]:.2f}，id2 {win(LC, sC - 100, sC, 'id_loss2')[0]:.2f} vs {win(LB, sC - 100, sC, 'id_loss2')[0]:.2f}）。
 - 事实：step 2000 权重评测 512² LPIPS {rel('st-r2-abl-c-ev-01', '512', 'lpipsAlex')}、FID {rel('st-r2-abl-c-ev-01', '512', 'fid')}、ArtFID {rel('st-r2-abl-c-ev-01', '512', 'artFid')}、CFSD {rel('st-r2-abl-c-ev-01', '512', 'cfsd')}、content(上游) {rel('st-r2-abl-c-ev-01', '512', 'contentUp')}、style(上游) {rel('st-r2-abl-c-ev-01', '512', 'styleUp')}、style14 {rel('st-r2-abl-c-ev-01', '512', 'style14')}、SSIM {rel('st-r2-abl-c-ev-01', '512', 'ssim')}；对照基线 step 6675（多看 2.3× 样本）：LPIPS {m('st-r2-eval-02', '512', 'lpipsAlex'):.4f}、FID {m('st-r2-eval-02', '512', 'fid'):.2f}、ArtFID {m('st-r2-eval-02', '512', 'artFid'):.2f}、style(上游) {m('st-r2-eval-02', '512', 'styleUp'):.3f}、style14 {m('st-r2-eval-02', '512', 'style14'):.3f}、SSIM {m('st-r2-eval-02', '512', 'ssim'):.3f}。
-- 读法：在 2000 步这个尺度上，去掉风格条件化归一化**没有让训练变差，反而更快下降**；可能的解释是 SAIN 的风格调制在早期更难拟合、IN 的固定 affine 更容易优化——这是假设，本组数据不能检验。论文 Table 2 的结论是关于收敛后的模型（200k 步）；本组只到 2000 步（官方的 1%），**不能推断 SAIN 在收敛时无用**。另：评测里的 style(上游)/style14 与训练 style 项同属 VGG 均值/方差族，不是独立证据；FID/ArtFID/CFSD 独立一些。
+- 事实（同步数评测，基线 step 2000 = `st-r2-eval-03`）：(c) 在 512² 与 256² 各 8 项指标里 7 项好于基线 step 2000——LPIPS −12%/−12%、内容损失 −21%/−21%、风格损失 −20%/−12%、style14 −28%/−21%、CFSD −8%/−11%、SSIM +11%/+16%、ArtFID −3%/−1%；唯一例外 FID +1%/+3%（800 张 vs 40 张风格图的 FID 噪声大于此差，见 §4 ③）。(c) 2000 步的风格损失 2.917 介于基线 step 2000（3.637）与 step 6675（2.446，多看 2.3× 样本）之间。
+- 读法：在 2000 步这个尺度上，去掉风格条件化归一化**没有让训练变差，反而更快下降，同步数评测也更好**；可能的解释是 SAIN 的风格调制在早期更难拟合、IN 的固定 affine 更容易优化——这是假设，本组数据不能检验。论文 Table 2 的结论是关于收敛后的模型（200k 步）；本组只到 2000 步（官方的 1%），**不能推断 SAIN 在收敛时无用**。另：评测里的 style(上游)/style14 与训练 style 项同属 VGG 均值/方差族，不是独立证据；FID/ArtFID/CFSD 独立一些。
 - 局限：单 seed；2000 步；差异是否随训练拉长而反转未知；(c) 的 s/step 快 {(1 - runC['secPerStep'] / base['secPerStep']) * 100:.1f}% 是同一 kernel 类型不同会话的测量，未做 A/B 同卡复测。
 
 **(d) patch 4（batch 2，5.4k 张）vs 基线 patch 8（batch 8）**
@@ -108,7 +109,7 @@ R = open(os.path.join(O, 'REPORT.md')).read()
 i = R.index('\n## 6. '); j = R.index('\n## 7. ')
 R = R[:i + 1] + sec6 + '\n' + R[j:]
 # §7 成本行
-if 'st-r2-abl-c-01 |' not in R:
+if '| st-r2-abl-c-01 | 1.978 h' not in R:
     rows = ("| st-r2-abl-c-01 | 1.978 h（调度器 04:44:50Z 推，07:00:24Z 前 COMPLETE；kernel 内训练 7001.5 s） |\n"
             "| st-r2-abl-d-01 | 2.474 h（04:44:52Z 推，07:15:35Z COMPLETE；探针 366 s + 正式 8499 s） |\n"
             "| st-r2-abl-c-ev-01 | ≈0.22 h（07:00:32Z 推；kernel 内 752 s；Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END） |\n"
@@ -131,5 +132,12 @@ if 'abl_cd_table.md' not in R:
         "- Kaggle：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03（均私有，账号 oppenheimersith）；dataset `st-r2-train01-ckpt` v2（+ step_002000_model_only.pt）")
 # 页首状态行
 R = re.sub(r'^> 状态（[^\n]*\n', f"> 状态（{now}）：训练 `st-r2-train-01` 与评测 `st-r2-eval-02` 完成（§2–§4）；消融 (e) 去 identity → 塌缩（§5）；消融 (c) SAIN→IN 与 (d) patch 4 训练+评测完成（§6）；{'基线 step 2000 评测 `st-r2-eval-03` 完成，总表相对差齐' if rep.get('st-r2-eval-03') else '基线 step 2000 评测 `st-r2-eval-03` 待调度器推出'}。\n", R, count=1, flags=re.M)
+
+# §0 补一句消融
+abl0 = "消融（全部单 seed、短程，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。"
+if '消融（全部单 seed、短程，§5–§6）' not in R:
+    i0 = R.index('\n## 1. '); R = R[:i0] + '\n' + abl0 + '\n' + R[i0:]
+else:
+    R = re.sub(r'消融（全部单 seed、短程，§5–§6）：[^\n]*', abl0, R, count=1)
 open(os.path.join(O, 'REPORT.md'), 'w').write(R)
 print('REPORT.md written', len(R), 'chars; eval-03', 'present' if rep.get('st-r2-eval-03') else 'absent')
