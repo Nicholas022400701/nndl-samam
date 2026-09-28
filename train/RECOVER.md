@@ -12,3 +12,8 @@
 
 **02:15Z 铁律（协调者）**：orch/plan/B.json 里的条目只由调度器推。确要手推：先把该条目 adopt:true 提交并 push 到 GitHub → 再 kaggle push，绝不反过来。`kag.py push` 现在推前先问 Kaggle 该 slug 是否已存在，存在一律拒绝（--force 也不放行）。02:07Z 事故：调度器 02:04:43Z 已推 st-r2-abl-e-01，我 02:07:44Z 又推一版 → 同一 kernel 两个会话并行（旧版幽灵占槽、配额 2×）。
 **Kaggle 事实**：kernel_sources 指向的 kernel 若最新版本不是 COMPLETE（如 st-r2-train-01 CANCEL），其输出**不会挂载**到下游 kernel（st-r2-eval-01 因此 ERROR：ckpt not found，而 API 能下载到该文件）。要给下游用的 ckpt 做成 dataset（`kaggle datasets create -p dsets/<name> --dir-mode skip`，本例 st-r2-train01-ckpt：model_only.pt 79 MB + run.json + losses.json）。单文件拉取：`KaggleApi().kernels_output(kernel, path, file_pattern=r'ckpt/model_only\.pt$')`。
+
+## 02:40Z 补充（E 879f95e 之后）
+- 调度链 run 10/11（到 ≈13:10Z）跑的是旧代码 1c38a23：**没有 adopt 字段**，plan 里未 pushedAt 的条目一律当普通条目推；对账号上已存在的 slug 只 adopt 不推。所以 13:10Z（或链重启）前若必须手推：**先 kaggle push、再登记 plan**（与 02:15Z 铁律顺序相反）；run 12 起（879f95e：adopt 生效、每轮从 plan 重读 needH/timeoutSec、父作业 resume 改 false 时撤掉未推的 -r1）再按"先 adopt:true 提交、再手推"。目前 B 没有任何手推计划。
+- 02:34:50Z 轮实证：eval-02 push 被 Kaggle 拒 "Maximum batch GPU session count of 2 reached."（abl-e-01 双会话占满 2 槽），调度器记 lastPushError 每轮重试；≈03:41Z 会话结束后的第一轮推得上。
+- 后台 `watch.py`（state/watch.log）每 180 s 查 eval-02/abl-e-01；eval-02 终态自动 `post_eval.py`（→ results/r2/st-r2-eval-02_summary.json + _table.md + raw/st-r2-eval-02/），abl-e-01 终态自动拉 ckpt/model_only.pt + run/losses 到 dsets/st-r2-abl-e01-ckpt/；之后手动 `kaggle datasets version -p dsets/st-r2-abl-e01-ckpt -m "abl-e-01 ckpt" --dir-mode skip`，若 abl-e-01 非 COMPLETE 再把 plan/B.json 里 abl-e-ev-01 的 deps 清空。
