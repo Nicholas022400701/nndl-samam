@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":0.945150492,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv || true\n"}
+,{"stream_name":"stdout","time":0.979930558,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":0.979969928,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.979974318,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.986918897,"data":"$ python -c \"import torch;print(torch.__version__, torch.version.cuda)\"\n"}
+,{"stream_name":"stdout","time":8.200047332,"data":"2.10.0+cu128 12.8\n"}
+,{"stream_name":"stdout","time":10.491666882,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam.git /kaggle/working/SaMam \u0026\u0026 git -C /kaggle/working/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":11.786950482,"data":"$ pip install -q einops 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":16.355249171,"data":"$ pip install -q lpips 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":20.179917772,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.8/53.8 kB 1.4 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":20.179960063,"data":"$ pip install -q scikit-image 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":23.571627765,"data":"setup done 23s\n"}
+,{"stream_name":"stdout","time":23.571676022,"data":"$ python ext/eval_ckpt.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --ckpt model_only.pt --out /kaggle/working --eval-list ext/eval_list.json --eval-res 512,256 --metrics-py ext/metrics.py --art-inception art_inception.pth --max-seconds 2700 --mamba 2 --tag short\n"}
+,{"stream_name":"stderr","time":504.97648954,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":504.976590805,"data":"  File \"/kaggle/working/ext/eval_ckpt.py\", line 63, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":504.976704197,"data":"    assert ckPath, f'ckpt not found: {a.ckpt}'\n"}
+,{"stream_name":"stderr","time":504.976786601,"data":"           ^^^^^^\n"}
+,{"stream_name":"stderr","time":504.976797423,"data":"AssertionError: ckpt not found: model_only.pt\n"}
+,{"stream_name":"stdout","time":505.738941263,"data":"cmd rc=1 total 505s\n"}
+,{"stream_name":"stdout","time":505.738977141,"data":"$ rm -rf /kaggle/working/SaMam/.git\n"}
+,{"stream_name":"stderr","time":508.04853804,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":508.048569166,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":508.351069666,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":508.351109522,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":509.032158129,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":510.386510232,"data":"[NbConvertApp] Writing 368718 bytes to __results__.html\n"}
+]

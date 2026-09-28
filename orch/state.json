@@ -468,9 +468,19 @@
    "wallSource": "kernel log"
   },
   "st-r2-abl-e-01": {
+   "gpu": true,
+   "kernelHash": "f3d60442247e",
    "needH": 3.1,
    "owner": "B",
-   "timeoutSec": 12600
+   "pushedAt": "2026-09-28T02:04:42Z",
+   "status": "PUSHED",
+   "timeoutSec": 12600,
+   "version": 1
+  },
+  "st-r2-abl-e-ev-01": {
+   "needH": 0.5,
+   "owner": "B",
+   "timeoutSec": 3600
   },
   "st-r2-data-01": {
    "adopted": true,
@@ -497,6 +507,88 @@
    "statusAt": "2026-09-27T15:54:25Z",
    "timeoutSec": 36000,
    "wallH": 0.362,
+   "wallSource": "kernel log"
+  },
+  "st-r2-eval-01": {
+   "adopted": true,
+   "adoptedAt": "2026-09-28T02:04:34Z",
+   "endedAt": "2026-09-28T02:04:34Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetched": [
+    "SaMam/Figs/Fig1.png",
+    "SaMam/Figs/Fig2.png",
+    "SaMam/LOSS/vgg_ckp/readme.md",
+    "SaMam/TEST/checkpoint/readme.md",
+    "SaMam/TEST/test_images/content/autumn.jpg",
+    "SaMam/TEST/test_images/content/content_01.jpg",
+    "SaMam/TEST/test_images/content/content_02.jpg",
+    "SaMam/TEST/test_images/content/content_03.jpg",
+    "SaMam/TEST/test_images/content/content_04.jpg",
+    "SaMam/TEST/test_images/content/content_05.jpg",
+    "SaMam/TEST/test_images/content/girl.jpg",
+    "SaMam/TEST/test_images/style/style_02.jpg",
+    "SaMam/TEST/test_images/style/style_03.jpg",
+    "SaMam/TEST/test_images/style/style_04.jpg",
+    "SaMam/TEST/test_images/style/style_05.jpg",
+    "SaMam/TRAIN/Dataset/readme.md",
+    "SaMam/TRAIN/test_images/content/content_01.jpg",
+    "SaMam/TRAIN/test_images/content/content_02.jpg",
+    "SaMam/TRAIN/test_images/content/content_03.jpg",
+    "SaMam/TRAIN/test_images/content/content_04.jpg",
+    "SaMam/TRAIN/test_images/content/content_05.jpg",
+    "SaMam/TRAIN/test_images/style/style_02.jpg",
+    "SaMam/TRAIN/test_images/style/style_03.jpg",
+    "SaMam/TRAIN/test_images/style/style_04.jpg",
+    "SaMam/TRAIN/test_images/style/style_05.jpg",
+    "SaMam/readme.md",
+    "ext/eval_list.json",
+    "results/eval_report.json"
+   ],
+   "fetchedAt": "2026-09-28T02:04:41Z",
+   "fetchedBytes": 9120598,
+   "gpu": true,
+   "lastRunTime": "2026-09-28T00:46:57Z",
+   "needH": 0.5,
+   "owner": "B",
+   "pushedAt": "2026-09-28T00:46:57Z",
+   "skipped": [
+    "SaMam/ARCHI/Decoder.py",
+    "SaMam/ARCHI/LoE.py",
+    "SaMam/ARCHI/Patch_EmbedNN.py",
+    "SaMam/ARCHI/SAVSSG.py",
+    "SaMam/ARCHI/SAVSSM/SAVSSM.py",
+    "SaMam/ARCHI/SAVSSM/SS2D_Decoder.py",
+    "SaMam/ARCHI/SAVSSM/common/SAIN.py",
+    "SaMam/ARCHI/SAVSSM/common/SCM.py",
+    "SaMam/ARCHI/SAVSSM/common/SConv.py",
+    "SaMam/ARCHI/SS2D_Encoder.py",
+    "SaMam/ARCHI/StyleEmbedder.py",
+    "SaMam/ARCHI/VSSM.py",
+    "SaMam/ARCHI/archi_utils.py",
+    "SaMam/ARCHI/selective_scan_torch.py",
+    "SaMam/LICENSE",
+    "SaMam/LOSS/loss_util.py",
+    "SaMam/LOSS/losses.py",
+    "SaMam/MODEL/SaMam_model.py",
+    "SaMam/TEST/test_image.py",
+    "SaMam/TEST/test_utils.py",
+    "SaMam/TRAIN/lightning_module/datamodule.py",
+    "SaMam/TRAIN/lightning_module/dataset.py",
+    "SaMam/TRAIN/lightning_module/lightningmodel.py",
+    "SaMam/TRAIN/train_SaMam.py",
+    "ext/__pycache__/samam_ext.cpython-312.pyc",
+    "ext/ablate/__init__.py",
+    "ext/ablate/__pycache__/__init__.cpython-312.pyc",
+    "ext/eval_ckpt.py",
+    "ext/metrics.py",
+    "ext/samam_ext.py",
+    "ext/vendor/inception_artfid.py"
+   ],
+   "status": "ERROR",
+   "statusAt": "2026-09-28T02:04:34Z",
+   "timeoutSec": 3600,
+   "wallH": 0.142,
    "wallSource": "kernel log"
   },
   "st-r2-speed-01": {
@@ -5185,6 +5277,20 @@
    "gpuBusy": 0,
    "quotaRemainH": 14.581,
    "unknown": false
+  },
+  {
+   "actions": [
+    "adopted st-r2-eval-01",
+    "st-r2-eval-01 ERROR",
+    "fetched st-r2-eval-01 28 files",
+    "pushed st-r2-abl-e-01"
+   ],
+   "at": "2026-09-28T02:04:34Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "quotaRemainH": 14.439,
+   "unknown": false
   }
  ],
  "seen": {
@@ -5229,5 +5335,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-27T23:48:50Z"
+ "updatedAt": "2026-09-28T02:04:34Z"
 }

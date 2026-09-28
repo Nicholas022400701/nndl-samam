@@ -1,0 +1,29 @@
+{
+ "config": {
+  "upstream": "/kaggle/working/SaMam",
+  "vgg": "vgg_normalised.pth",
+  "ckpt": "model_only.pt",
+  "out": "/kaggle/working",
+  "eval_list": "ext/eval_list.json",
+  "eval_res": "512,256",
+  "eval_nstyles": 0,
+  "eval_content_dir": null,
+  "eval_style_dir": null,
+  "metrics_py": "ext/metrics.py",
+  "art_inception": "art_inception.pth",
+  "max_seconds": 2700.0,
+  "metrics_timeout": 1200,
+  "reserve": 150,
+  "mamba": 2,
+  "tag": "short",
+  "grid": 6,
+  "device": null
+ },
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "stages": {},
+ "status": "running",
+ "elapsedSec": 8.3
+}
