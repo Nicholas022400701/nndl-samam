@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":1.184644733,"data":"env keys: ['KAGGLE_API_V1_TOKEN', 'KAGGLE_CONTAINER_NAME', 'KAGGLE_DATA_PROXY_PROJECT', 'KAGGLE_DATA_PROXY_TOKEN', 'KAGGLE_DATA_PROXY_URL', 'KAGGLE_DOCKER_IMAGE', 'KAGGLE_GCP_ZONE', 'KAGGLE_GRPC_DATA_PROXY_URL', 'KAGGLE_KERNEL_INTEGRATIONS', 'KAGGLE_KERNEL_RUN_TYPE', 'KAGGLE_URL_BASE', 'KAGGLE_USER_SECRETS_TOKEN']\n"}
+,{"stream_name":"stdout","time":1.184719866,"data":"KAGGLE_DATA_PROXY_PROJECT = kaggle-161607\n"}
+,{"stream_name":"stdout","time":1.1847281920000001,"data":"KAGGLE_DATA_PROXY_URL = https://dp.kaggle.net\n"}
+,{"stream_name":"stdout","time":1.18473358,"data":"KAGGLE_GCP_ZONE = us-west1-a\n"}
+,{"stream_name":"stdout","time":1.184738968,"data":"KAGGLE_GRPC_DATA_PROXY_URL = dp.kaggle.net:443\n"}
+,{"stream_name":"stdout","time":1.184743959,"data":"KAGGLE_KERNEL_INTEGRATIONS = \n"}
+,{"stream_name":"stdout","time":1.184749093,"data":"KAGGLE_KERNEL_RUN_TYPE = Batch\n"}
+,{"stream_name":"stdout","time":1.18475416,"data":"KAGGLE_URL_BASE = https://api.kaggle.com\n"}
+,{"stream_name":"stdout","time":1.184759361,"data":"heartbeat 1 t=0s\n"}
+,{"stream_name":"stdout","time":11.184855005,"data":"heartbeat 2 t=10s\n"}
+,{"stream_name":"stdout","time":21.185166518,"data":"heartbeat 3 t=20s\n"}
+,{"stream_name":"stdout","time":31.18556206,"data":"heartbeat 4 t=30s\n"}
+,{"stream_name":"stdout","time":41.18574223,"data":"heartbeat 5 t=40s\n"}
+,{"stream_name":"stdout","time":51.186005116,"data":"heartbeat 6 t=50s\n"}
+,{"stream_name":"stdout","time":61.186205907,"data":"heartbeat 7 t=60s\n"}
+,{"stream_name":"stdout","time":71.186410329,"data":"heartbeat 8 t=70s\n"}
+,{"stream_name":"stdout","time":81.186756352,"data":"heartbeat 9 t=80s\n"}
+,{"stream_name":"stdout","time":91.187025894,"data":"heartbeat 10 t=90s\n"}
+,{"stream_name":"stdout","time":101.187380843,"data":"heartbeat 11 t=100s\n"}
+,{"stream_name":"stdout","time":111.187611499,"data":"heartbeat 12 t=110s\n"}
+,{"stream_name":"stdout","time":121.187962898,"data":"heartbeat 13 t=120s\n"}
+,{"stream_name":"stdout","time":131.188171539,"data":"heartbeat 14 t=130s\n"}
+,{"stream_name":"stdout","time":141.188566042,"data":"heartbeat 15 t=140s\n"}
+,{"stream_name":"stdout","time":151.18876788,"data":"heartbeat 16 t=150s\n"}
+,{"stream_name":"stdout","time":161.189015903,"data":"heartbeat 17 t=160s\n"}
+,{"stream_name":"stdout","time":171.189139662,"data":"heartbeat 18 t=170s\n"}
+,{"stream_name":"stdout","time":181.189481069,"data":"heartbeat 19 t=180s\n"}
+,{"stream_name":"stdout","time":191.189848972,"data":"heartbeat 20 t=190s\n"}
+,{"stream_name":"stdout","time":201.190212167,"data":"heartbeat 21 t=200s\n"}
+,{"stream_name":"stdout","time":211.190588138,"data":"heartbeat 22 t=210s\n"}
+,{"stream_name":"stdout","time":221.190780305,"data":"heartbeat 23 t=220s\n"}
+,{"stream_name":"stdout","time":231.190988474,"data":"heartbeat 24 t=230s\n"}
+,{"stream_name":"stdout","time":241.191841139,"data":"done\n"}
+,{"stream_name":"stderr","time":244.402187883,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":244.402283152,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":244.976706669,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":244.976764235,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":247.27846583,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":249.129887896,"data":"[NbConvertApp] Writing 277956 bytes to __results__.html\n"}
+]

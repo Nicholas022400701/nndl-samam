@@ -1,0 +1,132 @@
+{
+ "config": {
+  "upstream": "/kaggle/working/SaMam",
+  "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
+  "ckpt": "model_only.pt",
+  "out": "/kaggle/working",
+  "eval_list": "ext/eval_list.json",
+  "eval_res": "512,256",
+  "eval_nstyles": 0,
+  "eval_content_dir": null,
+  "eval_style_dir": null,
+  "metrics_py": "ext/metrics.py",
+  "art_inception": "art_inception.pth",
+  "max_seconds": 2700.0,
+  "metrics_timeout": 1200,
+  "reserve": 150,
+  "mamba": 2,
+  "tag": "abl-e",
+  "grid": 6,
+  "device": null
+ },
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "Tesla T4",
+ "device": "cuda",
+ "stages": {
+  "abl-e_r512": {
+   "res": 512,
+   "nContent": 20,
+   "nStyles": 40,
+   "n": 800,
+   "partial": false,
+   "stylizeSec": 103.5,
+   "secPerPair": 0.1294,
+   "peakMemGB": 0.402,
+   "metricsRc": 0,
+   "metricsTail": [
+    "100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 548M/548M [00:02<00:00, 246MB/s]",
+    "/kaggle/working/ext/metrics.py:130: LinAlgWarning: Matrix is singular. The result might be inaccurate or the array might not have a square root.",
+    "  covmean = linalg.sqrtm(s1.dot(s2))"
+   ],
+   "metricsSec": 310.3
+  },
+  "abl-e_r256": {
+   "res": 256,
+   "nContent": 20,
+   "nStyles": 40,
+   "n": 800,
+   "partial": false,
+   "stylizeSec": 38.7,
+   "secPerPair": 0.0484,
+   "peakMemGB": 0.402,
+   "metricsRc": 0,
+   "metricsTail": [
+    "  warnings.warn(msg)",
+    "/kaggle/working/ext/metrics.py:130: LinAlgWarning: Matrix is singular. The result might be inaccurate or the array might not have a square root.",
+    "  covmean = linalg.sqrtm(s1.dot(s2))"
+   ],
+   "metricsSec": 91.8
+  }
+ },
+ "status": "done",
+ "elapsedSec": 606.8,
+ "inputMounts": [
+  "/kaggle/input/datasets",
+  "/kaggle/input/datasets/awsaf49",
+  "/kaggle/input/datasets/awsaf49/coco-2017-dataset",
+  "/kaggle/input/datasets/<u>",
+  "/kaggle/input/datasets/<u>/st-assets",
+  "/kaggle/input/datasets/<u>/st-r2-abl-e01-ckpt",
+  "/kaggle/input/datasets/steubk",
+  "/kaggle/input/datasets/steubk/wikiart",
+  "/kaggle/input/notebooks",
+  "/kaggle/input/notebooks/<u>",
+  "/kaggle/input/notebooks/<u>/st-r2-abl-e-01"
+ ],
+ "ckpt": "/kaggle/input/notebooks/<u>/st-r2-abl-e-01/ckpt/model_only.pt",
+ "globalStep": 4048,
+ "hyperParameters": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0,
+  "style_weight": 7.0,
+  "content_weight": 7.0,
+  "lambda1": 70.0,
+  "lambda2": 1.0,
+  "lr": 0.0001,
+  "identity": 0,
+  "variant": "base"
+ },
+ "model": {
+  "nVSSMs": 2,
+  "nSAVSSMs": 2,
+  "nSAVSSGs": 2,
+  "embed_dim": 256,
+  "patch_size": 8,
+  "representation_dim": 64,
+  "d_state": 16,
+  "expand": 2.0,
+  "compress_ratio": 8,
+  "squeeze_factor": 8,
+  "mamba_from_trion": 0
+ },
+ "variant": "base",
+ "nReplaced": 0,
+ "missingKeys": [],
+ "unexpectedKeys": [],
+ "paramsM": 19.772,
+ "mamba": 2,
+ "mambaInfo": {
+  "mamba": "installed",
+  "wheels": [
+   "https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
+   "https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl"
+  ],
+  "sec": 52
+ },
+ "contentDir": "/kaggle/input/datasets/awsaf49/coco-2017-dataset/coco2017/val2017",
+ "styleDir": "/kaggle/input/datasets/steubk/wikiart",
+ "vgg": "/kaggle/input/datasets/<u>/st-assets/vgg_normalised.pth",
+ "artInception": "/kaggle/input/datasets/<u>/st-assets/art_inception.pth",
+ "missingContent": [],
+ "missingStyle": []
+}
