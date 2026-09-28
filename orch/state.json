@@ -15,7 +15,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T19:04:15Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T19:24:26Z",
+   "statusAt": "2026-09-28T19:44:36Z",
    "timeoutSec": 4700,
    "version": 1
   },
@@ -170,12 +170,15 @@
    "wallSource": "kernel log"
   },
   "lab-quartz-02": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "64bd215a3d43",
+   "lastRunTime": "2026-09-28T19:24:30Z",
    "needH": 0.7,
    "owner": "A",
    "pushedAt": "2026-09-28T19:24:30Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T19:44:36Z",
    "timeoutSec": 4800,
    "version": 1
   },
@@ -1720,6 +1723,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 24.019,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T19:44:36Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 23.348,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1764,5 +1777,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T19:24:26Z"
+ "updatedAt": "2026-09-28T19:44:36Z"
 }
