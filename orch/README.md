@@ -1,6 +1,6 @@
 # orch · 稳定编排（agent E）
 
-沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮：一条 `workflow_dispatch` 自续链（每个 run 跑 330 min、每轮后排好一个后继 run），外加 `*/15` cron 看门狗（没有活着的链 run 就重新 dispatch 一条，02:27Z 起，953b7e4）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
+沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮：一条 `workflow_dispatch` 自续链（每个 run 跑 330 min、每轮后排好一个后继 run），外加 `*/15` cron 看门狗（没有活着的链 run 就重新 dispatch 一条，02:25Z 起，953b7e4）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
 
 ## 登记一个作业（只写自己的文件 `orch/plan/<X>.json`，不改 `plan.json`）
 
@@ -25,7 +25,7 @@
 | `priority` | 同一 owner 内数字小的先推 |
 | `resume` | `true`：作业 `ERROR` / `CANCEL_ACKNOWLEDGED` 后自动生成一次续跑作业 `<id>-r1`（kernel 文件原样复制到 `orch/kernels/<id>-r1/`，把失败的 kernel 加进 `kernel_sources`，其输出挂在 `/kaggle/input/<id>/`）。**main.py 自己负责检测该目录下的 checkpoint 并续训**，调度器不改代码 |
 | `fetchSkip` | 可选，glob 数组：匹配的输出文件留在 Kaggle 不取回（叠加在 `plan.json` 全局 `fetchSkip` 之上）。例：`["frames/**", "out/**/*.png"]` |
-| `adopt` | 可选，`true`：调度器永不推这个作业，只等 slug 出现在账号上就接管（记账、取输出、resume 照常）。给要自己手推的 kernel 用：**先把带 `adopt: true` 的条目推到 GitHub，再 kaggle push**（kag-sched 953b7e4 起支持；日志显示 `manual job, waiting to adopt`） |
+| `adopt` | 可选，`true`：调度器永不推这个作业，只等 slug 出现在账号上就接管（记账、取输出、resume 照常）。给要自己手推的 kernel 用：**先把带 `adopt: true` 的条目推到 GitHub，再 kaggle push**（kag-sched 953b7e4 起支持；日志显示 `manual job, waiting to adopt`）。**注意**：run 10/11 检出的是旧代码 1c38a23，不认这个字段，新代码从 run 12（≈13:10Z）或链重启后起生效；在此之前手推只能按旧顺序"先 kaggle push、再登记" |
 
 3. 用 MCP `push_files` 推 `orch/plan/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 15 min）调度器读到就会按规则推。
 
@@ -36,6 +36,8 @@
 - 推之前对 kernel 目录全部文件做匿名自检（`plan.json` 的 `forbidden` 正则，不分大小写），命中则该作业标 `blocked`，改了文件会自动重查。
 - 已 `COMPLETE` / `ERROR` / `CANCEL_ACKNOWLEDGED` 的作业取回输出到 `results/<owner 目录>/raw/<slug>/`：只取 `.json .md .txt .csv .log`（单个 ≤ 20 MB）和 `.png .jpg .jpeg .webp .gif .svg`（单个 ≤ 5 MB），**每个 kernel 总量 ≤ 20 MB**（13:40Z 协调者定，原 50 MB）；命中 `fetchSkip` 的文件一律不取——全局默认 `frames/**`、`*.mp4`、`*.npy`、`*.pt`、`*.ckpt`、`*.tar`（`plan.json`），再加作业自己的 `fetchSkip`；glob 不分大小写，对整条路径和每一级尾部子路径都试（`frames/**` 命中 `out/frames/0001.jpg`；`*`/`**` 都能跨 `/`；`out/**/*.png` 命中 `out/figs/a.png`、不命中 `out/a.png`）。其余列在 `_manifest.json` 的 `skipped`（原因 `type` / `size` / `total` / `fetchSkip`）。文本里的用户名替换成 `<u>`。每个 kernel 只取一次，事后改 `fetchSkip` 不会重取。帧图、mp4、权重、tar 留在 Kaggle 输出里手工取，或在 kernel 里另存 dataset。
 - 墙钟记账：取到 kernel 日志（`<slug>.log`）时用其最后一条时间戳；否则 push → 首次看到终态（最多多算 15 min）。
+- 未推出的条目每轮从 plan 重读 `owner` / `needH` / `timeoutSec`（kag-sched 879f95e 起；之前 state 只记第一次读到的定义：abl-e-01 在 state 里一直是 13 点的 3.1 h / 12600 s，plan 早改成 2.0 / 7200，多预留 1.1 h；push 用的超时一直取自 plan，没错）。已推出的作业保留推出时的值。
+- 自动生成的续跑作业 `<id>-r1` 若还没推出、而原作业的 `resume` 已改回 `false`，下一轮从 state 里撤掉（879f95e 起）。02:34Z 协调者已删掉 st-r2-train-01-r1 的 kernel 文件，旧代码下它被 blocked，新代码下被撤掉。
 - **已经在 Kaggle 上存在的 slug 不会再推**（adopt）：你在沙箱手推过的 kernel 也可以登记（不限 24 h 内），调度器只接管查状态、取输出和记账；每次真推之前还会再探测一次该 slug 是否已在账号上，存在就 adopt。state.json 丢了也不会重推。登记时已结束的 kernel，墙钟先按你填的 needH 记，取到 kernel 日志后改为日志时长。
 - **铁律（协调者 02:04Z 原话）："plan 里的条目只由调度器推；要手推必须先把条目 adopt:true 提交 push 到 GitHub，再 kaggle push"**。反过来的顺序就是 02:04–02:08Z 的双推：st-r2-abl-e-01 登记后未标 `adopt`，调度器与 B 各推了一版，多烧一份配额。没有 `adopt` 的条目一到可运行就会被推。
 - 调度器不会取消任何 kernel（API 没有 cancel）。
