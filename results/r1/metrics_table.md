@@ -49,3 +49,14 @@ AdaIN / StyTR² 官方权重与 SaMam x8 官方锚在同一 session、同 R1 协
 | 论文 Table 1 StyTR²（同上） | 800 | 0.4992 | 25.204 | 39.285 | 0.4226 | — | — | — | 0.385 | — | 35.39 |
 
 校准（我们 − 论文）：LPIPS SaMam 0.080 / StyTR² 0.035；FID SaMam 6.044 / StyTR² -4.078；ArtFID SaMam 10.384 / StyTR² -5.335；CFSD SaMam -0.132 / StyTR² -0.267。图源不同、40 张参考、CFSD 口径不确定——只看量级与顺序；与 lab-quartz-01 合并的归因见 `results/r1/gap_attribution.md`。同协议排序：内容保真族（LPIPS / 内容 / SSIM / CFSD）SaMam < StyTR² < AdaIN（成对胜率 ≥ 75%，LPIPS/SSIM ≥ 96%）；VGG 风格损失 StyTR² < AdaIN < SaMam；FID/ArtFID（40 张参考）AdaIN < StyTR² < SaMam，与论文方向相反、差 2.9–4.3 与 40 张参考的 bootstrap 半宽 ≈2 同量级——不作强结论。读数全文见 baselines_512.md §0。
+
+## 四网 FID 参考池扫描（lab-quartz-03，512²，同池同 20 张内容，每网 800 张，N_r = 首 N_r 张参考 / 未用画 N_r 张）
+
+| 网络 | LPIPS(800) | FID@40 | FID@200 | FID@1000 | FID@1000 未用 | ArtFID@40 | ArtFID@1000 | 前向 s | 参数 M |
+|---|---|---|---|---|---|---|---|---|---|
+| AdaIN | 0.6021 | 24.53 | 17.10 | 13.49 | 13.04 | 40.90 | 23.21 | 0.065 | 7.011 |
+| StyTR² | 0.5040 | 25.75 | 17.03 | 12.73 | 12.61 | 40.24 | 20.65 | 0.328 | 35.394 |
+| SaMam x8 | 0.4486 | 28.40 | 19.78 | 15.64 | 15.57 | 42.59 | 24.11 | 0.113 | 19.772 |
+| SaMam x4 | 0.5203 | 26.01 | 18.07 | 14.08 | 13.80 | 41.07 | 22.93 | 0.423 | 20.141 |
+
+预注册判据“N_r = 1000 的四网 FID 排序 = N_r = 40 的排序”：**不一致**，但只是 AdaIN ↔ StyTR² 互换（差 −1.22 / +0.07 / +0.76，在 bootstrap 噪声内）；SaMam x8 在三个 N_r、两种参考下 FID / ArtFID 均为四网最高，paired bootstrap 200 次 x8 < StyTR²、x8 < AdaIN 频率 0.0，x4 < x8 频率 1.0。x8 六个值与 quartz-01 逐位相同。来源 `results/r1/pool_scan_512.md`（`common/post_quartz03.py`）。
