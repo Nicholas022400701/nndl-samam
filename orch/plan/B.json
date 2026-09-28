@@ -143,5 +143,57 @@
   "resume": false,
   "adopt": false,
   "note": "baseline st-r2-train-01 at step 2000 (step_002000_model_only.pt from dataset st-r2-train01-ckpt v2), same 800-pair 512+256 metrics; lower priority than the two trainings"
+ },
+ {
+  "id": "st-r2-base-s1-01",
+  "kernelDir": "train/kernels/st-r2-base-s1-01",
+  "owner": "B",
+  "needH": 2.3,
+  "timeoutSec": 10800,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "seed-1 paired replicate of the baseline protocol (patch 8, SAIN, identity 1): 2000 steps batch 8 seed 1 (seed changes init + data order only); train time box 8133 s = 2000 x 3.873 s/step x 1.05 (coordinator 08:25Z: end-of-week quota, no large slack)"
+ },
+ {
+  "id": "st-r2-abl-c-s1-01",
+  "kernelDir": "train/kernels/st-r2-abl-c-s1-01",
+  "owner": "B",
+  "needH": 2.2,
+  "timeoutSec": 10800,
+  "deps": [],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "seed-1 paired replicate of (c) SAIN->plain IN (--variant plainin): 2000 steps batch 8 seed 1, same seed as st-r2-base-s1-01 (same init of shared modules, same data order); time box 7352 s = 2000 x 3.501 x 1.05"
+ },
+ {
+  "id": "st-r2-base-s1-ev-01",
+  "kernelDir": "train/kernels/st-r2-base-s1-ev-01",
+  "owner": "B",
+  "needH": 0.3,
+  "timeoutSec": 3600,
+  "deps": [
+   "st-r2-base-s1-01"
+  ],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "800 pairs 512+256 full metrics of st-r2-base-s1-01 model_only.pt (kernel output; dataset st-r2-base-s1-ckpt placeholder as fallback); eval budget 2400 s"
+ },
+ {
+  "id": "st-r2-abl-c-s1-ev-01",
+  "kernelDir": "train/kernels/st-r2-abl-c-s1-ev-01",
+  "owner": "B",
+  "needH": 0.3,
+  "timeoutSec": 3600,
+  "deps": [
+   "st-r2-abl-c-s1-01"
+  ],
+  "priority": 0,
+  "resume": false,
+  "adopt": false,
+  "note": "800 pairs 512+256 full metrics of st-r2-abl-c-s1-01 model_only.pt (kernel output; dataset st-r2-abl-c-s1-ckpt placeholder as fallback); eval budget 2400 s"
  }
 ]

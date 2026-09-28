@@ -1,0 +1,23 @@
+{
+ "id": "oppenheimersith/st-r2-base-s1-ev-01",
+ "title": "st-r2-base-s1-ev-01",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "oppenheimersith/st-assets",
+  "oppenheimersith/st-r2-base-s1-ckpt",
+  "awsaf49/coco-2017-dataset",
+  "steubk/wikiart"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "oppenheimersith/st-r2-base-s1-01"
+ ],
+ "model_sources": []
+}
