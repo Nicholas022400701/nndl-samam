@@ -7786,12 +7786,15 @@
    "wallSource": "kernel log"
   },
   "st-r2-abl-e2-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "b00a0fd957fd",
+   "lastRunTime": "2026-09-28T12:01:23Z",
    "needH": 1.0,
    "owner": "B",
    "pushedAt": "2026-09-28T12:01:23Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T12:16:25Z",
    "timeoutSec": 4200,
    "version": 1
   },
@@ -18180,6 +18183,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 1.455,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T12:16:25Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "hiddenGpu": false,
+   "quotaRemainH": 1.204,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18224,5 +18237,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T12:01:20Z"
+ "updatedAt": "2026-09-28T12:16:25Z"
 }
