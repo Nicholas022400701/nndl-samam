@@ -200,6 +200,8 @@ print(f'params {sum(p.numel() for p in model.model.parameters())/1e6:.3f}M repla
 tTrain = time.time()
 trainer.fit(model, train_dataloaders=dl, ckpt_path=a.checkpoint)
 trainSec = time.time() - tTrain
+if torch.cuda.is_available():
+    model.cuda()  # Lightning 在 fit() 结束的 teardown 里把模型搬回 CPU；不搬回 GPU 的话下面的样例/评测会在 CPU 纯 torch 扫描上跑（st-r2-train-01 教训：~16 s/张，评测在 kernel 超时前没跑完）
 g = trainer.global_step
 cb.save(trainer, 'last.ckpt')
 cb.flush()

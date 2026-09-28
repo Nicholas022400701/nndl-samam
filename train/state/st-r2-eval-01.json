@@ -1,0 +1,15 @@
+{
+ "slug": "st-r2-eval-01",
+ "user": "oppenheimersith",
+ "url": "https://www.kaggle.com/code/oppenheimersith/st-r2-eval-01",
+ "pushedAt": "2026-09-28T00:46:56Z",
+ "timeout": 3600,
+ "quotaBefore": {
+  "usedH": 15.419,
+  "remainH": 14.581,
+  "allowedH": 30.0,
+  "reservedH": 0.0,
+  "refreshAt": "2026-10-03 00:00:00"
+ },
+ "status": "pushed"
+}

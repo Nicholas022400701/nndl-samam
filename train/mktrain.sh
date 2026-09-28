@@ -3,10 +3,11 @@
 set -e
 cd "$(dirname "$0")"
 slug=$1; shift
-resume=""; variant="base"; identity=1
-while [ $# -gt 0 ]; do case "$1" in --resume) resume=$2; shift 2;; --variant) variant=$2; shift 2;; --identity) identity=$2; shift 2;; *) echo "bad arg $1"; exit 1;; esac; done
+resume=""; variant="base"; identity=1; noeval=0; maxSecOverride=""
+while [ $# -gt 0 ]; do case "$1" in --resume) resume=$2; shift 2;; --variant) variant=$2; shift 2;; --identity) identity=$2; shift 2;; --no-eval) noeval=1; shift;; --max-sec) maxSecOverride=$2; shift 2;; *) echo "bad arg $1"; exit 1;; esac; done
 read batch iters maxSec ablMaxSec mamba ckpt < <(python3 -c "import json; p=json.load(open('state/protocol.json')); print(p['batch'], p['iterations'], p['trainMaxSec'], p['ablMaxSec'], p.get('mamba', 0), int(bool(p.get('ckptGrad', True))))")
 { [ "$variant" != "base" ] || [ "$identity" != "1" ]; } && maxSec=$ablMaxSec
+[ -n "$maxSecOverride" ] && maxSec=$maxSecOverride
 cmd="python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations $iters --batch-size $batch --max-seconds $maxSec --seed 0 --num-workers 3 --variant $variant --identity $identity --mamba $mamba --auto-resume 1"
 [ "$ckpt" = "0" ] && cmd="$cmd --no-ckpt-grad"
 kernels="oppenheimersith/st-r2-data-01"
@@ -20,10 +21,11 @@ evalList=/data/samam/results/r1/eval_list.json; metricsPy=/data/samam/common/met
 [ -f "$evalList" ] || evalList=ext_a/eval_list.json
 [ -f "$metricsPy" ] || metricsPy=ext_a/metrics.py
 [ -f "$vendorPy" ] || vendorPy=ext_a/vendor/inception_artfid.py
-if [ -f "$evalList" ] && [ -f "$metricsPy" ] && [ -f "$vendorPy" ]; then
+# --no-eval：训练 kernel 只训练+存 ckpt/losses/样例（评测另起 kernel：bash mkeval.sh <slug> <trainSlug>），训练时间盒 + 收尾必须 ≤ kernel timeout 的 80%（st-r2-train-01 教训）
+if [ "$noeval" = "0" ] && [ -f "$evalList" ] && [ -f "$metricsPy" ] && [ -f "$vendorPy" ]; then
   files="$files $evalList:eval_list.json $metricsPy:metrics.py $vendorPy:vendor/inception_artfid.py"
   cmd="$cmd --eval-list ext/eval_list.json --metrics-py ext/metrics.py --art-inception art_inception.pth --eval-res 256,512 --eval-nstyles512 4"
 fi
 python3 mkkernel.py --slug "$slug" --files $files --datasets oppenheimersith/st-assets awsaf49/coco-2017-dataset steubk/wikiart --kernels $kernels --pip einops pytorch-lightning lpips scikit-image --cmd "$cmd"
 rg -n -i "nicholas|022400701|区梓灏" "kernels/$slug/" && { echo "anonymity grep failed"; exit 1; }
-echo "mktrain ok: $slug variant=$variant identity=$identity mamba=$mamba ckpt=$ckpt iters=$iters batch=$batch maxSec=$maxSec resume=$resume"
+echo "mktrain ok: $slug variant=$variant identity=$identity mamba=$mamba ckpt=$ckpt iters=$iters batch=$batch maxSec=$maxSec resume=$resume noeval=$noeval"

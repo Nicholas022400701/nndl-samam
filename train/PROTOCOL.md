@@ -31,3 +31,9 @@ persample = 上游原始逐样本前向（3B 次 batch=1）+ 上游 selective_sc
 | 训练裁剪 | rescale 到 256×256 | Resize(512,512) → RandomCrop 256（本方预先 resize 到 512² 再随机裁剪，等价） |
 | 下采样倍数 | 记号 4× | patch 8（x8 权重）；x4 权重另给 |
 | 数据规模 | COCO + WikiArt（数量未写） | 子集 10k + 10k |
+
+## 协议修订 · 2026-09-28 00:50Z（st-r2-train-01 事后）
+- **事实**：训练本体按时间盒结束（6675 步 / 25850 s，实测 **3.873 s/step**，估的是 3.222 → 7500 步没跑满；峰值显存 14.6 GB，估的是 10.0），ckpt/losses/samples 全部落盘；随后在 kernel 内做评测时被 8.3 h kernel timeout 杀掉（CANCEL_ACKNOWLEDGED），评测只出了 272/800 张 @256。
+- **根因**：`trainer.fit()` 结束时 Lightning 的 teardown 把模型搬回 CPU，`train_short.py` 的评测用 `model.device`（=CPU）跑，`selectiveScan` 只在 CUDA 上走 mamba 核，CPU 上是 L=1024 步 python 循环 → ≈14 s/张。CPU 冒烟测试全程在 CPU 上，测不出这一点。
+- **修订**：① 训练 kernel 只训练 + 存 ckpt/losses/样例，**不做评测**；训练时间盒 + 收尾 ≤ kernel timeout 的 80%（abl：时间盒 5400 s，timeout 7200 s）。② 评测独立 kernel（`eval_ckpt.py`，`mkeval.sh`）：挂训练 kernel 输出，载 model_only.pt，显式 `.cuda()`，512 → 256 各 800 对，**逐分辩率落盘**，硬预算 2700 s / timeout 3600 s / needH 0.5。③ `train_short.py` 在 fit 后显式 `model.cuda()`（样例与遗留评测路径都修）。④ 原则：**不要把仍可能丢失的东西放在 timeout 前的最后一段**；所有产出按重要性先落盘。
+- 消融 pilot (e) 预算重算：B 已计 0.5 (speed) + 8.3 (train-01 跑满 timeout) + 0.5 (eval-01) = 9.3 h，剩 2.7 h → abl 训练 kernel needH 2.0（时间盒 1.5 h ≈ 1400 步按 3.87 s/step，去 identity 前向量 1/3 预计更多）+ abl 评测 0.5 h。与 train-01 在**相同步数**上比（losses.json 按 step 对齐；评测集指标只能在各自终点比，步数不等要写清）。

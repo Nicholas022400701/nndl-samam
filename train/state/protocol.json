@@ -11,10 +11,10 @@
  "trainMaxSec": 25920,
  "needH": 7.8,
  "kernelTimeoutSec": 29880,
- "ablMaxSec": 9360,
- "ablNeedH": 3.1,
- "ablKernelTimeoutSec": 12600,
- "ablExpectedSteps": 2700,
+ "ablMaxSec": 5400,
+ "ablNeedH": 2.0,
+ "ablKernelTimeoutSec": 7200,
+ "ablExpectedSteps": "≈1400 (按基线 3.87 s/step) 到 ≈2700 (去 identity 前向量约 1/3)",
  "seed": 0,
  "lr": 0.0001,
  "crop": 256,
@@ -46,5 +46,12 @@
   "vgg": "real",
   "mambaInfo": "mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx1"
  },
- "decidedAt": "2026-09-27T12:31:44Z"
+ "decidedAt": "2026-09-27T12:31:44Z",
+ "secPerStepMeasured": 3.873,
+ "peakMemGBMeasured": 14.624,
+ "stepsDoneTrain01": 6675,
+ "evalKernelTimeoutSec": 3600,
+ "evalNeedH": 0.5,
+ "evalMaxSec": 2700,
+ "lesson": "训练 kernel 不做评测；时间盒 + 收尾 ≤ timeout 的 80%；评测独立 kernel 逐项落盘"
 }

@@ -52,3 +52,8 @@
 - resume 语义：train-01 ERROR/CANCEL 时调度器复制 kernel 目录为 orch/kernels/st-r2-train-01-r1/，把失败 kernel 加进 kernel_sources（挂载在 /kaggle/input/st-r2-train-01/），main.py 自己找 last.ckpt：train_short.py `--auto-resume 1` 在 /kaggle/input 下任意层级找 ckpt/last.ckpt（env KAGGLE_INPUT 可覆盖，供 CPU 测试），找到即恢复 model/optimizer/step 并拼接 prev results 的 losses.json；CPU 测过无 ckpt 从头、有 ckpt 2→4 步。
 - 登记：st-r2-train-01（adopt, resume, needH 7.8, timeout 29880）、st-r2-abl-e-01（deps train-01, needH 3.1, timeout 12600, resume）、st-r2-speed-01 / st-r2-data-01（adopt，仅记账；data-01 是 CPU 不计 GPU）。commit 8b80891 → 竞态覆盖 A/C 条目 → 1a8eab9 合并 10 条。以后新登记写 orch/plan/B.json（见 RECOVER.md）。
 - 消融 pilot 的可比性：abl-e 时间盒 2.6 h ≈ 2700 步（不做 identity 时每步前向量约为基线 1/3，步速更快，实际步数以 losses.json 为准），与 train-01 在**相同步数**上比 content/style 损失与评测指标（aggregate.py 按 step 对齐），不是算力匹配对比。
+
+## 9. st-r2-train-01 事后（09-28 00:50Z）
+- 结果：6675 步（时间盒 25920 s 内 25850 s），3.873 s/step，峰值显存 14.6 GB（speed-01 3 步测的 10.0 GB 偏低：真实数据 + Adam 状态 + cudnn benchmark 工作区）；100 步均值 [content, style, id1, id2]：步 0–99 [16.8, 103.1, 22.4, 34.8] → 步 100–199 [23.1, 64.2, 3.9, 33.4]（content 前 200 步先升后降）→ 最后 100 步 [12.5, 19.6, 0.62, 14.3]，四项到最后仍在下降（未收敛，3.3% 官方步数）。样例 samples/step_006675.jpg：内容结构保留好，颜色/笔触迁移偏弱。
+- 评测失败根因：Lightning fit() 后模型在 CPU（见 PROTOCOL.md 协议修订），272/800 张 @256 用了 3840 s。修法：train_short.py fit 后 `model.cuda()`；评测拆到 `eval_ckpt.py` 独立 kernel（st-r2-eval-01 00:46:56Z 推）。
+- 沙箱 09-28 00:3xZ 又一次重启（/data/samam 全丢）；从 GitHub 取回 train/ + common/metrics.py 等（download_url 的 token 几分钟就过期，要"列目录→立刻 curl"），.venv-b 重建 4 min，upstream 重新 clone。
