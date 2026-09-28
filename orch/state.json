@@ -105,7 +105,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T21:25:20Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T21:45:29Z",
+   "statusAt": "2026-09-28T22:05:35Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -267,17 +267,25 @@
    "wallSource": "kernel log"
   },
   "lab-quartz-04": {
+   "endedAt": "2026-09-28T22:05:35Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T22:05:41Z",
+   "fetchedBytes": 2495152,
+   "fetchedN": 8,
    "gpu": true,
    "kernelHash": "26e0d1534cb8",
    "lastRunTime": "2026-09-28T21:25:23Z",
    "needH": 0.5,
    "owner": "A",
    "pushedAt": "2026-09-28T21:25:22Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T21:45:29Z",
+   "skippedN": 0,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T22:05:35Z",
    "timeoutSec": 4200,
-   "version": 1
+   "version": 1,
+   "wallH": 0.664,
+   "wallSource": "kernel log"
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -308,9 +316,13 @@
   },
   "lab-tern-03": {
    "gpu": true,
+   "kernelHash": "1d377d3b8e2f",
    "needH": 0.75,
    "owner": "C",
-   "timeoutSec": 3300
+   "pushedAt": "2026-09-28T22:05:38Z",
+   "status": "PUSHED",
+   "timeoutSec": 3300,
+   "version": 1
   },
   "st-orch-test-01": {
    "endedAt": "2026-09-27T12:52:53Z",
@@ -842,17 +854,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [
-    "pushed st-orch-test-01"
-   ],
-   "at": "2026-09-27T12:48:48Z",
-   "cpuBusy": 1,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "quotaRemainH": 22.685,
-   "unknown": false
-  },
   {
    "actions": [
     "st-orch-test-01 COMPLETE"
@@ -1933,6 +1934,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 20.124,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-quartz-04 COMPLETE",
+    "pushed lab-tern-03",
+    "fetched lab-quartz-04 8 files"
+   ],
+   "at": "2026-09-28T22:05:35Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 19.461,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1977,5 +1992,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T21:45:29Z"
+ "updatedAt": "2026-09-28T22:05:35Z"
 }
