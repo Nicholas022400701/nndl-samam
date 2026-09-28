@@ -58,17 +58,25 @@
    "timeoutSec": 11700
   },
   "lab-otter-01": {
+   "endedAt": "2026-09-28T18:23:46Z",
    "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-28T18:23:51Z",
+   "fetchedBytes": 616206,
+   "fetchedN": 4,
    "gpu": true,
    "kernelHash": "69cc87b62499",
    "lastRunTime": "2026-09-28T15:54:43Z",
    "needH": 2.45,
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:17Z",
-   "status": "RUNNING",
-   "statusAt": "2026-09-28T18:03:37Z",
+   "skippedN": 3,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T18:23:46Z",
    "timeoutSec": 11400,
-   "version": 1
+   "version": 1,
+   "wallH": 2.131,
+   "wallSource": "kernel log"
   },
   "lab-otter-02": {
    "endedAt": "2026-09-28T18:03:37Z",
@@ -92,9 +100,14 @@
    "wallSource": "kernel log"
   },
   "lab-otter-03": {
+   "gpu": true,
+   "kernelHash": "d5d3fd62e826",
    "needH": 0.4,
    "owner": "B",
-   "timeoutSec": 3300
+   "pushedAt": "2026-09-28T18:23:50Z",
+   "status": "PUSHED",
+   "timeoutSec": 3300,
+   "version": 1
   },
   "lab-otter-04": {
    "gpu": true,
@@ -103,12 +116,15 @@
    "timeoutSec": 3300
   },
   "lab-quartz-01": {
+   "failureMessage": "",
    "gpu": true,
    "kernelHash": "cc4b40c3ff55",
+   "lastRunTime": "2026-09-28T18:03:41Z",
    "needH": 1.5,
    "owner": "A",
    "pushedAt": "2026-09-28T18:03:41Z",
-   "status": "PUSHED",
+   "status": "RUNNING",
+   "statusAt": "2026-09-28T18:23:46Z",
    "timeoutSec": 9000,
    "version": 1
   },
@@ -1603,6 +1619,20 @@
    "hiddenGpu": false,
    "quotaRemainH": 25.83,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-otter-01 COMPLETE",
+    "pushed lab-otter-03",
+    "fetched lab-otter-01 4 files"
+   ],
+   "at": "2026-09-28T18:23:46Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 25.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1647,5 +1677,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T18:03:37Z"
+ "updatedAt": "2026-09-28T18:23:46Z"
 }
