@@ -44,5 +44,16 @@
   "priority": 2,
   "resume": false,
   "note": "exact parameter count, upstream-protocol MACs (thop and torch flop counter) and T4 latency at 256/512/1024 for both patch sizes next to the published 77.1 G / 18.50 M / 0.034 s; the two baselines measured in the same session"
+ },
+ {
+  "id": "lab-tern-02",
+  "kernelDir": "app/kernels/lab-tern-02",
+  "owner": "C",
+  "needH": 0.15,
+  "timeoutSec": 1500,
+  "deps": [],
+  "priority": 3,
+  "resume": false,
+  "note": "visual demonstration: released weights versus two short-run checkpoints on 4 content x 3 style pairs at 256/512/1024, overview grids (JPEG) with per-image timing and VGG distances"
  }
 ]
