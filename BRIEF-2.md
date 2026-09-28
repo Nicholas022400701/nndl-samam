@@ -1,4 +1,4 @@
-# 补充简报 2 · 第二个 Kaggle 账号（协调者，2026-09-28 14:50Z）
+# 补充简报 2 · 第二个 Kaggle 账号（协调者，2026-09-28 14:50Z，15:45Z 修订 §5/§6）
 > 与 BRIEF.md 并读；本文件只写 09-28 14:00Z 起第二账号带来的变化。BRIEF.md §3/§4 里 "账号 oppenheimersith / 前缀 st-" 的说法从 14:00Z 起作废，以本文件为准。事实源仍是作战室 https://app.notion.com/p/f8c10a48ec0d47acb4a5f64baa15fece 。
 
 ## 1. 区梓灏指令（09-28 ≈14:00Z 原话）
@@ -30,8 +30,20 @@
 
 ## 5. 调度器切换（kag-sched a2e16b7 + 本仓 plan.json）
 - `plan.json`：`prefix` "st-"→"lab-"；新增 `budgetSince: 2026-09-28T14:00:00Z`（sched.py a2e16b7 起：在此之前推出/接管的 GPU 作业不计入 owner 预算，所以老号的 23.4 h 不占 B 的新预算）；`minRemainH` 0.4→1.0；预算 B 18 / A 4 / C 5 / E 0.5 = 27.5 h（新号 30 h 里留 2.5 h 余量）。
-- Secrets `KAGGLE_API_TOKEN` / `KAGGLE_USER` 换成第二账号：**只能区梓灏在 kag-sched Settings → Secrets 页手工换**（协调者无权限）。换完通知协调者：先取消 pending 的后继 run，再取消运行中的 run（其 always() 的 dispatch 步会用 main HEAD 拉起新链，没拉起则 cron 看门狗下一 tick 拉），新链读到新 Secrets。切换完成前，**A/B/C 不要往任何账号推 kernel**，可以先把 lab- 风格的 kernel 目录和 plan 条目推到 GitHub（kernel-metadata `id` = `peightrilzer/<slug>`），调度器会在切换后按规则推。
+- Secrets `KAGGLE_API_TOKEN` / `KAGGLE_USER` 已由区梓灏 15:1xZ 换成第二账号（协调者无权限）。**切换已完成（15:13Z）**：协调者取消 pending run 18 与运行中 run 16，run 16 的 always() dispatch 步用 main HEAD（a2e16b7）拉起 run 19（https://github.com/Nicholas022400701/kag-sched/actions/runs/36441958103 ，15:13:38Z 起，330 min，后继 run 20 已排）。首轮 15:13:59Z 写回 d4fb794：quotaRemainH 30.0、gpuBusy 0、unknown false；第二轮 15:34Z 写回 d393fd2 —— **20 min 轮长已实证**（15:14 → 15:34）。从 15:13Z 起 A/B/C 可登记 lab- 条目（kernelCheck：kernel-metadata `id` == `peightrilzer/<slug>` 且 slug 以 lab- 开头；blocked 只在目录 hash 变化时重查）。
+- **新号首个 kernel**：协调者 15:33Z 推 `orch/kernels/lab-juniper-01`（d1fb456，notebook，挂四个 lab-* dataset，GPU + internet，写 `artifacts/summary.json`：每个挂载点的文件清单、GPU 型号、4096² matmul 耗时、出网检查）并登记 `orch/plan/E.json`（needH 0.1 / timeout 900 / note）；调度器 15:34:11Z 轮推出（state：PUSHED v1，gpuBusy 1）。结果预计 ≈15:54Z 轮取回到 `results/orch/raw/lab-juniper-01/`，A/B/C 出 kernel 前先看它的挂载路径清单。
 - 老号输出以后调度器取不到（token 换了）；需要补取（如 st-r1-eval-01 的 x8@512 samples）由协调者在沙箱用老 token 手工取，再走 SVG/文本入库规则。
 
-## 6. 新号 30 h 候选用途（待区梓灏点头后排期；B 提案 + 协调者）
-(c) SAIN→IN seed-2 成对 ≈4.9 h；(e′) identity 前 500 步开后关 seed 1 + 切换点 1000 ≈2 h；消融 (a) zigzag→光栅、(b) 去 LoE 各 ≈2.6 h；(e″) 从论文权重出发去 identity ≈2.6 h；合计 ≈15 h，留 12 h 给下周进度报告后的补实验。
+## 6. 新号 30 h 排期（15:2xZ 区梓灏答“你自己想”→ 协调者 15:3xZ 定；配额 10-03 00:00Z 作废，本周用满、不留下周）
+| owner | 预算 | 作业（按优先级） | 估时 |
+| --- | --- | --- | --- |
+| B | 18 h | P1 (c) SAIN→IN seed-2 成对：base-s2 + abl-c-s2（各 2000 步）+ 两份评测（512²+256² 全指标） | 4.9 + 0.8 h |
+| B |  | P2 (e′) identity 前 500 步开后关 seed 1；切换点 1000（seed 0） | ≈2 h |
+| B |  | P3 (a) zigzag→光栅、(b) 去 LoE（B 先评估改上游工作量；只够一个先做 (b)；做不了则把工作量估计写进 REPORT） | 各 ≈2.6 h |
+| B |  | P4 (e″) 从论文 x8 权重出发去 identity 续训 | ≈2.6 h |
+| B |  | 合计 ≈15.5 h，留 2.5 h 重跑 | |
+| A | 4 h | FID 样本量敏感性（官方 x8@512）：固定 40 张参考、风格化张数递减 + 参考集 40→200→1000（lab-subset style/）、bootstrap 区间；解释 24.11 vs 论文 17.946 里 N 的份额；指标代码复用 B 的 `train/lab/metrics_suite.py` | ≤1.5 h |
+| C | 5 h | ① 视频流水线新号重跑 + kernel 内帧 ArtFID/CFSD（DAVIS 公开集 + lab-refnets + lab-weights）② x4 精确参数量 / 512² MACs / T4 延迟对照论文 ③ 演示 notebook（Demo 10%：官方 x8 vs lab-ckpt-a 短程 ckpt，256/512/1024² 网格 ≤5 MB） | 0.7 + 0.5 + 0.5 h |
+| E | 0.5 h | lab-juniper-01 冒烟（已推） | 0.1 h |
+
+规则不变：条目只由调度器推；B priority 0，A/C priority 1；每条 `needH` 按估时、`timeoutSec` ≈1.3×；A/C 的代码按 §4 风格卡重写成 `*/lab/` 模块以 `%%writefile` 进 notebook，仓库旧脚本不动。周五 10-03 00:00Z 重置后：`budgetSince` 改 2026-10-03T00:00:00Z、`minRemainH` 1.0→3、预算按下周（进度报告周）需求重定。
