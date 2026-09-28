@@ -283,14 +283,64 @@
    "wallSource": "kernel log"
   },
   "st-r1-erf-stytr2-01": {
+   "endedAt": "2026-09-28T11:46:12Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetched": [
+    "mech/figs/erf_stytr2_r256.png",
+    "mech/figs/erf_stytr2_r512.png",
+    "mech/out/erf_stytr2_256.json",
+    "mech/out/erf_stytr2_256_stytr2_emb_gn16.png",
+    "mech/out/erf_stytr2_256_stytr2_enc_gn16.png",
+    "mech/out/erf_stytr2_256_stytr2_full_gn16.png",
+    "mech/out/erf_stytr2_512.json",
+    "mech/out/erf_stytr2_512_stytr2_emb_gn16.png",
+    "mech/out/erf_stytr2_512_stytr2_enc_gn16.png",
+    "mech/out/erf_stytr2_512_stytr2_full_gn16.png",
+    "mech/out/manifest_st-r1-erf-stytr2-01.json",
+    "third_party/StyTR-2/Figure/Unbiased.png",
+    "third_party/StyTR-2/Figure/network.png",
+    "third_party/StyTR-2/readme.md",
+    "third_party/StyTR-2/readme.txt"
+   ],
+   "fetchedAt": "2026-09-28T11:46:16Z",
+   "fetchedBytes": 2616342,
    "gpu": true,
    "kernelHash": "84c26df6cca1",
+   "lastRunTime": "2026-09-28T11:31:06Z",
    "needH": 0.15,
    "owner": "A",
    "pushedAt": "2026-09-28T11:31:05Z",
-   "status": "PUSHED",
+   "skipped": [
+    "mech/out/erf_stytr2_256_stytr2_emb.npy",
+    "mech/out/erf_stytr2_256_stytr2_enc.npy",
+    "mech/out/erf_stytr2_256_stytr2_full.npy",
+    "mech/out/erf_stytr2_512_stytr2_emb.npy",
+    "mech/out/erf_stytr2_512_stytr2_enc.npy",
+    "mech/out/erf_stytr2_512_stytr2_full.npy",
+    "third_party/StyTR-2/__pycache__/function.cpython-312.pyc",
+    "third_party/StyTR-2/function.py",
+    "third_party/StyTR-2/models/StyTR.py",
+    "third_party/StyTR-2/models/ViT_helper.py",
+    "third_party/StyTR-2/models/__pycache__/StyTR.cpython-312.pyc",
+    "third_party/StyTR-2/models/__pycache__/ViT_helper.cpython-312.pyc",
+    "third_party/StyTR-2/models/__pycache__/transformer.cpython-312.pyc",
+    "third_party/StyTR-2/models/sampler.py",
+    "third_party/StyTR-2/models/transformer.py",
+    "third_party/StyTR-2/sampler.py",
+    "third_party/StyTR-2/test.py",
+    "third_party/StyTR-2/train.py",
+    "third_party/StyTR-2/util/__init__.py",
+    "third_party/StyTR-2/util/box_ops.py",
+    "third_party/StyTR-2/util/misc.py",
+    "third_party/StyTR-2/util/plot_utils.py"
+   ],
+   "status": "COMPLETE",
+   "statusAt": "2026-09-28T11:46:12Z",
    "timeoutSec": 1800,
-   "version": 1
+   "version": 1,
+   "wallH": 0.015,
+   "wallSource": "kernel log"
   },
   "st-r1-eval-01": {
    "adopted": true,
@@ -18095,6 +18145,19 @@
    "hiddenGpu": false,
    "quotaRemainH": 1.47,
    "unknown": false
+  },
+  {
+   "actions": [
+    "st-r1-erf-stytr2-01 COMPLETE",
+    "fetched st-r1-erf-stytr2-01 15 files"
+   ],
+   "at": "2026-09-28T11:46:12Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 1.455,
+   "unknown": false
   }
  ],
  "seen": {
@@ -18139,5 +18202,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T11:22:32Z"
+ "updatedAt": "2026-09-28T11:46:12Z"
 }
