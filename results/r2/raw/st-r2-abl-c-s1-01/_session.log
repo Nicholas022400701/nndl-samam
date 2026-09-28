@@ -1,0 +1,79 @@
+[{"stream_name":"stdout","time":0.679332851,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv || true\n"}
+,{"stream_name":"stdout","time":0.711679427,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":0.711703089,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.711708742,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.718500522,"data":"$ python -c \"import torch;print(torch.__version__, torch.version.cuda)\"\n"}
+,{"stream_name":"stdout","time":5.401394755,"data":"2.10.0+cu128 12.8\n"}
+,{"stream_name":"stdout","time":6.70477598,"data":"$ git clone -q https://github.com/Chernobyllight/SaMam.git /kaggle/working/SaMam \u0026\u0026 git -C /kaggle/working/SaMam checkout -q b0911ac655c208e8bcedff8d5a5c4e335c0f6577\n"}
+,{"stream_name":"stdout","time":8.294732157,"data":"$ pip install -q einops 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":12.040578098,"data":"$ pip install -q pytorch-lightning 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":15.338446813000001,"data":"$ pip install -q lpips 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":19.01264599,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.8/53.8 kB 651.1 kB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":19.01296152,"data":"$ pip install -q scikit-image 2\u003e\u00261 | tail -2\n"}
+,{"stream_name":"stdout","time":22.074228466,"data":"setup done 21s\n"}
+,{"stream_name":"stdout","time":22.074259097,"data":"$ python ext/train_short.py --upstream /kaggle/working/SaMam --vgg vgg_normalised.pth --data-tar data512.tar --extract-dir /kaggle/tmp/data512 --out /kaggle/working --iterations 2000 --batch-size 8 --max-seconds 7352 --seed 1 --num-workers 3 --variant plainin --identity 1 --mamba 2 --auto-resume 1\n"}
+,{"stream_name":"stderr","time":44.564903707,"data":"/kaggle/working/ext/train_short.py:63: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":44.564971779,"data":"  tar.extractall(a.extract_dir)\n"}
+,{"stream_name":"stderr","time":62.635974571,"data":"Seed set to 1\n"}
+,{"stream_name":"stdout","time":109.989646009,"data":"mamba True {'mamba': 'installed', 'wheels': ['https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.7.0/causal_conv1d-1.7.0+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl', 'https://github.com/state-spaces/mamba/releases/download/v2.3.2.post1/mamba_ssm-2.3.2.post1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl'], 'sec': 47}\n"}
+,{"stream_name":"stdout","time":111.785257349,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":111.785289166,"data":"inference by torch, much more slower\n"}
+,{"stream_name":"stdout","time":111.785297184,"data":"upsample: 8\n"}
+,{"stream_name":"stdout","time":111.785305287,"data":"auto-resume: no previous last.ckpt under /kaggle/input, fresh start\n"}
+,{"stream_name":"stderr","time":111.838639494,"data":"GPU available: True (cuda), used: True\n"}
+,{"stream_name":"stderr","time":111.839194255,"data":"TPU available: False, using: 0 TPU cores\n"}
+,{"stream_name":"stderr","time":111.839491072,"data":"💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.\n"}
+,{"stream_name":"stdout","time":111.840163889,"data":"params 19.379M replaced 8 data 10000x10000 setup 67s\n"}
+,{"stream_name":"stderr","time":111.840658287,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/trainer/configuration_validator.py:70: You defined a `validation_step` but have no `val_dataloader`. Skipping val loop.\n"}
+,{"stream_name":"stderr","time":112.350831419,"data":"LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0,1]\n"}
+,{"stream_name":"stdout","time":112.406570358,"data":"┏━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓\n"}
+,{"stream_name":"stdout","time":112.406598312,"data":"┃   ┃ Name      ┃ Type             ┃ Params ┃ Mode  ┃ FLOPs ┃\n"}
+,{"stream_name":"stdout","time":112.406603484,"data":"┡━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩\n"}
+,{"stream_name":"stdout","time":112.406608354,"data":"│ 0 │ loss_func │ Integration_loss │ 12.9 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":112.406612064,"data":"│ 1 │ model     │ SaMam            │ 19.4 M │ train │     0 │\n"}
+,{"stream_name":"stdout","time":112.406615713,"data":"└───┴───────────┴──────────────────┴────────┴───────┴───────┘\n"}
+,{"stream_name":"stdout","time":112.408606293,"data":"Trainable params: 19.4 M                                                        \n"}
+,{"stream_name":"stdout","time":112.408624317,"data":"Non-trainable params: 12.9 M                                                    \n"}
+,{"stream_name":"stdout","time":112.408628871,"data":"Total params: 32.3 M                                                            \n"}
+,{"stream_name":"stdout","time":112.408632595,"data":"Total estimated model params size (MB): 129.295                                 \n"}
+,{"stream_name":"stdout","time":112.408636713,"data":"Modules in train mode: 299                                                      \n"}
+,{"stream_name":"stdout","time":112.408640284,"data":"Modules in eval mode: 0                                                         \n"}
+,{"stream_name":"stdout","time":112.408643993,"data":"Total FLOPs: 0                                                                  \n"}
+,{"stream_name":"stderr","time":112.410105598,"data":"/usr/local/lib/python3.12/dist-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.\n"}
+,{"stream_name":"stdout","time":477.116570239,"data":"step 100 365s [20.42392, 39.80439, 2.67184, 28.1237]\n"}
+,{"stream_name":"stdout","time":836.432939059,"data":"step 200 725s [17.80336, 38.74448, 2.55691, 27.75181]\n"}
+,{"stream_name":"stdout","time":1196.001206999,"data":"step 300 1084s [17.70988, 41.35735, 2.21584, 23.9493]\n"}
+,{"stream_name":"stdout","time":1554.95669728,"data":"step 400 1443s [16.46179, 46.01284, 2.09134, 31.08247]\n"}
+,{"stream_name":"stdout","time":1913.806330996,"data":"step 500 1802s [15.78064, 51.37448, 2.43863, 30.31093]\n"}
+,{"stream_name":"stderr","time":1913.80844722,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":2274.936944197,"data":"step 600 2163s [14.79776, 40.30761, 1.48972, 23.25753]\n"}
+,{"stream_name":"stdout","time":2634.3126432,"data":"step 700 2523s [14.25455, 55.87109, 2.52779, 23.83589]\n"}
+,{"stream_name":"stdout","time":2993.298229451,"data":"step 800 2882s [13.23614, 43.26042, 1.56279, 20.79144]\n"}
+,{"stream_name":"stdout","time":3352.980502311,"data":"step 900 3241s [12.83256, 39.11152, 1.70779, 26.51232]\n"}
+,{"stream_name":"stdout","time":3712.503143369,"data":"step 1000 3601s [12.82857, 42.28535, 2.04075, 19.49551]\n"}
+,{"stream_name":"stderr","time":3713.376204491,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":4073.850534756,"data":"step 1100 3962s [11.84131, 31.43885, 1.34728, 16.89063]\n"}
+,{"stream_name":"stdout","time":4433.059720366,"data":"step 1200 4321s [12.86851, 22.87804, 1.30606, 15.09353]\n"}
+,{"stream_name":"stdout","time":4792.682836849,"data":"step 1300 4681s [12.39646, 45.92556, 1.50488, 21.0401]\n"}
+,{"stream_name":"stdout","time":5151.920647043,"data":"step 1400 5040s [11.64424, 23.00486, 1.07828, 19.37591]\n"}
+,{"stream_name":"stdout","time":5511.441133884,"data":"step 1500 5400s [13.37759, 28.92442, 1.2365, 18.17922]\n"}
+,{"stream_name":"stderr","time":5511.442952199,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":5872.646644414,"data":"step 1600 5761s [14.04932, 26.52832, 1.01992, 15.0416]\n"}
+,{"stream_name":"stdout","time":6231.820375609,"data":"step 1700 6120s [11.81525, 14.70045, 0.71862, 14.90827]\n"}
+,{"stream_name":"stdout","time":6592.229830187,"data":"step 1800 6480s [12.87011, 21.19143, 0.95244, 17.09267]\n"}
+,{"stream_name":"stdout","time":6952.268127787,"data":"step 1900 6840s [12.68926, 19.17901, 0.96121, 17.31269]\n"}
+,{"stream_name":"stdout","time":7311.671094914,"data":"step 2000 7200s [11.29869, 24.84251, 0.95718, 17.2974]\n"}
+,{"stream_name":"stderr","time":7312.056010362,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stderr","time":7312.955654146,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stderr","time":7314.885304277,"data":"`Trainer.fit` stopped: `max_steps=2000` reached.\n"}
+,{"stream_name":"stderr","time":7315.597634134,"data":"`weights_only` was not set, defaulting to `False`.\n"}
+,{"stream_name":"stdout","time":7317.492989263,"data":"done {\"stepsDone\": 2000, \"stopReason\": \"max_steps\", \"trainSec\": 7203.7, \"secPerStep\": 3.602, \"peakMemGB\": 14.321, \"lastLoss\": [1999, 11.29869, 24.84251, 0.95718, 17.2974]}\n"}
+,{"stream_name":"stdout","time":7322.055889704,"data":"cmd rc=0 total 7321s\n"}
+,{"stream_name":"stdout","time":7322.055952429,"data":"$ rm -rf /kaggle/working/SaMam/.git\n"}
+,{"stream_name":"stderr","time":7323.99158374,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7323.991629422,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7324.183401919,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7324.183421969,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7324.772295777,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7325.856573408,"data":"[NbConvertApp] Writing 320985 bytes to __results__.html\n"}
+]
