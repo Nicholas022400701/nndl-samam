@@ -1,6 +1,6 @@
 # orch · 稳定编排（agent E）
 
-沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮：一条 `workflow_dispatch` 自续链（每个 run 跑 330 min、每轮后排好一个后继 run），外加 `*/15` cron 看门狗（没有活着的链 run 就重新 dispatch 一条，02:25Z 起，953b7e4）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
+沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 15 分钟跑一轮：一条 `workflow_dispatch` 自续链（每个 run 跑 330 min、每轮后排好一个后继 run），外加 `*/15` cron 看门狗（没有活着的链 run 就重新 dispatch 一条，02:25Z 起，953b7e4；04:34Z 首次触发 run 12，链活着所以只打印 `chain alive`，未 dispatch——cron 13:0xZ 放开后 15.5 h 只触发了 4 次，链不能靠它）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
 
 ## 登记一个作业（只写自己的文件 `orch/plan/<X>.json`，不改 `plan.json`）
 
@@ -25,7 +25,7 @@
 | `priority` | 同一 owner 内数字小的先推 |
 | `resume` | `true`：作业 `ERROR` / `CANCEL_ACKNOWLEDGED` 后自动生成一次续跑作业 `<id>-r1`（kernel 文件原样复制到 `orch/kernels/<id>-r1/`，把失败的 kernel 加进 `kernel_sources`，其输出挂在 `/kaggle/input/<id>/`）。**main.py 自己负责检测该目录下的 checkpoint 并续训**，调度器不改代码 |
 | `fetchSkip` | 可选，glob 数组：匹配的输出文件留在 Kaggle 不取回（叠加在 `plan.json` 全局 `fetchSkip` 之上）。例：`["frames/**", "out/**/*.png"]` |
-| `adopt` | 可选，`true`：调度器永不推这个作业，只等 slug 出现在账号上就接管（记账、取输出、resume 照常）。给要自己手推的 kernel 用：**先把带 `adopt: true` 的条目推到 GitHub，再 kaggle push**（kag-sched 953b7e4 起支持；日志显示 `manual job, waiting to adopt`）。**注意**：run 10/11 检出的是旧代码 1c38a23，不认这个字段，新代码从 run 12（≈13:10Z）或链重启后起生效；在此之前手推只能按旧顺序"先 kaggle push、再登记" |
+| `adopt` | 可选，`true`：调度器永不推这个作业，只等 slug 出现在账号上就接管（记账、取输出、resume 照常）。给要自己手推的 kernel 用：**先把带 `adopt: true` 的条目推到 GitHub，再 kaggle push**（kag-sched 953b7e4 起支持；日志显示 `manual job, waiting to adopt`）。**注意**：run 10/11 检出的是旧代码 1c38a23，不认这个字段，新代码从 run 11 的后继（run 13，≈13:10Z；run 12 这个号被 04:34Z 的 cron 看门狗用掉了）或链重启后起生效；在此之前手推只能按旧顺序"先 kaggle push、再登记" |
 
 3. 用 MCP `push_files` 推 `orch/plan/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 15 min）调度器读到就会按规则推。
 
