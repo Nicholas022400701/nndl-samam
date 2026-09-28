@@ -66,7 +66,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:17Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T17:03:04Z",
+   "statusAt": "2026-09-28T17:23:13Z",
    "timeoutSec": 11400,
    "version": 1
   },
@@ -79,7 +79,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T15:54:19Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-28T17:03:04Z",
+   "statusAt": "2026-09-28T17:23:13Z",
    "timeoutSec": 10500,
    "version": 1
   },
@@ -98,6 +98,12 @@
    "needH": 1.5,
    "owner": "A",
    "timeoutSec": 9000
+  },
+  "lab-quartz-02": {
+   "gpu": true,
+   "needH": 0.7,
+   "owner": "A",
+   "timeoutSec": 4800
   },
   "lab-tern-01": {
    "gpu": true,
@@ -1550,6 +1556,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 27.698,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-28T17:23:13Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 27.026,
+   "unknown": false
   }
  ],
  "seen": {
@@ -1594,5 +1610,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-28T17:03:04Z"
+ "updatedAt": "2026-09-28T17:23:13Z"
 }
