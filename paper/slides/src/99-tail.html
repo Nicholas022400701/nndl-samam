@@ -284,11 +284,15 @@ Array.prototype.forEach.call(document.querySelectorAll('.vid'), function(box){
   var video = box.querySelector('video'), name = box.dataset.video;
   if (!VID || !video || !name) return;
   if (VID.files && VID.files[name] === false) return;
+  box.classList.add('pend'); // poster (= frame 0) is visible from now on; the fallback layer is hidden so it cannot flash before the clip is ready
+  // safety net: if neither loadeddata nor error arrives within 3 s, show the fallback so the box is never left empty; a late loadeddata still switches back to the clip (.has)
+  var timer = setTimeout(function(){ timer = 0; box.classList.remove('pend'); }, 3000);
   video.addEventListener('loadeddata', function(){
+    if (timer) { clearTimeout(timer); timer = 0; }
     box.classList.add('has');
     var s = box.closest('.slide'); if (s && s.classList.contains('active') && !document.body.classList.contains('print')) playVideos(s, true);
   });
-  video.addEventListener('error', function(){ box.classList.remove('has'); }, { once: true });
+  video.addEventListener('error', function(){ if (timer) { clearTimeout(timer); timer = 0; } box.classList.remove('has'); box.classList.remove('pend'); }, { once: true }); // file missing or undecodable: back to the CSS/SVG fallback
   video.preload = 'auto';
   video.src = name.indexOf('/') >= 0 ? name : (VID.dir || 'media/') + name;
 });
