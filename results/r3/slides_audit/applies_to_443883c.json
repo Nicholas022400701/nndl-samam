@@ -1,0 +1,45 @@
+{
+ "deck_commit": "443883c7582aa27bd69cf5e3384dcffb8b90d9d3",
+ "video_page_audit_from": "0e6feb3960b0985ef3b19656fcc2067b401c5dbf",
+ "changed_since_0e6feb3": [
+  "paper/slides/index.html",
+  "paper/slides/script/SCRIPT.md",
+  "paper/slides/src/a05.html",
+  "paper/slides/src/a11.html",
+  "paper/slides/src/m18.html"
+ ],
+ "removed_since_0e6feb3": [],
+ "video_related_files_unchanged": {
+  "paper/slides/src/m01.html": "d331c9ef829a69df7362aa8ae0f8992a7ae39886",
+  "paper/slides/src/m04.html": "c5d920cde1b2337810954a060ab7999165d51512",
+  "paper/slides/src/m08.html": "60e6566b5b141e7c0dfef1fafdf6277c2983a9e8",
+  "paper/slides/src/m19.html": "e90fb7248c3075a58297f6b46789c7ac737f4fd1",
+  "paper/slides/src/m20.html": "908036bff5e0205dcfbe0a3ee25af8f7873d69c2",
+  "paper/slides/src/00-head.html": "6ca86ae99a2bb70bafa61907a5cb646513951b1c",
+  "paper/slides/src/99-tail.html": "afb0d2efcf6fa159b1123d116164bae35c65fbb3",
+  "paper/slides/video.js": "cdf8851df4f3a97f44d1524c01bbdab4746885c4",
+  "paper/slides/video.css": "f995d43552c04d9d11a8221ee2da9bb592b89674",
+  "paper/slides/assets/poster_01.svg": "952482fc4603e591b4b526e3eeeff476510950b7",
+  "paper/slides/assets/poster_03.svg": "b6f155d40c41842038797502b90f371c4e12a0bc",
+  "paper/slides/assets/poster_06.svg": "f879ac4633d3387e6e49278d94960b3eaf2c2edd",
+  "paper/slides/assets/video/manifest.js": "a2a657b8f97e22555273f60660df41d7ecf14dc9",
+  "paper/slides/media/README.md": "d20debc1e45713ba11707e719aebd53126a85b23"
+ },
+ "rerun_on_443883c": {
+  "shots_443883c": "39 pages, headless Chromium 1920x1080, clips enabled: console errors 0, page errors 0, failed requests 0 (tools/shot.js); pages 18/23/28/35 read by eye: 0.229 / 0.23 vs 0.088 / 2.6x-4.4x-11.3x with their 口径 / 0.229 (108.4 / 472.9 ms)"
+ },
+ "not_rerun": [
+  "deck_<WxH>_vs1..5 (video pages 1/4/8/19/20)",
+  "harness_*",
+  "load_* (page-load screencasts)",
+  "endframe_*"
+ ],
+ "reason": "443883c is a text-only change on pages 18 (m18), 28 (a05), 35 (a11) + script/SCRIPT.md + rebuilt index.html; every file the video pages depend on has the same git blob sha as in 0e6feb3, so the 0e6feb3 video-page results (13/13 all_pass) apply unchanged.",
+ "mp4_sha256": {
+  "01_title.mp4": "b3916a6c6d417ae5abf1114e55fe68aae9e803301f613089aed1b61e7f5b9416",
+  "03_scan.mp4": "ff0b9560eaed2ce91d41336d3073cee000e7df67baf69bc4356ba4af2f3062dc",
+  "06_chain.mp4": "7de4ce3e2c209cf7c9d3441e24e3e8e3d7d5555f9189c324becd089211fa25bc",
+  "exception_cows_rococo_grid.mp4": "892071986decc508b3d537bf4838bb85965bc4253796d0501e7207a4137021dc",
+  "typical_dog_naive_art_primitivism_grid.mp4": "6295b3a1498902a0d26b69664a5ca18e5af429725cf4ec0811189b33dc7bd7c7"
+ }
+}
