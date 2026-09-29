@@ -56,3 +56,15 @@ assert block[0] == r"""\begin{table}[H]""", block[0]
 d.insert(end, block)
 d.save()
 print('condense_progress6 applied; lines', len(d.lines))
+
+# ---- 5. (coordinator 06:2xZ, after 3d00a93) the paragraph before tab:abl ended with a one-line widow under the top float on
+# p.6 ('(style14 3.1x / 3.4x).' looked like table overflow). Shortened by ~40 characters so it ends on p.5; same facts.
+# (applied separately after the first run of this script; kept here for the record)
+#   old: "Table~\ref{tab:short} evaluates the step-6675 and step-2000 checkpoints on the 800 pairs against the official x8 weights.
+#         After 6675 steps the FID, ArtFID and CFSD at $512^2$ are already below the values of the official weights on this set,
+#         while the VGG content and style losses are $1.5\times$--$3.1\times$ higher and SSIM is lower; at $256^2$ FID and ArtFID
+#         are above the official values. The gap concentrates in the style statistics (style14 $3.1\times$ / $3.4\times$)."
+#   new: "Table~\ref{tab:short} evaluates the step-6675 / step-2000 checkpoints on the 800 pairs against the official x8 weights.
+#         After 6675 steps FID, ArtFID and CFSD at $512^2$ are below the official weights' values, while the VGG content and style
+#         losses are $1.5\times$--$3.1\times$ higher (style14 $3.1\times$ / $3.4\times$) and SSIM is lower; at $256^2$ FID and
+#         ArtFID are above them --- the gap concentrates in the style statistics."
