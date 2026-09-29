@@ -31,7 +31,16 @@
 % PDF before compiling: see paper/README.md ("图：SVG → PDF") or run
 % paper/figs/convert_svgs.sh. \figfile prints a red box if the PDF is missing.
 %
-% Build: cd paper/progress && latexmk -xelatex -bibtex main.tex   (XeLaTeX for xeCJK)
+% Build: reference build = Tectonic 0.17 (XeTeX engine) on the shared machine:
+%   cd paper/progress && tectonic -X compile --keep-logs main.tex   (or latexmk -xelatex -bibtex main.tex; XeLaTeX for xeCJK)
+%   PDFs go to paper/build/ (not committed); tools/paper_build_report.py writes paper/build/BUILD.md.
+% =====================================================================
+% 2026-09-29 (agent D, coordinator 05:2xZ layout + three points on progress.pdf @14456b5; tools/layout_compact*.py, fix_titleblock.py,
+% condense_progress5.py, condense_progress6.py): compact single column (10pt, 2 cm, small captions, footnotesize tables and
+% references); real length 11 pages (Tectonic), 0 Overfull, 0 LaTeX errors, 0 missing figures. fig:video removed (unreadable at 0.7 --
+% a figure shrunk below legibility is dropped, not shrunk; numbers in tab:video, SVG pointer in its caption); tab:abl at natural
+% footnotesize width without \resizebox (the (e') / (e'') detail moved into the spanning cell); 'Risks and fall-backs' is a
+% \paragraph and tab:plan follows it with [H]; fig:ablall at full text width (coordinator: keep if still <= 11 pages).
 % =====================================================================
 % 2026-09-29 (agent D, condensed per the coordinator 03:5xZ / 04:0xZ): target <= 9 pages incl. tables and figures. tab:pool / tab:styleid / tab:protocol / tab:e3 and the paragraphs behind them are out (their numbers stay in one paragraph each, pointing to the results files); four ablation figures replaced by Bs overview (fig:ablall); no platform wording (jobs / job scheduler / T4 only); every qualifier is kept, every removed paragraphs % src / % caveat verbatim comments stay in the file after the paragraph that absorbed it.
 \documentclass[10pt,a4paper]{article}
@@ -41,6 +50,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{float}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage[font=small,skip=4pt]{caption}
@@ -215,10 +225,9 @@ Table~\ref{tab:short} evaluates the step-6675 and step-2000 checkpoints on the 8
 An evaluation launched inside the training job failed (the model was left on the CPU after \texttt{trainer.fit}: 272/800 images in 3840~s before the job's time box ended it), so all evaluations run as separate jobs. % src: results/r2/train01_summary.json evalInKernel @2deadc3
 
 \begin{table}[t]
-\centering\scriptsize
+\centering\footnotesize
 \caption{Ablations at equal step budget (RQ2), 800 pairs, $512^2$ (the registered protocol; the $256^2$ rows of the protocol variant found after the fact are in \texttt{results/r2/abl\_ab\_eval.md} and the seed-pair files). Baseline = full model; s0 / s1 / s2 = seed (initialisation + data order; baseline and variant of the same seed share both); (c) s2 with the ported \texttt{train/lab} code (CPU 6-step parity, \texttt{train/lab/PARITY.md}). (d): batch 2, 2696 steps (batch 8 ran out of memory); trend only. (e): 4048 steps; the output collapsed to a constant image. (e$'$) and (e$''$): training curves only. (a) / (b): seed 0, lab-maple-01 / -02, evaluated by lab-maple-04 / -03; read against the baseline three-seed range, a noise floor and not a confidence interval (text). Losses as in Table~\ref{tab:short}.}
 \label{tab:abl}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
  & Variant (steps) & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & Content$\downarrow$ & Style$\downarrow$ & style14$\downarrow$ & SSIM$\uparrow$ \\
@@ -232,12 +241,12 @@ An evaluation launched inside the training job failed (the model was left on the
  & (c) SAIN$\to$IN s2 (2000) & 0.4448 & 22.94 & 34.59 & 0.1229 & 1.720 & 2.945 & 1.792 & 0.568 \\ % src: results/r2/seed_pair3.md §2 512² 表 (c) s2 @9ad0cc1; raw results/r2/raw/lab-otter-04/artifacts/summary.json stages.r512.metrics.aggregate (lpips_alex 0.44476, content_upstream 1.71956, style_upstream 2.94497, style_relu1_4 1.79156, ssim 0.56843; variant plainin, checkpoint lab-otter-02 step 2000) blob c816885
  & (d) patch 4, batch 2 (2696) & 0.2427 & 30.62 & 39.29 & 0.0689 & 0.618 & 4.849 & 3.352 & 0.797 \\ % src: results/r2/abl_cd_table.md 512² @2deadc3
  & (e) no identity loss (4048) & 0.9638 & 44.59 & 89.53 & 0.1612 & 2.087 & 13.440 & 9.989 & 0.402 \\ % src: results/r2/abl_cd_table.md 512² @2deadc3
- & (e$'$) identity off after step 500 / 500 / 1000 (s0 1599, s1 1700, s0 1700) & \multicolumn{8}{c}{no evaluation (training curves only, Fig.~\ref{fig:ablall}); no evaluation job registered} \\ % src: results/r2/abl_e2.md @2deadc3; results/r2/abl_e3_table.md @905ca8f
+ & (e$'$) identity switched off & \multicolumn{8}{c}{3 runs (off after step 500 / 500 / 1000): not evaluated; curves in Fig.~\ref{fig:ablall}} \\ % src: results/r2/abl_e2.md @2deadc3; results/r2/abl_e3_table.md @905ca8f
  & (b) no LoE s0 (2000) & 0.4740 & 23.18 & 35.65 & 0.1145 & 1.878 & 3.657 & 2.529 & 0.552 \\ % src: results/r2/abl_ab_eval.md 512² 表 (b) @594c340 (blob c96dddc); raw results/r2/raw/lab-maple-03/artifacts/metrics_r512.json
  & (a) zigzag$\to$raster s0 (2000) & 0.4925 & 24.08 & 37.43 & 0.1210 & 2.024 & 3.688 & 2.574 & 0.522 \\ % src: results/r2/abl_ab_eval.md 512² 表 (a) @594c340 (blob c96dddc); raw results/r2/raw/lab-maple-04/artifacts/metrics_r512.json
- & (e$''$) warm start from official x8, identity off (5000) & \multicolumn{8}{c}{no evaluation (training curves only; text)} \\ % src: results/r2/abl_e4_warm.md @e0ead90
+ & (e$''$) warm start, identity off & \multicolumn{8}{c}{official x8 weights, 5000 steps: not evaluated; curves in the text} \\ % src: results/r2/abl_e4_warm.md @e0ead90
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 \subsection{RQ2: component ablations at 2000 steps}
 Table~\ref{tab:abl} lists the evaluated runs; all variants share the recipe of Sec.~\ref{sec:protocol-diff} and are read against the baseline of the same seed.
@@ -264,7 +273,7 @@ All ablation statements are bounded by the budget: 2000 steps are 1\% of the off
 
 \begin{figure}[t]
 \centering
-\figfile{../figs/r2_loss_curves.pdf}{0.6\textwidth}
+\figfile{../figs/r2_loss_curves.pdf}{\textwidth}
 \caption{Training curves at the common 2000-step budget: baseline seeds 0 / 1 / 2 and the ablations (a) raster scan, (b) no LoE, (c) SAIN$\to$IN (three seeds), (d) patch 4, (e) no identity loss (collapse), (e$'$) identity loss switched off after step 500 / 1000, (e$''$) warm start from the official x8 weights with the identity loss off; weighted content, style, id1 and id2 losses vs.\ step. Source: \texttt{results/r2/abl\_overview.svg} (B), drawn from the runs' \texttt{losses.json}.} % src: results/r2/abl_overview.svg @19c029f (B message 02:5xZ: 2×2, four weighted losses vs step 0–2000, baseline three seeds + (a)(b)(c)(d)(e)(e′)(e″))
 \label{fig:ablall}
 \end{figure}
@@ -296,7 +305,7 @@ The measurement is the gradient of one centre output w.r.t.\ the input, over 20 
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Video temporal consistency (RQ3; run lab-tern-03, T4): DAVIS 2017 val, 5 sequences $\times$ 30 frames at $856\times480$, official weights, \samam{} x8; 3 style paintings drawn from the lab subset with seed 2026 (Cubism still life / Naive Art wedding / Rococo portrait), $512^2$. Warping error = mean squared RGB difference between $O_t$ and the RAFT-Large-warped $O_{t-1}$ over non-occluded pixels (Ruder et al.\ mask); ``/input'' = ratio to the same error on the raw frames. +blend: $\tilde O_t=O_t+\alpha M_t(\mathcal{W}_t(\tilde O_{t-1})-O_t)$, $\alpha=0.5$, inference-time only; +feat: the same blend on \samam{}'s pre-decoder tokens. Content / style loss = the upstream losses, LPIPS (AlexNet) to the content frame, CFSD = relu3\_1 self-similarity KL on the central $480^2$ of every 5th frame; FID / ArtFID = Inception features of the 450 frames of a stream vs.\ 1000 fixed reference paintings (disjoint from the 3 styles). ms/frame = median content-branch time over 450 frames (style embedding cached); for the variants it is the added cost.}
+\caption{Video temporal consistency (RQ3; run lab-tern-03, T4): DAVIS 2017 val, 5 sequences $\times$ 30 frames at $856\times480$, official weights, \samam{} x8; 3 style paintings drawn from the lab subset with seed 2026 (Cubism still life / Naive Art wedding / Rococo portrait), $512^2$. Warping error = mean squared RGB difference between $O_t$ and the RAFT-Large-warped $O_{t-1}$ over non-occluded pixels (Ruder et al.\ mask); ``/input'' = ratio to the same error on the raw frames. +blend: $\tilde O_t=O_t+\alpha M_t(\mathcal{W}_t(\tilde O_{t-1})-O_t)$, $\alpha=0.5$, inference-time only; +feat: the same blend on \samam{}'s pre-decoder tokens. Content / style loss = the upstream losses, LPIPS (AlexNet) to the content frame, CFSD = relu3\_1 self-similarity KL on the central $480^2$ of every 5th frame; FID / ArtFID = Inception features of the 450 frames of a stream vs.\ 1000 fixed reference paintings (disjoint from the 3 styles). ms/frame = median content-branch time over 450 frames (style embedding cached); for the variants it is the added cost. Per-stream bars: \texttt{results/r3/fig\_lab\_video\_quality.svg} (C).}
 \label{tab:video}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
@@ -316,16 +325,18 @@ AdaIN + blend & 0.00180 & 2.08 & 2.181 & 1.542 & 0.571 & 0.1035 & 23.61 & 38.66 
 \end{tabular}}
 \end{table}
 \subsection{RQ3: video temporal consistency}
-Table~\ref{tab:video} and Fig.~\ref{fig:video} summarise lab-tern-03. Frame-wise \samam{} has the lowest warping error of the three methods --- 0.00451 vs.\ \stytr{} 0.00671 ($-33\%$) and AdaIN 0.00849 ($-47\%$) --- and is lowest in 15/15 sequence$\times$style cells. +blend is below its frame-wise stream in 15/15 cells for every method and brings all three to 1.2--2.1$\times$ the input floor of 0.00086 for $+0.7$--$1.0$~ms per frame, at the price of style loss (\samam{} 1.115 $\to$ 1.605); the feature-level blend only halves the error, costs $+15$~ms and has the worst style loss (1.713) and LPIPS (0.452). Frame-level content preservation is best for \samam{} (content loss 1.204 $<$ 1.840 $<$ 2.139; LPIPS 0.400 $<$ 0.505 $<$ 0.567; CFSD 0.059 $<$ 0.113 $<$ 0.140), while the style loss ranks the other way (\stytr{} 0.825 $<$ AdaIN 0.931 $<$ \samam{} 1.115): \samam{} stylises least strongly here, and this trade-off belongs next to the warping-error result. At set level every stylised stream has a lower FID than the raw frames (24.94; \samam{} 20.22 lowest) and a higher ArtFID than the raw frames' 25.94 by construction: \samam{} 29.71 $<$ \stytr{} 34.12 $<$ AdaIN 37.72. % src: results/r3/raw/lab-tern-03/artifacts/summary.json @29cf51d (blob 7f802d2); results/r3/REPORT_LAB.md §1 @ea589cd; per-cell counts and ratios recomputed from runs[] by tools/edit_r3lab.py (C's automated listing agrees: REPORT_LAB.md §1 end / lab_summary.json video._cell_orderings @cbec712)
+Table~\ref{tab:video} summarises lab-tern-03. Frame-wise \samam{} has the lowest warping error of the three methods --- 0.00451 vs.\ \stytr{} 0.00671 ($-33\%$) and AdaIN 0.00849 ($-47\%$) --- and is lowest in 15/15 sequence$\times$style cells. +blend is below its frame-wise stream in 15/15 cells for every method and brings all three to 1.2--2.1$\times$ the input floor of 0.00086 for $+0.7$--$1.0$~ms per frame, at the price of style loss (\samam{} 1.115 $\to$ 1.605); the feature-level blend only halves the error, costs $+15$~ms and has the worst style loss (1.713) and LPIPS (0.452). Frame-level content preservation is best for \samam{} (content loss 1.204 $<$ 1.840 $<$ 2.139; LPIPS 0.400 $<$ 0.505 $<$ 0.567; CFSD 0.059 $<$ 0.113 $<$ 0.140), while the style loss ranks the other way (\stytr{} 0.825 $<$ AdaIN 0.931 $<$ \samam{} 1.115): \samam{} stylises least strongly here, and this trade-off belongs next to the warping-error result. At set level every stylised stream has a lower FID than the raw frames (24.94; \samam{} 20.22 lowest) and a higher ArtFID than the raw frames' 25.94 by construction: \samam{} 29.71 $<$ \stytr{} 34.12 $<$ AdaIN 37.72. % src: results/r3/raw/lab-tern-03/artifacts/summary.json @29cf51d (blob 7f802d2); results/r3/REPORT_LAB.md §1 @ea589cd; per-cell counts and ratios recomputed from runs[] by tools/edit_r3lab.py (C's automated listing agrees: REPORT_LAB.md §1 end / lab_summary.json video._cell_orderings @cbec712)
 The first run st-r3-video-01 (same frames, styles style\_02/03/04) gave 0.00459 / 0.00738 / 0.00910 for \samam{} / \stytr{} / AdaIN; the two runs differ by $\leq 10\%$ and rank identically, so run 1 serves only as a stability check, not as a second experiment. % src: run 1 results/r3/REPORT.md §3 @2deadc3 (as in the earlier version of this table); run 2 results/r3/raw/lab-tern-03/artifacts/summary.json @29cf51d (blob 7f802d2); results/r3/REPORT_LAB.md §1 @ea589cd (per-style means recomputed from runs[])
 Five limits bound the reading. The style itself moves the absolute warping error by up to $7\times$ (\samam{}: Naive Art 0.00805 vs.\ Rococo 0.00116), and the closeness of the 3-style means across the two runs has an element of chance, so only rankings and ratios are claimed. The FID is a small-sample Fr\'echet distance between 450 highly correlated frames from 5 videos and 1000 reference paintings; it is compared only between streams and never with the paper's 20$\times$40 image FID. ArtFID uses the content frame as its LPIPS reference, so stronger stylisation raises ArtFID and ``higher than the input frames'' follows from the definition, not from a defect. All AdaIN numbers are our own measurements (the paper has no AdaIN video numbers), and the \samam{} paper has no video experiment at all, so this section is our application extension and not a reproduction. The ms/frame column is the content-branch time at $856\times480$ with the style embedding cached, and the difference between \stytr{} 641.6 and the earlier run's 526.2 is attributed to different physical machines and time slots. We do not write that ``\samam{}'s video metrics beat the paper'', and the frame-set FID is not comparable with any image FID in Table~\ref{tab:repro}. % caveat verbatim (作战室 §8 / results files, quoted in the source, translated above): 风格本身对 warping error 绝对值影响达 7 倍（SaMam：Naive Art 0.00805 vs Rococo 0.00116），新老两号 3 张均值相近含巧合，只主张排序与倍率 | FID 是 450 帧（5 段视频、高度相关）vs 1000 张参考图的小样本 Frechet 距离，只在流之间比、不与论文的 20$\times$40 图像 FID 比 | ArtFID 用内容帧作 LPIPS 参照，风格化越强 ArtFID 越大，所以“高于输入帧”是定义使然不是缺陷 | AdaIN 全部数字自测，论文无 AdaIN 视频数字；SaMam 论文没有视频实验，本节是我们的应用扩展，不是复现 | ms/帧为 856$\times$480、风格嵌入缓存后的 content 分支耗时，StyTR$^2$ 641.6 vs 老号 526.2 的差异归入不同物理机/时段波动
 % src: C message to D 23:2xZ (限定语 ①–⑤, 不要写的); results/r3/REPORT_LAB.md §1 @ea589cd
-\begin{figure}[t]
-\centering
-\figfile{../figs/r3_video_quality.pdf}{0.6\textwidth}
-\caption{Per-stream warping error, LPIPS$(O,C)$, CFSD and ArtFID (lab-tern-03; bars grouped \samam{} frame-wise / +feat / +blend, AdaIN / +blend, \stytr{} / +blend; line = raw input frames where defined). Source: \texttt{results/r3/fig\_lab\_video\_quality.svg} (C, @cce3262; convert with \texttt{paper/figs/convert\_svgs.sh}).}
-\label{fig:video}
-\end{figure}
+% fig:video (results/r3/fig_lab_video_quality.svg, four bar panels) removed 2026-09-29 (coordinator 05:2xZ: unreadable at 0.7\textwidth;
+% a figure that has to be shrunk below legibility is dropped, not shrunk); all its numbers are in tab:video. Former figure block:
+% \begin{figure}[t]
+% \centering
+% \figfile{../figs/r3_video_quality.pdf}{0.6\textwidth}
+% \caption{Per-stream warping error, LPIPS$(O,C)$, CFSD and ArtFID (lab-tern-03; bars grouped \samam{} frame-wise / +feat / +blend, AdaIN / +blend, \stytr{} / +blend; line = raw input frames where defined). Source: \texttt{results/r3/fig\_lab\_video\_quality.svg} (C, @cce3262; convert with \texttt{paper/figs/convert\_svgs.sh}).}
+% \label{fig:video}
+% \end{figure}
 
 \begin{table}[t]
 \centering\footnotesize
@@ -365,7 +376,9 @@ The official \texttt{mamba-ssm} wheel (causal-conv1d 1.7.0 + mamba-ssm 2.3.2.pos
 % (f) Next Steps and Plan for Completion
 \section{Next steps and plan for completion}
 The experimental programme is complete except for the budget-dependent items; what remains is mostly writing. Table~\ref{tab:plan} lists the work by week: the Week-10 items were queued through the job scheduler and have all landed (job ids in brackets), so the ablation table is now frozen at one seed per variant except (c) and (e$'$); the method figure and the ablation-overview figure (drawn by the team from the paper's text, the upstream code and our own results, not copied from the paper) landed on 09-29; Weeks 11--12 are for freezing the tables and for the report, Weeks 13--14 for the presentation, the similarity check and the submission.
-\begin{table}[h]
+\paragraph{Risks and fall-backs.} The GPU-hour budget of the project is spent (no further GPU jobs are registered), so any further seed would have to come from a reduced budget; the 2000-step numbers are reported as they stand. FID at $N=800$ against 40 references is noisy, so the VGG-family and paired metrics are reported alongside and lab-quartz-01 quantifies the bias. The MACs gap to the paper's Table~1 is unexplained and is reported as measured values with their protocol and version, never as a ranking against the paper's row. % src: app/NOTES.md “21:3xZ lab-tern-01 ERROR 根因（查实）与 lab-tern-03” @fe203fd (blob f505af3)
+% src (GPU hours): 作战室 §8 R2 B 02:5xZ (无在跑、不再登记新 GPU 作业)
+\begin{table}[H]
 \centering\footnotesize
 \caption{Plan to Week 14. Owners are team members (decided by the team). Week-10 items ran through the job scheduler (job ids in brackets; all landed 09-29).}
 \label{tab:plan}
@@ -382,8 +395,6 @@ Week & Owner & Deliverable \\
 \bottomrule
 \end{tabular}
 \end{table}
-Risks and fall-backs. The GPU-hour budget of the project is spent (no further GPU jobs are registered), so any further seed would have to come from a reduced budget; the 2000-step numbers are reported as they stand. FID at $N=800$ against 40 references is noisy, so the VGG-family and paired metrics are reported alongside and lab-quartz-01 quantifies the bias. The MACs gap to the paper's Table~1 is unexplained and is reported as measured values with their protocol and version, never as a ranking against the paper's row. % src: app/NOTES.md “21:3xZ lab-tern-01 ERROR 根因（查实）与 lab-tern-03” @fe203fd (blob f505af3)
-% src (GPU hours): 作战室 §8 R2 B 02:5xZ (无在跑、不再登记新 GPU 作业)
 
 \bibliographystyle{plainnat}
 \bibliography{../refs}
