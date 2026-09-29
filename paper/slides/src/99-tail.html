@@ -102,7 +102,7 @@ function reveal(root){
 }
 function playVideos(s, on){
   Array.prototype.forEach.call(s.querySelectorAll('.vid.has video'), function(v){
-    if (on) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+    if (on) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause(); // restart from frame 0 whenever the page is (re-)entered, same as video.js on pages 19/20
   });
 }
 function activate(s, all){
