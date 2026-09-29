@@ -10,7 +10,7 @@ Speaker mapping (placeholders; the order is decided by the team lead and the pin
 | Speaker 4 | 16–20 | Chen Zihan | 陈梓涵 |
 | Speaker 5 | 21–23 | Wang Sihao | 王思皓 |
 
-Total: **1843 words ≈ 13:10 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 425 words ≈ 3:02 · Speaker 4 357 words ≈ 2:33 · Speaker 5 294 words ≈ 2:06.
+Total: **1853 words ≈ 13:14 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 357 words ≈ 2:33 · Speaker 5 294 words ≈ 2:06.
 
 How to read: each page has one section; the **EN** paragraph is what is said, the **中** paragraph is a sentence-by-sentence Chinese reading version. Stage cues are bilingual and inline: `[click] [点击]` = one fragment (`[click ×3]` = three), `[video plays] [视频起播]` = the clip starts by itself on entering the page, `[next] [下一页]` = turn the page. Speak the words in the slide text exactly as they appear (numbers, "not better", "post-hoc variant", "undecided"). The `N` overlay in the deck shows a two-line cue for each page; this file is the full text. Timing per page is at 140 wpm; the deck's `data-time` values are set from this file.
 
@@ -110,11 +110,11 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r2/seed_pair3.md · Appendix A7 -->
 
-## 13 · (e) No identity loss: training collapses (Speaker 3 · 0:38 · 88 words)
+## 13 · (e) No identity loss: training collapses (Speaker 3 · 0:42 · 98 words)
 
-**EN** Ablation (e) removes the identity loss. [click] [点击] From scratch without it, the network collapses within a few hundred steps: output standard deviation ten to the minus four, a constant image, LPIPS 0.96. [click] [点击] Switched off after 500 or 1000 steps, it does not collapse back. [click] [点击] Fine-tuned from the official weights for five thousand steps without it, still no collapse; that verdict is pending. [click] [点击] So the safe statement is: identity first breaks the symmetry and keeps training off the constant plateau. Why it collapses is an untested hypothesis, not a result. [next] [下一页]
+**EN** Ablation (e) removes the identity loss. [click] [点击] From scratch without it, the network collapses within a few hundred steps: output standard deviation ten to the minus four, a constant image, LPIPS 0.96. [click] [点击] Switched off after 500 or 1000 steps, it does not collapse back. [click] [点击] Fine-tuned from the official weights for five thousand steps without it: no collapse at any step, flat curves, output standard deviation 0.163 — one seed, one run, no extrapolation. [click] [点击] So the safe statement is: identity first breaks the symmetry and keeps training off the constant plateau. Why it collapses is an untested hypothesis, not a result. [next] [下一页]
 
-**中** 消融 (e) 去掉 identity 损失。[click] [点击] 从头训练没有它，网络在几百步内塌缩：输出标准差十的负四次方，一张常数图，LPIPS 0.96。[click] [点击] 在 500 或 1000 步之后再关掉，它不会塌回去。[click] [点击] 从官方权重出发不带它微调五千步，仍然没有塌缩；这一条的判定待出。[click] [点击] 所以稳妥的说法是：identity 首先打破对称，让训练离开常数平台。至于为什么会塌缩，是未经检验的假设，不是结果。[next] [下一页]
+**中** 消融 (e) 去掉 identity 损失。[click] [点击] 从头训练没有它，网络在几百步内塌缩：输出标准差十的负四次方，一张常数图，LPIPS 0.96。[click] [点击] 在 500 或 1000 步之后再关掉，它不会塌回去。[click] [点击] 从官方权重出发、不带它微调五千步：任一步都没有塌缩，曲线平坦，输出标准差 0.163——一个 seed、一次运行，不外推。[click] [点击] 所以稳妥的说法是：identity 首先打破对称，让训练离开常数平台。至于为什么会塌缩，是未经检验的假设，不是结果。[next] [下一页]
 
 <!-- src: results/r2/abl_e_table.md · results/r2/abl_e3_table.md · results/r2/abl_e4_warm.md · Appendix A8 -->
 

@@ -769,7 +769,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <header class="sh"><h2>Same protocol, same GPU: three networks @512²</h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；gap_attribution.md §1C -->
   <div class="body">
     <table class="t" style="font-size:27px">
-      <thead><tr><th>Network</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th><th>Params</th><th>Peak memory</th></tr></thead>
+      <thead><tr><th>Network</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th><th>Params (numel)</th><th>Peak memory</th></tr></thead>
       <tbody>
         <tr><td>AdaIN</td><td class="n">0.6148</td><td class="n">19.74</td><td class="n">33.50</td><td class="n">0.1819</td><td class="n">0.055</td><td class="n">7.011 M</td><td class="n">185 MB</td></tr>
         <tr class="acc"><td>SaMam x8</td><td class="n">0.4681</td><td class="n">23.99</td><td class="n">36.69</td><td class="n">0.1381</td><td class="n">0.135</td><td class="n">19.772 M</td><td class="n">257 MB</td></tr>
@@ -781,7 +781,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
       <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: 作战室 §7 20:3xZ ②；quartz-03 / quartz-04 --></div>
     </div>
   </div>
-  <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead".</p>
+  <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead". Params = numel; the thop count is 18.568 M (slide 6).</p><!-- src: results/r1/baselines_512.md §1 参数 M 19.772（summary.json parameters_m）；results/r3/REPORT_LAB.md §2 lab-lynx-01：numel 19.772 M / thop params 18.568 M -->
   <aside class="notes"><ul><li>Q&A backup for slide 9.</li></ul></aside>
 </section>
 
@@ -1076,7 +1076,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
       <p style="margin-top:14px">Appendix pages A1–A15 (16 pages) sit after the conclusion: <span class="kbd">→</span> stops on slide 23; type a page number (24…39) to jump, <span class="kbd">Home</span> returns to the title.</p>
     </div>
   </div>
-  <p class="qual">Planned times = the script (script/SCRIPT.md, 1843 words at 140 words per minute = 13:10) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
+  <p class="qual">Planned times = the script (script/SCRIPT.md, 1853 words at 140 words per minute = 13:14) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
   <aside class="notes"><ul><li>Plan table; replace Speaker 1–5 once the order is fixed.</li></ul></aside>
 </section>
 </main>
