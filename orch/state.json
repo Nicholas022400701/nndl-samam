@@ -1014,19 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [
-    "st-r2-abl-d-01 COMPLETE",
-    "fetched st-r2-abl-d-01 36 files",
-    "pushed st-r2-abl-d-ev-01"
-   ],
-   "at": "2026-09-28T07:15:35Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "quotaRemainH": 6.67,
-   "unknown": false
-  },
-  {
    "actions": [],
    "at": "2026-09-28T07:30:49Z",
    "cpuBusy": 0,
@@ -2134,6 +2121,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T13:52:17Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2178,5 +2175,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T13:32:12Z"
+ "updatedAt": "2026-09-29T13:52:17Z"
 }
