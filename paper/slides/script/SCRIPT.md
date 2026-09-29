@@ -10,7 +10,7 @@ Speaker mapping (placeholders; the order is decided by the team lead and the pin
 | Speaker 4 | 16–20 | Chen Zihan | 陈梓涵 |
 | Speaker 5 | 21–23 | Wang Sihao | 王思皓 |
 
-Total: **1853 words ≈ 13:14 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 357 words ≈ 2:33 · Speaker 5 294 words ≈ 2:06.
+Total: **1914 words ≈ 13:40 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 415 words ≈ 2:58 · Speaker 5 297 words ≈ 2:07.
 
 How to read: each page has one section; the **EN** paragraph is what is said, the **中** paragraph is a sentence-by-sentence Chinese reading version. Stage cues are bilingual and inline: `[click] [点击]` = one fragment (`[click ×3]` = three), `[video plays] [视频起播]` = the clip starts by itself on entering the page, `[next] [下一页]` = turn the page. Speak the words in the slide text exactly as they appear (numbers, "not better", "post-hoc variant", "undecided"). The `N` overlay in the deck shows a two-line cue for each page; this file is the full text. Timing per page is at 140 wpm; the deck's `data-time` values are set from this file.
 
@@ -134,11 +134,11 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r2/abl_b_train.md · results/r2/abl_d_table.md · Appendix A9 -->
 
-## 16 · Video: lowest warping error (Speaker 4 · 0:39 · 91 words)
+## 16 · Video: lowest warping error (Speaker 4 · 0:49 · 114 words)
 
-**EN** R3, transfer to video. Five DAVIS clips, thirty frames each, three styles, stylised frame by frame; we measured warping error — how much the stylised frames flicker relative to the motion. [click ×4] [点击 ×4] The input frames set the floor at 0.00086. SaMam reaches 0.0045, StyTR-squared 0.0067, AdaIN 0.0085. [click] [点击] SaMam has the lowest error in all fifteen clip-style cells. [click] [点击] Blending each frame with the flow-warped previous frame cuts SaMam's error about four times more, 4.3 to 4.7 on clip means. One caveat: styles change the absolute values seven-fold, so we claim ranking and ratios only. [next] [下一页]
+**EN** R3, transfer to video. Five DAVIS clips, thirty frames each, three styles, stylised frame by frame; we measured warping error — how much the stylised frames flicker relative to the motion. [click ×4] [点击 ×4] The input frames set the floor at 0.00086. SaMam reaches 0.0045, StyTR-squared 0.0067, AdaIN 0.0085. [click] [点击] SaMam has the lowest error in all fifteen cells. [click] [点击] Blending each frame with the flow-warped previous frame cuts the error about four times more, 4.3 to 4.7 on clip means. [click] [点击] SaMam's style loss is also the highest of the three, 1.12 against 0.83 and 0.93 — it stylises least, so the warping error has to be read with that. Styles also move the absolute values seven-fold: ranking and ratios only. [next] [下一页]
 
-**中** R3，迁移到视频。五段 DAVIS 片段、每段三十帧、三种风格，逐帧风格化；我们测量 warping error——风格化帧相对运动的抖动程度。[click ×4] [点击 ×4] 输入帧把下限定在 0.00086。SaMam 是 0.0045，StyTR 平方 0.0067，AdaIN 0.0085。[click] [点击] SaMam 在全部十五个片段×风格格子里误差最低。[click] [点击] 把每一帧与光流变形后的前一帧混合，可以让 SaMam 的误差再降约四倍，按片段均值是 4.3 到 4.7 倍。一个提醒：风格会把绝对值改变七倍，所以我们只主张排序和比值。[next] [下一页]
+**中** R3，迁移到视频。五段 DAVIS 片段、每段三十帧、三种风格，逐帧风格化；我们测量 warping error——风格化帧相对运动的抖动程度。[click ×4] [点击 ×4] 输入帧把下限定在 0.00086。SaMam 是 0.0045，StyTR 平方 0.0067，AdaIN 0.0085。[click] [点击] SaMam 在全部十五个格子里误差最低。[click] [点击] 把每一帧与光流变形后的前一帧混合，可以让误差再降约四倍，按片段均值是 4.3 到 4.7 倍。[click] [点击] SaMam 的 style loss 也是三家里最高的，1.12 对 0.83 和 0.93——它风格化最弱，所以 warping error 要和这一点一起读。风格本身还会把绝对值改变七倍：只主张排序和比值。[next] [下一页]
 
 <!-- src: results/r3/REPORT_LAB.md §1 · Appendix A10 -->
 
@@ -152,9 +152,9 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 ## 18 · Latency ratio: ordering holds, ratio does not (Speaker 4 · 0:30 · 71 words)
 
-**EN** Does the paper's speed claim hold? [click ×2] [点击 ×2] The ordering does: SaMam is faster than StyTR-squared. The ratio does not: 0.229 on our GPU against 0.088 in the paper. [click] [点击] The full pipeline at 512 squared takes 108 to 111 milliseconds, AdaIN-level. [click] [点击] Parameters match the paper; MACs do not, under any counting convention we tried. [click] [点击] At 4032 by 3024, SaMam takes 4.7 seconds; StyTR-squared does not fit in memory. Different hardware — same-GPU ratios only. [next] [下一页]
+**EN** Does the paper's speed claim hold? [click ×2] [点击 ×2] The ordering does: SaMam is faster than StyTR-squared. The ratio does not: 0.233 on our GPU against 0.088 in the paper. [click] [点击] The full pipeline at 512 squared takes 108 to 111 milliseconds, AdaIN-level. [click] [点击] Parameters match the paper; MACs do not, under any counting convention we tried. [click] [点击] At 4032 by 3024, SaMam takes 4.7 seconds; StyTR-squared does not fit in memory. Different hardware — same-GPU ratios only. [next] [下一页]
 
-**中** 论文的速度主张成立吗？[click ×2] [点击 ×2] 排序成立：SaMam 比 StyTR 平方快。比值不成立：我们的 GPU 上是 0.229，论文是 0.088。[click] [点击] 512 平方的完整流水线耗时 108 到 111 毫秒，与 AdaIN 同级。[click] [点击] 参数量与论文吻合；MACs 在我们试过的任何计数口径下都不吻合。[click] [点击] 在 4032 乘 3024 下，SaMam 用 4.7 秒；StyTR 平方放不进显存。硬件不同——只比同一 GPU 上的比值。[next] [下一页]
+**中** 论文的速度主张成立吗？[click ×2] [点击 ×2] 排序成立：SaMam 比 StyTR 平方快。比值不成立：我们的 GPU 上是 0.233，论文是 0.088。[click] [点击] 512 平方的完整流水线耗时 108 到 111 毫秒，与 AdaIN 同级。[click] [点击] 参数量与论文吻合；MACs 在我们试过的任何计数口径下都不吻合。[click] [点击] 在 4032 乘 3024 下，SaMam 用 4.7 秒；StyTR 平方放不进显存。硬件不同——只比同一 GPU 上的比值。[next] [下一页]
 
 <!-- src: results/r3/REPORT.md · results/r3/REPORT_LAB.md §2 · Appendix A11 -->
 
@@ -166,13 +166,13 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 -->
 
-## 20 · Demo · exception clip (Speaker 4 · 0:24 · 55 words)
+## 20 · Demo · exception clip (Speaker 4 · 0:39 · 90 words)
 
-**EN** [video plays] [视频起播] And the one exception among fifteen cells: the cows clip in the Rococo style. Here StyTR-squared flickers more than AdaIN, 0.0025 against 0.0015 — the only cell where that order flips. SaMam, at 0.0004, is even below the input frames' own 0.0006. Ranking, not absolute numbers, is the claim. Speaker 5 closes with process and conclusions. [next] [下一页]
+**EN** [video plays] [视频起播] The one exception among fifteen cells: cows in Rococo, the only cell where StyTR-squared flickers more than AdaIN, 0.0025 against 0.0015. Look at SaMam's two tiles: the photo's structure is kept, only the tone changes — its style loss is the worst of the three, 1.21 against 1.05 and 1.13. Top-left, a face fragment from the style portrait sits still in all thirty frames. So SaMam's 0.0004, below the input's 0.0006, is partly bought with less stylisation: ranking only, read with the style loss. Speaker 5 closes with process and conclusions. [next] [下一页]
 
-**中** [video plays] [视频起播] 以及十五个格子里唯一的例外：cows 片段，Rococo 风格。这里 StyTR 平方比 AdaIN 抖得更厉害，0.0025 对 0.0015——唯一一个顺序翻转的格子。SaMam 是 0.0004，甚至低于输入帧自身的 0.0006。我们主张的是排序，不是绝对数字。最后由第五位讲者讲流程与结论。[next] [下一页]
+**中** [video plays] [视频起播] 十五个格子里唯一的例外：cows 片段、Rococo 风格，也是唯一一个 StyTR 平方比 AdaIN 抖得更厉害的格子，0.0025 对 0.0015。看 SaMam 的两块瓦片：照片的结构原样保留，只改了色调——它的 style loss 是三家里最差的，1.21 对 1.05 和 1.13。左上角有一块来自风格画的人脸碎片，三十帧里一动不动。所以 SaMam 的 0.0004 低于输入帧自身的 0.0006，有一部分是用更少的风格化换来的：我们只主张排序，并且要和 style loss 一起读。最后由第五位讲者讲流程与结论。[next] [下一页]
 
-<!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 -->
+<!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 · results/r3/video_leakage.md §1 §3 §8 -->
 
 ## 21 · Pre-registered criteria, audit trail, root causes (Speaker 5 · 0:42 · 98 words)
 
@@ -190,10 +190,10 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r2/seed_pair3.md · results/r3/REPORT_LAB.md §3 · Appendix A14 -->
 
-## 23 · Three answers (Speaker 5 · 0:45 · 105 words)
+## 23 · Three answers (Speaker 5 · 0:46 · 108 words)
 
-**EN** Three answers. [click] [点击] Reproducible? Not at 512 squared: all three metrics fall outside tolerance with the official weights. At 256 squared they fit, as a post-hoc variant awaiting the authors' confirmation. Under the same protocol SaMam wins LPIPS only. [click] [点击] What matters inside? Partly. Plain instance norm is partly better than SAIN at one percent of training; the identity loss prevents the collapse we observed. [click] [点击] Does it transfer? Ranking only. SaMam has the lowest warping error on video and the speed ordering holds, but the latency ratio is 0.23 on our GPU, not 0.088. Thank you — questions are welcome; the appendix holds every table behind these numbers.
+**EN** Three answers. [click] [点击] Reproducible? Not at 512 squared: all three metrics fall outside tolerance with the official weights. At 256 squared they fit, as a post-hoc variant awaiting the authors' confirmation. Under the same protocol SaMam wins LPIPS only. [click] [点击] What matters inside? Partly. Plain instance norm is partly better than SAIN at one percent of training; the identity loss prevents the collapse we observed. [click] [点击] Does it transfer? Ranking only. SaMam has the lowest warping error on video while stylising least, and the speed ordering holds, but the latency ratio is 0.23 on our GPU, not 0.088. Thank you — questions are welcome; the appendix holds every table behind these numbers.
 
-**中** 三个回答。[click] [点击] 可复现吗？在 512 平方不行：用官方权重，三项指标全部落在容差之外。在 256 平方吻合，作为一个等待作者确认的事后变体。同一协议下 SaMam 只赢 LPIPS。[click] [点击] 内部什么起作用？部分成立。在百分之一的训练量下，普通 instance norm 部分优于 SAIN；identity 损失防止了我们观察到的塌缩。[click] [点击] 可迁移吗？只有排序。SaMam 在视频上 warping error 最低，速度排序成立，但时延比值在我们的 GPU 上是 0.23，不是 0.088。谢谢——欢迎提问；附录里有这些数字背后的每一张表。
+**中** 三个回答。[click] [点击] 可复现吗？在 512 平方不行：用官方权重，三项指标全部落在容差之外。在 256 平方吻合，作为一个等待作者确认的事后变体。同一协议下 SaMam 只赢 LPIPS。[click] [点击] 内部什么起作用？部分成立。在百分之一的训练量下，普通 instance norm 部分优于 SAIN；identity 损失防止了我们观察到的塌缩。[click] [点击] 可迁移吗？只有排序。SaMam 在视频上 warping error 最低，但风格化也最弱；速度排序成立，但时延比值在我们的 GPU 上是 0.23，不是 0.088。谢谢——欢迎提问；附录里有这些数字背后的每一张表。
 
 <!-- src: results/r1/*.md · results/r2/seed_pair3.md · results/r3/REPORT_LAB.md · paper Table 1 -->

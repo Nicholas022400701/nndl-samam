@@ -1,21 +1,22 @@
 <!-- ============ 16 · R3 · video warping error ============ -->
-<section class="slide v2" data-t="slide-in" data-time="0:40" data-speaker="Speaker 4">
+<section class="slide v2" data-t="slide-in" data-time="0:50" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
-    <div class="bars">
+    <div class="bars" style="grid-column:1;grid-row:1;padding-bottom:130px">
       <div class="h">Warping error ↓ (DAVIS)</div><!-- src: REPORT_LAB.md §1: DAVIS val, 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
       <div class="row frag"><span class="lab">Input frames</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 input frames -->
       <div class="row frag acc"><span class="lab">SaMam</span><span class="bar"><i style="--w:53.1%"></i></span><span class="val n">0.00451</span></div>
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
     </div>
-    <div class="kpi">
+    <div class="kpi" style="grid-column:2;grid-row:1">
       <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
       <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
     </div>
+    <div class="frag" style="grid-column:1;grid-row:1;align-self:end;font-size:40px;line-height:1.2;padding-bottom:18px">Style loss ↓ · SaMam <b class="n">1.12</b> · StyTR² <b class="n">0.83</b> · AdaIN <b class="n">0.93</b><br><b>→ SaMam also stylises least</b></div><!-- src: results/r3/video_leakage.md §8 @386cc25 (15-cell means style_upstream samam 1.1152 / stytr2 0.8253 / adain 0.9309, 4 dp; A10 table 1.115 / 0.825 / 0.931) -- sits in the bars grid cell but comes after the KPI column in the DOM so it is the last fragment -->
   </div>
-  <div class="lim">Styles differ 7× in absolute value → claim ranking and ratios only</div><!-- src: REPORT_LAB.md §1: Naive Art 0.00805 vs Rococo 0.00116 -->
+  <div class="lim">Ranking and ratios only · styles differ 7× · read with the style loss</div><!-- src: REPORT_LAB.md §1: Naive Art 0.00805 vs Rococo 0.00116; video_leakage.md §8: SaMam style loss highest in the 15-cell mean -->
   <p class="src">src: results/r3/REPORT_LAB.md · Appendix A10</p><!-- lab-tern-03: 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
-  <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three by 4.3–4.7× on the 15-cell means for +1 ms per frame.</li><li>Consistent with stills: SaMam keeps content best (LPIPS(O,C) 0.400 vs 0.505 / 0.567), StyTR² matches style best. Two demo clips follow.</li></ul></aside>
+  <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three by 4.3–4.7× on the 15-cell means for +1 ms per frame.</li><li>Last click: style loss 1.12 vs 0.83 / 0.93 — SaMam stylises least, so part of the low warping error is bought with weaker stylisation; ranking and ratios only, read with the style loss. Two demo clips follow.</li></ul></aside>
 </section>

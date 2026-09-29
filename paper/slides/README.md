@@ -1,7 +1,7 @@
 # Final-presentation deck · SaMam reproduction / attribution / ablation / video · efficiency (AI3003 NNDL)
 
 Brutalist HTML slides, **plain HTML/CSS/JS with zero external dependencies** (no CDN, no web fonts); plays from `file://`.
-**23 talk pages (planned 13:15, five speakers = placeholders Speaker 1–5) + 16 appendix pages (A1–A15, Q&A only)**. Everything visible is English.
+**23 talk pages (planned 13:40, five speakers = placeholders Speaker 1–5) + 16 appendix pages (A1–A15, Q&A only)**. Everything visible is English.
 
 ## 1. Playing
 
@@ -97,4 +97,4 @@ node tools/shot.js                # PAGES=1,2 NOSHOT=1 TEXT=1 are optional env s
 
 ## 7. Speakers and timing
 
-Planned: Speaker 1 = pages 1–5 (2:25) · Speaker 2 = 6–10 (3:05) · Speaker 3 = 11–15 (3:05) · Speaker 4 = 16–20 (2:35) · Speaker 5 = 21–23 (2:05) = 13:15 (target 13:00, hard window 12–15 min, ≥ 2 min each). `data-time` per page is editable; the cue overlay recomputes the cumulative time. The script (`script/SCRIPT.md`, English with a Chinese reading version) is written against the final slide text: 1,853 words ≈ 13:14 at 140 words per minute; each page's `data-time` is that page's script time rounded to 5 s.
+Planned: Speaker 1 = pages 1–5 (2:25) · Speaker 2 = 6–10 (3:05) · Speaker 3 = 11–15 (3:05) · Speaker 4 = 16–20 (3:00) · Speaker 5 = 21–23 (2:05) = 13:40 (target 13:00, hard window 12–15 min, ≥ 2 min each). `data-time` per page is editable; the cue overlay recomputes the cumulative time. The script (`script/SCRIPT.md`, English with a Chinese reading version) is written against the final slide text: 1,914 words ≈ 13:40 at 140 words per minute; each page's `data-time` is that page's script time rounded to 5 s.

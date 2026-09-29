@@ -1,8 +1,9 @@
 <!-- ============ 20 · Demo · the exception clip (video slide) ============ -->
-<section class="slide slide-video" data-t="wipe-up" data-time="0:25" data-speaker="Speaker 4" data-title="Demo · exception clip"
+<section class="slide slide-video" data-t="wipe-up" data-time="0:40" data-speaker="Speaker 4" data-title="Demo · exception clip"
          data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"></div>
-  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[] (SaMam below the input frames: the input is not a lower bound) -->
-  <aside class="notes"><ul><li>Cue: the only clip where StyTR² is worse than AdaIN; SaMam even goes below the input frames — the unstylised input is not a lower bound.</li><li>Flicker heat-maps are not a metric; not shown.</li></ul></aside>
+  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[]; video_leakage.md §8 E_warp samam 0.00043 / stytr2 0.00246 / adain 0.00152 -->
+  <p class="video-note">SaMam keeps the structure (style loss <span class="n">1.21</span>, worst of 3) · top-left: a face fragment from the style portrait, static in all 30 frames</p><!-- src: results/r3/video_leakage.md @386cc25: §8 style_upstream samam 1.2093 / stytr2 1.0536 / adain 1.1307 (cows x Rococo, 30-frame means); §1/§3 fragment at x 0-50 / y 12-140, cows 30/30 frames, same pixel position; §4 StyTR2 / AdaIN 0/30 -->
+  <aside class="notes"><ul><li>Cue: the only cell where StyTR² &gt; AdaIN. SaMam 0.0004 sits below the input's 0.0006 — but here it keeps the structure and only shifts the tone (style loss 1.21, worst of three) and carries a static face fragment top-left.</li><li>Part of the stability is bought with less stylisation: ranking only, read with the style loss. Hand over to Speaker 5.</li></ul></aside>
 </section>

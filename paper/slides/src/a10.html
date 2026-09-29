@@ -3,7 +3,7 @@
   <span class="tag">A10 · R3</span>
   <header class="sh"><h2>Video: frame-by-frame stylisation on DAVIS, 5 clips × 30 frames × 3 styles, 856×480, T4</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body">
-    <table class="t" style="font-size:25px">
+    <table class="t" style="font-size:24px">
       <thead><tr><th>Method</th><th>Warping error ↓</th><th>+ flow blend</th><th>ms / frame</th><th>LPIPS(out, content) ↓</th><th>CFSD ↓</th><th>style_up ↓</th><th>FID / ArtFID</th></tr></thead>
       <tbody>
         <tr class="dim"><td>Input frames</td><td class="n">0.00086</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">24.94 / 25.94</td></tr>
@@ -13,10 +13,11 @@
         <tr><td>SaMam + feature-level flow</td><td class="n">0.00229</td><td class="n">—</td><td class="n">+15</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
       </tbody>
     </table>
-    <div class="cols c2" style="margin-top:18px;font-size:24px;line-height:1.35">
+    <div class="cols c2" style="margin-top:14px;font-size:22px;line-height:1.3">
       <div class="box"><b>Per clip × style (15 cells)</b>: SaMam lowest 15 / 15 · StyTR² &lt; AdaIN 14 / 15 · + blend &lt; plain 15 / 15. Flow blend costs +0.7–1.0 ms per frame and cuts each method's mean warping error by 4.3–4.7× (single cells 3.9–4.5× in the two demo clips).</div>
-      <div class="box"><b>Limits</b>: the style itself moves the absolute value 7× (Naive Art 0.00805 vs Rococo 0.00116) → ranking and ratios only. The paper has no video experiment and no AdaIN numbers. Demo clips: slides 19–20.</div>
+      <div class="box"><b>Limits</b>: the style itself moves the absolute value 7× (Naive Art 0.00805 vs Rococo 0.00116) → ranking and ratios only; SaMam's style_up 1.115 is the highest of the three — it also stylises least, so read the two columns together. The paper has no video experiment and no AdaIN numbers. Demo clips: slides 19–20.</div>
     </div>
+    <div class="box" style="margin-top:14px;font-size:22px;line-height:1.3"><b>cows × Rococo (slide 20), SaMam / StyTR² / AdaIN, 30-frame means</b>: style_up <span class="n">1.2093</span> / <span class="n">1.0536</span> / <span class="n">1.1307</span> (SaMam highest) · content_up <span class="n">0.8448</span> / <span class="n">1.5710</span> / <span class="n">1.8766</span> · LPIPS(out, content) <span class="n">0.3519</span> / <span class="n">0.4781</span> / <span class="n">0.5557</span> · warping <span class="n">0.00043</span> / <span class="n">0.00246</span> / <span class="n">0.00152</span> (input <span class="n">0.00058</span>). A fragment of the style portrait sits at a fixed top-left position in SaMam's frames in 4 of 5 Rococo clips (cows 30/30, kite-surf 6/7, dog 4/7, blackswan 3/7, camel 0/7), in no StyTR² / AdaIN frame and in neither other style — results/r3/video_leakage.md</div><!-- src: results/r3/video_leakage.md @386cc25 §8 (runs[] of results/r3/raw/lab-tern-03/artifacts/summary.json), §3 table, §4, §5; the mechanism is not discussed there or here -->
   </div>
   <p class="qual">Metric definitions, per-clip table and the flow-blend variants: results/r3/REPORT_LAB.md §1.</p>
   <aside class="notes"><ul><li>Q&A backup for slide 16.</li></ul></aside>

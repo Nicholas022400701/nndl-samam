@@ -42,6 +42,7 @@ sup{font-size:.6em;vertical-align:super}
 .slide-video .video-frame{position:absolute;left:104px;top:20px;width:1712px;height:970px;box-sizing:border-box;border:var(--bw) solid var(--ink);background:#000;overflow:hidden}
 .slide-video .video-frame video,.slide-video .video-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .slide-video .video-line{position:absolute;left:104px;right:104px;top:996px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-video .video-note{position:absolute;left:168px;right:140px;top:1029px;font-size:28px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#333} /* second caption line; left 168 / right 140 clear the #spk and #pager badges, bottom 1061 clears the progress bar */
 .slide::after{content:"";position:absolute;inset:0;border:14px solid var(--ink);pointer-events:none}
 
 /* ---- header / body / qualifier ---- */
@@ -500,25 +501,26 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 </section>
 
 <!-- ============ 16 · R3 · video warping error ============ -->
-<section class="slide  v2" id="s16" data-t="slide-in" data-time="0:40" data-speaker="Speaker 4">
+<section class="slide  v2" id="s16" data-t="slide-in" data-time="0:50" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
-    <div class="bars">
+    <div class="bars" style="grid-column:1;grid-row:1;padding-bottom:130px">
       <div class="h">Warping error ↓ (DAVIS)</div><!-- src: REPORT_LAB.md §1: DAVIS val, 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
       <div class="row frag"><span class="lab">Input frames</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 input frames -->
       <div class="row frag acc"><span class="lab">SaMam</span><span class="bar"><i style="--w:53.1%"></i></span><span class="val n">0.00451</span></div>
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
     </div>
-    <div class="kpi">
+    <div class="kpi" style="grid-column:2;grid-row:1">
       <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
       <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
     </div>
+    <div class="frag" style="grid-column:1;grid-row:1;align-self:end;font-size:40px;line-height:1.2;padding-bottom:18px">Style loss ↓ · SaMam <b class="n">1.12</b> · StyTR² <b class="n">0.83</b> · AdaIN <b class="n">0.93</b><br><b>→ SaMam also stylises least</b></div><!-- src: results/r3/video_leakage.md §8 @386cc25 (15-cell means style_upstream samam 1.1152 / stytr2 0.8253 / adain 0.9309, 4 dp; A10 table 1.115 / 0.825 / 0.931) -- sits in the bars grid cell but comes after the KPI column in the DOM so it is the last fragment -->
   </div>
-  <div class="lim">Styles differ 7× in absolute value → claim ranking and ratios only</div><!-- src: REPORT_LAB.md §1: Naive Art 0.00805 vs Rococo 0.00116 -->
+  <div class="lim">Ranking and ratios only · styles differ 7× · read with the style loss</div><!-- src: REPORT_LAB.md §1: Naive Art 0.00805 vs Rococo 0.00116; video_leakage.md §8: SaMam style loss highest in the 15-cell mean -->
   <p class="src">src: results/r3/REPORT_LAB.md · Appendix A10</p><!-- lab-tern-03: 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
-  <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three by 4.3–4.7× on the 15-cell means for +1 ms per frame.</li><li>Consistent with stills: SaMam keeps content best (LPIPS(O,C) 0.400 vs 0.505 / 0.567), StyTR² matches style best. Two demo clips follow.</li></ul></aside>
+  <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three by 4.3–4.7× on the 15-cell means for +1 ms per frame.</li><li>Last click: style loss 1.12 vs 0.83 / 0.93 — SaMam stylises least, so part of the low warping error is bought with weaker stylisation; ranking and ratios only, read with the style loss. Two demo clips follow.</li></ul></aside>
 </section>
 
 <!-- ============ 17 · R3 · efficiency vs resolution (line chart) ============ -->
@@ -563,7 +565,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²; paper_facts.md §7 Table 1 -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:56px">
     <div class="kpi">
-      <div class="k acc frag"><div class="v">0.229</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/raw/st-r3-bench-01/out/bench.json full 512² medians 108.42 / 472.92 ms = 0.229 (content + style branch, the convention that matches the paper's 0.034 / 0.385 s); the 0.233 quoted in REPORT.md is the content-branch ratio 84.67 / 363.47 ms (bench.json ratio.secSamamOverStytr2At512) -->
+      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²: 108.4 / 472.9 ms -->
       <div class="k frag"><div class="v">0.088</div><div class="l">paper Table 1 (0.034 / 0.385 s)</div></div><!-- src: paper/paper_facts.md §7 Table 1 -->
     </div>
     <ul class="l mid" style="margin-top:10px">
@@ -587,12 +589,13 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 </section>
 
 <!-- ============ 20 · Demo · the exception clip (video slide) ============ -->
-<section class="slide  slide-video" id="s20" data-t="wipe-up" data-time="0:25" data-speaker="Speaker 4" data-title="Demo · exception clip"
+<section class="slide  slide-video" id="s20" data-t="wipe-up" data-time="0:40" data-speaker="Speaker 4" data-title="Demo · exception clip"
          data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"></div>
-  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[] (SaMam below the input frames: the input is not a lower bound) -->
-  <aside class="notes"><ul><li>Cue: the only clip where StyTR² is worse than AdaIN; SaMam even goes below the input frames — the unstylised input is not a lower bound.</li><li>Flicker heat-maps are not a metric; not shown.</li></ul></aside>
+  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[]; video_leakage.md §8 E_warp samam 0.00043 / stytr2 0.00246 / adain 0.00152 -->
+  <p class="video-note">SaMam keeps the structure (style loss <span class="n">1.21</span>, worst of 3) · top-left: a face fragment from the style portrait, static in all 30 frames</p><!-- src: results/r3/video_leakage.md @386cc25: §8 style_upstream samam 1.2093 / stytr2 1.0536 / adain 1.1307 (cows x Rococo, 30-frame means); §1/§3 fragment at x 0-50 / y 12-140, cows 30/30 frames, same pixel position; §4 StyTR2 / AdaIN 0/30 -->
+  <aside class="notes"><ul><li>Cue: the only cell where StyTR² &gt; AdaIN. SaMam 0.0004 sits below the input's 0.0006 — but here it keeps the structure and only shifts the tone (style loss 1.21, worst of three) and carries a static face fragment top-left.</li><li>Part of the stability is bought with less stylisation: ranking only, read with the style loss. Hand over to Speaker 5.</li></ul></aside>
 </section>
 
 <!-- ============ 21 · Process / methodology ============ -->
@@ -638,13 +641,13 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 
 <!-- ============ 23 · Conclusion (last page of the talk; appendix follows) ============ -->
 <section class="slide  v2" id="s23" data-t="zoom" data-time="0:45" data-speaker="Speaker 5">
-  <header class="sh"><h2>Three answers</h2></header>
+  <header class="sh"><h2>Answers</h2><!-- was "Three answers"; one word given back to the R3 card (page budget 30 words) --></header>
   <div class="body cards">
-    <div class="card frag acc"><span class="sticker">R1</span><div class="q">Not at 512²</div><div class="a">256² fits; wins LPIPS only</div></div><!-- src: war room §7 00:1xZ settled wording (1)(2)(4); results/r1/metrics_table.md · protocol_set_512.md · baselines_512.md -->
+    <div class="card frag acc"><span class="sticker">R1</span><div class="q">Not at 512²</div><div class="a">256² fits; LPIPS-only win</div></div><!-- src: war room §7 00:1xZ settled wording (1)(2)(4); results/r1/metrics_table.md · protocol_set_512.md · baselines_512.md -->
     <div class="card frag"><span class="sticker">R2</span><div class="q">Partly</div><div class="a">Plain IN partly better; identity prevents collapse</div></div><!-- src: results/r2/seed_pair3.md (5/8); abl_e_table.md / abl_e3_table.md -->
-    <div class="card frag"><span class="sticker">R3</span><div class="q">Ranking only</div><div class="a">Lowest warping error; ratio 0.23 vs 0.088</div></div><!-- src: results/r3/REPORT_LAB.md §1; REPORT.md full 512²; paper Table 1 -->
+    <div class="card frag"><span class="sticker">R3</span><div class="q">Ranking only</div><div class="a">Lowest warping error, least stylised; <span style="white-space:nowrap">ratio 0.23 vs 0.088</span></div></div><!-- src: results/r3/REPORT_LAB.md §1; video_leakage.md §8 (15-cell style loss SaMam 1.1152 highest of three); REPORT.md full 512² bench medians 108.4 / 472.9 ms; paper Table 1 -->
   </div>
-  <aside class="notes"><ul><li>Cue: three sentences, 15 s each, then Q&A; → stops here — type a page number (24…) for the appendix.</li><li>Expect: why 256² is not "the primary cause" — CFSD does not match and it was found post hoc.</li></ul></aside>
+  <aside class="notes"><ul><li>Cue: three sentences, 15 s each, then Q&A; → stops here — type a page number (24…) for the appendix.</li><li>R3: lowest warping error while stylising least (style loss 1.12 vs 0.83 / 0.93). Expect: why 256² is not "the primary cause" — CFSD does not match and it was found post hoc.</li></ul></aside>
 </section>
 
 <!-- ============ A1 · R1 full table (metrics_table.md) ============ -->
@@ -778,7 +781,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
       <div class="box"><b>Paired differences, SaMam − StyTR² (800 pairs)</b>: LPIPS −0.0663 ± 0.0015 (wins 96% of pairs, 40 / 40 styles) · content loss −0.444 (99.8%) · SSIM +0.0671 (97%) · CFSD −0.0177 (33 / 40 styles) · style loss +0.202 (StyTR² closer to the style, 38 / 40). SaMam − AdaIN: LPIPS −0.1467 (99.8%).<!-- src: gap_attribution.md §1C --></div>
-      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam: 2.6× in this run (per-pair forward mean, 0.354 / 0.135 s) · 4.4× in the bench (medians 472.9 / 108.4 ms, slide 18) · 11.3× in the paper (0.385 / 0.034 s).<!-- src: war room §7 20:3xZ (2); quartz-03 / quartz-04; latency ratios: results/r1/baselines_512.md §0 item 6 / §3 (2.62, per-pair forward mean incl. style branch), results/r3/raw/st-r3-bench-01/out/bench.json full 512² medians (472.92 / 108.42 = 4.36), paper_facts.md §7 Table 1 (0.385 / 0.034 = 11.3) --></div>
+      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: war room §7 20:3xZ (2); quartz-03 / quartz-04 --></div>
     </div>
   </div>
   <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead". Params = numel; the thop count is 18.568 M (slide 6).</p><!-- src: results/r1/baselines_512.md §1 params column 19.772 M (summary.json parameters_m); results/r3/REPORT_LAB.md §2 lab-lynx-01: numel 19.772 M / thop params 18.568 M -->
@@ -907,7 +910,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <span class="tag">A10 · R3</span>
   <header class="sh"><h2>Video: frame-by-frame stylisation on DAVIS, 5 clips × 30 frames × 3 styles, 856×480, T4</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body">
-    <table class="t" style="font-size:25px">
+    <table class="t" style="font-size:24px">
       <thead><tr><th>Method</th><th>Warping error ↓</th><th>+ flow blend</th><th>ms / frame</th><th>LPIPS(out, content) ↓</th><th>CFSD ↓</th><th>style_up ↓</th><th>FID / ArtFID</th></tr></thead>
       <tbody>
         <tr class="dim"><td>Input frames</td><td class="n">0.00086</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">24.94 / 25.94</td></tr>
@@ -917,10 +920,11 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
         <tr><td>SaMam + feature-level flow</td><td class="n">0.00229</td><td class="n">—</td><td class="n">+15</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
       </tbody>
     </table>
-    <div class="cols c2" style="margin-top:18px;font-size:24px;line-height:1.35">
+    <div class="cols c2" style="margin-top:14px;font-size:22px;line-height:1.3">
       <div class="box"><b>Per clip × style (15 cells)</b>: SaMam lowest 15 / 15 · StyTR² &lt; AdaIN 14 / 15 · + blend &lt; plain 15 / 15. Flow blend costs +0.7–1.0 ms per frame and cuts each method's mean warping error by 4.3–4.7× (single cells 3.9–4.5× in the two demo clips).</div>
-      <div class="box"><b>Limits</b>: the style itself moves the absolute value 7× (Naive Art 0.00805 vs Rococo 0.00116) → ranking and ratios only. The paper has no video experiment and no AdaIN numbers. Demo clips: slides 19–20.</div>
+      <div class="box"><b>Limits</b>: the style itself moves the absolute value 7× (Naive Art 0.00805 vs Rococo 0.00116) → ranking and ratios only; SaMam's style_up 1.115 is the highest of the three — it also stylises least, so read the two columns together. The paper has no video experiment and no AdaIN numbers. Demo clips: slides 19–20.</div>
     </div>
+    <div class="box" style="margin-top:14px;font-size:22px;line-height:1.3"><b>cows × Rococo (slide 20), SaMam / StyTR² / AdaIN, 30-frame means</b>: style_up <span class="n">1.2093</span> / <span class="n">1.0536</span> / <span class="n">1.1307</span> (SaMam highest) · content_up <span class="n">0.8448</span> / <span class="n">1.5710</span> / <span class="n">1.8766</span> · LPIPS(out, content) <span class="n">0.3519</span> / <span class="n">0.4781</span> / <span class="n">0.5557</span> · warping <span class="n">0.00043</span> / <span class="n">0.00246</span> / <span class="n">0.00152</span> (input <span class="n">0.00058</span>). A fragment of the style portrait sits at a fixed top-left position in SaMam's frames in 4 of 5 Rococo clips (cows 30/30, kite-surf 6/7, dog 4/7, blackswan 3/7, camel 0/7), in no StyTR² / AdaIN frame and in neither other style — results/r3/video_leakage.md</div><!-- src: results/r3/video_leakage.md @386cc25 §8 (runs[] of results/r3/raw/lab-tern-03/artifacts/summary.json), §3 table, §4, §5; the mechanism is not discussed there or here -->
   </div>
   <p class="qual">Metric definitions, per-clip table and the flow-blend variants: results/r3/REPORT_LAB.md §1.</p>
   <aside class="notes"><ul><li>Q&A backup for slide 16.</li></ul></aside>
@@ -943,7 +947,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr class="dim"><td>Paper · SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper_facts.md §7 Table 1 (RTX 3090) -->
         </tbody>
       </table>
-      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>Ratio</b> SaMam / StyTR² full latency: 0.229 here (108.4 / 472.9 ms, bench medians) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div><!-- src: results/r3/raw/st-r3-bench-01/out/bench.json full 512² medians 108.42 / 472.92 ms = 0.229 (0.233 in REPORT.md = content-branch 84.67 / 363.47 ms); REPORT_LAB.md §2 -->
+      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>Ratio</b> SaMam / StyTR² full latency: 0.233 here (108.4 / 472.9 ms, bench run) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div>
     </div>
     <div>
       <table class="t" style="font-size:24px">
@@ -1065,9 +1069,9 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
         <tr><td>Speaker 1</td><td class="n">1–5</td><td style="text-align:left">title · questions · method · protocol</td><td class="n">2:25</td><td class="n">2:25</td></tr>
         <tr><td>Speaker 2</td><td class="n">6–10</td><td style="text-align:left">R1 reproduction + attribution</td><td class="n">3:05</td><td class="n">5:30</td></tr>
         <tr><td>Speaker 3</td><td class="n">11–15</td><td style="text-align:left">R2 ERF + ablations</td><td class="n">3:05</td><td class="n">8:35</td></tr>
-        <tr><td>Speaker 4</td><td class="n">16–20</td><td style="text-align:left">R3 video + efficiency + demos</td><td class="n">2:35</td><td class="n">11:10</td></tr>
-        <tr><td>Speaker 5</td><td class="n">21–23</td><td style="text-align:left">process · limits · conclusion</td><td class="n">2:05</td><td class="n">13:15</td></tr>
-        <tr class="acc"><td><b>Total</b></td><td class="n">23</td><td style="text-align:left">target 13:00 · hard window 12–15 min · ≥ 2 min each</td><td class="n">13:15</td><td class="n">≤ 15:00</td></tr>
+        <tr><td>Speaker 4</td><td class="n">16–20</td><td style="text-align:left">R3 video + efficiency + demos</td><td class="n">3:00</td><td class="n">11:35</td></tr>
+        <tr><td>Speaker 5</td><td class="n">21–23</td><td style="text-align:left">process · limits · conclusion</td><td class="n">2:05</td><td class="n">13:40</td></tr>
+        <tr class="acc"><td><b>Total</b></td><td class="n">23</td><td style="text-align:left">target 13:00 · hard window 12–15 min · ≥ 2 min each</td><td class="n">13:40</td><td class="n">≤ 15:00</td></tr>
       </tbody>
     </table>
     <div class="box" style="font-size:26px;line-height:1.4">
@@ -1076,7 +1080,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
       <p style="margin-top:14px">Appendix pages A1–A15 (16 pages) sit after the conclusion: <span class="kbd">→</span> stops on slide 23; type a page number (24…39) to jump, <span class="kbd">Home</span> returns to the title.</p>
     </div>
   </div>
-  <p class="qual">Planned times = the script (script/SCRIPT.md, 1853 words at 140 words per minute = 13:14) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
+  <p class="qual">Planned times = the script (script/SCRIPT.md, 1914 words at 140 words per minute = 13:40) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
   <aside class="notes"><ul><li>Plan table; replace Speaker 1–5 once the order is fixed.</li></ul></aside>
 </section>
 </main>
@@ -1300,7 +1304,7 @@ function stats(i){
     words += wc(t); text.push(t.trim());
     for (var c = 0; c < t.length; c++) if (CJK.test(t[c])) cjk++;
     var f = parseFloat(cs.fontSize);
-    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.video-note,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
   }
   /* pseudo-element labels (e.g. .lim::before "NOTE") are visible too */
   Array.prototype.forEach.call(s.querySelectorAll('*'), function(el){

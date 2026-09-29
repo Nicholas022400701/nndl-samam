@@ -219,7 +219,7 @@ function stats(i){
     words += wc(t); text.push(t.trim());
     for (var c = 0; c < t.length; c++) if (CJK.test(t[c])) cjk++;
     var f = parseFloat(cs.fontSize);
-    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.video-note,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
   }
   /* pseudo-element labels (e.g. .lim::before "NOTE") are visible too */
   Array.prototype.forEach.call(s.querySelectorAll('*'), function(el){
