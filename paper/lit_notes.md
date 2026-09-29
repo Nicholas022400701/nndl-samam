@@ -52,7 +52,7 @@
 - **simonyan2015vgg** — VGG-19：损失网络（relu1_1–relu5_1）与 AdaIN 编码器。｜arXiv 1409.1556｜https://arxiv.org/abs/1409.1556
 - **lin2014coco** — MS-COCO：内容图来源（训练 train2017，我们评测取 val2017）。｜arXiv 1405.0312 + Crossref ECCV 2014 DOI｜https://arxiv.org/abs/1405.0312
 - **ponttuset2017davis** — DAVIS 2017：视频帧集来源（R3）。arXiv 技术报告。｜arXiv 1704.00675｜https://arxiv.org/abs/1704.00675
-- **kagglepbn** — WikiArt / painter-by-numbers：风格图来源。SaMam 引 WikiArt 用的是一篇会计教育文章（[41] Phillips & Mackintosh 2011），与数据集无关，我们不照抄，直接引 Kaggle 竞赛页。页面不显示年份，故 bib 不写 year。｜Kaggle 页｜https://www.kaggle.com/competitions/painter-by-numbers
+- **painterbynumbers** — WikiArt / painter-by-numbers：风格图来源。SaMam 引 WikiArt 用的是一篇会计教育文章（[41] Phillips & Mackintosh 2011），与数据集无关，我们不照抄，直接引 Kaggle 竞赛页。页面不显示年份，故 bib 不写 year。｜Kaggle 页｜https://www.kaggle.com/competitions/painter-by-numbers
 
 ## 未收录 / 有保留
 
