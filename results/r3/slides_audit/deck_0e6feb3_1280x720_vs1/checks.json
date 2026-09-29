@@ -1,0 +1,167 @@
+{
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "kind": "vid",
+ "section": "s1",
+ "slide_index": 0,
+ "src": "01_title.mp4",
+ "duration_s": 8,
+ "from_load": true,
+ "1_first_frame_ms": {
+  "log_first_entry": null,
+  "first_shot_with_currentTime_gt_0_ms": 619,
+  "events": {
+   "loadeddata": 274,
+   "vid_has": 277,
+   "playing": 278,
+   "first_frame_presented": 359,
+   "first_frame_mediaTime": 0.033333
+  },
+  "blank": {
+   "baseline_luma": 18.9,
+   "first_nonblank_ms_from_active": 742,
+   "first_nonblank_mediaTime": 0.433333,
+   "video_visible_from_ms": 0,
+   "poster_mode": true,
+   "blank_visible_ms": 742,
+   "blank_over_500ms": true,
+   "samples": 210
+  },
+  "criterion": "poster from <= 50 ms after active and playing <= 1500 ms (page-load case)",
+  "poster_from_ms": 0,
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   10.42,
+   16.71,
+   25.79,
+   25.52,
+   18.49,
+   23.26,
+   10.22,
+   2.48,
+   1.13,
+   0.91,
+   2.32,
+   2.54
+  ],
+  "currentTime_monotonic": true,
+  "shots_with_new_frame": 11,
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "auto",
+  "muted": true,
+  "loop": true,
+  "playsinline": true,
+  "preload": "auto",
+  "poster": "assets/poster_01.svg",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 53.333335876464844,
+   "y": 45.333335876464844,
+   "w": 1173.3333740234375,
+   "h": 389.3333435058594
+  },
+  "frame": {
+   "x": 48,
+   "y": 40,
+   "w": 1184,
+   "h": 400
+  },
+  "aspect": 3.0137,
+  "inside_frame": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "cover",
+  "crop": {
+   "object_fit": "cover",
+   "object_position": "50% 28%",
+   "box_aspect": 3.014,
+   "visible_source_x": [
+    0,
+    1920
+   ],
+   "visible_source_y": [
+    124,
+    761
+   ],
+   "crop_fraction": 0.41
+  },
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 7825,
+    "currentTime": 7.514,
+    "luma": 72.3,
+    "std": 98.9,
+    "diff_prev": 0.46
+   },
+   {
+    "ms": 8025,
+    "currentTime": 7.714,
+    "luma": 72.8,
+    "std": 99.2,
+    "diff_prev": 0.51
+   },
+   {
+    "ms": 8222,
+    "currentTime": 7.911,
+    "luma": 72.8,
+    "std": 99.2,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 8421,
+    "currentTime": 0.093,
+    "luma": 10.5,
+    "std": 3.2,
+    "diff_prev": 58.96
+   },
+   {
+    "ms": 8622,
+    "currentTime": 0.294,
+    "luma": 10.5,
+    "std": 3.2,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 8821,
+    "currentTime": 0.493,
+    "luma": 21.0,
+    "std": 47.8,
+    "diff_prev": 10.42
+   }
+  ],
+  "loop_reached": true,
+  "black_frames": 0,
+  "seek_gap_ms": 0,
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "pause_currentTime": 0.572557,
+  "return_paused": false,
+  "return_currentTime": 0.975,
+  "return_settled_currentTime": 1.653199,
+  "return_from_zero": true,
+  "pass": true
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": true
+}
