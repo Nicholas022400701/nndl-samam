@@ -104,21 +104,21 @@ open(os.path.join(O, 'abl_e3.md'), 'w').write('\n'.join(H) + '\n'); open(os.path
 json.dump(out, open(os.path.join(O, 'abl_e3_summary.json'), 'w'), ensure_ascii=False, indent=1)
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    matplotlib.rcParams['font.family'] = ['Noto Sans SC', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
+    matplotlib.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
     def smooth(rows, k, N, w=100):
         v = [r[k] for r in rows[:N]]; return [st.mean(v[max(0, i - w + 1):i + 1]) for i in range(len(v))]
     N = max(r['steps'] for r in out['runs']); fig, axs = plt.subplots(1, 3, figsize=(15, 4.2))
     for ax, k, name in ((axs[0], 'loss_content', 'content×7'), (axs[1], 'loss_style', 'style×7')):
         for s, rows in BASES.items():
-            if rows: y = smooth(rows, k, N); ax.plot(range(len(y)), y, color='C0', ls='-' if s == 0 else '--', lw=1.0, label=f'基线 seed {s}（identity 全程开）')
-        if E_rows: y = smooth(E_rows, k, N); ax.plot(range(len(y)), y, color='C3', lw=1.0, label='(e) identity 全程关')
+            if rows: y = smooth(rows, k, N); ax.plot(range(0, len(y), 4), y[::4], color='C0', ls='-' if s == 0 else '--', lw=1.0, label=f'baseline seed {s} (identity on throughout)')
+        if E_rows: y = smooth(E_rows, k, N); ax.plot(range(0, len(y), 4), y[::4], color='C3', lw=1.0, label='(e) identity off throughout')
         for i, r in enumerate(out['runs']):
-            X, _ = load(r['slug']); y = smooth(X, k, N); ax.plot(range(len(y)), y, color=['C2', 'C1', 'C4'][i], lw=1.4, label=r['label']); ax.axvline(r['off'], color=['C2', 'C1', 'C4'][i], ls=':', lw=.8)
-        ax.set_title(f'{name}（100 步滑动均值）'); ax.set_xlabel('step'); ax.grid(alpha=.3); ax.legend(fontsize=7)
+            X, _ = load(r['slug']); y = smooth(X, k, N); ax.plot(range(0, len(y), 4), y[::4], color=['C2', 'C1', 'C4'][i], lw=1.4, label=f"(e′) s{r['seed']}, identity off @{r['off']} (run {r['slug']})"); ax.axvline(r['off'], color=['C2', 'C1', 'C4'][i], ls=':', lw=.8)
+        ax.set_title(f'{name} (100-step running mean)'); ax.set_xlabel('training step'); ax.grid(alpha=.3); ax.legend(fontsize=7)
     ax = axs[2]
     for i, r in enumerate(out['runs']):
-        X, _ = load(r['slug']); ax.plot([x['out_std'] for x in X], color=['C2', 'C1', 'C4'][i], lw=.7, label=r['label']); ax.axvline(r['off'], color=['C2', 'C1', 'C4'][i], ls=':', lw=.8)
-    ax.set_yscale('log'); ax.axhline(1e-4, color='C3', ls=':', lw=.8, label='(e) 塌缩量级 1e-4'); ax.set_title('(e′) 输出像素 std（每步）'); ax.set_xlabel('step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=7)
+        X, _ = load(r['slug']); ax.plot([x['out_std'] for x in X], color=['C2', 'C1', 'C4'][i], lw=.7, label=f"(e′) s{r['seed']}, identity off @{r['off']} (run {r['slug']})"); ax.axvline(r['off'], color=['C2', 'C1', 'C4'][i], ls=':', lw=.8)
+    ax.set_yscale('log'); ax.axhline(1e-4, color='C3', ls=':', lw=.8, label='(e) collapse level 1e-4'); ax.set_title('(e′) output pixel std (per step)'); ax.set_xlabel('training step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=7)
     fig.tight_layout(); fig.savefig(os.path.join(O, 'abl_e3_curves.svg')); print('curves saved')
 except Exception as e:
     print('curves skipped:', repr(e)[:200])

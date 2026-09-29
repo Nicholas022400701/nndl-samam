@@ -134,24 +134,23 @@ open(os.path.join(O, 'abl_e4_warm.md'), 'w').write('\n'.join(L) + '\n')
 # ---- 图 ----
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-    for cand in ('Noto Sans CJK SC', 'Noto Sans SC', 'Noto Sans CJK JP', 'WenQuanYi Zen Hei'):
-        if any(cand == fnt.name for fnt in font_manager.fontManager.ttflist): plt.rcParams['font.family'] = cand; break
+    plt.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']; plt.rcParams['axes.unicode_minus'] = False
+    ds = lambda y, s=4: (range(0, len(y), s), y[::s])  # 只稀疏化绘制点（100 步滑动均值），不改数字
     def smooth(rows, k, w=100):
         v = [r[k] for r in rows]; return [st.mean(v[max(0, i - w + 1):i + 1]) for i in range(len(v))]
     fig, axs = plt.subplots(1, 3, figsize=(16, 4.4))
-    for ax, k, title in ((axs[0], 'loss_content', 'content×7（100 步滑动均值）'), (axs[1], 'loss_style', 'style×7（100 步滑动均值）')):
-        ax.plot(smooth(X, k), color='C2', lw=1.4, label=f'(e″) warm-start x8，identity 关（{a.run}）')
-        if Bs: ax.plot(smooth(Bs[:N], k), color='C0', lw=1.0, label=f'从零基线 s{a.seed}（identity 开，{BASE[a.seed]}）')
-        if E: ax.plot(smooth(E, k), color='C3', lw=1.0, label=f'(e) 从零、identity 关（{E_SLUG}）')
-        ax.set_title(title); ax.set_xlabel('step'); ax.grid(alpha=.3); ax.legend(fontsize=7)
-    ax = axs[2]; ax.plot([r['out_std'] for r in X], color='C2', lw=.7, label=f'(e″) {a.run}')
+    for ax, k, title in ((axs[0], 'loss_content', 'content×7 (100-step running mean)'), (axs[1], 'loss_style', 'style×7 (100-step running mean)')):
+        ax.plot(*ds(smooth(X, k)), color='C2', lw=1.4, label=f'(e″) warm start from official x8 ckpt, identity off (run {a.run})')
+        if Bs: ax.plot(*ds(smooth(Bs[:N], k)), color='C0', lw=1.0, label=f'from-scratch baseline s{a.seed} (identity on, run {BASE[a.seed]})')
+        if E: ax.plot(*ds(smooth(E, k)), color='C3', lw=1.0, label=f'(e) from scratch, identity off (run {E_SLUG})')
+        ax.set_title(title); ax.set_xlabel('training step'); ax.grid(alpha=.3); ax.legend(fontsize=7)
+    ax = axs[2]; ax.plot([r['out_std'] for r in X], color='C2', lw=.7, label=f'(e″) warm start (run {a.run})')
     if E3:
         for i, r in enumerate(E3['runs']):
             Xr, _ = load(r['slug'])
-            if Xr: ax.plot([x['out_std'] for x in Xr], color=['C1', 'C4', 'C5'][i % 3], lw=.6, alpha=.8, label=r['label']); ax.axvline(r['off'], color=['C1', 'C4', 'C5'][i % 3], ls=':', lw=.8)
-    ax.axhline(1e-3, color='k', ls='--', lw=.8, label='塌缩判据 1e-3'); ax.axhline(E_INIT_STD, color='C3', ls=':', lw=.8, label='(e) 塌缩量级 1e-4')
-    ax.set_yscale('log'); ax.set_title('输出像素 std（每步，批均值）'); ax.set_xlabel('step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=7)
+            if Xr: ax.plot([x['out_std'] for x in Xr], color=['C1', 'C4', 'C5'][i % 3], lw=.6, alpha=.8, label=f"(e′) s{r['seed']}, identity off @{r['off']} (run {r['slug']})"); ax.axvline(r['off'], color=['C1', 'C4', 'C5'][i % 3], ls=':', lw=.8)
+    ax.axhline(1e-3, color='k', ls='--', lw=.8, label='collapse criterion 1e-3'); ax.axhline(E_INIT_STD, color='C3', ls=':', lw=.8, label='(e) collapse level 1e-4')
+    ax.set_yscale('log'); ax.set_title('output pixel std (per step, batch mean)'); ax.set_xlabel('training step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=7)
     fig.tight_layout(); fig.savefig(os.path.join(O, 'abl_e4_warm_curves.svg')); print('curves saved')
 except Exception as ex: print('curves skipped:', repr(ex))
 print(concl)
