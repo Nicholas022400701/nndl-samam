@@ -1,0 +1,759 @@
+{
+ "source": "results/r1/raw/lab-quartz-06/artifacts/summary.json",
+ "started_at": "2026-09-29T02:08:36Z",
+ "finished_at": "2026-09-29T02:23:02Z",
+ "elapsed_seconds": 866.2,
+ "image_source": {
+  "repository": "https://github.com/jiwoogit/StyleID",
+  "head_commit": "d4ea655dc1f7b19e0eac9553ad087132d18bb96f",
+  "counts": {
+   "content": 20,
+   "style": 40
+  },
+  "all_512_square": true,
+  "status": "ok"
+ },
+ "protocol": {
+  "variant": "content-256 variant of the previous notebook: content Resize(256) + CenterCrop(256) (all sources are 512 squares), style Resize(256) on the shorter side with no crop, network output at its own size (256 for every network here), 8-bit PNG, metrics at 256 (LPIPS AlexNet, SSIM, CFSD, VGG content / style), FID / ArtFID set-level",
+  "resolution": 256,
+  "fid_references": {
+   "files": "the 40 paintings as files (512 x 512); Inception input Resize(512)",
+   "inputs": "the 40 paintings after the style transform (shorter side 256), saved as PNG; Inception input Resize(512)"
+  },
+  "same_session": "all four networks stylise the same 800 pairs in this session; nothing is copied from earlier notebooks except the labelled reference constants"
+ },
+ "rows": {
+  "samam_x8": {
+   "lpips_alex": 0.38941716730594633,
+   "fid": 19.19626781285737,
+   "art_fid": 28.061041214692548,
+   "cfsd": 0.08946397877123673,
+   "fid_inputs": 19.978110258278647,
+   "art_fid_inputs": 29.147346530489333,
+   "ssim": 0.6028742238134146,
+   "content_upstream": 1.152938786773011,
+   "style_upstream": 1.7373721129621844,
+   "n": 800,
+   "partial": false
+  },
+  "stytr2": {
+   "lpips_alex": 0.46821459125727416,
+   "fid": 18.032207037385863,
+   "art_fid": 27.943364076119302,
+   "cfsd": 0.0961668456334155,
+   "fid_inputs": 18.589942389070075,
+   "art_fid_inputs": 28.76223925752207,
+   "ssim": 0.5154478002339602,
+   "content_upstream": 1.6636700181663036,
+   "style_upstream": 1.4168266746553126,
+   "n": 800,
+   "partial": false
+  },
+  "adain": {
+   "lpips_alex": 0.5325551186874509,
+   "fid": 17.932377967438352,
+   "art_fid": 29.014912762923164,
+   "cfsd": 0.10866256692097523,
+   "fid_inputs": 18.762284646222117,
+   "art_fid_inputs": 30.286790491526123,
+   "ssim": 0.2986040271725506,
+   "content_upstream": 2.0416966564953327,
+   "style_upstream": 1.6062560355651658,
+   "n": 800,
+   "partial": false
+  },
+  "samam_x4": {
+   "lpips_alex": 0.4486010769568384,
+   "fid": 20.57861474069305,
+   "art_fid": 31.25880455260466,
+   "cfsd": 0.10150989499525168,
+   "fid_inputs": 20.618613780744283,
+   "art_fid_inputs": 31.316747205100114,
+   "ssim": 0.5432197404652834,
+   "content_upstream": 1.3401478160172702,
+   "style_upstream": 1.145976981583517,
+   "n": 800,
+   "partial": false
+  }
+ },
+ "reference_512": {
+  "samam_x8": {
+   "lpips_alex": 0.4845,
+   "fid": 21.33,
+   "art_fid": 33.15,
+   "cfsd": 0.288
+  },
+  "stytr2": {
+   "lpips_alex": 0.5445,
+   "fid": 19.15,
+   "art_fid": 31.12,
+   "cfsd": 0.3011
+  },
+  "adain": {
+   "lpips_alex": 0.6076,
+   "fid": 18.51,
+   "art_fid": 31.37,
+   "cfsd": 0.3155
+  },
+  "samam_x4": {
+   "lpips_alex": 0.55,
+   "fid": 19.82,
+   "art_fid": 32.27,
+   "cfsd": 0.3251
+  }
+ },
+ "prior_content_256": {
+  "samam_x8": {
+   "lpips_alex": 0.3894,
+   "fid": 19.2,
+   "art_fid": 28.06,
+   "cfsd": 0.0895
+  },
+  "samam_x4": {
+   "lpips_alex": 0.4486,
+   "fid": 20.58,
+   "art_fid": 31.26,
+   "cfsd": 0.1015
+  }
+ },
+ "paper_rows": {
+  "samam": {
+   "lpips_alex": 0.3884,
+   "fid": 17.946,
+   "art_fid": 26.305,
+   "cfsd": 0.2703
+  },
+  "stytr2": {
+   "lpips_alex": 0.4992,
+   "fid": 25.204,
+   "art_fid": 39.285,
+   "cfsd": 0.4226
+  }
+ },
+ "criteria": {
+  "i": "at 256 the paired LPIPS advantage of samam_x8 over stytr2 and over adain is kept: the mean paired difference (samam_x8 minus baseline) is below zero by more than 1.96 standard errors and the win rate is above one half (at 512 on the same images: -0.0599 / 91.8 percent against stytr2, -0.1230 / 96.9 percent against adain)",
+  "ii": "at 256 the FID / ArtFID order of the four networks, judged with FID against the paintings as files (the reading that was within tolerance in the previous notebook) and reported also against the paintings as the networks saw them: is samam_x8 the lowest of the four (the published claim), or still the highest (as at 512)?",
+  "iii": "stytr2 at 256 lands within tolerance of the published transformer row (LPIPS 0.4992, FID 25.204, ArtFID 39.285); each of the two FID references is judged, any close reading counts as close",
+  "tolerance": {
+   "lpips_alex": 0.02,
+   "fid": 2.0,
+   "art_fid": 3.0
+  },
+  "readings": {
+   "i": {
+    "kept_both": "the content-fidelity advantage of the patch-8 weights over both baselines does not depend on the evaluation resolution",
+    "kept_one": "the advantage is kept over one baseline only at 256; report which",
+    "kept_none": "the advantage over both baselines is a 512-only effect; the 256 variant changes the paired conclusion",
+    "incomplete": "a baseline did not finish; the paired question is only answered for the finished baselines"
+   },
+   "ii": {
+    "x8_lowest": "under the 256 variant the published order (state-space lowest FID / ArtFID) appears on the public images",
+    "x8_highest": "under the 256 variant the patch-8 weights still have the highest FID / ArtFID of the four; the resolution does not produce the published order",
+    "x8_middle": "the order changes at 256 but the patch-8 weights are not the lowest",
+    "incomplete": "not all four networks finished; the order covers the finished networks only"
+   },
+   "iii": {
+    "close": "the 256 variant brings the transformer baseline within tolerance of its published row as well; the earlier statement that it cannot explain that row is withdrawn",
+    "not_close": "the 256 variant does not bring the transformer baseline near its published row; that statement is now measured, not extrapolated",
+    "incomplete": "the transformer baseline did not finish; question (iii) is unanswered"
+   }
+  },
+  "anchor": "samam_x8 and samam_x4 under the same variant in the previous notebook (0.3894 / 19.20 / 28.06 and 0.4486 / 20.58 / 31.26); the re-run differences are reported and should be small, they are not judged"
+ },
+ "criteria_result": {
+  "headline": {
+   "samam_x8": {
+    "lpips_alex": 0.38941716730594633,
+    "fid": 19.19626781285737,
+    "art_fid": 28.061041214692548,
+    "cfsd": 0.08946397877123673,
+    "fid_inputs": 19.978110258278647,
+    "art_fid_inputs": 29.147346530489333,
+    "ssim": 0.6028742238134146,
+    "content_upstream": 1.152938786773011,
+    "style_upstream": 1.7373721129621844,
+    "n": 800,
+    "partial": false
+   },
+   "stytr2": {
+    "lpips_alex": 0.46821459125727416,
+    "fid": 18.032207037385863,
+    "art_fid": 27.943364076119302,
+    "cfsd": 0.0961668456334155,
+    "fid_inputs": 18.589942389070075,
+    "art_fid_inputs": 28.76223925752207,
+    "ssim": 0.5154478002339602,
+    "content_upstream": 1.6636700181663036,
+    "style_upstream": 1.4168266746553126,
+    "n": 800,
+    "partial": false
+   },
+   "adain": {
+    "lpips_alex": 0.5325551186874509,
+    "fid": 17.932377967438352,
+    "art_fid": 29.014912762923164,
+    "cfsd": 0.10866256692097523,
+    "fid_inputs": 18.762284646222117,
+    "art_fid_inputs": 30.286790491526123,
+    "ssim": 0.2986040271725506,
+    "content_upstream": 2.0416966564953327,
+    "style_upstream": 1.6062560355651658,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4": {
+    "lpips_alex": 0.4486010769568384,
+    "fid": 20.57861474069305,
+    "art_fid": 31.25880455260466,
+    "cfsd": 0.10150989499525168,
+    "fid_inputs": 20.618613780744283,
+    "art_fid_inputs": 31.316747205100114,
+    "ssim": 0.5432197404652834,
+    "content_upstream": 1.3401478160172702,
+    "style_upstream": 1.145976981583517,
+    "n": 800,
+    "partial": false
+   }
+  },
+  "paired": {
+   "samam_x8_minus_stytr2": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.0787974239513278,
+     "se": 0.0014018829620794017,
+     "win_rate": 0.98375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.00670286686217878,
+     "se": 0.0005984826101412312,
+     "win_rate": 0.78875,
+     "styles_won": 34,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.08742642357945442,
+     "se": 0.0014033737023707023,
+     "win_rate": 0.98375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.5107312313932926,
+     "se": 0.005826985687147523,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.3205454383068718,
+     "se": 0.008833289885365959,
+     "win_rate": 0.08,
+     "styles_won": 1,
+     "n_styles": 40,
+     "a_better": false
+    }
+   },
+   "samam_x8_minus_adain": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.14313795138150454,
+     "se": 0.0022456040189499002,
+     "win_rate": 0.99625,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.0191985881497385,
+     "se": 0.0007048309943800033,
+     "win_rate": 0.9025,
+     "styles_won": 37,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.304270196640864,
+     "se": 0.0033376730487935198,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.8887578697223216,
+     "se": 0.011260864640462609,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.13111607739701867,
+     "se": 0.0584766596268065,
+     "win_rate": 0.13375,
+     "styles_won": 5,
+     "n_styles": 40,
+     "a_better": false
+    }
+   },
+   "samam_x8_minus_samam_x4": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.05918390965089202,
+     "se": 0.001210422298549056,
+     "win_rate": 0.97375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.012045916224014946,
+     "se": 0.0006580993134415276,
+     "win_rate": 0.89125,
+     "styles_won": 39,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.05965448334813118,
+     "se": 0.0011785404874266514,
+     "win_rate": 0.97125,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.187209029244259,
+     "se": 0.004849678764845354,
+     "win_rate": 0.9175,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.5913951313786674,
+     "se": 0.011366340665661383,
+     "win_rate": 0.0,
+     "styles_won": 0,
+     "n_styles": 40,
+     "a_better": false
+    }
+   }
+  },
+  "vs_published": {
+   "samam_x8": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 1.2502678128573699,
+      "art_fid": 1.756041214692548,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": true,
+      "art_fid": true
+     },
+     "close": true
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 2.032110258278646,
+      "art_fid": 2.8423465304893334,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": false,
+      "art_fid": true
+     },
+     "close": false
+    }
+   },
+   "stytr2": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": -0.030985408742725817,
+      "fid": -7.171792962614138,
+      "art_fid": -11.341635923880695,
+      "cfsd": -0.3264331543665845
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": -0.030985408742725817,
+      "fid": -6.614057610929926,
+      "art_fid": -10.522760742477928,
+      "cfsd": -0.3264331543665845
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x4": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.6326147406930502,
+      "art_fid": 4.953804552604659,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.672613780744282,
+      "art_fid": 5.011747205100114,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   }
+  },
+  "anchor_previous_notebook": {
+   "samam_x8": {
+    "lpips_alex": 1.7167305946308442e-05,
+    "fid": -0.0037321871426279074,
+    "art_fid": 0.0010412146925489196,
+    "cfsd": -3.602122876326941e-05
+   },
+   "samam_x4": {
+    "lpips_alex": 1.0769568383750538e-06,
+    "fid": -0.0013852593069465513,
+    "art_fid": -0.0011954473953430522,
+    "cfsd": 9.894995251669148e-06
+   }
+  },
+  "order_256": {
+   "fid": {
+    "order_low_to_high": [
+     "adain",
+     "stytr2",
+     "samam_x8",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 3,
+    "n_networks": 4
+   },
+   "art_fid": {
+    "order_low_to_high": [
+     "stytr2",
+     "samam_x8",
+     "adain",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 2,
+    "n_networks": 4
+   },
+   "fid_inputs": {
+    "order_low_to_high": [
+     "stytr2",
+     "adain",
+     "samam_x8",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 3,
+    "n_networks": 4
+   },
+   "art_fid_inputs": {
+    "order_low_to_high": [
+     "stytr2",
+     "samam_x8",
+     "adain",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 2,
+    "n_networks": 4
+   }
+  },
+  "order_512_reference": {
+   "fid": {
+    "order_low_to_high": [
+     "adain",
+     "stytr2",
+     "samam_x4",
+     "samam_x8"
+    ],
+    "samam_x8_rank": 4
+   },
+   "art_fid": {
+    "order_low_to_high": [
+     "stytr2",
+     "adain",
+     "samam_x4",
+     "samam_x8"
+    ],
+    "samam_x8_rank": 4
+   }
+  },
+  "i": {
+   "kept_by_baseline": {
+    "stytr2": true,
+    "adain": true
+   },
+   "case": "kept_both",
+   "text": "the content-fidelity advantage of the patch-8 weights over both baselines does not depend on the evaluation resolution",
+   "reference_512": {
+    "stytr2": {
+     "lpips_alex": {
+      "mean": -0.0599,
+      "win_rate": 0.918
+     }
+    },
+    "adain": {
+     "lpips_alex": {
+      "mean": -0.123,
+      "win_rate": 0.969
+     }
+    }
+   }
+  },
+  "ii": {
+   "samam_x8_rank_fid_files": 3,
+   "samam_x8_rank_art_fid_files": 2,
+   "samam_x8_rank_fid_inputs": 3,
+   "order_changed_vs_512": {
+    "fid": true,
+    "art_fid": true
+   },
+   "case": "x8_middle",
+   "text": "the order changes at 256 but the patch-8 weights are not the lowest"
+  },
+  "iii": {
+   "close_by_reading": {
+    "fid_files": false,
+    "fid_inputs": false
+   },
+   "case": "not_close",
+   "text": "the 256 variant does not bring the transformer baseline near its published row; that statement is now measured, not extrapolated"
+  },
+  "resolution_effect_256_minus_512": {
+   "samam_x8": {
+    "lpips_alex": -0.09508283269405365,
+    "fid": -2.133732187142627,
+    "art_fid": -5.088958785307451,
+    "cfsd": -0.19853602122876324
+   },
+   "stytr2": {
+    "lpips_alex": -0.07628540874272582,
+    "fid": -1.1177929626141356,
+    "art_fid": -3.176635923880699,
+    "cfsd": -0.2049331543665845
+   },
+   "adain": {
+    "lpips_alex": -0.07504488131254916,
+    "fid": -0.5776220325616492,
+    "art_fid": -2.3550872370768374,
+    "cfsd": -0.20683743307902477
+   },
+   "samam_x4": {
+    "lpips_alex": -0.10139892304316167,
+    "fid": 0.7586147406930515,
+    "art_fid": -1.0111954473953446,
+    "cfsd": -0.22359010500474832
+   }
+  },
+  "reading": {
+   "i": "kept_both",
+   "ii": "x8_middle",
+   "iii": "not_close",
+   "finished": [
+    "adain",
+    "samam_x4",
+    "samam_x8",
+    "stytr2"
+   ]
+  }
+ },
+ "paired_recheck_from_files": {
+  "samam_x8_minus_stytr2": {
+   "lpips_alex": {
+    "n": 800,
+    "mean": -0.0787974239513278,
+    "se": 0.0014018829620794017,
+    "win_rate": 0.98375,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "cfsd": {
+    "n": 800,
+    "mean": -0.00670286686217878,
+    "se": 0.0005984826101412312,
+    "win_rate": 0.78875,
+    "styles_won": 34,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "ssim": {
+    "n": 800,
+    "mean": 0.08742642357945442,
+    "se": 0.0014033737023707023,
+    "win_rate": 0.98375,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "content_upstream": {
+    "n": 800,
+    "mean": -0.5107312313932926,
+    "se": 0.005826985687147523,
+    "win_rate": 1.0,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "style_upstream": {
+    "n": 800,
+    "mean": 0.3205454383068718,
+    "se": 0.008833289885365959,
+    "win_rate": 0.08,
+    "styles_won": 1,
+    "n_styles": 40,
+    "a_better": false
+   }
+  },
+  "samam_x8_minus_adain": {
+   "lpips_alex": {
+    "n": 800,
+    "mean": -0.14313795138150454,
+    "se": 0.0022456040189499002,
+    "win_rate": 0.99625,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "cfsd": {
+    "n": 800,
+    "mean": -0.0191985881497385,
+    "se": 0.0007048309943800033,
+    "win_rate": 0.9025,
+    "styles_won": 37,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "ssim": {
+    "n": 800,
+    "mean": 0.304270196640864,
+    "se": 0.0033376730487935198,
+    "win_rate": 1.0,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "content_upstream": {
+    "n": 800,
+    "mean": -0.8887578697223216,
+    "se": 0.011260864640462609,
+    "win_rate": 1.0,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "style_upstream": {
+    "n": 800,
+    "mean": 0.13111607739701867,
+    "se": 0.0584766596268065,
+    "win_rate": 0.13375,
+    "styles_won": 5,
+    "n_styles": 40,
+    "a_better": false
+   }
+  },
+  "samam_x8_minus_samam_x4": {
+   "lpips_alex": {
+    "n": 800,
+    "mean": -0.05918390965089202,
+    "se": 0.001210422298549056,
+    "win_rate": 0.97375,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "cfsd": {
+    "n": 800,
+    "mean": -0.012045916224014946,
+    "se": 0.0006580993134415276,
+    "win_rate": 0.89125,
+    "styles_won": 39,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "ssim": {
+    "n": 800,
+    "mean": 0.05965448334813118,
+    "se": 0.0011785404874266514,
+    "win_rate": 0.97125,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "content_upstream": {
+    "n": 800,
+    "mean": -0.187209029244259,
+    "se": 0.004849678764845354,
+    "win_rate": 0.9175,
+    "styles_won": 40,
+    "n_styles": 40,
+    "a_better": true
+   },
+   "style_upstream": {
+    "n": 800,
+    "mean": 0.5913951313786674,
+    "se": 0.011366340665661383,
+    "win_rate": 0.0,
+    "styles_won": 0,
+    "n_styles": 40,
+    "a_better": false
+   }
+  }
+ },
+ "notes": [],
+ "cuda_guard": {
+  "samam_x8": 2,
+  "stytr2": 2,
+  "adain": 2,
+  "samam_x4": 2
+ },
+ "errors": {}
+}

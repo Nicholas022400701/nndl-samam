@@ -42,7 +42,7 @@
 3. **CFSD 不符且方向相反——没有一个协议同时对上四列**：协议 B 的 CFSD 0.0895 vs 论文 0.2703（Δ −0.181，不在判据内），而 512² 协议下 0.2926（quartz-04 0.2880）与论文只差 +0.02。B 的 CFSD（relu3_1 自相似 softmax 的 KL，batchmean）按构造随特征位置数变化，同一网络 512² → 256² 从 0.29 掉到 0.09；quartz-04 已证它在 512² 上与 StyleID 自表逐位一致。即 LPIPS / FID / ArtFID 三列对上 256² 输出，CFSD 列对上 512²。
 4. **论文写了什么**（paper_facts §5 测试协议第 58 / 60 行（定量表条 / 效率条））：Table 1 的内容 / 风格图来源与分辩率论文未给；效率列注明 512 × 512 输出。因此“论文质量指标在 256² 输出上评测”是**事后找到的协议变体，需作者确认**，不是论文陈述。旁证：论文 Table III 十二行消融（A1–F2）的 ArtFID 26.29–29.72 / FID 17.86–19.84 / LPIPS 0.388–0.471 与我们 x8@256 的 28.06 / 19.20 / 0.3894 同量程，而 x8@512 的 ArtFID 32.4–33.2 落在整个消融量程之外。
 5. **对候选的影响**：(3b) 按预注册**成立**，限定为“输出 256² 的评测协议、FID 参考 = 原图文件”这一变体与 LPIPS / FID / ArtFID 三列；(1)“发布 x8 ≠ 报告模型”**不再是唯一剩余的模型侧解释，也不再是解释三列差幅所必需**——存在一个协议让发布 x8 落入论文行容差；训练配置差异（style_weight 7 vs 论文 λs 10、200k vs 1M）仍是事实，但不能再据此写“发布权重复现不出论文行”；状态改“未判定、非必需”。(3a) 私有图源仍不能排除，且 Δ +0.0010 有巧合成分：LPIPS@256 的 SE 0.0042，同协议换图集的差在 ±0.02（quartz-04 vs quartz-02 x8 +0.016）。
-6. **未做 / 不能说**：StyTR² / AdaIN 未在 256² 跑（→ `lab-quartz-06` 已批登记：StyleID 集 content-256 变体四网同协议实测）；论文 StyTR² 行 FID 25.2 比我们 512² 下高 6，而分辩率 512 → 256 只让 x8 的 FID 动 −1.9，256 假设**不足以**同时解释论文的基线行——基线行的差仍归图集 / 参考池；CFSD 列在任何协议下都不能用我们的管线解读。
+6. **基线行（lab-quartz-06 实测，09-29 02:2xZ，`results/r1/variant_set_256.md`，本文 §6）**：同一 content-256 变体下 StyTR² = 0.4682 / 18.03 / 27.94、AdaIN = 0.5326 / 17.93 / 29.01（LPIPS / FID(原图) / ArtFID(原图)）；StyTR² 比其论文行 0.4992 / 25.204 / 39.285 低 0.031 / 7.17 / 11.34（三项出容差，FID 两种参考都不靠近）→ 同一 256² 变体不能同时解释论文的 x8 行与 StyTR² 行，所以它不是论文整表的协议；论文 x8 行与该变体的形似仍是事后发现，需作者确认；基线行的差仍归图集 / 参考池；CFSD 列在任何协议下都不能用我们的管线解读。
 
 ## 2. 配置表（StyleID 图源，800 对）
 
@@ -74,3 +74,17 @@
 
 - 本文与 `protocol_set_512.json` 由 `common/post_quartz05.py` 生成；raw `results/r1/raw/lab-quartz-05/artifacts/`（summary.json、table.md、report.md、pairs_KEY__PROTOCOL.json、comparison_grid.jpg）。
 - 生成 kernel：`common/make_lab_quartz05.py` → `common/kernels/lab-quartz-05/main.ipynb`（job 模块 protocol_eval.py）。
+
+<!-- lab-quartz-06 appendix (written by common/post_quartz06.py; re-run it after post_quartz05.py) -->
+
+## 6. 追加：四网同 session 的 content-256 变体（lab-quartz-06，`variant_set_256.md`）
+
+§1b 第 6 条“StyTR² / AdaIN 未在 256² 跑”已由 lab-quartz-06 实测关闭；数字与三问读数全文见 `variant_set_256.md`，这里只放结论所需的几行：
+
+- 三问读数：(i) `kept_both`、(ii) `x8_middle`、(iii) `not_close`。
+- 256² 变体四网：SaMam x8 0.3894 / 19.20 / 28.06；StyTR² 0.4682 / 18.03 / 27.94；AdaIN 0.5326 / 17.93 / 29.01；SaMam x4 0.4486 / 20.58 / 31.26（LPIPS / FID(原图) / ArtFID(原图)）。
+- StyTR²@256 − 论文 StyTR² 行：ΔLPIPS -0.0310 / ΔFID -7.17 / ΔArtFID -11.34（原图参考；输入参考 ΔFID -6.61 / ΔArtFID -10.52），三项全出容差，两种参考都不靠近；x8@256 − 论文 SaMam 行 ΔLPIPS +0.0010 / ΔFID +1.25 / ΔArtFID +1.76（原图参考，落入）。
+- 推论：同一 256² 变体不能同时解释论文的 x8 行与 StyTR² 行，所以它不是论文整表的协议；论文 x8 行与该变体的形似仍是事后发现，需作者确认。(3b) 的限定词：256² 输出变体 + LPIPS / FID / ArtFID 三列 + 不延伸到基线行。
+- 主结论层：256² 变体下 x8 对 StyTR² / AdaIN 的成对 LPIPS 优势保持且幅度更大（见 `variant_set_256.md` §3），主结论在两个评测分辩率（512² / 256² 变体）下都成立。
+
+<!-- /lab-quartz-06 appendix -->

@@ -72,6 +72,42 @@ def paired_text(stats: dict | None) -> str:
             f"{stats['styles_won']}/{stats['n_styles']} 风格{'，显著' if stats.get('a_better') else '，不显著 / 反向'}")
 
 
+NAMES = {"samam_x8": "SaMam x8", "stytr2": "StyTR²", "adain": "AdaIN", "samam_x4": "SaMam x4"}
+MARK_BEGIN = "<!-- lab-quartz-06 appendix (written by common/post_quartz06.py; re-run it after post_quartz05.py) -->"
+MARK_END = "<!-- /lab-quartz-06 appendix -->"
+
+
+def patch_protocol_md(path: Path, rows: dict, verdict: dict, out_name: str) -> None:
+    """Append (idempotently) a section to protocol_set_512.md that closes the quartz-05 '未做' item with quartz-06 numbers."""
+    if not path.exists():
+        print(f"[WARN] {path} missing; appendix not written")
+        return
+    text = path.read_text(encoding="utf-8")
+    if MARK_BEGIN in text and MARK_END in text:
+        text = text[: text.index(MARK_BEGIN)].rstrip("\n") + "\n"
+    reading = verdict.get("reading") or {}
+    vs = verdict.get("vs_published") or {}
+    st = (vs.get("stytr2") or {}).get("fid_files") or {}
+    st_in = (vs.get("stytr2") or {}).get("fid_inputs") or {}
+    x8 = (vs.get("samam_x8") or {}).get("fid_files") or {}
+    d = lambda blk, key: (blk.get("deltas") or {}).get(key, float("nan"))  # noqa: E731
+    r = lambda k: rows.get(k) or {}  # noqa: E731
+    block = [MARK_BEGIN, "", f"## 6. 追加：四网同 session 的 content-256 变体（lab-quartz-06，`{out_name}.md`）", "",
+             "§1b 第 6 条“StyTR² / AdaIN 未在 256² 跑”已由 lab-quartz-06 实测关闭；数字与三问读数全文见 `" + out_name + ".md`，这里只放结论所需的几行：", "",
+             f"- 三问读数：(i) `{reading.get('i')}`、(ii) `{reading.get('ii')}`、(iii) `{reading.get('iii')}`。",
+             f"- 256² 变体四网：SaMam x8 {r('samam_x8').get('lpips_alex', float('nan')):.4f} / {r('samam_x8').get('fid', float('nan')):.2f} / {r('samam_x8').get('art_fid', float('nan')):.2f}；"
+             f"StyTR² {r('stytr2').get('lpips_alex', float('nan')):.4f} / {r('stytr2').get('fid', float('nan')):.2f} / {r('stytr2').get('art_fid', float('nan')):.2f}；"
+             f"AdaIN {r('adain').get('lpips_alex', float('nan')):.4f} / {r('adain').get('fid', float('nan')):.2f} / {r('adain').get('art_fid', float('nan')):.2f}；"
+             f"SaMam x4 {r('samam_x4').get('lpips_alex', float('nan')):.4f} / {r('samam_x4').get('fid', float('nan')):.2f} / {r('samam_x4').get('art_fid', float('nan')):.2f}（LPIPS / FID(原图) / ArtFID(原图)）。",
+             f"- StyTR²@256 − 论文 StyTR² 行：ΔLPIPS {d(st, 'lpips_alex'):+.4f} / ΔFID {d(st, 'fid'):+.2f} / ΔArtFID {d(st, 'art_fid'):+.2f}（原图参考；输入参考 ΔFID {d(st_in, 'fid'):+.2f} / ΔArtFID {d(st_in, 'art_fid'):+.2f}），三项全出容差，两种参考都不靠近；"
+             f"x8@256 − 论文 SaMam 行 ΔLPIPS {d(x8, 'lpips_alex'):+.4f} / ΔFID {d(x8, 'fid'):+.2f} / ΔArtFID {d(x8, 'art_fid'):+.2f}（原图参考，落入）。",
+             "- 推论：同一 256² 变体不能同时解释论文的 x8 行与 StyTR² 行，所以它不是论文整表的协议；论文 x8 行与该变体的形似仍是事后发现，需作者确认。(3b) 的限定词：256² 输出变体 + LPIPS / FID / ArtFID 三列 + 不延伸到基线行。",
+             "- 主结论层：256² 变体下 x8 对 StyTR² / AdaIN 的成对 LPIPS 优势保持且幅度更大（见 `" + out_name + ".md` §3），主结论在两个评测分辩率（512² / 256² 变体）下都成立。",
+             "", MARK_END, ""]
+    path.write_text(text + "\n" + "\n".join(block), encoding="utf-8")
+    print(f"patched {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", default="results/r1/raw/lab-quartz-06/artifacts/summary.json")
@@ -150,13 +186,19 @@ def main() -> None:
         for key, (label, _) in PAIRED_KEYS.items():
             L.append(f"| {cmp_name} | {label} | {paired_text(stats.get(key))} | {paired_text((recheck.get(cmp_name) or {}).get(key))} |")
     L += ["", "- 512² 参照（quartz-04）：x8 − StyTR² LPIPS −0.0599（91.8%）；x8 − AdaIN LPIPS −0.1230（96.9%）。", ""]
+    def fmt_effect(d: dict | None, p: int = 2) -> str:
+        if not d:
+            return "（无）"
+        return "；".join(f"{NAMES.get(k, k)} ΔLPIPS {v.get('lpips_alex', float('nan')):+.4f} / ΔFID {v.get('fid', float('nan')):+.{p}f} / "
+                       f"ΔArtFID {v.get('art_fid', float('nan')):+.{p}f} / ΔCFSD {v.get('cfsd', float('nan')):+.4f}" for k, v in d.items())
+
     L += ["## 4. 分辩率效应与锚", "",
-          f"- 256 − 512（本 kernel − quartz-04 常量，同图源同权重）：{verdict.get('resolution_effect_256_minus_512')}",
-          f"- 锚：x8 / x4 本次 − quartz-05 协议 B（同变体、不同 session）：{verdict.get('anchor_previous_notebook')}（只报不判；应很小）", ""]
+          f"- 256 − 512（本 kernel − quartz-04 常量，同图源同权重）：{fmt_effect(verdict.get('resolution_effect_256_minus_512'))}",
+          f"- 锚：x8 / x4 本次 − quartz-05 协议 B（同变体、不同 session）：{fmt_effect(verdict.get('anchor_previous_notebook'), 4)}（只报不判；应很小）", ""]
     L += ["## 5. 限定语与 notes", "",
           "- 图源同 quartz-04 / 05；论文是否用的正是这 800 张未写；论文 FID 参考池未写，此处两种参考都报；256² 是事后找到的协议变体，需作者确认。",
           "- 三网的 256² 数字只在本 kernel 内可比；StyTR² 的位置编码按内容网格插值（C 的包装器）、AdaIN pad 到倍数——与 quartz-04 同一包装器。",
-          f"- CUDA 守卫（建模后 device_count）：{out['cuda_guard']}。单卡 T4 单次运行。"]
+          f"- CUDA 守卫（建模后 device_count）：{out['cuda_guard']}；device_count 2 = Kaggle T4 × 2 会话，模型只放 cuda:0，单次运行。"]
     for note in out["notes"]:
         L.append(f"- note: {note}")
     for name, error in out["errors"].items():
@@ -166,6 +208,7 @@ def main() -> None:
           "- 生成 kernel：`common/make_lab_quartz06.py` → `common/kernels/lab-quartz-06/main.ipynb`（job 模块 variant_eval.py）。", ""]
     Path(args.out + ".md").write_text("\n".join(L), encoding="utf-8")
     Path(args.out + ".json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    patch_protocol_md(Path(args.out).parent / "protocol_set_512.md", rows, verdict, Path(args.out).name)
     print(f"reading {reading}")
     for name in ORDER:
         if name in rows:
