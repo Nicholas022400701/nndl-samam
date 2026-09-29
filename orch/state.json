@@ -1015,21 +1015,6 @@
  "runs": [
   {
    "actions": [
-    "st-r2-abl-e-01 COMPLETE",
-    "st-r2-eval-02 COMPLETE",
-    "fetched st-r2-abl-e-01 33 files",
-    "fetched st-r2-eval-02 129 files",
-    "pushed st-r2-abl-e-ev-01"
-   ],
-   "at": "2026-09-28T03:50:12Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 11.55,
-   "unknown": false
-  },
-  {
-   "actions": [
     "adopted st-orch-test-02",
     "st-orch-test-02 COMPLETE",
     "st-r2-abl-e-ev-01 COMPLETE",
@@ -2140,6 +2125,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T09:31:10Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2184,5 +2179,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T09:11:01Z"
+ "updatedAt": "2026-09-29T09:31:10Z"
 }
