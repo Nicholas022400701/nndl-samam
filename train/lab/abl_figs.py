@@ -2,8 +2,8 @@
 """abl_figs.py — English figures for the report (D's list, 09-29 02:3xZ). Data come only from results/r2/raw/*/{results,artifacts}/losses.json and the eval summaries.
 
   results/r2/abl_overview.svg          fig:curves  — 2x2 panels content x7 / style x7 (log y) / id1 x70 / id2 x1 vs step (0-2000, 100-step running mean), all variants.
-  results/r2/abl_eval_bars.svg         tab:ablation companion — delta % vs the baseline three-seed mean: training-loss end window + 512^2 + 256^2 eval (8 metrics);
-                                        grey band = baseline three-seed range (min..max) around the mean (a noise floor, not a confidence interval); red = beyond the band and |delta| > range.
+  results/r2/abl_eval_bars.svg         tab:ablation companion — delta % vs the same-seed baseline: training-loss end window + 512^2 + 256^2 eval (8 metrics);
+                                        delta = value - same-seed baseline (paired, as in abl_train_compare.py / abl_eval_compare.py); grey band = baseline three-seed [min, max] relative to s0 (noise floor, not a CI); red = |delta| > (max - min).
   results/r2/seed_pair3_curves_en.svg  fig:seedpair — baseline s0/s1/s2 vs (c) SAIN->IN s0/s1/s2 (content, style).
   results/r2/abl_b_train_curves_en.svg / abl_a_train_curves_en.svg — same content as abl_<tag>_train_curves.svg with English labels.
 Fonts: Arial (fallback Liberation Sans); text is embedded as glyph outlines (svg.fonttype=path) so the PDF conversion does not depend on installed fonts."""
@@ -102,58 +102,64 @@ EVB = {0: J('st-r2-eval-03_summary.json'), 1: J('st-r2-base-s1-ev-01_summary.jso
 EVC = {0: J('st-r2-abl-c-ev-01_summary.json'), 1: J('st-r2-abl-c-s1-ev-01_summary.json'), 2: J('raw/lab-otter-04/artifacts/summary.json')}
 EV = {'a': J('raw/lab-maple-04/artifacts/summary.json'), 'b': J('raw/lab-maple-03/artifacts/summary.json'), 'd': J('st-r2-abl-d-ev-01_summary.json'), 'e': J('st-r2-abl-e-ev-01_summary.json')}
 MET = [('lpipsAlex', 'LPIPS'), ('fid', 'FID'), ('artFid', 'ArtFID'), ('cfsd', 'CFSD'), ('contentUp', 'content loss'), ('styleUp', 'style loss'), ('style14', 'style14'), ('ssim', 'SSIM')]
-VAR = [('a', '(a) zigzag→raster scan', 'white', None), ('b', '(b) no LoE', '0.8', None), ('c', '(c) SAIN→IN (3 seeds: mean, whisker = min–max)', '0.55', None),
-       ('d', '(d) patch 4, batch 2', '0.3', '//'), ('e', '(e) no identity (collapsed)', 'black', None), ('e2', "(e′) identity off @500/@1000 (3 runs: mean, whisker = min–max; last 100 steps of each run vs baseline at the same window)", 'white', '..'),
+VAR = [('a', '(a) zigzag→raster scan', 'white', None), ('b', '(b) no LoE', '0.8', None), ('c', '(c) SAIN→IN (3 seeds, paired by seed: mean, whisker = min–max)', '0.55', None),
+       ('d', '(d) patch 4, batch 2', '0.3', '//'), ('e', '(e) no identity (collapsed)', 'black', None), ('e2', "(e′) identity off @500/@1000 (3 runs, paired by seed: mean, whisker = min–max; last 100 steps of each run vs the same-seed baseline at the same window)", 'white', '..'),
        ('e4', '(e″) official ckpt warm start, identity off (different starting point, not tested against the range)', 'white', 'xx')]
 NOTEST = {'e4'}
 WARN = 'tab:red'
-def pct(x, m): return (x - m) / m * 100
-def panel(ax, groups, title, ylim, varlist, unit='%'):
-    """groups: list of (name, baseVals[3], {var: value or (mean,min,max) or None})."""
-    ng, nv = len(groups), len(varlist); wbar = 0.8 / nv
+# Same definition as abl_train_compare.py / abl_eval_compare.py / seed_pair3.py: paired, same-seed deltas.
+#   delta = value - same-seed baseline (s0 for single-seed variants; per seed for (c); per run for (e')), shown in % of that baseline;
+#   band  = baseline three-seed [min, max] drawn relative to baseline s0; flag (red edge) = |delta| > (max - min) for every run of the variant
+#   (with the same-seed baseline inside [min, max] this implies the value lies outside [min, max]).
+def rel(x, ref): return (x - ref) / ref * 100
+def panel(ax, groups, title, ylim, varlist):
+    """groups: list of (name, baseVals[3], {var: [(value, sameSeedBaseline), ...] or None})."""
+    ng, nv = len(groups), len(varlist); wbar = 0.8 / nv; cl = (ylim[0] * 0.84, ylim[1] * 0.84); clip = lambda q: max(min(q, cl[1]), cl[0])
     for gi, (name, bv, vals) in enumerate(groups):
-        m, lo, hi = st.mean(bv), min(bv), max(bv); rg = hi - lo
-        ax.add_patch(plt.Rectangle((gi - 0.45, pct(lo, m)), 0.9, pct(hi, m) - pct(lo, m), color='0.85', zorder=0))
+        s0, lo, hi = bv[0], min(bv), max(bv); rg = hi - lo
+        ax.add_patch(plt.Rectangle((gi - 0.45, rel(lo, s0)), 0.9, rel(hi, s0) - rel(lo, s0), color='0.85', zorder=0))
         for vi, (v, lab, face, hatch) in enumerate(varlist):
-            val = vals.get(v)
-            if val is None: continue
-            mean, vmin, vmax = val if isinstance(val, tuple) else (val, None, None)
-            y = pct(mean, m); beyond = v not in NOTEST and (abs(mean - m) > rg) and (mean < lo or mean > hi)
-            cl = (ylim[0] * 0.84, ylim[1] * 0.84); clip = lambda q: max(min(q, cl[1]), cl[0])
+            pairs = vals.get(v)
+            if not pairs: continue
+            ds = [rel(x, ref) for x, ref in pairs]; y = st.mean(ds); beyond = v not in NOTEST and all(abs(x - ref) > rg for x, ref in pairs)
             x = gi - 0.4 + wbar * (vi + 0.5); yc = clip(y)
             ax.bar(x, yc, wbar * 0.92, color=face, edgecolor=WARN if beyond else 'black', hatch=hatch, lw=1.1 if beyond else 0.5, zorder=2)
-            if vmin is not None: ax.plot([x, x], [clip(pct(vmin, m)), clip(pct(vmax, m))], color='black', lw=0.7, zorder=3)
-            if y != yc: ax.annotate(f'{y:+.0f}%', (x, yc), xytext=(0, 2 if yc > 0 else -2), textcoords='offset points', ha='center', va='bottom' if yc > 0 else 'top', fontsize=5.5, rotation=90)
+            if len(ds) > 1: ax.plot([x, x], [clip(min(ds)), clip(max(ds))], color='black', lw=0.7, zorder=3)
+            if y != yc:  # clipped bar: print the true value inside the bar, contrasting colour, plus a clip mark
+                dark = face in ('black', '0.3')
+                ax.text(x, yc * 0.5, f'{y:+.0f}%', ha='center', va='center', rotation=90, fontsize=5.5, color='white' if dark else 'black', zorder=4)
+                ax.plot([x - wbar * 0.46, x + wbar * 0.46], [yc, yc], color='white' if dark else 'black', lw=0.8, zorder=4)
     ax.axhline(0, color='black', lw=0.6); ax.set_xticks(range(ng)); ax.set_xticklabels([g[0] for g in groups]); ax.set_xlim(-0.5, ng - 0.5); ax.set_ylim(*ylim)
-    ax.set_ylabel(f'Δ vs baseline 3-seed mean ({unit})'); ax.set_title(title, loc='left'); ax.grid(axis='y', alpha=0.3, lw=0.4)
+    ax.set_ylabel('Δ vs same-seed baseline (%)'); ax.set_title(title, loc='left'); ax.grid(axis='y', alpha=0.3, lw=0.4)
 fig, axs = plt.subplots(3, 1, figsize=(7.4, 8.2))
 # training-loss end window
 groups = []
 for k, name in LOSS:
     bv = [win(L[f'base{s}'], 1800, 2000, k) for s in (0, 1, 2)]; vals = {}
-    vals['a'] = win(L['a'], 1800, 2000, k); vals['b'] = win(L['b'], 1800, 2000, k)
-    cs = [win(L[f'c{s}'], 1800, 2000, k) for s in (0, 1, 2)]; vals['c'] = (st.mean(cs), min(cs), max(cs))
-    vals['d'] = win(L['d'], 1800, 2000, k) if L['d'] else None
-    vals['e'] = win(L['e'], 1800, 2000, k) if (L['e'] and not k.startswith('id_')) else None
+    vals['a'] = [(win(L['a'], 1800, 2000, k), bv[0])]; vals['b'] = [(win(L['b'], 1800, 2000, k), bv[0])]
+    vals['c'] = [(win(L[f'c{s}'], 1800, 2000, k), bv[s]) for s in (0, 1, 2)]
+    vals['d'] = [(win(L['d'], 1800, 2000, k), bv[0])] if L['d'] else None
+    vals['e'] = [(win(L['e'], 1800, 2000, k), bv[0])] if (L['e'] and not k.startswith('id_')) else None
     if not k.startswith('id_'):
         e2 = []
         for slug, off, _ in E2:
             rows = L[slug]
             if not rows: continue
-            n = len(rows); bw = [win(L[f'base{s}'], n - 100, n, k) for s in (0, 1, 2)]; e2.append(pct(win(rows, n - 100, n, k), st.mean(bw)))
-        vals['e2'] = (st.mean(e2) / 100 * st.mean(bv) + st.mean(bv), min(e2) / 100 * st.mean(bv) + st.mean(bv), max(e2) / 100 * st.mean(bv) + st.mean(bv)) if e2 else None
-        vals['e4'] = win(L['e4'], 1800, 2000, k) if L['e4'] else None
+            n = len(rows); sd = 1 if 'heron-01' in slug else 0; e2.append((win(rows, n - 100, n, k), win(L[f'base{sd}'], n - 100, n, k)))
+        vals['e2'] = e2 or None
+        vals['e4'] = [(win(L['e4'], 1800, 2000, k), bv[0])] if L['e4'] else None
     groups.append((name, bv, vals))
 panel(axs[0], groups, 'Training loss, end window 1800–1999 (identity-off runs have no identity terms)', (-75, 60), VAR)
 for ax, res, ttl in ((axs[1], '512', 'Evaluation at 512² (registered protocol), 800 pairs'), (axs[2], '256', 'Evaluation at 256² (post-hoc protocol variant), 800 pairs')):
     groups = []
     for key, name in MET:
-        bv = [metric(EVB[s], res, key) for s in (0, 1, 2)]; vals = {v: metric(EV[v], res, key) for v in ('a', 'b', 'd', 'e')}
-        cs = [metric(EVC[s], res, key) for s in (0, 1, 2)]; vals['c'] = (st.mean(cs), min(cs), max(cs))
+        bv = [metric(EVB[s], res, key) for s in (0, 1, 2)]
+        vals = {v: [(metric(EV[v], res, key), bv[0])] for v in ('a', 'b', 'd', 'e')}
+        vals['c'] = [(metric(EVC[s], res, key), bv[s]) for s in (0, 1, 2)]
         groups.append((name, bv, vals))
     panel(ax, groups, ttl, (-40, 40), VAR[:5])
 handles = [Patch(facecolor=face, edgecolor='black', hatch=hatch, label=lab) for _, lab, face, hatch in VAR] + \
-          [Patch(facecolor='0.85', edgecolor='none', label='baseline three-seed range (min–max around the mean; a noise floor, not a confidence interval)'),
-           Patch(facecolor='white', edgecolor=WARN, lw=1.2, label='beyond the range: |Δ| > range and outside [min, max]')]
+          [Patch(facecolor='0.85', edgecolor='none', label='baseline three-seed range [min, max], drawn relative to baseline s0 (a noise floor, not a confidence interval)'),
+           Patch(facecolor='white', edgecolor=WARN, lw=1.2, label='beyond the range: |Δ vs same-seed baseline| > (max − min), hence outside [min, max]; for (c)/(e′) every run')]
 fig.legend(handles=handles, loc='lower center', ncol=1, frameon=False, bbox_to_anchor=(0.5, -0.005))
 fig.tight_layout(rect=(0, 0.155, 1, 1)); fig.savefig(os.path.join(O, 'abl_eval_bars.svg')); plt.close(fig); print('abl_eval_bars.svg')
