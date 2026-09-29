@@ -1,0 +1,143 @@
+# Build the two course-project documents (paper/progress, paper/final) with XeLaTeX and report page counts.
+# Short job (~10 min): SVG figures -> PDF, static checks, compile, report, commit PDFs to paper/build/, upload artifact.
+# The job is marked failed when a document exceeds the page limit, a LaTeX error occurs, a figure is missing,
+# a figure source contains CJK text, or paper/verify/check_tex.py reports problems. No secrets beyond GITHUB_TOKEN.
+name: paper
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/**'
+      - '!paper/build/**'
+      - 'tools/check_fig_cjk.py'
+      - 'tools/paper_build_report.py'
+      - '.github/workflows/paper.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-build
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    timeout-minutes: 30
+    env:
+      PAGE_LIMIT: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install SVG converter, fonts and tools
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            librsvg2-bin poppler-utils python3 git fonts-noto-cjk fonts-dejavu-core fonts-liberation >/dev/null
+          fc-cache -f >/dev/null 2>&1 || true
+          echo "CJK fonts seen by fontconfig:"; fc-list | grep -i "Noto Serif CJK" | head -3
+          fc-list | grep -qi "Noto Serif CJK SC" || echo "::warning::Noto Serif CJK SC not found by fontconfig (xeCJK will complain)"
+          rsvg-convert --version; xelatex --version | head -1; latexmk --version | sed -n 2p
+
+      - name: Static checks (paper/verify/check_tex.py)
+        id: statics
+        continue-on-error: true
+        run: python3 paper/verify/check_tex.py | tee /tmp/check_tex.txt
+
+      - name: Figure sources must contain no CJK text (tools/check_fig_cjk.py)
+        id: cjk
+        continue-on-error: true
+        run: python3 tools/check_fig_cjk.py | tee /tmp/check_fig_cjk.txt
+
+      - name: Convert SVG figures to PDF (paper/figs/convert_svgs.sh, rsvg-convert)
+        run: |
+          bash paper/figs/convert_svgs.sh
+          ls -l paper/figs/ || true
+
+      - name: Compile progress and final with XeLaTeX
+        run: |
+          for d in progress final; do
+            echo "=== $d ==="
+            ( cd paper/$d && latexmk -xelatex -bibtex -interaction=nonstopmode -f main.tex > /tmp/latexmk_$d.txt 2>&1 ) \
+              || echo "::warning::latexmk exited with code $? for $d (see logs artifact)"
+            if [ -f paper/$d/main.pdf ]; then
+              echo "pages: $(pdfinfo paper/$d/main.pdf | awk '/^Pages:/{print $2}')"
+              echo "Overfull boxes: $(grep -c '^Overfull' paper/$d/main.log || true)"
+              echo "LaTeX errors:"; grep -n '^!' paper/$d/main.log | head -20 || true
+            else
+              echo "::error::no PDF produced for $d"; tail -60 /tmp/latexmk_$d.txt
+            fi
+          done
+
+      - name: Build report (pages, Overfull, errors, todo; writes paper/build/BUILD.md)
+        id: report
+        continue-on-error: true
+        run: |
+          python3 tools/paper_build_report.py --limit "$PAGE_LIMIT" --build paper/build \
+            --cjk-log /tmp/check_fig_cjk.txt --cjk-ok ${{ steps.cjk.outcome == 'success' && 1 || 0 }} \
+            --statics-log /tmp/check_tex.txt --statics-ok ${{ steps.statics.outcome == 'success' && 1 || 0 }}
+
+      - name: Commit PDFs to paper/build (bot, [skip ci])
+        if: always()
+        continue-on-error: true
+        env:
+          PAGES_PROGRESS: ${{ steps.report.outputs.pages_progress }}
+          PAGES_FINAL: ${{ steps.report.outputs.pages_final }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "paper-build-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f paper/build/BUILD.md paper/build/*.pdf 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "paper/build: PDFs from ${GITHUB_SHA::7} (progress ${PAGES_PROGRESS:-?} p, final ${PAGES_FINAL:-?} p) [skip ci]"
+          git pull --rebase -q origin main || { git rebase --abort || true; echo "::warning::rebase failed, pushing on top of the checked-out commit"; }
+          git push origin HEAD:main
+
+      - name: Collect logs for the artifact
+        if: always()
+        run: |
+          mkdir -p paper/build-logs
+          cp paper/progress/main.log paper/build-logs/progress.log 2>/dev/null || true
+          cp paper/final/main.log paper/build-logs/final.log 2>/dev/null || true
+          cp /tmp/latexmk_*.txt /tmp/check_*.txt paper/build-logs/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-pdfs
+          path: |
+            paper/build/*.pdf
+            paper/build/BUILD.md
+            paper/build-logs/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Gate (page limit / LaTeX errors / figure checks)
+        if: always()
+        env:
+          REPORT_OUTCOME: ${{ steps.report.outcome }}
+          SUMMARY: ${{ steps.report.outputs.summary }}
+          P_PAGES: ${{ steps.report.outputs.pages_progress }}
+          P_OVER: ${{ steps.report.outputs.overfull_progress }}
+          P_ERR: ${{ steps.report.outputs.errors_progress }}
+          P_TODO: ${{ steps.report.outputs.todo_progress }}
+          F_PAGES: ${{ steps.report.outputs.pages_final }}
+          F_OVER: ${{ steps.report.outputs.overfull_final }}
+          F_ERR: ${{ steps.report.outputs.errors_final }}
+          F_TODO: ${{ steps.report.outputs.todo_final }}
+        run: |
+          echo "progress: $P_PAGES pages, $P_OVER Overfull, $P_ERR LaTeX errors, $P_TODO todo"
+          echo "final:    $F_PAGES pages, $F_OVER Overfull, $F_ERR LaTeX errors, $F_TODO todo"
+          if [ "$REPORT_OUTCOME" != "success" ]; then
+            echo "::error::${SUMMARY:-report step failed}"; exit 1
+          fi

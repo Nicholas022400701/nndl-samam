@@ -145,7 +145,7 @@ The SAVSSM differs from the plain VSSM at four points, all driven by $\Es$ throu
 a VGG-19~\citep{simonyan2015vgg} feature content loss, an AdaIN-style mean/standard-deviation style loss over relu1\_1--relu5\_1~\citep{huang2017adain} and the pixel- and feature-level identity losses of \stytr{}~\citep{deng2022stytr2}. The paper writes $\lambda_s{=}10$, $\lambda_{id1}{=}1$, $\lambda_{id2}{=}50$ (Eq.~6); the released code uses content 7, style 7, identity-1 70 and identity-2 1, and we follow the code (Sec.~\ref{sec:protocol-diff}). % src: paper/paper_facts.md §2.1, §3 (p.5, Eq.6–9; code LOSS/losses.py, TRAIN/train_SaMam.py:92-96 @b0911ac)
 \begin{figure}[t]
 \centering
-\figfile{../figs/method_overview.pdf}{0.9	extwidth}
+\figfile{../figs/method_overview.pdf}{0.8\textwidth}
 \caption{\samam{} as we read it from the paper and the released code. Top: content and style Mamba encoders (patch embedding, two VSSM blocks, LoE), the style-aware decoder (two SAVSSG groups of two SAVSSM each, closed by LoE) and the convolutional decoder. Bottom: one SAVSSM with its four style-injection points (SAIN, SConv, S7, SCM) fed by the style code $z$; inset: four-direction zigzag vs.\ raster scan; dashed box: loss terms. Circled letters (a)--(e) mark the components ablated in Table~\ref{tab:ablation}. Drawn by the team from the paper's text and the upstream code (\texttt{mech/figs/method\_overview.svg}, with \texttt{file:line} references to commit \texttt{b0911ac}), not copied from the paper's figures.} % src: mech/figs/method_overview.svg @25d759a (blob 58d2432); A's message 2026-09-29 03:0xZ
 \label{fig:method}
 \end{figure}
@@ -232,7 +232,7 @@ Table~\ref{tab:repro} puts our measurements next to the paper's Table~1. Both of
 % src: results/r2/st-r2-eval-02_table.md @2deadc3; results/r2/train01_summary.json @2deadc3; results/r3/raw/lab-tern-02/artifacts/summary.json table.{official_x8,short_run_step_6675,short_run_step_2000}.512.{content_upstream,style_upstream,full_ms} @aed1475 (blob e5d349b); results/r3/REPORT_LAB.md §3 @ea589cd
 \begin{figure}[t]
 \centering
-\figfile{../figs/r3_demo_grid.jpg}{0.85	extwidth}
+\figfile{../figs/r3_demo_grid.jpg}{0.75\textwidth}
 \caption{Official x8 vs.\ the short-run checkpoints (step 6675 / step 2000) on 4 contents $\times$ 3 styles at $512^2$ (lab-tern-02; first row = style images, columns = content + 3 styles $\times$ 3 checkpoints). Source: \texttt{results/r3/raw/lab-tern-02/artifacts/grids/overview\_512.jpg} @aed1475 (copied by \texttt{paper/figs/convert\_svgs.sh}).}
 \label{fig:qual}
 \end{figure}
@@ -281,13 +281,13 @@ Table~\ref{tab:ablation} lists the evaluated variants at $512^2$ (the $256^2$ va
 The ablation set is frozen at this state: all registered variants have run and no further GPU job is registered --- (c) has three paired seeds, (e$'$) three runs, and (a), (b), (d), (e), (e$''$) one seed each; (d) and (e) also differ from the baseline in budget. % src: 作战室 §8 R2 B 02:5xZ (“无在跑、不再登记新 GPU 作业”); orch/plan/*.json (job ids)
 \begin{figure}[t]
 \centering
-\figfile{../figs/r2_loss_curves.pdf}{0.7	extwidth}
+\figfile{../figs/r2_loss_curves.pdf}{0.7\textwidth}
 \caption{Training curves at the common 2000-step budget: baseline seeds 0 / 1 / 2 and the ablations (a) raster scan, (b) no LoE, (c) SAIN$\to$IN (three seeds), (d) patch 4, (e) no identity loss (collapse), (e$'$) identity loss switched off after step 500 / 1000, (e$''$) warm start from the official x8 weights with the identity loss off; weighted content, style, id1 and id2 losses vs.\ step. Source: \texttt{results/r2/abl\_overview.svg} (B), drawn from the runs' \texttt{losses.json}.} % src: results/r2/abl_overview.svg @19c029f (B message 02:5xZ: 2×2, four weighted losses vs step 0–2000, baseline three seeds + (a)(b)(c)(d)(e)(e′)(e″))
 \label{fig:curves}
 \end{figure}
 \begin{figure}[t]
 \centering
-\figfile{../figs/r1_erf.pdf}{0.7	extwidth}
+\figfile{../figs/r1_erf.pdf}{0.7\textwidth}
 \caption{Effective receptive field of the centre output at $512^2$, averaged over the 20 content images: \samam{} encoder and full model (official weights), VGG-19 relu4\_1 (AdaIN encoder) and \stytr{}. Source: \texttt{mech/figs/erf\_r512.svg} (A; the $256^2$ version is \texttt{erf\_r256.svg}). The short-trained checkpoints were not measured.} % src: mech/figs/erf_r512.svg, mech/results.md @2deadc3
 \label{fig:erf}
 \end{figure}
@@ -318,13 +318,13 @@ Table~\ref{tab:video} and Figs.~\ref{fig:video}--\ref{fig:videoframes} summarise
 % src: results/r3/raw/lab-tern-03/artifacts/summary.json streams.*, set_level.*, timing.*, runs[] @29cf51d (blob 7f802d2); results/r3/REPORT_LAB.md §1 @ea589cd; per-cell counts and ratios recomputed from runs[] by tools/edit_r3lab.py (C's automated listing agrees: lab_summary.json video._cell_orderings @cbec712); run 1 results/r3/REPORT.md §3 @2deadc3; the five limits verbatim from C (作战室 §8 R3)
 \begin{figure}[t]
 \centering
-\figfile{../figs/r3_video_quality.pdf}{0.9	extwidth}
+\figfile{../figs/r3_video_quality.pdf}{0.8\textwidth}
 \caption{Per-stream warping error, LPIPS$(O,C)$, CFSD and ArtFID on the five DAVIS sequences $\times$ three styles (lab-tern-03): bars grouped \samam{} frame-wise / +feat / +blend, AdaIN / +blend, \stytr{} / +blend; line = raw input frames where defined. Source: \texttt{results/r3/fig\_lab\_video\_quality.svg} (C). The stylised frames themselves are in the job output of lab-tern-03 and are not stored in the repository.}
 \label{fig:video}
 \end{figure}
 \begin{figure}[t]
 \centering
-\figfile{../figs/r3_video_frames.pdf}{0.85	extwidth}
+\figfile{../figs/r3_video_frames.pdf}{0.75\textwidth}
 \caption{Frame 15 of the DAVIS \texttt{dog} sequence with the Naive Art Primitivism style (lab-tern-03): input, \samam{} x8 frame-wise, \samam{} + blend, \stytr{}, AdaIN, with each stream's warping error for this cell (0.00080 / 0.00758 / 0.00170 / 0.01250 / 0.02052) --- the cell with the largest AdaIN $-$ \samam{} gap among those with the majority order \samam{} $<$ \stytr{} $<$ AdaIN. Source: \texttt{results/r3/video\_demo/poster\_typical\_dog\_grid.svg} (C); the demonstration videos are listed in \texttt{results/r3/video\_demo/README.md} and not stored in the repository.} % src: results/r3/video_demo/README.md (两格的 warping error 表, poster 表) @70dbb58 (blob 0d54f21, read at main 1286835); selection rule app/lab/demo_video_frames.json; runs[] in results/r3/raw/lab-tern-03/artifacts/summary.json @29cf51d
 \label{fig:videoframes}
 \end{figure}
@@ -377,7 +377,7 @@ Table~\ref{tab:size} and Fig.~\ref{fig:speed} (lab-lynx-01, both official checkp
 % src: results/r3/raw/lab-lynx-01/artifacts/summary.json @e0a063f (blob d508927); results/r3/REPORT_LAB.md §2, §4 @ea589cd; ratios recomputed from the raw file by tools/edit_r3lab.py; FP32 peaks = vendor nominal single-precision figures (T4 8.1 TFLOPS datasheet, RTX 3090 35.6 TFLOPS spec page), per C 23:4xZ; app/NOTES.md 16:20Z 节 @eda87ac; results/r1/metrics_summary.json complexity @2deadc3; wording = coordinator message 2026-09-28 (supersedes the 15:00Z “Table 1 = x4” hypothesis)
 \begin{figure}[t]
 \centering
-\figfile{../figs/r3_speed.pdf}{0.85	extwidth}
+\figfile{../figs/r3_speed.pdf}{0.75\textwidth}
 \caption{Official x4 and x8 weights against AdaIN and \stytr{} on the T4 (lab-lynx-01, CUDA scan): median full-forward latency (left, dashed line = the paper's \pv{0.034}~s at $512^2$ on an RTX~3090, not directly comparable) and peak memory (right) vs.\ pixels, log--log; content and style at the same resolution ($256^2$, $512^2$, $1024^2$ for \samam{}; the baselines stop at $512^2$ in this run). Source: \texttt{results/r3/fig\_lab\_speed.svg} (C). The $4032\times3024$ sample of st-r3-bench-01 exists only in the job output.}
 \label{fig:speed}
 \end{figure}
@@ -427,7 +427,7 @@ Wang Sihao (王思皓) & & & & \\
 Fig.~\ref{fig:attrib} lays out the pre-registered candidates of Sec.~\ref{sec:r1} in the order they were tested (wording as in \texttt{results/r1/gap\_attribution.md} \S3 / \S6); the paragraphs below give the evidence behind each read-out, with every qualifier carried. % src: results/r1/gap_attribution.md §3, §6 @cca2148 (blob b06c5c4)
 \begin{figure}[h]
 \centering
-\figfile{../figs/r1_attribution_chain.pdf}{0.7	extwidth}
+\figfile{../figs/r1_attribution_chain.pdf}{0.85\textwidth}
 \caption{Attribution chain: observation at $512^2$ $\to$ (2) reference-pool size ruled out (lab-quartz-03) $\to$ (4) quoted baseline rows ruled out (paper\_facts \S11) $\to$ (3a) public image source undetermined (lab-quartz-04) $\to$ (3b) protocol details hold, limited (lab-quartz-05 / -06) $\to$ (1) released $\neq$ reported model undetermined (lab-lynx-02) $\to$ main conclusion unchanged. Source: \texttt{mech/figs/r1\_attribution\_chain.svg} (A; every number's source is in the SVG header comment).} % src: mech/figs/r1_attribution_chain.svg @a02614a (blob 0b7cfac; A message 03:2xZ)
 \label{fig:attrib}
 \end{figure}

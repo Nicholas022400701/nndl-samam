@@ -9,6 +9,10 @@ def strip(s):
   s=re.sub(r'(?<!\\)%.*','',s); return s
 for rel in ['progress/main.tex','final/main.tex']:
   t=open(os.path.join(root,rel),encoding='utf-8').read(); body='\n'.join(strip(l) for l in t.split('\n'))
+  # control characters (a TAB once replaced "\t" of \textwidth after a re.sub replacement string was not escaped)
+  ctl=[(i+1,repr(ch)) for i,l in enumerate(t.split('\n')) for ch in l if ord(ch)<32]
+  if ctl: print(f'  CONTROL CHARS (TAB etc.) at lines: {ctl[:10]}'); ok=False
+  if re.search(r'\{[\d.]+\s*extwidth\}',t): print('  BROKEN \\textwidth (missing backslash)'); ok=False
   b=body.replace('\\{','').replace('\\}','')
   depth=0; bad=None
   for i,ch in enumerate(b):

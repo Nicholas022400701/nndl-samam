@@ -10,7 +10,7 @@
 - 2026-09-29（D，阶段 2 完成）：`final/main.tex` **全文正文已写**（a–h 八节段落化，约 7.8k 词正文 + 1.2k 词附录；估算器 `tools/estimate_pages.py`（HTML 近似排版，偏密）给正文 ≈13 页、附录 ≈6 页，真实 XeLaTeX 可能再多 5–10%——超出 9–12 页预算，可砍清单见文件头，由区梓灏定）。R1 归因四候选的详细证据、R2 (a)(b) 与 (d)–(e″) 的全部数字、R4 效率四点的细节移入附录 A/B/C，正文留短版结论且限定语一字不少；附录 A 放 A 的归因链图 `fig:attrib`；新增 `fig:videoframes`（C 的 `poster_typical_dog_grid.svg`，五流真帧 + warping error）；消融结果表改为 512² 行：基线三 seed + (a)(b)(c) 评测行（Δ 参照 = 同 seed 基线 s0，与 B 的 `abl_ab_eval.md` @594c340 和重画的 `abl_eval_bars.svg` @1286835 同定义）+ (d)(e) + (e′)(e″) 仅曲线行；`tab:repro` 的 x4 用时改为 lab-lynx-01 的 full\_512 400.8 ms（‡ 注）。剩余 `\todo` 7 处全部是区梓灏要定的事项（标题、学号/单位、日期、仓库 URL、贡献表分工）。`check_tex.py` ALL OK。
 - 2026-09-29（D，阶段 1 完成）：`progress/main.tex` **全文正文已写**（六节全部段落化；消融表新增 (a) 光栅 / (b) 去 LoE 两行 ×2 分辩率 + (e″) 行，来源 `results/r2/abl_ab_eval.md` @594c340、`abl_a_train.md` / `abl_e4_warm.md` @e0ead90；RQ1 归因段并入 lab-quartz-06 三问读数 `results/r1/variant_set_256.md` @cca2148；图源改用 B 的英文重导 `*_en.svg` @42b86b4，新增 `fig:abla`）。`\todo` 11 处（作者信息 / 日期 / 标题 / 计划表 owner；方法图 todo 已随 A 的 `method_overview.svg` @25d759a 去掉）。下一步：`final/main.tex` 正文（阶段 2）。
 
-共享机器上没有 TeX 发行版，本目录的 `.tex` 没有编译过，只做了程序检查（`verify/check_tex.py`：括号配对、`\begin/\end` 配对、`\cite` 键全在 `refs.bib`、`\ref` 标签全有定义、bib 字段齐全）。写完后请在本地或 Overleaf 用 **XeLaTeX** 编译（作者名是中文，靠 `xeCJK`；pdfLaTeX 会报错）。
+共享机器上没有 TeX 发行版，本目录的 `.tex` 在本机只做程序检查（`verify/check_tex.py`：括号配对、`\begin/\end` 配对、`\cite` 键全在 `refs.bib`、`\ref` 标签全有定义、bib 字段齐全、无制表符等控制字符）。**真正的编译在 GitHub Actions**：`.github/workflows/paper.yml`（push 到 `paper/**` 自动触发，或 Actions 页手动触发；短作业约 10 min）在 `texlive/texlive` 容器里装 `librsvg2-bin` + `fonts-noto-cjk`，跑 `figs/convert_svgs.sh`（rsvg-convert 矢量转换）、`verify/check_tex.py`、`tools/check_fig_cjk.py`（MAP 里每个图源的 CJK 字符数必须为 0），再用 XeLaTeX 编译两份报告，`tools/paper_build_report.py` 把页数 / Overfull / LaTeX 错误 / `\todo` 数 / 缺图数写进 `build/BUILD.md` 与作业摘要；两份 PDF 由 bot（paper-build-bot）提交到 `build/progress.pdf`、`build/final.pdf`（提交信息带 `[skip ci]`，不会再触发自己）并作为 artifact `paper-pdfs` 上传（含 `main.log`）。任一文档超过 12 页、有 LaTeX 错误、PDF 里有红色缺图框、图源含中文或静态检查报错，作业标红。本地/Overleaf 也可用 **XeLaTeX** 编译（作者名是中文，靠 `xeCJK`；pdfLaTeX 会报错）：
 
 ```bash
 cd paper/final   # 或 paper/progress
@@ -34,7 +34,8 @@ Overleaf：Compiler 选 XeLaTeX；`refs.bib` 在上一级目录，要么整个 `
 | `verify/fetch_meta.py` | 文献核实脚本；`arxiv_meta.json`、`crossref_meta.json`、`fetch_meta.log` 是抓下来的一手记录。 |
 | `verify/check_tex.py` | `.tex`/`.bib` 静态检查脚本。 |
 | `upstream/`（不入 git） | CVF 正文与补充材料 PDF、pdftotext 文本、上游代码 6 个文件的快照。版权与体积原因只留本机。 |
-| `figs/convert_svgs.sh` | 把仓库里的 SVG 图转成 `.tex` 引用的 PDF（见下节）。PDF 被 `.gitignore` 忽略，不进仓库。 |
+| `figs/convert_svgs.sh` | 把仓库里的 SVG 图转成 `.tex` 引用的 PDF（见下节）。本地生成的 PDF 被 `paper/.gitignore` 忽略；编译产物只由 workflow 的 bot 提交到 `build/`。 |
+| `build/` | **只由 GitHub Actions 的 bot 写**：`progress.pdf`、`final.pdf`、`BUILD.md`（页数 / Overfull / 错误 / `\todo` / 图源 CJK 计数表、源提交 sha）。不要手改，每次编译覆盖。 |
 | `figs/` | 只放脚本；PDF 在本地生成。文件不存在时编译出红色占位框，不报错。 |
 | `course_project.txt` | 课程要求原文（PDF 转文本）。 |
 
