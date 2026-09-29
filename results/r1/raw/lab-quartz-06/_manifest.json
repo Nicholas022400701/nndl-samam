@@ -1,0 +1,42 @@
+{
+ "fetchedAt": "2026-09-29T02:28:20Z",
+ "got": [
+  [
+   "artifacts/comparison_grid.jpg",
+   254404
+  ],
+  [
+   "artifacts/pairs_adain.json",
+   420062
+  ],
+  [
+   "artifacts/pairs_samam_x4.json",
+   421003
+  ],
+  [
+   "artifacts/pairs_samam_x8.json",
+   419960
+  ],
+  [
+   "artifacts/pairs_stytr2.json",
+   420298
+  ],
+  [
+   "artifacts/report.md",
+   7702
+  ],
+  [
+   "artifacts/summary.json",
+   34464
+  ],
+  [
+   "artifacts/table.md",
+   1423
+  ]
+ ],
+ "kernelSec": 913.578283228,
+ "listed": 8,
+ "sessionLog": true,
+ "skipped": [],
+ "totalBytes": 2011221
+}

@@ -1,0 +1,211 @@
+[{"stream_name":"stderr","time":11.850957983,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.851025963,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.851030025,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.85103282,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.651307238,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.651339518,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.651344648,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.651348356,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.778020153,"data":"\u001b[?25l   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m0.0/53.8 kB\u001b[0m \u001b[31m?\u001b[0m eta \u001b[36m-:--:--\u001b[0m\r\u001b[2K   \u001b[90m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m53.8/53.8 kB\u001b[0m \u001b[31m1.4 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m\r\n"}
+,{"stream_name":"stdout","time":19.955143591,"data":"\u001b[?25hNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":19.984372377,"data":"Writing /kaggle/tmp/lab/__init__.py\n"}
+,{"stream_name":"stdout","time":19.99921556,"data":"Writing /kaggle/tmp/lab/environment.py\n"}
+,{"stream_name":"stdout","time":20.016313176,"data":"Writing /kaggle/tmp/lab/style_models.py\n"}
+,{"stream_name":"stdout","time":20.035913719,"data":"Writing /kaggle/tmp/lab/inception_artfid.py\n"}
+,{"stream_name":"stdout","time":20.054752076,"data":"Writing /kaggle/tmp/lab/metrics_suite.py\n"}
+,{"stream_name":"stdout","time":20.081827264,"data":"Writing /kaggle/tmp/lab/variant_eval.py\n"}
+,{"stream_name":"stderr","time":117.442931069,"data":"[INFO] CUDA selective scan available: True (2.3.2.post1, 78 s)\n"}
+,{"stream_name":"stderr","time":117.44296498,"data":"\n"}
+,{"stream_name":"stderr","time":117.442971134,"data":"[INFO] CUDA selective scan available: True (2.3.2.post1, 78 s)\n"}
+,{"stream_name":"stderr","time":119.866688729,"data":"[INFO] found SaMam_patchsize_x8.ckpt at lab-weights/SaMam_patchsize_x8.ckpt\n"}
+,{"stream_name":"stderr","time":119.866747159,"data":"\n"}
+,{"stream_name":"stderr","time":119.866753586,"data":"[INFO] found SaMam_patchsize_x8.ckpt at lab-weights/SaMam_patchsize_x8.ckpt\n"}
+,{"stream_name":"stderr","time":119.870101458,"data":"[INFO] found SaMam_patchsize_x4.ckpt at lab-weights/SaMam_patchsize_x4.ckpt\n"}
+,{"stream_name":"stderr","time":119.87012088,"data":"\n"}
+,{"stream_name":"stderr","time":119.870127742,"data":"[INFO] found SaMam_patchsize_x4.ckpt at lab-weights/SaMam_patchsize_x4.ckpt\n"}
+,{"stream_name":"stderr","time":119.873808883,"data":"[INFO] found vgg_normalised.pth at lab-refnets/vgg_normalised.pth\n"}
+,{"stream_name":"stderr","time":119.873825512,"data":"\n"}
+,{"stream_name":"stderr","time":119.873830682,"data":"[INFO] found vgg_normalised.pth at lab-refnets/vgg_normalised.pth\n"}
+,{"stream_name":"stderr","time":119.878019001,"data":"[INFO] found art_inception.pth at lab-weights/art_inception.pth\n"}
+,{"stream_name":"stderr","time":119.878035667,"data":"\n"}
+,{"stream_name":"stderr","time":119.87805616,"data":"[INFO] found art_inception.pth at lab-weights/art_inception.pth\n"}
+,{"stream_name":"stderr","time":119.881567338,"data":"[INFO] found adain_decoder.pth at lab-refnets/adain_decoder.pth\n"}
+,{"stream_name":"stderr","time":119.881582299,"data":"\n"}
+,{"stream_name":"stderr","time":119.881586223,"data":"[INFO] found adain_decoder.pth at lab-refnets/adain_decoder.pth\n"}
+,{"stream_name":"stderr","time":119.885431623,"data":"[INFO] found stytr2_embedding_iter_160000.pth at lab-refnets/stytr2_embedding_iter_160000.pth\n"}
+,{"stream_name":"stderr","time":119.885447589,"data":"\n"}
+,{"stream_name":"stderr","time":119.885454519,"data":"[INFO] found stytr2_embedding_iter_160000.pth at lab-refnets/stytr2_embedding_iter_160000.pth\n"}
+,{"stream_name":"stderr","time":119.888922434,"data":"[INFO] found stytr2_transformer_iter_160000.pth at lab-refnets/stytr2_transformer_iter_160000.pth\n"}
+,{"stream_name":"stderr","time":119.888941945,"data":"\n"}
+,{"stream_name":"stderr","time":119.888945265,"data":"[INFO] found stytr2_transformer_iter_160000.pth at lab-refnets/stytr2_transformer_iter_160000.pth\n"}
+,{"stream_name":"stderr","time":119.892769263,"data":"[INFO] found stytr2_decoder_iter_160000.pth at lab-refnets/stytr2_decoder_iter_160000.pth\n"}
+,{"stream_name":"stderr","time":119.892785347,"data":"\n"}
+,{"stream_name":"stderr","time":119.892790022,"data":"[INFO] found stytr2_decoder_iter_160000.pth at lab-refnets/stytr2_decoder_iter_160000.pth\n"}
+,{"stream_name":"stdout","time":125.619173838,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":125.619220835,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stderr","time":137.450368744,"data":"[INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stderr","time":137.450409131,"data":"\n"}
+,{"stream_name":"stderr","time":137.450413595,"data":"[INFO] NumExpr defaulting to 4 threads.\n"}
+,{"stream_name":"stdout","time":138.554853632,"data":"upsample: 8\n"}
+,{"stream_name":"stderr","time":154.680502177,"data":"[INFO] samam: 10/40 paintings, 14 s\n"}
+,{"stream_name":"stderr","time":154.68053603,"data":"\n"}
+,{"stream_name":"stderr","time":154.680542152,"data":"[INFO] samam: 10/40 paintings, 14 s\n"}
+,{"stream_name":"stderr","time":169.116782731,"data":"[INFO] samam: 20/40 paintings, 28 s\n"}
+,{"stream_name":"stderr","time":169.116825482,"data":"\n"}
+,{"stream_name":"stderr","time":169.11683091,"data":"[INFO] samam: 20/40 paintings, 28 s\n"}
+,{"stream_name":"stderr","time":184.252976185,"data":"[INFO] samam: 30/40 paintings, 44 s\n"}
+,{"stream_name":"stderr","time":184.253011928,"data":"\n"}
+,{"stream_name":"stderr","time":184.2530179,"data":"[INFO] samam: 30/40 paintings, 44 s\n"}
+,{"stream_name":"stderr","time":200.29810173,"data":"[INFO] samam: 40/40 paintings, 60 s\n"}
+,{"stream_name":"stderr","time":200.298135049,"data":"\n"}
+,{"stream_name":"stderr","time":200.298141035,"data":"[INFO] samam: 40/40 paintings, 60 s\n"}
+,{"stream_name":"stderr","time":200.299035534,"data":"[INFO] samam_x8 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.04730346578750094, 'forward_seconds_median': 0.04644180650001317, 'wall_seconds': 59.7, 'peak_memory_mb': 127.3, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":200.299061941,"data":"\n"}
+,{"stream_name":"stderr","time":200.299067409,"data":"[INFO] samam_x8 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.04730346578750094, 'forward_seconds_median': 0.04644180650001317, 'wall_seconds': 59.7, 'peak_memory_mb': 127.3, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":201.522842664,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":201.522930943,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":201.522941864,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":201.522947208,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stderr","time":201.522950722,"data":"\n"}
+,{"stream_name":"stderr","time":201.522954218,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":201.52295835,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":201.52296189,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":201.522968578,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stdout","time":201.871967913,"data":"Downloading: \"https://download.pytorch.org/models/alexnet-owt-7be5be79.pth\" to /root/.cache/torch/hub/checkpoints/alexnet-owt-7be5be79.pth\n"}
+,{"stream_name":"stderr","time":201.872953991,"data":"\r  0%|          | 0.00/233M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":201.974406887,"data":"\r  0%|          | 0.00/233M [00:00\u003c?, ?B/s]\r  4%|▍         | 9.12M/233M [00:00\u003c00:02, 95.3MB/s]\n"}
+,{"stream_name":"stderr","time":202.07473174,"data":"\r  4%|▍         | 9.12M/233M [00:00\u003c00:02, 95.3MB/s]\r 13%|█▎        | 30.8M/233M [00:00\u003c00:01, 172MB/s] \n"}
+,{"stream_name":"stderr","time":202.174983233,"data":"\r 13%|█▎        | 30.8M/233M [00:00\u003c00:01, 172MB/s] \r 23%|██▎       | 53.9M/233M [00:00\u003c00:00, 204MB/s]\n"}
+,{"stream_name":"stderr","time":202.275248511,"data":"\r 23%|██▎       | 53.9M/233M [00:00\u003c00:00, 204MB/s]\r 33%|███▎      | 76.9M/233M [00:00\u003c00:00, 218MB/s]\n"}
+,{"stream_name":"stderr","time":202.375300858,"data":"\r 33%|███▎      | 76.9M/233M [00:00\u003c00:00, 218MB/s]\r 43%|████▎     | 101M/233M [00:00\u003c00:00, 229MB/s] \n"}
+,{"stream_name":"stderr","time":202.475811754,"data":"\r 43%|████▎     | 101M/233M [00:00\u003c00:00, 229MB/s] \r 53%|█████▎    | 123M/233M [00:00\u003c00:00, 229MB/s]\n"}
+,{"stream_name":"stderr","time":202.576290455,"data":"\r 53%|█████▎    | 123M/233M [00:00\u003c00:00, 229MB/s]\r 62%|██████▏   | 145M/233M [00:00\u003c00:00, 230MB/s]\n"}
+,{"stream_name":"stderr","time":202.678798673,"data":"\r 62%|██████▏   | 145M/233M [00:00\u003c00:00, 230MB/s]\r 71%|███████▏  | 167M/233M [00:00\u003c00:00, 228MB/s]\n"}
+,{"stream_name":"stderr","time":202.778775537,"data":"\r 71%|███████▏  | 167M/233M [00:00\u003c00:00, 228MB/s]\r 81%|████████  | 189M/233M [00:00\u003c00:00, 231MB/s]\n"}
+,{"stream_name":"stderr","time":202.91357521,"data":"\r 81%|████████  | 189M/233M [00:00\u003c00:00, 231MB/s]\r 91%|█████████ | 211M/233M [00:01\u003c00:00, 209MB/s]\n"}
+,{"stream_name":"stderr","time":203.034722056,"data":"\r 91%|█████████ | 211M/233M [00:01\u003c00:00, 209MB/s]\r 99%|█████████▉| 232M/233M [00:01\u003c00:00, 198MB/s]\n"}
+,{"stream_name":"stderr","time":203.04120199,"data":"\r 99%|█████████▉| 232M/233M [00:01\u003c00:00, 198MB/s]\r100%|██████████| 233M/233M [00:01\u003c00:00, 209MB/s]\n"}
+,{"stream_name":"stderr","time":203.114949741,"data":"\r100%|██████████| 233M/233M [00:01\u003c00:00, 209MB/s]\n"}
+,{"stream_name":"stderr","time":203.114981874,"data":"\n"}
+,{"stream_name":"stderr","time":203.114986796,"data":"\n"}
+,{"stream_name":"stdout","time":204.361582658,"data":"Downloading: \"https://download.pytorch.org/models/vgg19-dcbb9e9d.pth\" to /root/.cache/torch/hub/checkpoints/vgg19-dcbb9e9d.pth\n"}
+,{"stream_name":"stderr","time":204.36257092,"data":"\r  0%|          | 0.00/548M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":204.464940526,"data":"\r  0%|          | 0.00/548M [00:00\u003c?, ?B/s]\r  1%|▏         | 7.50M/548M [00:00\u003c00:07, 77.2MB/s]\n"}
+,{"stream_name":"stderr","time":204.56549583,"data":"\r  1%|▏         | 7.50M/548M [00:00\u003c00:07, 77.2MB/s]\r  4%|▍         | 24.4M/548M [00:00\u003c00:04, 135MB/s] \n"}
+,{"stream_name":"stderr","time":204.665701572,"data":"\r  4%|▍         | 24.4M/548M [00:00\u003c00:04, 135MB/s] \r  8%|▊         | 41.4M/548M [00:00\u003c00:03, 155MB/s]\n"}
+,{"stream_name":"stderr","time":204.766438699,"data":"\r  8%|▊         | 41.4M/548M [00:00\u003c00:03, 155MB/s]\r 11%|█         | 58.0M/548M [00:00\u003c00:03, 162MB/s]\n"}
+,{"stream_name":"stderr","time":204.867167704,"data":"\r 11%|█         | 58.0M/548M [00:00\u003c00:03, 162MB/s]\r 14%|█▎        | 74.5M/548M [00:00\u003c00:03, 166MB/s]\n"}
+,{"stream_name":"stderr","time":204.967059573,"data":"\r 14%|█▎        | 74.5M/548M [00:00\u003c00:03, 166MB/s]\r 17%|█▋        | 91.1M/548M [00:00\u003c00:02, 168MB/s]\n"}
+,{"stream_name":"stderr","time":205.067378531,"data":"\r 17%|█▋        | 91.1M/548M [00:00\u003c00:02, 168MB/s]\r 20%|█▉        | 108M/548M [00:00\u003c00:02, 170MB/s] \n"}
+,{"stream_name":"stderr","time":205.16773969,"data":"\r 20%|█▉        | 108M/548M [00:00\u003c00:02, 170MB/s] \r 23%|██▎       | 124M/548M [00:00\u003c00:02, 172MB/s]\n"}
+,{"stream_name":"stderr","time":205.268187937,"data":"\r 23%|██▎       | 124M/548M [00:00\u003c00:02, 172MB/s]\r 26%|██▌       | 141M/548M [00:00\u003c00:02, 172MB/s]\n"}
+,{"stream_name":"stderr","time":205.369283967,"data":"\r 26%|██▌       | 141M/548M [00:00\u003c00:02, 172MB/s]\r 29%|██▉       | 158M/548M [00:01\u003c00:02, 172MB/s]\n"}
+,{"stream_name":"stderr","time":205.469443607,"data":"\r 29%|██▉       | 158M/548M [00:01\u003c00:02, 172MB/s]\r 32%|███▏      | 174M/548M [00:01\u003c00:02, 173MB/s]\n"}
+,{"stream_name":"stderr","time":205.571465846,"data":"\r 32%|███▏      | 174M/548M [00:01\u003c00:02, 173MB/s]\r 35%|███▍      | 191M/548M [00:01\u003c00:02, 172MB/s]\n"}
+,{"stream_name":"stderr","time":205.672617043,"data":"\r 35%|███▍      | 191M/548M [00:01\u003c00:02, 172MB/s]\r 38%|███▊      | 207M/548M [00:01\u003c00:02, 171MB/s]\n"}
+,{"stream_name":"stderr","time":205.77270284,"data":"\r 38%|███▊      | 207M/548M [00:01\u003c00:02, 171MB/s]\r 41%|████      | 224M/548M [00:01\u003c00:01, 172MB/s]\n"}
+,{"stream_name":"stderr","time":205.873097931,"data":"\r 41%|████      | 224M/548M [00:01\u003c00:01, 172MB/s]\r 44%|████▍     | 240M/548M [00:01\u003c00:01, 173MB/s]\n"}
+,{"stream_name":"stderr","time":205.97331555,"data":"\r 44%|████▍     | 240M/548M [00:01\u003c00:01, 173MB/s]\r 47%|████▋     | 257M/548M [00:01\u003c00:01, 173MB/s]\n"}
+,{"stream_name":"stderr","time":206.073539638,"data":"\r 47%|████▋     | 257M/548M [00:01\u003c00:01, 173MB/s]\r 50%|████▉     | 274M/548M [00:01\u003c00:01, 173MB/s]\n"}
+,{"stream_name":"stderr","time":206.173950303,"data":"\r 50%|████▉     | 274M/548M [00:01\u003c00:01, 173MB/s]\r 53%|█████▎    | 290M/548M [00:01\u003c00:01, 173MB/s]\n"}
+,{"stream_name":"stderr","time":206.274342406,"data":"\r 53%|█████▎    | 290M/548M [00:01\u003c00:01, 173MB/s]\r 56%|█████▌    | 307M/548M [00:01\u003c00:01, 174MB/s]\n"}
+,{"stream_name":"stderr","time":206.374906778,"data":"\r 56%|█████▌    | 307M/548M [00:01\u003c00:01, 174MB/s]\r 59%|█████▉    | 324M/548M [00:02\u003c00:01, 174MB/s]\n"}
+,{"stream_name":"stderr","time":206.475315205,"data":"\r 59%|█████▉    | 324M/548M [00:02\u003c00:01, 174MB/s]\r 62%|██████▏   | 341M/548M [00:02\u003c00:01, 175MB/s]\n"}
+,{"stream_name":"stderr","time":206.576015485,"data":"\r 62%|██████▏   | 341M/548M [00:02\u003c00:01, 175MB/s]\r 65%|██████▌   | 358M/548M [00:02\u003c00:01, 175MB/s]\n"}
+,{"stream_name":"stderr","time":206.67632621,"data":"\r 65%|██████▌   | 358M/548M [00:02\u003c00:01, 175MB/s]\r 68%|██████▊   | 374M/548M [00:02\u003c00:01, 175MB/s]\n"}
+,{"stream_name":"stderr","time":206.777166634,"data":"\r 68%|██████▊   | 374M/548M [00:02\u003c00:01, 175MB/s]\r 71%|███████▏  | 391M/548M [00:02\u003c00:00, 175MB/s]\n"}
+,{"stream_name":"stderr","time":206.881181997,"data":"\r 71%|███████▏  | 391M/548M [00:02\u003c00:00, 175MB/s]\r 74%|███████▍  | 408M/548M [00:02\u003c00:00, 173MB/s]\n"}
+,{"stream_name":"stderr","time":206.98282794,"data":"\r 74%|███████▍  | 408M/548M [00:02\u003c00:00, 173MB/s]\r 77%|███████▋  | 424M/548M [00:02\u003c00:00, 172MB/s]\n"}
+,{"stream_name":"stderr","time":207.083691142,"data":"\r 77%|███████▋  | 424M/548M [00:02\u003c00:00, 172MB/s]\r 81%|████████▏ | 446M/548M [00:02\u003c00:00, 189MB/s]\n"}
+,{"stream_name":"stderr","time":207.183710401,"data":"\r 81%|████████▏ | 446M/548M [00:02\u003c00:00, 189MB/s]\r 86%|████████▌ | 469M/548M [00:02\u003c00:00, 203MB/s]\n"}
+,{"stream_name":"stderr","time":207.284018708,"data":"\r 86%|████████▌ | 469M/548M [00:02\u003c00:00, 203MB/s]\r 90%|████████▉ | 492M/548M [00:02\u003c00:00, 214MB/s]\n"}
+,{"stream_name":"stderr","time":207.384708875,"data":"\r 90%|████████▉ | 492M/548M [00:02\u003c00:00, 214MB/s]\r 94%|█████████▍| 515M/548M [00:03\u003c00:00, 221MB/s]\n"}
+,{"stream_name":"stderr","time":207.485715483,"data":"\r 94%|█████████▍| 515M/548M [00:03\u003c00:00, 221MB/s]\r 98%|█████████▊| 536M/548M [00:03\u003c00:00, 224MB/s]\n"}
+,{"stream_name":"stderr","time":207.540327603,"data":"\r 98%|█████████▊| 536M/548M [00:03\u003c00:00, 224MB/s]\r100%|██████████| 548M/548M [00:03\u003c00:00, 181MB/s]\n"}
+,{"stream_name":"stderr","time":207.878625767,"data":"\r100%|██████████| 548M/548M [00:03\u003c00:00, 181MB/s]\n"}
+,{"stream_name":"stderr","time":207.878663999,"data":"\n"}
+,{"stream_name":"stderr","time":207.878668635,"data":"\n"}
+,{"stream_name":"stderr","time":326.689560101,"data":"[INFO] samam_x8 scored: n=800 partial=False set_level={'fid': 19.19626781285737, 'art_fid': 28.061041214692548, 'lpips_mean': 0.38941716730594633, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 19.978110258278647, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":326.689634467,"data":"\n"}
+,{"stream_name":"stderr","time":326.689800767,"data":"[INFO] samam_x8 scored: n=800 partial=False set_level={'fid': 19.19626781285737, 'art_fid': 28.061041214692548, 'lpips_mean': 0.38941716730594633, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 19.978110258278647, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":328.65484026,"data":"[WARNING] stytr2 import changed CUDA_VISIBLE_DEVICES from None to '2, 3'; restored\n"}
+,{"stream_name":"stderr","time":328.654873617,"data":"\n"}
+,{"stream_name":"stderr","time":328.654878693,"data":"[WARNING] stytr2 import changed CUDA_VISIBLE_DEVICES from None to '2, 3'; restored\n"}
+,{"stream_name":"stderr","time":338.993066066,"data":"[INFO] stytr2: 10/40 paintings, 10 s\n"}
+,{"stream_name":"stderr","time":338.993100944,"data":"\n"}
+,{"stream_name":"stderr","time":338.993108129,"data":"[INFO] stytr2: 10/40 paintings, 10 s\n"}
+,{"stream_name":"stderr","time":349.718433846,"data":"[INFO] stytr2: 20/40 paintings, 21 s\n"}
+,{"stream_name":"stderr","time":349.718478381,"data":"\n"}
+,{"stream_name":"stderr","time":349.718485292,"data":"[INFO] stytr2: 20/40 paintings, 21 s\n"}
+,{"stream_name":"stderr","time":360.31321598,"data":"[INFO] stytr2: 30/40 paintings, 31 s\n"}
+,{"stream_name":"stderr","time":360.313267294,"data":"\n"}
+,{"stream_name":"stderr","time":360.313274715,"data":"[INFO] stytr2: 30/40 paintings, 31 s\n"}
+,{"stream_name":"stderr","time":371.878317972,"data":"[INFO] stytr2: 40/40 paintings, 43 s\n"}
+,{"stream_name":"stderr","time":371.878359116,"data":"\n"}
+,{"stream_name":"stderr","time":371.878365555,"data":"[INFO] stytr2: 40/40 paintings, 43 s\n"}
+,{"stream_name":"stderr","time":371.879944692,"data":"[INFO] stytr2 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.02708096389500156, 'forward_seconds_median': 0.026981030999991162, 'wall_seconds': 43.0, 'peak_memory_mb': 242.6, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":371.879983927,"data":"\n"}
+,{"stream_name":"stderr","time":371.879990233,"data":"[INFO] stytr2 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.02708096389500156, 'forward_seconds_median': 0.026981030999991162, 'wall_seconds': 43.0, 'peak_memory_mb': 242.6, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":372.349873194,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":372.349922144,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":372.349930518,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":372.349952826,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stderr","time":372.349959304,"data":"\n"}
+,{"stream_name":"stderr","time":372.349964774,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.\n"}
+,{"stream_name":"stderr","time":372.349989379,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":372.350038042,"data":"/usr/local/lib/python3.12/dist-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.\n"}
+,{"stream_name":"stderr","time":372.350044941,"data":"  warnings.warn(msg)\n"}
+,{"stream_name":"stderr","time":495.262926503,"data":"[INFO] stytr2 scored: n=800 partial=False set_level={'fid': 18.032207037385863, 'art_fid': 27.943364076119302, 'lpips_mean': 0.46821459125727416, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 18.589942389070075, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":495.262983286,"data":"\n"}
+,{"stream_name":"stderr","time":495.262992145,"data":"[INFO] stytr2 scored: n=800 partial=False set_level={'fid': 18.032207037385863, 'art_fid': 27.943364076119302, 'lpips_mean': 0.46821459125727416, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 18.589942389070075, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":504.320745037,"data":"[INFO] adain: 10/40 paintings, 9 s\n"}
+,{"stream_name":"stderr","time":504.320783781,"data":"\n"}
+,{"stream_name":"stderr","time":504.320790601,"data":"[INFO] adain: 10/40 paintings, 9 s\n"}
+,{"stream_name":"stderr","time":513.36481585,"data":"[INFO] adain: 20/40 paintings, 18 s\n"}
+,{"stream_name":"stderr","time":513.364857062,"data":"\n"}
+,{"stream_name":"stderr","time":513.364862625,"data":"[INFO] adain: 20/40 paintings, 18 s\n"}
+,{"stream_name":"stderr","time":521.681717308,"data":"[INFO] adain: 30/40 paintings, 26 s\n"}
+,{"stream_name":"stderr","time":521.681751703,"data":"\n"}
+,{"stream_name":"stderr","time":521.681756203,"data":"[INFO] adain: 30/40 paintings, 26 s\n"}
+,{"stream_name":"stderr","time":530.856539723,"data":"[INFO] adain: 40/40 paintings, 35 s\n"}
+,{"stream_name":"stderr","time":530.856572576,"data":"\n"}
+,{"stream_name":"stderr","time":530.856578702,"data":"[INFO] adain: 40/40 paintings, 35 s\n"}
+,{"stream_name":"stderr","time":530.857475567,"data":"[INFO] adain stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.014971205510001938, 'forward_seconds_median': 0.014741333000017676, 'wall_seconds': 35.1, 'peak_memory_mb': 91.3, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":530.857495753,"data":"\n"}
+,{"stream_name":"stderr","time":530.857501217,"data":"[INFO] adain stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.014971205510001938, 'forward_seconds_median': 0.014741333000017676, 'wall_seconds': 35.1, 'peak_memory_mb': 91.3, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":652.497795807,"data":"[INFO] adain scored: n=800 partial=False set_level={'fid': 17.932377967438352, 'art_fid': 29.014912762923164, 'lpips_mean': 0.5325551186874509, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 18.762284646222117, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":652.49785737,"data":"\n"}
+,{"stream_name":"stderr","time":652.497863462,"data":"[INFO] adain scored: n=800 partial=False set_level={'fid': 17.932377967438352, 'art_fid': 29.014912762923164, 'lpips_mean': 0.5325551186874509, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 18.762284646222117, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stdout","time":655.964067765,"data":"-----------init SaMam model-----------\n"}
+,{"stream_name":"stdout","time":655.964104315,"data":"inference by mamba-ssm, quick\n"}
+,{"stream_name":"stdout","time":655.964111657,"data":"upsample: 4\n"}
+,{"stream_name":"stderr","time":686.422211704,"data":"[INFO] samam: 10/40 paintings, 30 s\n"}
+,{"stream_name":"stderr","time":686.422261535,"data":"\n"}
+,{"stream_name":"stderr","time":686.422270476,"data":"[INFO] samam: 10/40 paintings, 30 s\n"}
+,{"stream_name":"stderr","time":717.253619306,"data":"[INFO] samam: 20/40 paintings, 61 s\n"}
+,{"stream_name":"stderr","time":717.253654344,"data":"\n"}
+,{"stream_name":"stderr","time":717.253660088,"data":"[INFO] samam: 20/40 paintings, 61 s\n"}
+,{"stream_name":"stderr","time":747.871596323,"data":"[INFO] samam: 30/40 paintings, 92 s\n"}
+,{"stream_name":"stderr","time":747.871633589,"data":"\n"}
+,{"stream_name":"stderr","time":747.871640505,"data":"[INFO] samam: 30/40 paintings, 92 s\n"}
+,{"stream_name":"stderr","time":779.034282963,"data":"[INFO] samam: 40/40 paintings, 123 s\n"}
+,{"stream_name":"stderr","time":779.034320722,"data":"\n"}
+,{"stream_name":"stderr","time":779.034327401,"data":"[INFO] samam: 40/40 paintings, 123 s\n"}
+,{"stream_name":"stderr","time":779.035183792,"data":"[INFO] samam_x4 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.126385670960003, 'forward_seconds_median': 0.12623915550005904, 'wall_seconds': 122.7, 'peak_memory_mb': 264.9, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":779.035206552,"data":"\n"}
+,{"stream_name":"stderr","time":779.035212897,"data":"[INFO] samam_x4 stylised: {'n_pairs': 800, 'forward_seconds_mean': 0.126385670960003, 'forward_seconds_median': 0.12623915550005904, 'wall_seconds': 122.7, 'peak_memory_mb': 264.9, 'output_size': [256, 256]}\n"}
+,{"stream_name":"stderr","time":902.50289181,"data":"[INFO] samam_x4 scored: n=800 partial=False set_level={'fid': 20.57861474069305, 'art_fid': 31.25880455260466, 'lpips_mean': 0.4486010769568384, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 20.618613780744283, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":902.502969589,"data":"\n"}
+,{"stream_name":"stderr","time":902.502976901,"data":"[INFO] samam_x4 scored: n=800 partial=False set_level={'fid': 20.57861474069305, 'art_fid': 31.25880455260466, 'lpips_mean': 0.4486010769568384, 'n_stylized': 800, 'n_style': 40, 'note': 'Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID.'} inputs={'fid': 20.618613780744283, 'n_stylized': 800, 'n_reference': 40, 'note': 'reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite'}\n"}
+,{"stream_name":"stderr","time":902.63348766,"data":"[INFO] done in 866 s; reading: {'i': 'kept_both', 'ii': 'x8_middle', 'iii': 'not_close', 'finished': ['adain', 'samam_x4', 'samam_x8', 'stytr2']}\n"}
+,{"stream_name":"stderr","time":902.633520096,"data":"\n"}
+,{"stream_name":"stderr","time":902.633529242,"data":"[INFO] done in 866 s; reading: {'i': 'kept_both', 'ii': 'x8_middle', 'iii': 'not_close', 'finished': ['adain', 'samam_x4', 'samam_x8', 'stytr2']}\n"}
+,{"stream_name":"stderr","time":908.176358359,"data":"/usr/local/lib/python3.12/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":908.17642653,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":908.419867601,"data":"/usr/local/lib/python3.12/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":908.419899559,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":909.226149401,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":909.585657175,"data":"[NbConvertApp] Writing 122267 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":912.353453325,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":913.578283228,"data":"[NbConvertApp] Writing 753333 bytes to __results__.html\n"}
+]

@@ -1,0 +1,1442 @@
+{
+ "started_at": "2026-09-29T02:08:36Z",
+ "environment": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "python": "3.12.13",
+  "visible_devices": null,
+  "device_count": 2
+ },
+ "criteria": {
+  "i": "at 256 the paired LPIPS advantage of samam_x8 over stytr2 and over adain is kept: the mean paired difference (samam_x8 minus baseline) is below zero by more than 1.96 standard errors and the win rate is above one half (at 512 on the same images: -0.0599 / 91.8 percent against stytr2, -0.1230 / 96.9 percent against adain)",
+  "ii": "at 256 the FID / ArtFID order of the four networks, judged with FID against the paintings as files (the reading that was within tolerance in the previous notebook) and reported also against the paintings as the networks saw them: is samam_x8 the lowest of the four (the published claim), or still the highest (as at 512)?",
+  "iii": "stytr2 at 256 lands within tolerance of the published transformer row (LPIPS 0.4992, FID 25.204, ArtFID 39.285); each of the two FID references is judged, any close reading counts as close",
+  "tolerance": {
+   "lpips_alex": 0.02,
+   "fid": 2.0,
+   "art_fid": 3.0
+  },
+  "readings": {
+   "i": {
+    "kept_both": "the content-fidelity advantage of the patch-8 weights over both baselines does not depend on the evaluation resolution",
+    "kept_one": "the advantage is kept over one baseline only at 256; report which",
+    "kept_none": "the advantage over both baselines is a 512-only effect; the 256 variant changes the paired conclusion",
+    "incomplete": "a baseline did not finish; the paired question is only answered for the finished baselines"
+   },
+   "ii": {
+    "x8_lowest": "under the 256 variant the published order (state-space lowest FID / ArtFID) appears on the public images",
+    "x8_highest": "under the 256 variant the patch-8 weights still have the highest FID / ArtFID of the four; the resolution does not produce the published order",
+    "x8_middle": "the order changes at 256 but the patch-8 weights are not the lowest",
+    "incomplete": "not all four networks finished; the order covers the finished networks only"
+   },
+   "iii": {
+    "close": "the 256 variant brings the transformer baseline within tolerance of its published row as well; the earlier statement that it cannot explain that row is withdrawn",
+    "not_close": "the 256 variant does not bring the transformer baseline near its published row; that statement is now measured, not extrapolated",
+    "incomplete": "the transformer baseline did not finish; question (iii) is unanswered"
+   }
+  },
+  "anchor": "samam_x8 and samam_x4 under the same variant in the previous notebook (0.3894 / 19.20 / 28.06 and 0.4486 / 20.58 / 31.26); the re-run differences are reported and should be small, they are not judged"
+ },
+ "notes": [],
+ "networks": {
+  "samam_x8": {
+   "label": "state-space network, released patch-8 weights",
+   "parameters_m": 19.772,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 200000
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.04730346578750094,
+    "forward_seconds_median": 0.04644180650001317,
+    "wall_seconds": 59.7,
+    "peak_memory_mb": 127.3,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.152938786773011,
+      "std": 0.4211310927446954,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.48112909875810145,
+      "std": 0.18851584714669364,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.6718096880149096,
+      "std": 0.23593613636760097,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.7373721129621844,
+      "std": 0.7603760591272346,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.5054507702763658,
+      "std": 0.266639165174218,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.38941716730594633,
+      "std": 0.11792402244082602,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.6028742238134146,
+      "std": 0.12995841553864265,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.08946397877123673,
+      "std": 0.09635229489532236,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 19.19626781285737,
+     "art_fid": 28.061041214692548,
+     "lpips_mean": 0.38941716730594633,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 93.6,
+    "set_level_inputs": {
+     "fid": 19.978110258278647,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   }
+  },
+  "stytr2": {
+   "label": "transformer network, released iteration 160000 weights",
+   "parameters_m": 35.394,
+   "load_report": null,
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": "2, 3",
+    "restored": true,
+    "device_count_after_build": 2
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.02708096389500156,
+    "forward_seconds_median": 0.026981030999991162,
+    "wall_seconds": 43.0,
+    "peak_memory_mb": 242.6,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.6636700181663036,
+      "std": 0.3779452178196448,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.6865713011845946,
+      "std": 0.16949178923805447,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.977098716981709,
+      "std": 0.21175131982702464,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.4168266746553126,
+      "std": 0.715334872736035,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.3449353679048363,
+      "std": 0.2243623103654248,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.46821459125727416,
+      "std": 0.10991867700539754,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.5154478002339602,
+      "std": 0.12127711185587656,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.0961668456334155,
+      "std": 0.09956097465226259,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 18.032207037385863,
+     "art_fid": 27.943364076119302,
+     "lpips_mean": 0.46821459125727416,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 88.5,
+    "set_level_inputs": {
+     "fid": 18.589942389070075,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   }
+  },
+  "adain": {
+   "label": "adaptive instance normalisation, released decoder",
+   "parameters_m": 7.011,
+   "load_report": null,
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.014971205510001938,
+    "forward_seconds_median": 0.014741333000017676,
+    "wall_seconds": 35.1,
+    "peak_memory_mb": 91.3,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 2.0416966564953327,
+      "std": 0.29954494081150157,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.8667559243738652,
+      "std": 0.14048810901047443,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 1.1749407321214675,
+      "std": 0.16359096950555052,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.6062560355651658,
+      "std": 1.8522429540077388,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.6209796244453173,
+      "std": 1.6926906391748209,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.5325551186874509,
+      "std": 0.10291822248256777,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.2986040271725506,
+      "std": 0.09641922942949291,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.10866256692097523,
+      "std": 0.10278230562095468,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 17.932377967438352,
+     "art_fid": 29.014912762923164,
+     "lpips_mean": 0.5325551186874509,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 88.7,
+    "set_level_inputs": {
+     "fid": 18.762284646222117,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   }
+  },
+  "samam_x4": {
+   "label": "state-space network, released patch-4 weights",
+   "parameters_m": 20.141,
+   "load_report": {
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "global_step": 400000
+   },
+   "cuda_guard": {
+    "visible_devices_before": null,
+    "visible_devices_after_import": null,
+    "restored": true,
+    "device_count_after_build": 2
+   },
+   "stylise": {
+    "n_pairs": 800,
+    "forward_seconds_mean": 0.126385670960003,
+    "forward_seconds_median": 0.12623915550005904,
+    "wall_seconds": 122.7,
+    "peak_memory_mb": 264.9,
+    "output_size": [
+     256,
+     256
+    ]
+   },
+   "metrics": {
+    "n": 800,
+    "partial": false,
+    "aggregate": {
+     "content_upstream": {
+      "mean": 1.3401478160172702,
+      "std": 0.40487162453440084,
+      "n": 800
+     },
+     "content_relu4_1": {
+      "mean": 0.5397886462882161,
+      "std": 0.1770428102579666,
+      "n": 800
+     },
+     "content_relu5_1": {
+      "mean": 0.800359169729054,
+      "std": 0.2312666508657175,
+      "n": 800
+     },
+     "style_upstream": {
+      "mean": 1.145976981583517,
+      "std": 0.5179687068657659,
+      "n": 800
+     },
+     "style_relu1_4": {
+      "mean": 0.2648575528967194,
+      "std": 0.15510005716740613,
+      "n": 800
+     },
+     "lpips_alex": {
+      "mean": 0.4486010769568384,
+      "std": 0.111056671303202,
+      "n": 800
+     },
+     "ssim": {
+      "mean": 0.5432197404652834,
+      "std": 0.1251792666811847,
+      "n": 800
+     },
+     "cfsd": {
+      "mean": 0.10150989499525168,
+      "std": 0.10285556814996584,
+      "n": 800
+     }
+    },
+    "set_level": {
+     "fid": 20.57861474069305,
+     "art_fid": 31.25880455260466,
+     "lpips_mean": 0.4486010769568384,
+     "n_stylized": 800,
+     "n_style": 40,
+     "note": "Inception-v3 (ArtFID weights) 2048-d features, Resize(512) + ToTensor, plain FID."
+    },
+    "seconds": 89.1,
+    "set_level_inputs": {
+     "fid": 20.618613780744283,
+     "n_stylized": 800,
+     "n_reference": 40,
+     "note": "reference = the 40 paintings after the style transform (shorter side 256), 8-bit PNG; Inception input Resize(512) as in the suite"
+    }
+   }
+  }
+ },
+ "image_source": {
+  "repository": "https://github.com/jiwoogit/StyleID",
+  "pinned": "d4ea655",
+  "head_commit": "d4ea655dc1f7b19e0eac9553ad087132d18bb96f",
+  "counts": {
+   "content": 20,
+   "style": 40
+  },
+  "expected_counts": {
+   "content": 20,
+   "style": 40
+  },
+  "files": {
+   "content": [
+    {
+     "name": "00.png",
+     "md5": "f87b339282f43e33ec66d076aa93cee9",
+     "width": 512,
+     "height": 512,
+     "bytes": 379421
+    },
+    {
+     "name": "01.png",
+     "md5": "730fe5a0123d2078e3ef9f03f45d4d99",
+     "width": 512,
+     "height": 512,
+     "bytes": 356480
+    },
+    {
+     "name": "02.png",
+     "md5": "21071d77b84b774abe04085985ce2ad7",
+     "width": 512,
+     "height": 512,
+     "bytes": 417225
+    },
+    {
+     "name": "03.png",
+     "md5": "02251f885904d5c1710853a56f170d7d",
+     "width": 512,
+     "height": 512,
+     "bytes": 590135
+    },
+    {
+     "name": "04.png",
+     "md5": "d41d2a3ae974896b4cf71c5973ac2095",
+     "width": 512,
+     "height": 512,
+     "bytes": 456876
+    },
+    {
+     "name": "05.png",
+     "md5": "15d340d97e2feb489a0cadae40851f1c",
+     "width": 512,
+     "height": 512,
+     "bytes": 426167
+    },
+    {
+     "name": "06.png",
+     "md5": "70045199d804ec24f5ad7804a5e6e698",
+     "width": 512,
+     "height": 512,
+     "bytes": 303489
+    },
+    {
+     "name": "07.png",
+     "md5": "9d627ed3c285450db86c553b2aae13df",
+     "width": 512,
+     "height": 512,
+     "bytes": 472514
+    },
+    {
+     "name": "08.png",
+     "md5": "7af2fd28c60d616c39a2349f6bdedb64",
+     "width": 512,
+     "height": 512,
+     "bytes": 370842
+    },
+    {
+     "name": "09.png",
+     "md5": "ec66217f36b5cafcadae75d0ab44d45f",
+     "width": 512,
+     "height": 512,
+     "bytes": 329516
+    },
+    {
+     "name": "10.png",
+     "md5": "38b3e167378c01f777fad8eda2203c60",
+     "width": 512,
+     "height": 512,
+     "bytes": 182772
+    },
+    {
+     "name": "11.png",
+     "md5": "f0fa1991f16c9880e76f4f7cbe18131c",
+     "width": 512,
+     "height": 512,
+     "bytes": 577742
+    },
+    {
+     "name": "12.png",
+     "md5": "f7752dc269d1f188f73122a15eeb1a9c",
+     "width": 512,
+     "height": 512,
+     "bytes": 458690
+    },
+    {
+     "name": "13.png",
+     "md5": "91f42a8447f6199dce764164e96e3538",
+     "width": 512,
+     "height": 512,
+     "bytes": 511206
+    },
+    {
+     "name": "14.png",
+     "md5": "8b8e4547484c40c48586ed381892e0d2",
+     "width": 512,
+     "height": 512,
+     "bytes": 435121
+    },
+    {
+     "name": "15.png",
+     "md5": "e9f7440a9257ddcc0b476fcd12553f73",
+     "width": 512,
+     "height": 512,
+     "bytes": 543512
+    },
+    {
+     "name": "16.png",
+     "md5": "f6f72d830dc5b95aa2bdafaf5ccdf060",
+     "width": 512,
+     "height": 512,
+     "bytes": 443657
+    },
+    {
+     "name": "17.png",
+     "md5": "113a4f86bf49f2274f7550f9ea07d9a5",
+     "width": 512,
+     "height": 512,
+     "bytes": 507459
+    },
+    {
+     "name": "18.png",
+     "md5": "2e599aaff5fcb58575493c99623cdb54",
+     "width": 512,
+     "height": 512,
+     "bytes": 393148
+    },
+    {
+     "name": "19.png",
+     "md5": "28e0d023e9e357d9839082f48b3115a0",
+     "width": 512,
+     "height": 512,
+     "bytes": 474426
+    }
+   ],
+   "style": [
+    {
+     "name": "00.png",
+     "md5": "d1551ecdd504f958e95436d50809ae16",
+     "width": 512,
+     "height": 512,
+     "bytes": 399742
+    },
+    {
+     "name": "01.png",
+     "md5": "b041de4d51de9db1e011186c31dcd8e0",
+     "width": 512,
+     "height": 512,
+     "bytes": 482932
+    },
+    {
+     "name": "02.png",
+     "md5": "beba4142ca55eb00225cd1d372c5f413",
+     "width": 512,
+     "height": 512,
+     "bytes": 449937
+    },
+    {
+     "name": "03.png",
+     "md5": "6c3a418efd7334571e33dd980851480a",
+     "width": 512,
+     "height": 512,
+     "bytes": 535799
+    },
+    {
+     "name": "04.png",
+     "md5": "b955af03a7f5ff22d608258726d9b144",
+     "width": 512,
+     "height": 512,
+     "bytes": 460099
+    },
+    {
+     "name": "05.png",
+     "md5": "9fb1b2e17b6c5534e63e69581df4e159",
+     "width": 512,
+     "height": 512,
+     "bytes": 559904
+    },
+    {
+     "name": "06.png",
+     "md5": "f233202f03e5c854bc161e11a6677824",
+     "width": 512,
+     "height": 512,
+     "bytes": 393457
+    },
+    {
+     "name": "07.png",
+     "md5": "44377d47a8af97c4c92ef389787be84b",
+     "width": 512,
+     "height": 512,
+     "bytes": 588849
+    },
+    {
+     "name": "08.png",
+     "md5": "e3316eec581535f42dc736696eea6352",
+     "width": 512,
+     "height": 512,
+     "bytes": 559209
+    },
+    {
+     "name": "09.png",
+     "md5": "5f53543d1a3b3b887dfade5d6f833984",
+     "width": 512,
+     "height": 512,
+     "bytes": 585883
+    },
+    {
+     "name": "10.png",
+     "md5": "2b7d6f64f2140f35b0d37175fb8fc49d",
+     "width": 512,
+     "height": 512,
+     "bytes": 441730
+    },
+    {
+     "name": "11.png",
+     "md5": "0537c2773c679e71f5d4ef15f052241e",
+     "width": 512,
+     "height": 512,
+     "bytes": 298033
+    },
+    {
+     "name": "12.png",
+     "md5": "a00c509806ff7bfdaddf6fcb17a0bd28",
+     "width": 512,
+     "height": 512,
+     "bytes": 634120
+    },
+    {
+     "name": "13.png",
+     "md5": "b0ec41344df9b252be2add67f350fd2d",
+     "width": 512,
+     "height": 512,
+     "bytes": 608459
+    },
+    {
+     "name": "14.png",
+     "md5": "da6fb05c16b18681ba9c2588b2c7137c",
+     "width": 512,
+     "height": 512,
+     "bytes": 273749
+    },
+    {
+     "name": "15.png",
+     "md5": "234ef84bcd75626c4e54696a801fdaa6",
+     "width": 512,
+     "height": 512,
+     "bytes": 300690
+    },
+    {
+     "name": "16.png",
+     "md5": "1a0f7191a4538038cb9812587309970b",
+     "width": 512,
+     "height": 512,
+     "bytes": 258189
+    },
+    {
+     "name": "17.png",
+     "md5": "4753b19181114584cc1aa222087885ad",
+     "width": 512,
+     "height": 512,
+     "bytes": 420902
+    },
+    {
+     "name": "18.png",
+     "md5": "b409f71cff6eac45128147bc832b3fef",
+     "width": 512,
+     "height": 512,
+     "bytes": 346891
+    },
+    {
+     "name": "19.png",
+     "md5": "1f0fb2941c7655bdbb2b76162f4e96a2",
+     "width": 512,
+     "height": 512,
+     "bytes": 554846
+    },
+    {
+     "name": "20.png",
+     "md5": "9e21a121c8ab578165a140b7ed6ca9a0",
+     "width": 512,
+     "height": 512,
+     "bytes": 636324
+    },
+    {
+     "name": "21.png",
+     "md5": "3f712554a980733379972753545cb447",
+     "width": 512,
+     "height": 512,
+     "bytes": 393750
+    },
+    {
+     "name": "22.png",
+     "md5": "ce4585e1bd1224f4652aa2de00006a24",
+     "width": 512,
+     "height": 512,
+     "bytes": 625588
+    },
+    {
+     "name": "23.png",
+     "md5": "3f7e9331a8ce6794ce74ed6b1fb31ad6",
+     "width": 512,
+     "height": 512,
+     "bytes": 495011
+    },
+    {
+     "name": "24.png",
+     "md5": "68e8e1605a958de6d247a3ba0091f149",
+     "width": 512,
+     "height": 512,
+     "bytes": 326887
+    },
+    {
+     "name": "25.png",
+     "md5": "aa2b2fcef8a65a213c371fdfedd649bc",
+     "width": 512,
+     "height": 512,
+     "bytes": 523316
+    },
+    {
+     "name": "26.png",
+     "md5": "6a885dd4edebf4b403f75a33a8ca5792",
+     "width": 512,
+     "height": 512,
+     "bytes": 601958
+    },
+    {
+     "name": "27.png",
+     "md5": "bfc4c827fa0e59551be62fe35f01fef2",
+     "width": 512,
+     "height": 512,
+     "bytes": 510579
+    },
+    {
+     "name": "28.png",
+     "md5": "cdfd737b6a861b7cd9143bf97eeb2146",
+     "width": 512,
+     "height": 512,
+     "bytes": 241992
+    },
+    {
+     "name": "29.png",
+     "md5": "3314942fc2bd98db6690c7954f35b935",
+     "width": 512,
+     "height": 512,
+     "bytes": 270588
+    },
+    {
+     "name": "30.png",
+     "md5": "c42a176af5003853d7efc799c41c018d",
+     "width": 512,
+     "height": 512,
+     "bytes": 580607
+    },
+    {
+     "name": "31.png",
+     "md5": "ccf2eb05db333c07309b7b4109a9877a",
+     "width": 512,
+     "height": 512,
+     "bytes": 512464
+    },
+    {
+     "name": "32.png",
+     "md5": "8f3ffb46e185bbcbf09d6fea8945793d",
+     "width": 512,
+     "height": 512,
+     "bytes": 543949
+    },
+    {
+     "name": "33.png",
+     "md5": "12931c5210f4a22e4a76a82ee6e34298",
+     "width": 512,
+     "height": 512,
+     "bytes": 419405
+    },
+    {
+     "name": "34.png",
+     "md5": "19f577e39ea8e8bf8024b9260ba734e6",
+     "width": 512,
+     "height": 512,
+     "bytes": 466446
+    },
+    {
+     "name": "35.png",
+     "md5": "f7d3001d0d28f0dfd35bbcc57dec04f7",
+     "width": 512,
+     "height": 512,
+     "bytes": 368057
+    },
+    {
+     "name": "36.png",
+     "md5": "f13de9d0b810458b6ffb46586d598808",
+     "width": 512,
+     "height": 512,
+     "bytes": 488928
+    },
+    {
+     "name": "37.png",
+     "md5": "1d08977348359af62ced6d96482f14de",
+     "width": 512,
+     "height": 512,
+     "bytes": 461079
+    },
+    {
+     "name": "38.png",
+     "md5": "edec21eefa001cbc80b9a09366f4b1ac",
+     "width": 512,
+     "height": 512,
+     "bytes": 475671
+    },
+    {
+     "name": "39.png",
+     "md5": "8849a87f42185329be7f47301546d816",
+     "width": 512,
+     "height": 512,
+     "bytes": 306303
+    }
+   ]
+  },
+  "all_512_square": true,
+  "status": "ok"
+ },
+ "elapsed_seconds": 866.2,
+ "mamba_kernels": {
+  "ok": true,
+  "version": "2.3.2.post1",
+  "seconds": 78.1,
+  "error": ""
+ },
+ "protocol": {
+  "variant": "content-256 variant of the previous notebook: content Resize(256) + CenterCrop(256) (all sources are 512 squares), style Resize(256) on the shorter side with no crop, network output at its own size (256 for every network here), 8-bit PNG, metrics at 256 (LPIPS AlexNet, SSIM, CFSD, VGG content / style), FID / ArtFID set-level",
+  "resolution": 256,
+  "forward": {
+   "samam": "upstream two-input forward through the shared wrapper's forward_full",
+   "stytr2": "shared wrapper: cached style tokens per painting, positional encoding interpolated to the content grid",
+   "adain": "shared wrapper: cached style features per painting"
+  },
+  "scan": "CUDA selective scan when the kernels install (matches the upstream default), otherwise the pure torch path",
+  "fid_references": {
+   "files": "the 40 paintings as files (512 x 512); Inception input Resize(512)",
+   "inputs": "the 40 paintings after the style transform (shorter side 256), saved as PNG; Inception input Resize(512)"
+  },
+  "same_session": "all four networks stylise the same 800 pairs in this session; nothing is copied from earlier notebooks except the labelled reference constants",
+  "reference_constants": {
+   "set_level_512": {
+    "samam_x8": {
+     "lpips_alex": 0.4845,
+     "fid": 21.33,
+     "art_fid": 33.15,
+     "cfsd": 0.288
+    },
+    "stytr2": {
+     "lpips_alex": 0.5445,
+     "fid": 19.15,
+     "art_fid": 31.12,
+     "cfsd": 0.3011
+    },
+    "adain": {
+     "lpips_alex": 0.6076,
+     "fid": 18.51,
+     "art_fid": 31.37,
+     "cfsd": 0.3155
+    },
+    "samam_x4": {
+     "lpips_alex": 0.55,
+     "fid": 19.82,
+     "art_fid": 32.27,
+     "cfsd": 0.3251
+    }
+   },
+   "paired_512": {
+    "stytr2": {
+     "lpips_alex": {
+      "mean": -0.0599,
+      "win_rate": 0.918
+     }
+    },
+    "adain": {
+     "lpips_alex": {
+      "mean": -0.123,
+      "win_rate": 0.969
+     }
+    }
+   },
+   "content_256_previous": {
+    "samam_x8": {
+     "lpips_alex": 0.3894,
+     "fid": 19.2,
+     "art_fid": 28.06,
+     "cfsd": 0.0895
+    },
+    "samam_x4": {
+     "lpips_alex": 0.4486,
+     "fid": 20.58,
+     "art_fid": 31.26,
+     "cfsd": 0.1015
+    }
+   }
+  }
+ },
+ "inputs": {
+  "content_root": "content",
+  "style_root": "style",
+  "weights": {
+   "samam_x8": "lab-weights/SaMam_patchsize_x8.ckpt",
+   "samam_x4": "lab-weights/SaMam_patchsize_x4.ckpt",
+   "vgg": "lab-refnets/vgg_normalised.pth",
+   "art_inception": "lab-weights/art_inception.pth",
+   "adain_decoder": "lab-refnets/adain_decoder.pth",
+   "stytr2_embedding": "lab-refnets/stytr2_embedding_iter_160000.pth",
+   "stytr2_transformer": "lab-refnets/stytr2_transformer_iter_160000.pth",
+   "stytr2_decoder": "lab-refnets/stytr2_decoder_iter_160000.pth"
+  },
+  "eval_list": {
+   "content": [
+    "cnt_00.png",
+    "cnt_01.png",
+    "cnt_02.png",
+    "cnt_03.png",
+    "cnt_04.png",
+    "cnt_05.png",
+    "cnt_06.png",
+    "cnt_07.png",
+    "cnt_08.png",
+    "cnt_09.png",
+    "cnt_10.png",
+    "cnt_11.png",
+    "cnt_12.png",
+    "cnt_13.png",
+    "cnt_14.png",
+    "cnt_15.png",
+    "cnt_16.png",
+    "cnt_17.png",
+    "cnt_18.png",
+    "cnt_19.png"
+   ],
+   "style": [
+    "sty_00.png",
+    "sty_01.png",
+    "sty_02.png",
+    "sty_03.png",
+    "sty_04.png",
+    "sty_05.png",
+    "sty_06.png",
+    "sty_07.png",
+    "sty_08.png",
+    "sty_09.png",
+    "sty_10.png",
+    "sty_11.png",
+    "sty_12.png",
+    "sty_13.png",
+    "sty_14.png",
+    "sty_15.png",
+    "sty_16.png",
+    "sty_17.png",
+    "sty_18.png",
+    "sty_19.png",
+    "sty_20.png",
+    "sty_21.png",
+    "sty_22.png",
+    "sty_23.png",
+    "sty_24.png",
+    "sty_25.png",
+    "sty_26.png",
+    "sty_27.png",
+    "sty_28.png",
+    "sty_29.png",
+    "sty_30.png",
+    "sty_31.png",
+    "sty_32.png",
+    "sty_33.png",
+    "sty_34.png",
+    "sty_35.png",
+    "sty_36.png",
+    "sty_37.png",
+    "sty_38.png",
+    "sty_39.png"
+   ]
+  },
+  "style_input_sizes": [
+   [
+    256,
+    256
+   ]
+  ],
+  "content_sizes": [
+   [
+    256,
+    256
+   ]
+  ]
+ },
+ "criteria_result": {
+  "headline": {
+   "samam_x8": {
+    "lpips_alex": 0.38941716730594633,
+    "fid": 19.19626781285737,
+    "art_fid": 28.061041214692548,
+    "cfsd": 0.08946397877123673,
+    "fid_inputs": 19.978110258278647,
+    "art_fid_inputs": 29.147346530489333,
+    "ssim": 0.6028742238134146,
+    "content_upstream": 1.152938786773011,
+    "style_upstream": 1.7373721129621844,
+    "n": 800,
+    "partial": false
+   },
+   "stytr2": {
+    "lpips_alex": 0.46821459125727416,
+    "fid": 18.032207037385863,
+    "art_fid": 27.943364076119302,
+    "cfsd": 0.0961668456334155,
+    "fid_inputs": 18.589942389070075,
+    "art_fid_inputs": 28.76223925752207,
+    "ssim": 0.5154478002339602,
+    "content_upstream": 1.6636700181663036,
+    "style_upstream": 1.4168266746553126,
+    "n": 800,
+    "partial": false
+   },
+   "adain": {
+    "lpips_alex": 0.5325551186874509,
+    "fid": 17.932377967438352,
+    "art_fid": 29.014912762923164,
+    "cfsd": 0.10866256692097523,
+    "fid_inputs": 18.762284646222117,
+    "art_fid_inputs": 30.286790491526123,
+    "ssim": 0.2986040271725506,
+    "content_upstream": 2.0416966564953327,
+    "style_upstream": 1.6062560355651658,
+    "n": 800,
+    "partial": false
+   },
+   "samam_x4": {
+    "lpips_alex": 0.4486010769568384,
+    "fid": 20.57861474069305,
+    "art_fid": 31.25880455260466,
+    "cfsd": 0.10150989499525168,
+    "fid_inputs": 20.618613780744283,
+    "art_fid_inputs": 31.316747205100114,
+    "ssim": 0.5432197404652834,
+    "content_upstream": 1.3401478160172702,
+    "style_upstream": 1.145976981583517,
+    "n": 800,
+    "partial": false
+   }
+  },
+  "paired": {
+   "samam_x8_minus_stytr2": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.0787974239513278,
+     "se": 0.0014018829620794017,
+     "win_rate": 0.98375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.00670286686217878,
+     "se": 0.0005984826101412312,
+     "win_rate": 0.78875,
+     "styles_won": 34,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.08742642357945442,
+     "se": 0.0014033737023707023,
+     "win_rate": 0.98375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.5107312313932926,
+     "se": 0.005826985687147523,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.3205454383068718,
+     "se": 0.008833289885365959,
+     "win_rate": 0.08,
+     "styles_won": 1,
+     "n_styles": 40,
+     "a_better": false
+    }
+   },
+   "samam_x8_minus_adain": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.14313795138150454,
+     "se": 0.0022456040189499002,
+     "win_rate": 0.99625,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.0191985881497385,
+     "se": 0.0007048309943800033,
+     "win_rate": 0.9025,
+     "styles_won": 37,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.304270196640864,
+     "se": 0.0033376730487935198,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.8887578697223216,
+     "se": 0.011260864640462609,
+     "win_rate": 1.0,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.13111607739701867,
+     "se": 0.0584766596268065,
+     "win_rate": 0.13375,
+     "styles_won": 5,
+     "n_styles": 40,
+     "a_better": false
+    }
+   },
+   "samam_x8_minus_samam_x4": {
+    "lpips_alex": {
+     "n": 800,
+     "mean": -0.05918390965089202,
+     "se": 0.001210422298549056,
+     "win_rate": 0.97375,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "cfsd": {
+     "n": 800,
+     "mean": -0.012045916224014946,
+     "se": 0.0006580993134415276,
+     "win_rate": 0.89125,
+     "styles_won": 39,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "ssim": {
+     "n": 800,
+     "mean": 0.05965448334813118,
+     "se": 0.0011785404874266514,
+     "win_rate": 0.97125,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "content_upstream": {
+     "n": 800,
+     "mean": -0.187209029244259,
+     "se": 0.004849678764845354,
+     "win_rate": 0.9175,
+     "styles_won": 40,
+     "n_styles": 40,
+     "a_better": true
+    },
+    "style_upstream": {
+     "n": 800,
+     "mean": 0.5913951313786674,
+     "se": 0.011366340665661383,
+     "win_rate": 0.0,
+     "styles_won": 0,
+     "n_styles": 40,
+     "a_better": false
+    }
+   }
+  },
+  "vs_published": {
+   "samam_x8": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 1.2502678128573699,
+      "art_fid": 1.756041214692548,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": true,
+      "art_fid": true
+     },
+     "close": true
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.0010171673059463093,
+      "fid": 2.032110258278646,
+      "art_fid": 2.8423465304893334,
+      "cfsd": -0.18083602122876324
+     },
+     "within_tolerance": {
+      "lpips_alex": true,
+      "fid": false,
+      "art_fid": true
+     },
+     "close": false
+    }
+   },
+   "stytr2": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": -0.030985408742725817,
+      "fid": -7.171792962614138,
+      "art_fid": -11.341635923880695,
+      "cfsd": -0.3264331543665845
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": -0.030985408742725817,
+      "fid": -6.614057610929926,
+      "art_fid": -10.522760742477928,
+      "cfsd": -0.3264331543665845
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   },
+   "samam_x4": {
+    "fid_files": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.6326147406930502,
+      "art_fid": 4.953804552604659,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    },
+    "fid_inputs": {
+     "deltas": {
+      "lpips_alex": 0.06020107695683835,
+      "fid": 2.672613780744282,
+      "art_fid": 5.011747205100114,
+      "cfsd": -0.1687901050047483
+     },
+     "within_tolerance": {
+      "lpips_alex": false,
+      "fid": false,
+      "art_fid": false
+     },
+     "close": false
+    }
+   }
+  },
+  "anchor_previous_notebook": {
+   "samam_x8": {
+    "lpips_alex": 1.7167305946308442e-05,
+    "fid": -0.0037321871426279074,
+    "art_fid": 0.0010412146925489196,
+    "cfsd": -3.602122876326941e-05
+   },
+   "samam_x4": {
+    "lpips_alex": 1.0769568383750538e-06,
+    "fid": -0.0013852593069465513,
+    "art_fid": -0.0011954473953430522,
+    "cfsd": 9.894995251669148e-06
+   }
+  },
+  "order_256": {
+   "fid": {
+    "order_low_to_high": [
+     "adain",
+     "stytr2",
+     "samam_x8",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 3,
+    "n_networks": 4
+   },
+   "art_fid": {
+    "order_low_to_high": [
+     "stytr2",
+     "samam_x8",
+     "adain",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 2,
+    "n_networks": 4
+   },
+   "fid_inputs": {
+    "order_low_to_high": [
+     "stytr2",
+     "adain",
+     "samam_x8",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 3,
+    "n_networks": 4
+   },
+   "art_fid_inputs": {
+    "order_low_to_high": [
+     "stytr2",
+     "samam_x8",
+     "adain",
+     "samam_x4"
+    ],
+    "samam_x8_rank": 2,
+    "n_networks": 4
+   }
+  },
+  "order_512_reference": {
+   "fid": {
+    "order_low_to_high": [
+     "adain",
+     "stytr2",
+     "samam_x4",
+     "samam_x8"
+    ],
+    "samam_x8_rank": 4
+   },
+   "art_fid": {
+    "order_low_to_high": [
+     "stytr2",
+     "adain",
+     "samam_x4",
+     "samam_x8"
+    ],
+    "samam_x8_rank": 4
+   }
+  },
+  "i": {
+   "kept_by_baseline": {
+    "stytr2": true,
+    "adain": true
+   },
+   "case": "kept_both",
+   "text": "the content-fidelity advantage of the patch-8 weights over both baselines does not depend on the evaluation resolution",
+   "reference_512": {
+    "stytr2": {
+     "lpips_alex": {
+      "mean": -0.0599,
+      "win_rate": 0.918
+     }
+    },
+    "adain": {
+     "lpips_alex": {
+      "mean": -0.123,
+      "win_rate": 0.969
+     }
+    }
+   }
+  },
+  "ii": {
+   "samam_x8_rank_fid_files": 3,
+   "samam_x8_rank_art_fid_files": 2,
+   "samam_x8_rank_fid_inputs": 3,
+   "order_changed_vs_512": {
+    "fid": true,
+    "art_fid": true
+   },
+   "case": "x8_middle",
+   "text": "the order changes at 256 but the patch-8 weights are not the lowest"
+  },
+  "iii": {
+   "close_by_reading": {
+    "fid_files": false,
+    "fid_inputs": false
+   },
+   "case": "not_close",
+   "text": "the 256 variant does not bring the transformer baseline near its published row; that statement is now measured, not extrapolated"
+  },
+  "resolution_effect_256_minus_512": {
+   "samam_x8": {
+    "lpips_alex": -0.09508283269405365,
+    "fid": -2.133732187142627,
+    "art_fid": -5.088958785307451,
+    "cfsd": -0.19853602122876324
+   },
+   "stytr2": {
+    "lpips_alex": -0.07628540874272582,
+    "fid": -1.1177929626141356,
+    "art_fid": -3.176635923880699,
+    "cfsd": -0.2049331543665845
+   },
+   "adain": {
+    "lpips_alex": -0.07504488131254916,
+    "fid": -0.5776220325616492,
+    "art_fid": -2.3550872370768374,
+    "cfsd": -0.20683743307902477
+   },
+   "samam_x4": {
+    "lpips_alex": -0.10139892304316167,
+    "fid": 0.7586147406930515,
+    "art_fid": -1.0111954473953446,
+    "cfsd": -0.22359010500474832
+   }
+  },
+  "reading": {
+   "i": "kept_both",
+   "ii": "x8_middle",
+   "iii": "not_close",
+   "finished": [
+    "adain",
+    "samam_x4",
+    "samam_x8",
+    "stytr2"
+   ]
+  }
+ },
+ "comparison_grid": "comparison_grid.jpg",
+ "finished_at": "2026-09-29T02:23:02Z"
+}
