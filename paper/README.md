@@ -5,6 +5,7 @@
 - 2026-09-28：`progress/main.tex`（Week 9 进度报告）与 `final/main.tex` 里凡是 GitHub 上已有的数字都已填入。**每个数字旁有 `% src:` 注释**，写明仓库文件路径与读取时的 commit（`@2deadc3` = `2deadc3e27fbdfa8a35d735ae854b6468ae27c70`，2026-09-28T16:17:45Z；`app/NOTES.md` 用 `@ba54c85`）。没跑出的数仍是 `\todo{}`，占位文字写明将产出它的 kernel（第二账号 `lab-*`，预计 09-29）。
 - 新宏 `\caveat{}`（橙色无衬线）：从作战室 §8 / results 文件**原句照搬**的限定语（"效率/视频全是 x8、必须标版本"、参数量/MACs 口径差的固定措辞（协调者 09-28 修正：不再写"Table 1 = x4"）、图源不同、FID 800 vs 40 张、seed 成对结论降级措辞、identity 项措辞、"2000 步 = 官方 1%"）。写正文时翻译成英文即可，不得删、不得软化。
 - 2026-09-29（区梓灏经协调者 02:1xZ）：**AI 率要求解除，正文由 D 写**（降 AI 率由区梓灏自行处理）；每段的数字仍带 `% src`；只写作战室 §7/§8 已定的结论，`\caveat{}` 限定语原句带入、不弱化；只引 `refs.bib` 已核文献。顺序：先 `progress/main.tex`（Week 9），再 `final/main.tex`（9–12 页）。方法图由 A 自绘 SVG、消融总览图由 B 画（图清单 2026-09-29 直发 A/B）；答辩幻灯片由 agent F 做（`paper/slides/`，读本目录的 tex）。
+- 2026-09-29（D，阶段 1 完成）：`progress/main.tex` **全文正文已写**（六节全部段落化；消融表新增 (a) 光栅 / (b) 去 LoE 两行 ×2 分辩率 + (e″) 行，来源 `results/r2/abl_ab_eval.md` @594c340、`abl_a_train.md` / `abl_e4_warm.md` @e0ead90；RQ1 归因段并入 lab-quartz-06 三问读数 `results/r1/variant_set_256.md` @cca2148；图源改用 B 的英文重导 `*_en.svg` @42b86b4，新增 `fig:abla`）。`\todo` 11 处（作者信息 / 日期 / 标题 / 计划表 owner；方法图 todo 已随 A 的 `method_overview.svg` @25d759a 去掉）。下一步：`final/main.tex` 正文（阶段 2）。
 
 共享机器上没有 TeX 发行版，本目录的 `.tex` 没有编译过，只做了程序检查（`verify/check_tex.py`：括号配对、`\begin/\end` 配对、`\cite` 键全在 `refs.bib`、`\ref` 标签全有定义、bib 字段齐全）。写完后请在本地或 Overleaf 用 **XeLaTeX** 编译（作者名是中文，靠 `xeCJK`；pdfLaTeX 会报错）。
 
@@ -24,7 +25,7 @@ Overleaf：Compiler 选 XeLaTeX；`refs.bib` 在上一级目录，要么整个 `
 | `paper_facts.md` | SaMam 论文事实表，每条带页码：数据集与测试协议、指标定义、Table 1 全部 15 列、Table 2 组件消融、补充材料 Table III 容量消融、效率条件、训练细节、组件定义、**论文 vs 代码 5 处不一致**。A/B/C 对齐协议的依据。 |
 | `refs.bib` | 33 条参考文献，每条上方注释写明 2026-09-27 用什么一手记录核实（arXiv 摘要页 / Crossref DOI / PMLR / NeurIPS / CVF 页 / Kaggle 页）。核不到的没写。 |
 | `lit_notes.md` | 每篇一句话「对本文有什么用」+ 核法 + 链接；末尾列出未收录与有保留的条目（含 CVF/IEEE 页码差）。 |
-| `progress/main.tex` | Week 9 进度报告骨架（数字已填）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²；StyTR²/AdaIN 两行 + 同 session 的 x8 锚行已由 lab-quartz-02 填，512² only；FID 排序 vs 参考池规模表 `tab:pool` 已由 lab-quartz-03 填：四网 × N_r 40/200/1000 首/未用参考 + 参数 + 前向时间；FID 样本量敏感性数字已由 lab-quartz-01 填；StyleID 公开 20×40 图源上的四网表 `tab:styleid`（含论文两行、StyleID 自表 StyTR² 行、图源效应 Δ 行）已由 lab-quartz-04 填；表 `tab:protocol`（发布权重 × 上游默认协议 A / 256² 变体 B，两种 FID 参考，预注册读数 protocol_detail_holds）已由 lab-quartz-05 填）、短程训练 vs 官方表、消融表（基线/(c) 三 seed 含新号 seed 2、(d)、(e)、(e′)）、(e′) 三运行表 `tab:e3`、ERF 表、视频表（已换成 lab-tern-03 的 7 流 + 输入帧，含 CFSD/FID/ArtFID；老号 st-r3-video-01 只作排序稳定性核对）、效率表（x4/x8 lab-lynx-01 行已填）+ 新表 `tab:size`（参数量/MACs/延迟 vs 论文行，lab-lynx-01）、演示要点（lab-tern-02，官方 vs 短程 ckpt）；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
+| `progress/main.tex` | Week 9 进度报告（**正文已写**，D 2026-09-29：a–f 六节全部为段落，原条目式提示已并入正文；限定语译成英文带入正文、中文原句留在各段末的 `% caveat verbatim:` 注释里；正文约 8.4k 词 + 13 表 9 图，页数偏长——如需精简由 区梓灏 定）：课程要求的 a–f 六节；复现表（论文 vs 官方 x8/x4 @256²/512²；StyTR²/AdaIN 两行 + 同 session 的 x8 锚行已由 lab-quartz-02 填，512² only；FID 排序 vs 参考池规模表 `tab:pool` 已由 lab-quartz-03 填：四网 × N_r 40/200/1000 首/未用参考 + 参数 + 前向时间；FID 样本量敏感性数字已由 lab-quartz-01 填；StyleID 公开 20×40 图源上的四网表 `tab:styleid`（含论文两行、StyleID 自表 StyTR² 行、图源效应 Δ 行）已由 lab-quartz-04 填；表 `tab:protocol`（发布权重 × 上游默认协议 A / 256² 变体 B，两种 FID 参考，预注册读数 protocol_detail_holds）已由 lab-quartz-05 填）、短程训练 vs 官方表、消融表（基线/(c) 三 seed 含新号 seed 2、(d)、(e)、(e′)）、(e′) 三运行表 `tab:e3`、ERF 表、视频表（已换成 lab-tern-03 的 7 流 + 输入帧，含 CFSD/FID/ArtFID；老号 st-r3-video-01 只作排序稳定性核对）、效率表（x4/x8 lab-lynx-01 行已填）+ 新表 `tab:size`（参数量/MACs/延迟 vs 论文行，lab-lynx-01）、演示要点（lab-tern-02，官方 vs 短程 ckpt）；"与论文协议的差异"小节；7 个图占位；Week 10–14 计划表（含第二账号 job id）。 |
 | `final/main.tex` | Week 14 期末报告骨架（结构未动，同一批数字已填）：课程要求的 a–h 八节；方法图占位、复现表、消融配置表与结果表（A/G/P/I 已填，C 只有训练曲线（lab-maple-02，评测待 lab-maple-03），B 待 lab-maple-01）、视频时序一致性表（lab-tern-03）、效率表（x4/x8 lab-lynx-01 行已填）+ `tab:size`（表注含 lab-lynx-02 两份官方 ckpt 的训练计数器读数）、演示图 `fig:qual` 指向 lab-tern-02 网格、"与原论文协议差异"小节（lab-quartz-03 / quartz-01 只写一句数字 + 限定语，四网参考池表只放在 progress；lab-quartz-04 一句判据读数 + 归因原句 caveat；lab-quartz-05 一句结果 + A 的读法与八条限定语原句 caveat、候选 (1) 改“未判定、非必需”、(3b) 改“按预注册成立（限 256² 变体与三列）”，表只放 progress）、数据集与代码节、成员贡献表（人数未定，未动）。 |
 | `presentation_outline.md` | 12–15 分钟讲稿线，5 块每块 ≥2 分钟，每张幻灯一句话，附提问预案。 |
 | `verify/fetch_meta.py` | 文献核实脚本；`arxiv_meta.json`、`crossref_meta.json`、`fetch_meta.log` 是抓下来的一手记录。 |
@@ -58,8 +59,10 @@ magick -density 300 mech/figs/erf_r512.svg paper/figs/r1_erf.pdf              # 
 | `r1_erf.pdf` | `mech/figs/erf_r512.svg`（A；`r1_erf_r256.pdf` ← `erf_r256.svg`，`r1_erf_cdf.pdf` ← `erf_cdf.svg`） | progress/final |
 | `r2_pilot_curves.pdf` | `results/r2/train01_losses.svg`（B） | progress |
 | `r2_seed_pair_curves.pdf` | `results/r2/seed_pair_curves.svg`（B，两 seed） | 备用（progress 已改用下一行） |
-| `r2_seed_pair3_curves.pdf` | `results/r2/seed_pair3_curves.svg`（B，三 seed） | progress |
-| `r2_abl_b_curves.pdf` | `results/r2/abl_b_train_curves.svg`（B，lab-maple-02 去 LoE vs 基线三 seed / heron-02 / (c)） | progress |
+| `r2_seed_pair3_curves.pdf` | `results/r2/seed_pair3_curves_en.svg`（B，三 seed；英文图例重导 @42b86b4，数据同 `seed_pair3_curves.svg`） | progress |
+| `r2_abl_b_curves.pdf` | `results/r2/abl_b_train_curves_en.svg`（B，lab-maple-02 去 LoE vs 基线三 seed / heron-02 / (c)；英文重导 @42b86b4） | progress |
+| `r2_abl_a_curves.pdf` | `results/r2/abl_a_train_curves_en.svg`（B，lab-maple-01 光栅扫描序 vs 基线三 seed / heron-02 / (c)；@42b86b4） | progress |
+| `r2_abl_eval_bars.pdf` | `results/r2/abl_eval_bars.svg`（B，消融评测 Δ% 柱图，灰带 = 基线三 seed 极差；@19c029f；可选，尚未接入 tex） | （final 备用） |
 | `r2_abl_e3_curves.pdf` | `results/r2/abl_e3_curves.svg`（B，(e′) 三运行） | 备用 |
 | `r2_abl_e2_curves.pdf` | `results/r2/abl_e2_curves.svg`（B） | progress |
 | `r2_abl_{c,d,e}_curves.pdf` | `results/r2/abl_{c,d,e}_curves.svg`（B） | 备用 |
@@ -68,8 +71,8 @@ magick -density 300 mech/figs/erf_r512.svg paper/figs/r1_erf.pdf              # 
 | `r3_video_quality.pdf` | `results/r3/fig_lab_video_quality.svg`（C，lab-tern-03） | progress/final（final 的 fig:video 改用它） |
 | `r3_speed.pdf` | `results/r3/fig_lab_speed.svg`（C，lab-lynx-01：x4/x8/AdaIN/StyTR² 延迟与峰值显存 vs 像素） | final（fig:speed，取代原 r3_highres） |
 | `r3_demo_grid.jpg` | `results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg`（C，lab-tern-02；脚本直接复制） | final |
-| `method_overview.pdf` | `mech/figs/method_overview.svg`（A 自绘，不复制论文图；图清单 2026-09-29 已发，待） | progress/final 方法节 |
-| `r2_loss_curves.pdf` | `results/r2/abl_overview.svg`（B，消融总览：基线三 seed + (b)(c)(d)(e)(e′) 四项损失曲线；maple-03/04 落地后画，待） | final |
+| `method_overview.pdf` | `mech/figs/method_overview.svg`（A 自绘，不复制论文图；1600×770 px 英文矢量，块名/数量/连接带上游 b0911ac file:line；消融标记 (a)–(e)；已落地 @25d759a blob 58d2432。**转换须走 Chromium 步**：A 同批加了 `paper/figs/svg2pdf_chromium.py`，ImageMagick 的 MSVG 会丢虚线/箭头/tspan） | progress/final 方法节 |
+| `r2_loss_curves.pdf` | `results/r2/abl_overview.svg`（B，消融总览 2×2：content×7 / style×7 / id1×70 / id2×1 vs step 0–2000，基线三 seed + (a)(b)(c)(d)(e)(e′)(e″)，英文图例；已落地 @19c029f） | final |
 | `r1_qualitative.pdf`、`r3_video_frames.pdf`、`r3_highres.pdf` | 已弃用：位图只在 Kaggle 输出里，不进仓库；final 改用 `r3_demo_grid.jpg` / `r3_video_quality.pdf` / `r3_speed.pdf` | — |
 
 ## 写作规矩（来自 BRIEF 与课程要求）

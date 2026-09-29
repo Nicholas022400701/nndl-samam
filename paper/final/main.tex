@@ -143,7 +143,7 @@
 \begin{figure}[t]
 \centering
 \figfile{../figs/method_overview.pdf}{0.95\textwidth}
-\caption{\samam{} architecture with the four style-injection points (SAIN, SConv, S7, SCM), the LoE blocks, the zigzag scan and the components ablated in this work; drawn by the team from the paper's text (\texttt{mech/figs/method\_overview.svg}), not copied from the paper's figures. \todo{A: SVG pending (figure list sent 2026-09-29)}}
+\caption{\samam{} as we read it from the paper and the released code. Top: content and style Mamba encoders (patch embedding, two VSSM blocks, LoE), the style-aware Mamba decoder (two SAVSSG groups of two SAVSSM each, closed by LoE) and the convolutional decoder. Bottom: one SAVSSM expanded, with the four style-injection points (SAIN, SConv, S7, SCM) fed by the style code $z$; the inset contrasts the four-direction zigzag scan with a two-direction raster scan; the dashed box lists the loss terms. Circled letters (a)--(e) mark the components removed or replaced in the ablations of Table~\ref{tab:ablation}. Drawn by the team from the paper's text and the upstream code (\texttt{mech/figs/method\_overview.svg}; block names, counts and connections carry \texttt{file:line} references to commit \texttt{b0911ac}), not copied from the paper's figures.} % src: mech/figs/method_overview.svg @25d759a (blob 58d2432); A's message 2026-09-29 03:0xZ
 \label{fig:method}
 \end{figure}
 

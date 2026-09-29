@@ -48,7 +48,8 @@ done
 # Raster demo grid used by final/main.tex (fig:qual): copied as is.
 GRID=results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg
 if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/r3_demo_grid.jpg"; else echo "missing $GRID (skipped)"; fi
-# Pending source (figure list sent 2026-09-29): mech/figs/method_overview.svg (A, method figure).
+# Landed 2026-09-29 (A, 25d759a): mech/figs/method_overview.svg (method figure, 1600x770 px, English, vector; convert with
+# the Chromium step -- the ImageMagick fallback breaks its dashed strokes and markers). All figure sources have now landed.
 # Landed 2026-09-29 (B): results/r2/abl_overview.svg + abl_eval_bars.svg (19c029f) and the English
 # re-exports *_en.svg of seed_pair3_curves / abl_b_train_curves / abl_a_train_curves (42b86b4; same data,
 # labels converted to outlines so the PDF conversion needs no fonts). Dropped: r1_qualitative.pdf,
