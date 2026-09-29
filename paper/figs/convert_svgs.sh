@@ -58,4 +58,4 @@ if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/
 # Landed 2026-09-29 (B): results/r2/abl_overview.svg + abl_eval_bars.svg (19c029f) and the English
 # re-exports *_en.svg of seed_pair3_curves / abl_b_train_curves / abl_a_train_curves (42b86b4; same data,
 # labels converted to outlines so the PDF conversion needs no fonts). Dropped: r1_qualitative.pdf,
-# r3_highres.pdf (bitmaps that exist only in Kaggle outputs; final/main.tex uses r3_speed.pdf instead).
+# r3_highres.pdf (bitmaps that exist only in job outputs; final/main.tex uses r3_speed.pdf instead).
