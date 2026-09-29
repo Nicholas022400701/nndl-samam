@@ -1,0 +1,99 @@
+{
+ "slide": 8,
+ "id": "s8",
+ "src": "06_chain.mp4",
+ "duration": 12,
+ "currentTime": 11.967666,
+ "paused": true,
+ "box": {
+  "x": 72,
+  "y": 289.03125,
+  "w": 1776,
+  "h": 600,
+  "bottom": 889.03125
+ },
+ "video": {
+  "x": 80,
+  "y": 297.03125,
+  "w": 1760,
+  "h": 584
+ },
+ "objectFit": "cover",
+ "objectPosition": "50% 65%",
+ "intrinsic": [
+  1920,
+  1080
+ ],
+ "visible_source_x": [
+  0,
+  1920
+ ],
+ "visible_source_y": [
+  288,
+  925
+ ],
+ "near": {
+  ".sh": {
+   "top": 60,
+   "bottom": 149.03125,
+   "left": 72,
+   "right": 1848,
+   "gap_above_box": 140,
+   "gap_below_box": -829
+  },
+  ".sticker": {
+   "top": 165.6102752685547,
+   "bottom": 282.45220947265625,
+   "left": 70.98509216308594,
+   "right": 1148.421127319336,
+   "gap_above_box": 7,
+   "gap_below_box": -723
+  },
+  ".src": {
+   "top": 1002.40625,
+   "bottom": 1036,
+   "left": 168,
+   "right": 1720,
+   "gap_above_box": -747,
+   "gap_below_box": 113
+  },
+  ".tag": {
+   "top": 380,
+   "bottom": 451.34375,
+   "left": 16,
+   "right": 70,
+   "gap_above_box": -162,
+   "gap_below_box": -509
+  },
+  "#hud": {
+   "top": 1062,
+   "bottom": 1080,
+   "left": 0,
+   "right": 1920,
+   "gap_above_box": -791,
+   "gap_below_box": 173
+  },
+  "#pager": {
+   "top": 1021,
+   "bottom": 1054,
+   "left": 1793.984375,
+   "right": 1902,
+   "gap_above_box": -765,
+   "gap_below_box": 132
+  },
+  "#spk": {
+   "top": 1017,
+   "bottom": 1054,
+   "left": 18,
+   "right": 138.546875,
+   "gap_above_box": -765,
+   "gap_below_box": 128
+  }
+ },
+ "firstFrameCurrentTime": 0,
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "failedRequests": []
+}

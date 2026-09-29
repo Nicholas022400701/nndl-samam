@@ -1,0 +1,75 @@
+{
+ "slide": 1,
+ "id": "s1",
+ "src": "01_title.mp4",
+ "duration": 8,
+ "currentTime": 7.967666,
+ "paused": true,
+ "box": {
+  "x": 48,
+  "y": 40,
+  "w": 1184,
+  "h": 400,
+  "bottom": 440
+ },
+ "video": {
+  "x": 53.333335876464844,
+  "y": 45.333335876464844,
+  "w": 1173.3333740234375,
+  "h": 389.3333435058594
+ },
+ "objectFit": "cover",
+ "objectPosition": "50% 28%",
+ "intrinsic": [
+  1920,
+  1080
+ ],
+ "visible_source_x": [
+  0,
+  1920
+ ],
+ "visible_source_y": [
+  124,
+  761
+ ],
+ "near": {
+  ".sticker": {
+   "top": 573.3766479492188,
+   "bottom": 627.9567260742188,
+   "left": 47.06903839111328,
+   "right": 231.36847686767578,
+   "gap_above_box": -588,
+   "gap_below_box": 133
+  },
+  "#hud": {
+   "top": 708,
+   "bottom": 720,
+   "left": 0,
+   "right": 1280,
+   "gap_above_box": -680,
+   "gap_below_box": 268
+  },
+  "#pager": {
+   "top": 680.6666870117188,
+   "bottom": 702.6666870117188,
+   "left": 1195.9896240234375,
+   "right": 1268,
+   "gap_above_box": -663,
+   "gap_below_box": 241
+  },
+  "#spk": {
+   "top": 678,
+   "bottom": 702.6666870117188,
+   "left": 12,
+   "right": 90.75,
+   "gap_above_box": -663,
+   "gap_below_box": 238
+  }
+ },
+ "firstFrameCurrentTime": 0,
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "failedRequests": []
+}

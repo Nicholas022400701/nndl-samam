@@ -1,0 +1,167 @@
+{
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "kind": "vid",
+ "section": "s8",
+ "slide_index": 7,
+ "src": "06_chain.mp4",
+ "duration_s": 12,
+ "from_load": false,
+ "1_first_frame_ms": {
+  "log_first_entry": null,
+  "first_shot_with_currentTime_gt_0_ms": 81,
+  "events": {
+   "loadeddata": -4021,
+   "vid_has": -4021,
+   "playing": 50,
+   "first_frame_presented": 68,
+   "first_frame_mediaTime": 0.066667
+  },
+  "blank": {
+   "baseline_luma": 216,
+   "first_nonblank_ms_from_active": null,
+   "first_nonblank_mediaTime": null,
+   "video_visible_from_ms": 50,
+   "blank_visible_ms": null,
+   "blank_over_500ms": false,
+   "samples": 168
+  },
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   16.34,
+   6.36,
+   0.0,
+   0.0,
+   0.67,
+   3.12,
+   1.5,
+   1.71,
+   0.08,
+   0.21,
+   0.08,
+   0.88,
+   0.2,
+   4.02,
+   1.69
+  ],
+  "currentTime_monotonic": true,
+  "shots_with_new_frame": 7,
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "auto",
+  "muted": true,
+  "loop": true,
+  "playsinline": true,
+  "preload": "auto",
+  "poster": "assets/poster_06.svg",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 53.333335876464844,
+   "y": 198.02084350585938,
+   "w": 1173.3333740234375,
+   "h": 389.3333435058594
+  },
+  "frame": {
+   "x": 48,
+   "y": 192.6875,
+   "w": 1184,
+   "h": 400
+  },
+  "aspect": 3.0137,
+  "inside_frame": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "cover",
+  "crop": {
+   "object_fit": "cover",
+   "object_position": "50% 65%",
+   "box_aspect": 3.014,
+   "visible_source_x": [
+    0,
+    1920
+   ],
+   "visible_source_y": [
+    288,
+    925
+   ],
+   "crop_fraction": 0.41
+  },
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 11513,
+    "currentTime": 11.512,
+    "luma": 204.2,
+    "std": 79.6,
+    "diff_prev": 26.12
+   },
+   {
+    "ms": 11713,
+    "currentTime": 11.712,
+    "luma": 204.2,
+    "std": 79.6,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 11913,
+    "currentTime": 11.912,
+    "luma": 204.2,
+    "std": 79.6,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 12113,
+    "currentTime": 0.098,
+    "luma": 235.8,
+    "std": 29.2,
+    "diff_prev": 32.87
+   },
+   {
+    "ms": 12313,
+    "currentTime": 0.298,
+    "luma": 235.8,
+    "std": 29.2,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 12514,
+    "currentTime": 0.499,
+    "luma": 235.8,
+    "std": 29.2,
+    "diff_prev": 0.0
+   }
+  ],
+  "loop_reached": true,
+  "black_frames": 0,
+  "seek_gap_ms": 0,
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "pause_currentTime": 0.548745,
+  "return_paused": false,
+  "return_currentTime": 0.966,
+  "return_settled_currentTime": 1.610127,
+  "return_from_zero": true,
+  "pass": true
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": true
+}
