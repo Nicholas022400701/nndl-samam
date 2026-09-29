@@ -321,7 +321,7 @@ def poster_svg(entry: dict, frames_root: Path, out_dir: Path, t: int, mode: str 
         encoded = base64.b64encode(jpeg).decode("ascii")
         title = f"Poster frame t={t} of {output.stem.replace('poster_', '')} — DAVIS {entry['sequence']} × {short_style(entry['style'])}"
         desc = (f"Still frame {t} of the {mode} demo video ({entry['id']} cell). Streams: {', '.join(LABELS[s] for s in STREAMS)}. "
-                f"E_warp: " + ", ".join(f"{LABELS[s]} {entry['warping_error'][s]:.5f}" for s in STREAMS) + ". JPEG quality {quality}, embedded as a data URI.")
+                f"E_warp: " + ", ".join(f"{LABELS[s]} {entry['warping_error'][s]:.5f}" for s in STREAMS) + f". JPEG quality {quality}, embedded as a data URI.")
         svg = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">\n'
                f'  <title>{escape(title)}</title>\n  <desc>{escape(desc)}</desc>\n'
@@ -339,37 +339,38 @@ def poster_svg(entry: dict, frames_root: Path, out_dir: Path, t: int, mode: str 
 # ----------------------------------------------------------------------------------------------------------------------- readme
 def write_readme(manifest: dict, out_dir: Path) -> Path:
     """README.md of the delivery directory: the video and poster tables (from the manifest) plus the reproduction steps."""
-    lines = ["# 视频风格迁移演示（results/r3/video_demo）", "",
-             f"来源：`{manifest['source_summary']}`（视频作业的 `runs[]`），帧 {manifest['frame_size'][1]}×{manifest['frame_size'][0]} PNG，"
-             f"{manifest['fps']} fps，30 帧循环 {manifest['loops']} 遍。选格规则与逐流 warping error 见 `app/lab/demo_video_frames.json`。", "",
-             "## mp4（不入仓库）", "",
-             "mp4 与 300 张源帧不进 GitHub（MCP 只能推文本，且体积大）；放映前由组员把下表四个文件放到幻灯片的媒体目录（路径以 `paper/slides/README` 为准），"
-             "用 sha256 核对。", "",
-             "| 文件 | 内容 | 时长 | 分辨率 / 编码 | 字节 | crf | sha256 |", "|---|---|---|---|---|---|---|"]
+    lines = ["# Video style transfer demo (results/r3/video_demo)", "",
+             f"Source: `{manifest['source_summary']}` (the `runs[]` of the video job), frames {manifest['frame_size'][1]}×{manifest['frame_size'][0]} PNG, "
+             f"{manifest['fps']} fps, 30 frames looped {manifest['loops']} times. Cell selection rules and per-stream warping errors: `app/lab/demo_video_frames.json`.", "",
+             "## mp4 (not in the repository)", "",
+             "The mp4 files and the 300 source frames are not pushed to GitHub (text-only pushes, and they are large). Before the talk a team member copies the four files "
+             "below into the media directory of the slides (path as given in `paper/slides/README`) and checks them against the sha256 values.", "",
+             "| File | Content | Duration | Resolution / codec | Bytes | crf | sha256 |", "|---|---|---|---|---|---|---|"]
     for video in manifest.get("videos", []):
         cell = next(c for c in manifest["cells"] if c["sequence"] == video["sequence"] and c["style"] == video["style"])
-        what = ("并排网格：input / SaMam / SaMam+blend / StyTR² / AdaIN，标签 = 流名 + E_warp 均值 [当前帧对] + ×k of input" if video["mode"] == "grid"
-                else "单流帧差：每流相邻帧 mean\\|RGB Δ\\| ×2 增益热图（含运动、无光流补偿，只作直观图）")
-        what = f"{cell['id']} 格 {video['sequence']} × {video['style'].split('__')[0]} — {what}"
+        what = ("side-by-side grid: input / SaMam / SaMam+blend / StyTR² / AdaIN; tile label = stream name + mean E_warp [current frame pair] + ×k of input"
+                if video["mode"] == "grid"
+                else "per-stream frame difference: heat map of mean\\|RGB Δ\\| between consecutive frames, ×2 gain (motion included, no flow compensation; illustration only)")
+        what = f"{cell['id']} cell {video['sequence']} × {video['style'].split('__')[0]} — {what}"
         lines.append(f"| `{Path(video['file']).name}` | {what} | {video['duration_s']:.1f} s | {video['resolution']} {video['codec']} yuv420p | {video['bytes']:,} | "
-                     f"{video.get('crf', '')} | `{video.get('sha256', '（未算）')}` |")
-    lines += ["", "## poster SVG（入仓库）", "",
-              "网格版的一帧以 JPEG（base64 data URI）内嵌在 1920×1080 的 SVG 里，供幻灯片作 `video poster` 与无 mp4 时的静态回退。", "",
-              "| 文件 | 格 | 帧 t | JPEG 质量 | JPEG 字节 | SVG 字节 | sha256 |", "|---|---|---|---|---|---|---|"]
+                     f"{video.get('crf', '')} | `{video.get('sha256', '(not computed)')}` |")
+    lines += ["", "## Poster SVG (in the repository)", "",
+              "One frame of the grid version, embedded as a JPEG (base64 data URI) in a 1920×1080 SVG; used by the slides as the `video poster` and as the static fallback when the mp4 is missing.", "",
+              "| File | Cell | Frame t | JPEG quality | JPEG bytes | SVG bytes | sha256 |", "|---|---|---|---|---|---|---|"]
     for poster in manifest.get("posters", []):
         lines.append(f"| `{Path(poster['file']).name}` | {poster['cell']} · {poster['sequence']} × {poster['style'].split('__')[0]} | {poster['frame_index']} | "
                      f"{poster['jpeg_quality']} | {poster['jpeg_bytes']:,} | {poster['svg_bytes']:,} | `{poster['sha256']}` |")
-    lines += ["", "## 两格的 warping error（来自 runs[]，越低越稳）", "", "| 格 | 规则 | " + " | ".join(LABELS[s] for s in STREAMS) + " |",
+    lines += ["", "## Warping error of the two cells (from runs[]; lower = more stable)", "", "| Cell | Rule | " + " | ".join(LABELS[s] for s in STREAMS) + " |",
               "|---|---|" + "---|" * len(STREAMS)]
     for cell in manifest["cells"]:
         lines.append(f"| {cell['id']} · {cell['sequence']} × {cell['style'].split('__')[0]} | {cell['rule']} | "
                      + " | ".join(f"{cell['warping_error'][s]:.5f}" for s in STREAMS) + " |")
-    lines += ["", "## 复现（纯 CPU，约 5 分钟）", "", "```", "python app/lab/demo_video.py select --summary results/r3/raw/lab-tern-03/artifacts/summary.json",
-              "python app/lab/demo_video.py fetch  --kernel <owner>/<slug>          # 组内 Kaggle 账号 / 视频作业的 slug；只下载清单里的 300 帧",
-              "python app/lab/demo_video.py render --modes grid,flicker              # 4 支 mp4 → results/r3/video_demo/",
-              "python app/lab/demo_video.py poster --cells typical:15,exception:20   # 2 张 poster SVG",
-              "python app/lab/demo_video.py readme                                   # 本文件（sha256 重算）", "```", "",
-              "需要：python3 + Pillow + numpy、ffmpeg（libx264）、kaggle + kagglesdk（只在 fetch 步）、Noto Sans SC 字体；不需要 torch / GPU。", ""]
+    lines += ["", "## Reproduction (CPU only, about 5 minutes)", "", "```", "python app/lab/demo_video.py select --summary results/r3/raw/lab-tern-03/artifacts/summary.json",
+              "python app/lab/demo_video.py fetch  --kernel <owner>/<slug>          # the group's notebook account / slug of the video job; downloads only the 300 listed frames",
+              "python app/lab/demo_video.py render --modes grid,flicker              # 4 mp4 files -> results/r3/video_demo/",
+              "python app/lab/demo_video.py poster --cells typical:15,exception:20   # 2 poster SVGs",
+              "python app/lab/demo_video.py readme                                   # this file (sha256 recomputed)", "```", "",
+              "Requirements: python3 + Pillow + numpy, ffmpeg (libx264), the notebook platform's CLI + SDK (fetch step only), the Noto Sans SC font (glyph coverage for ², Δ, Õ); no torch, no GPU.", ""]
     path = out_dir / "README.md"
     path.write_text("\n".join(lines))
     return path

@@ -1,77 +1,77 @@
-# 演示路径（app/lab/DEMO.md）
+# Demo paths (app/lab/DEMO.md)
 
-三条路径按需要的算力从零到 GPU 排列；现场只挑一条主线、留一条兜底。所有数字只引 `results/` 里的文件，演示材料里不出现账号与人名。
+Three ways to demonstrate the work, ordered by the compute they need (none → GPU). Pick one main path and keep one fallback ready. Every number below is quoted from files under `results/`; no account names or personal names appear in any demo material.
 
-| 路径 | 需要什么 | 时长 | 演示的是什么 |
+| Path | Needs | Time | What it shows |
 |---|---|---|---|
-| A · 离线放映 | 一台能开 Chromium/Chrome 的机器，不联网、无 GPU | 幻灯片两页各 9 s 循环 | 视频风格迁移的时间稳定性（真帧 mp4）+ 图像风格迁移多分辨率对比图（静态） |
-| B · 有网现场跑 | 组内 GPU notebook 环境（T4 级 GPU、有网） | ≈4–5 min 出全部结果 | 官方权重 + 两个短程 checkpoint 在 4 内容 × 3 风格 × 3 分辨率上的对比网格与时延表 |
-| C · 本机 CPU 单图 | 只要 CPU + torch（CPU 版） | 512² 一张 ≈ 60 s（2 vCPU） | 一次真实推理：内容图 + 风格图 → 输出（含三联图） |
+| A · offline playback | a machine that runs Chromium/Chrome — no network, no GPU | two slides, 9 s loop each | temporal stability of video style transfer (mp4 made from real output frames) + multi-resolution image style transfer comparison (static) |
+| B · live run | the group's GPU notebook environment (T4-class GPU, network) | ≈4–5 min for all results | released weights vs two short-run checkpoints on 4 contents × 3 styles × 3 resolutions: comparison grids and a latency table |
+| C · local CPU, single image | CPU + torch (CPU build) only | ≈60 s per 512² image (2 vCPU) | one real inference: content image + style image → output (with a triptych) |
 
-## A · 离线放映（幻灯片 + mp4，无 GPU 无网）
+## A · Offline playback (slides + mp4, no GPU, no network)
 
-**材料**
+**Material**
 
-- 幻灯片自包含包 `results/r3/slides_bundle.zip`（`paper/slides/` 全部 + `media/` 里的 mp4；zip 不入仓库，由组内传递；解压后直接开 `paper/slides/index.html`，不需要本地服务器）。
-- 视频页有两页，用 `section.slide.slide-video` 标出（页号随幻灯片版本变，不要背页号）：
-  1. **典型格** dog × Naive\_Art\_Primitivism —— `media/typical_dog_naive_art_primitivism_grid.mp4`：input / SaMam / SaMam+blend / StyTR² / AdaIN 五流并排，标签是各流的 warping error 均值与当前帧对的值；
-  2. **例外格** cows × Rococo —— `media/exception_cows_rococo_grid.mp4`：唯一 StyTR² > AdaIN 的格。
-- mp4 的字节数 / sha256 / 帧来源见 `results/r3/video_demo/README.md`；另有两支 "flicker"（单流帧差热图）版本不进幻灯片，只作备用直观图。
-- 没有 mp4 时幻灯片自动显示海报（`media/*.svg`，与 mp4 同名），不会出现空框。
+- Self-contained slide bundle `results/r3/slides_bundle.zip` (all of `paper/slides/` + the mp4 files in `media/`; the zip is not in the repository and is handed over inside the group; unzip and open `paper/slides/index.html` directly — no local server needed).
+- There are two video slides, marked up as `section.slide.slide-video` (page numbers change between deck versions — do not memorise them):
+  1. **typical cell** dog × Naive\_Art\_Primitivism — `media/typical_dog_naive_art_primitivism_grid.mp4`: five streams side by side (input / SaMam / SaMam+blend / StyTR² / AdaIN); each tile is labelled with the stream's mean warping error and the value of the current frame pair;
+  2. **exception cell** cows × Rococo — `media/exception_cows_rococo_grid.mp4`: the only cell where StyTR² > AdaIN.
+- Byte counts / sha256 / frame provenance of the mp4 files: `results/r3/video_demo/README.md`; two additional "flicker" versions (per-stream frame-difference heat maps) are not in the slides and serve only as backup illustrations.
+- Without the mp4 files the slides show the posters automatically (`media/*.svg`, same names as the mp4 files) — never an empty frame.
 
-**操作**
+**Operating**
 
-- 打开 `index.html` → 全屏（F 或浏览器全屏）→ 方向键翻页。进入视频页即从第 0 帧起播、循环，离开即停，回来重新从 0 起；没有播放条、点不到视频。
-- 浏览器拒绝自动播放时页面右下角会提示 "press any key to play"，按任意键即播（这一下不翻页）。
-- 要完全不放视频（只放海报）：`index.html?novideo`。打印视图（P）自动换成海报。
-- 抽帧审核结果（1920×1080 与 1280×720 两种分辨率，首帧 20 / 16 ms，循环边界无黑帧，离页暂停）在 `results/r3/slides_audit/deck_*/checks.json`。
+- Open `index.html` → full screen (F or the browser's full-screen) → arrow keys turn pages. Entering a video slide starts the video from frame 0 and loops it; leaving pauses it; returning restarts from 0. There is no control bar and the video cannot be clicked.
+- If the browser refuses autoplay, the hint "press any key to play" appears bottom right; any key starts the video (that key press does not turn the page).
+- To show no video at all (posters only): `index.html?novideo`. The print view (P) switches to the posters by itself.
+- Frame-sampling audit results (1920×1080 and 1280×720; first frame 20 / 16 ms after the slide change, no black frame at the loop boundary, paused after leaving): `results/r3/slides_audit/deck_*/checks.json`.
 
-**说数字（来自 `results/r3/raw/lab-tern-03/artifacts/summary.json` 的 `runs[]`，warping error 越低越稳）**
+**Numbers to say (from `runs[]` of `results/r3/raw/lab-tern-03/artifacts/summary.json`; warping error, lower = more stable)**
 
-| 格 | Input | SaMam | SaMam + flow blend | StyTR² | AdaIN |
+| Cell | Input | SaMam | SaMam + flow blend | StyTR² | AdaIN |
 |---|---|---|---|---|---|
-| dog × Naive\_Art\_Primitivism（典型） | 0.00080 | 0.00758 | 0.00170 | 0.01250 | 0.02052 |
-| cows × Rococo（例外） | 0.00058 | 0.00043 | 0.00011 | 0.00246 | 0.00152 |
+| dog × Naive\_Art\_Primitivism (typical) | 0.00080 | 0.00758 | 0.00170 | 0.01250 | 0.02052 |
+| cows × Rococo (exception) | 0.00058 | 0.00043 | 0.00011 | 0.00246 | 0.00152 |
 
-逐格（15 格 = 5 序列 × 3 风格）：SaMam 最低 15/15；StyTR² < AdaIN 14/15（例外即 cows × Rococo）；每种方法 +blend 都低于自身平面流 15/15。
+Cell by cell (15 cells = 5 sequences × 3 styles): SaMam lowest in 15/15; StyTR² < AdaIN in 14/15 (the exception is cows × Rococo); every method's +blend stream is below its own plain stream in 15/15.
 
-**静态兜底（无视频也能讲的图，全部入仓库）**
+**Static fallback (figures that work without video; all in the repository)**
 
-- `results/r3/raw/lab-tern-02/artifacts/grids/overview_{256,512,1024}.jpg`：首行风格图，列 = content + 3 风格 × 3 模型（official / step 6675 / step 2000），每张 1920×1068；
-- `results/r3/raw/lab-tern-02/artifacts/grids/full_1024_*.jpg`：官方权重 1024² 全分辨率样张（2 张）；
-- 幻灯片里同一批图的内嵌版在 `paper/slides/assets/tern02_overview_{256,512,1024}.svg`。
+- `results/r3/raw/lab-tern-02/artifacts/grids/overview_{256,512,1024}.jpg`: style images in the first row, columns = content + 3 styles × 3 models (official / step 6675 / step 2000), 1920×1068 each;
+- `results/r3/raw/lab-tern-02/artifacts/grids/full_1024_*.jpg`: two full-resolution 1024² samples of the released weights;
+- the embedded versions used by the slides are `paper/slides/assets/tern02_overview_{256,512,1024}.svg`.
 
-## B · 有网现场跑（组内 GPU notebook 环境，≈4–5 分钟）
+## B · Live run (the group's GPU notebook environment, ≈4–5 minutes)
 
-**跑什么**：`app/kernels/lab-tern-02/main.ipynb`（由 `python app/build_notebook.py lab-tern-02` 从 `app/lab/` 重新组装；notebook 自带 `lab/` 源码 cell，不需要 clone 本仓库；上游 SaMam 代码与选择性扫描 CUDA 轮子在运行时联网取得，钉在固定 commit）。它加载三个 checkpoint（官方 x8、短程 step 6675、step 2000），对 4 张内容 × 3 张风格在 256² / 512² / 1024² 各做一次风格化，输出：
+**What runs**: `app/kernels/lab-tern-02/main.ipynb` (assembled from `app/lab/` by `python app/build_notebook.py lab-tern-02`; the notebook carries the `lab/` sources in its own cells, so it does not need a clone of this repository; the upstream SaMam code and the CUDA selective-scan wheel are fetched over the network at run time, pinned to a fixed commit). It loads three checkpoints (official x8, short run step 6675, step 2000), stylises 4 content images × 3 style images at 256² / 512² / 1024² and writes:
 
-- `artifacts/grids/overview_{256,512,1024}.jpg` 对比网格 + 2 张 `full_1024_*.jpg`；
-- `artifacts/summary.json`：每格的 `full_ms` / `content_only_ms` / VGG content & style 距离，按模型 × 分辨率的均值表，checkpoint 的 `global_step` / 参数量 / 加载状态。
+- `artifacts/grids/overview_{256,512,1024}.jpg` comparison grids + two `full_1024_*.jpg`;
+- `artifacts/summary.json`: `full_ms` / `content_only_ms` / VGG content and style distances per cell, the mean table per model × resolution, and for every checkpoint its `global_step` / parameter count / load status.
 
-**需要挂载**：组内三个私有数据集——权重（官方 x8 checkpoint + VGG）、短程训练 checkpoint、图像子集（`data512/content`、`data512/style`）。路径由 `lab/environment.py` 扫描发现，不写死。
+**Mounts**: three private datasets of the group — weights (official x8 checkpoint + VGG), the short-run training checkpoints, and the image subset (`data512/content`, `data512/style`). Paths are discovered by `lab/environment.py` by scanning, nothing is hard-coded.
 
-**时长与算力口径（上一次实跑，T4）**：notebook 内 225.6 s（其中选择性扫描 CUDA 轮子安装 75 s），会话墙钟 272.9 s；GPU 墙钟记 0.076 h。现场每跑一次都记入组内 GPU 预算，排练不是免费的。无 GPU 时自动退到纯 torch 扫描，能出图但慢 30–40×（CPU 干跑过），不适合现场。
+**Time and compute (last real run, T4)**: 225.6 s inside the notebook (of which 75 s for installing the selective-scan CUDA wheel), 272.9 s session wall clock; booked as 0.076 h of GPU wall clock. Every live run counts against the group's GPU budget — rehearsals are not free. Without a GPU the job falls back to the pure-torch scan; it still produces the images but 30–40× slower (verified in a CPU dry run) — not suitable for a live demo.
 
-**改参数**：最后一个 cell 的 `demo_job.main(demo_job.DemoConfig(content_count=4, style_count=3, resolutions=(256, 512, 1024), style_resolution=512, seed=7))`——改 `seed` 换图、改 `resolutions` 缩时长（去掉 1024 约省一半）、`CHECKPOINTS` 表换模型；形状不合的 checkpoint 记 `status: incompatible` 跳过，不会崩。
+**Changing parameters**: the last cell calls `demo_job.main(demo_job.DemoConfig(content_count=4, style_count=3, resolutions=(256, 512, 1024), style_resolution=512, seed=7))` — change `seed` for other images, shorten `resolutions` to save time (dropping 1024 saves about half), edit the `CHECKPOINTS` table to swap models; a checkpoint with mismatching shapes is recorded as `status: incompatible` and skipped, the run does not crash.
 
-**上一次的数字（`results/r3/raw/lab-tern-02/artifacts/summary.json`，12 格均值，风格图固定 512²）**：官方 x8 时延 512² full 113.7–114.9 ms / content-only 85.0–85.8 ms，1024²（风格 512²）full 355 ms；VGG content / style 距离 256² 0.910 / 1.181、512² 0.923 / 0.877、1024² 1.083 / 0.804；step 6675 = 官方的 content ×1.58 / style ×1.80（512²），step 2000 = ×2.11 / ×2.85。
+**Numbers of the last run (`results/r3/raw/lab-tern-02/artifacts/summary.json`, means over 12 cells, style image fixed at 512²)**: official x8 latency 512² full 113.7–114.9 ms / content-only 85.0–85.8 ms, 1024² (style 512²) full 355 ms; VGG content / style distance 256² 0.910 / 1.181, 512² 0.923 / 0.877, 1024² 1.083 / 0.804; step 6675 = official × 1.58 (content) / × 1.80 (style) at 512², step 2000 = × 2.11 / × 2.85.
 
-平台侧的具体步骤（推送、状态查询、取回输出）放在 `app/NOTES.md` 的"演示 notebook 平台步骤"一节，不写在这里。
+The platform-side steps (pushing the notebook, checking its status, fetching the outputs) are in the section "demo notebook platform steps" of `app/NOTES.md`, not here.
 
-## C · 本机 CPU 单图推理（≈60 s / 512²）
+## C · Local CPU inference, single image (≈60 s per 512² image)
 
 ```
-python app/lab/infer_cpu.py --checkpoint <官方 x8 checkpoint> --content <内容图> --style <风格图> \
-       --out out.jpg --triptych out_triptych.jpg [--size 512] [--threads 2] [--upstream <上游代码目录>]
+python app/lab/infer_cpu.py --checkpoint <official x8 checkpoint> --content <content image> --style <style image> \
+       --out out.jpg --triptych out_triptych.jpg [--size 512] [--threads 2] [--upstream <upstream code directory>]
 ```
 
-- 依赖：python3、torch（CPU 版即可）、torchvision、Pillow；上游代码缺省时自动 clone 到 `tmp/SaMam`（钉在与作业相同的 commit），`SamamModel(..., use_cuda_scan=False)` 走纯 torch 选择性扫描。
-- checkpoint 严格加载：missing / unexpected 均为 0，参数 19,772,007，`global_step` 200000，patch 8（与 GPU 作业里读到的一致）。
-- 实测（2 vCPU、torch 2.14.0+cpu、单线程、512²）：建模 0.62 s、`set_style` 17.24 s、`stylize` 41.65 s，**合计约 60 s**；stdout 打一段 JSON 报告（时间、加载报告、输出路径）。样张在 `results/r3/cpu_demo/`（不入仓库）。
-- 现场建议：先在讲前跑好一张放着，讲到时再现场起一张，60 s 里正好讲两句原理；`--size 256` 约 15 s，可作应急。
+- Requirements: python3, torch (CPU build is enough), torchvision, Pillow; without `--upstream` the upstream code is cloned into `tmp/SaMam` (pinned to the same commit as the jobs) and `SamamModel(..., use_cuda_scan=False)` runs the pure-torch selective scan.
+- Strict checkpoint load: missing / unexpected keys 0, 19,772,007 parameters, `global_step` 200000, patch 8 (identical to what the GPU jobs report).
+- Measured (2 vCPU, torch 2.14.0+cpu, single thread, 512²): model build 0.62 s, `set_style` 17.24 s, `stylize` 41.65 s — **about 60 s in total**; stdout prints a JSON report (timings, load report, output paths). Samples in `results/r3/cpu_demo/` (not in the repository).
+- Suggestion for the talk: render one image before the talk and keep it on screen, start another one live when the slide comes up — the 60 s are exactly enough for two sentences about the method; `--size 256` takes about 15 s and serves as an emergency option.
 
-## 三条路径的取舍
+## Choosing between the three
 
-- 主线用 A：零风险、可反复、有真帧视频；数字都在 `results/` 里。
-- B 只在网络与 GPU 都确认可用时做，且提前一小时预热一次（轮子安装、数据集挂载各有一次性开销）；出图后把 `artifacts/` 的网格投出来与 A 的静态图对照。
-- C 是"证明模型真能跑"的最低成本方案，任何笔记本都行；不要用它讲速度——CPU 数字与论文的 GPU 时延不可比。
+- Main path: A — zero risk, repeatable, real-frame video; every number is in `results/`.
+- B only when network and GPU are both confirmed, and warm it up an hour earlier (wheel installation and dataset mounting have one-off costs); afterwards put the grids from `artifacts/` next to the static figures of A.
+- C is the lowest-cost proof that the model really runs, on any laptop; do not use it to talk about speed — CPU numbers are not comparable with the paper's GPU latencies.

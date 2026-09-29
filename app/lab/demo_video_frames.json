@@ -748,9 +748,9 @@
    "frame_index": 15,
    "jpeg_quality": 80,
    "jpeg_bytes": 429060,
-   "svg_bytes": 572718,
+   "svg_bytes": 572711,
    "resolution": "1920x1080",
-   "sha256": "13d231a65c11a20478d89fc0d456c5acd74106214d4595f8908f5dad24e2dbef"
+   "sha256": "fd013d98dd9a3993b8ffe3ffbdbe6aa460c613c2ae14af6ba4b1939aa5cf4090"
   },
   {
    "file": "results/r3/video_demo/poster_exception_cows_grid.svg",
@@ -762,9 +762,9 @@
    "frame_index": 20,
    "jpeg_quality": 80,
    "jpeg_bytes": 367195,
-   "svg_bytes": 490251,
+   "svg_bytes": 490244,
    "resolution": "1920x1080",
-   "sha256": "a85376c3665befb0b50b9f3d21a386dc8da173e1b422e116bdf9852a14bf076f"
+   "sha256": "956f33d8d03ef2a54ce679e4cf4083a06a850ecf3cfe43999706eaf074e32668"
   }
  ]
 }
