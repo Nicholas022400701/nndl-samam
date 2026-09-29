@@ -26,7 +26,7 @@ const { chromium } = require('playwright');
     const st = await page.evaluate(i => window.DECK.stats(i), i); stats.push(st);
   }
   const head = ['page', 'words', 'limit', 'title words', 'bullet words', 'cjk', 'min body px', 'min table px', 'min src px', 'table', 'verdict'].join('\t');
-  const rows = stats.map(st => [st.appendix ? 'A' + (st.page - main) : String(st.page), st.words, st.appendix ? '-' : st.limit, st.titleWords, st.bullets.length ? st.bullets.join('/') : '-', st.cjk, st.minFont ?? '-', st.minTable ?? '-', st.minSrc ?? '-', st.tableCols ? st.tableCols + 'x' + st.tableRows : '-', st.bad.length ? 'FAIL ' + st.bad.join('; ') : 'ok'].join('\t'));
+  const rows = stats.map(st => [st.appendix ? (st.label || 'A' + (st.page - main)) : String(st.page), st.words, st.appendix ? '-' : st.limit, st.titleWords, st.bullets.length ? st.bullets.join('/') : '-', st.cjk, st.minFont ?? '-', st.minTable ?? '-', st.minSrc ?? '-', st.tableCols ? st.tableCols + 'x' + st.tableRows : '-', st.bad.length ? 'FAIL ' + st.bad.join('; ') : 'ok'].join('\t'));
   console.log(head); rows.forEach(r => console.log(r));
   require('fs').writeFileSync(`${outDir}/stats.tsv`, head + '\n' + rows.join('\n') + '\n');
   if (process.env.TEXT) stats.forEach(st => console.log(st.page, '|', st.text));

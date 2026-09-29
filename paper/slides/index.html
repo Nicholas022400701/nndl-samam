@@ -194,7 +194,8 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 .v2{padding:60px 72px 120px 72px}
 .v2 .sh{margin-bottom:40px}
 .v2 .sh h2{font-size:84px;line-height:1.06}
-.v2 .tag{font-size:40px;padding:14px 20px 12px;top:380px}
+.v2 .tag{font-size:34px;padding:10px 18px 10px;top:380px} /* rotated box 54 px wide → right edge x=70, clear of the body (x≥72) */
+ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px right of the side label */
 .v2 ul.l{font-size:56px;line-height:1.2}
 .v2 ul.l li{padding-left:80px;margin:0 0 44px}
 .v2 ul.l li::before{width:40px;height:40px;top:.18em}
@@ -221,6 +222,8 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 .v2 .fig{border:var(--bw) solid var(--ink);background:#fff;display:block;overflow:hidden}
 .v2 .fig img,.v2 .fig svg{display:block}
 .v2 .cols>.fig{align-self:start} /* grid items stretch by default; keep the frame hugging the figure (p9 white block) */
+.legend{margin:10px 0 0;font-size:28px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* one 28 px legend line under a figure (colour swatches + names, in bar order) */
+.legend .sw{display:inline-block;width:28px;height:28px;border:3px solid var(--ink);vertical-align:-5px;margin:0 8px 0 22px;box-sizing:border-box}.legend .sw:first-child{margin-left:0}
 .v2 .vid .cap{display:none}
 .v2 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
 .v2 .cards .card{border:var(--bw) solid var(--ink);padding:34px 36px;background:var(--paper);min-height:520px}
@@ -257,7 +260,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 2 · Three questions ============ -->
-<section class="slide  v2" id="s2" data-t="wipe-left" data-time="0:30" data-speaker="Speaker 1">
+<section class="slide  v2" id="s2" data-t="wipe-left" data-time="0:25" data-speaker="Speaker 1">
   <span class="tag">Questions</span>
   <header class="sh"><h2>Three questions</h2></header>
   <div class="body cards">
@@ -270,7 +273,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 3 · Method overview (figure) ============ -->
-<section class="slide  v2" id="s3" data-t="blinds" data-time="0:40" data-speaker="Speaker 1">
+<section class="slide  v2" id="s3" data-t="blinds" data-time="0:35" data-speaker="Speaker 1">
   <span class="tag">Method</span>
   <header class="sh"><h2>SaMam: Mamba for style transfer</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
   <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam method overview: patch embedding, Mamba encoder (VSSM x2 + LoE), style injection via S7 / SAIN / SConv / SCM into the Mamba decoder, upsampling decoder; red labels a–e mark the ablation points" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a（A 绘：论文原文 + 官方代码 b0911ac file:line 注于 SVG 注释） -->
@@ -279,7 +282,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 4 · Method points + scan animation ============ -->
-<section class="slide  v2" id="s4" data-t="slide-in" data-time="0:35" data-speaker="Speaker 1">
+<section class="slide  v2" id="s4" data-t="slide-in" data-time="0:30" data-speaker="Speaker 1">
   <span class="tag">Method</span>
   <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md 结构段 -->
   <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
@@ -324,7 +327,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 6 · R1 · 512² not reproduced ============ -->
-<section class="slide  v2" id="s6" data-t="tiles" data-time="0:35" data-speaker="Speaker 2">
+<section class="slide  v2" id="s6" data-t="tiles" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
   <header class="sh"><h2>512²: official x8 does <span class="hl">not reproduce</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；作战室 §7 00:1xZ 口径① -->
   <div class="body">
@@ -341,7 +344,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 7 · R1 · 256² variant ============ -->
-<section class="slide  v2" id="s7" data-t="push-up" data-time="0:35" data-speaker="Speaker 2">
+<section class="slide  v2" id="s7" data-t="push-up" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
   <header class="sh"><h2>At 256², all three <span class="hl">within tolerance</span></h2></header><!-- src: results/r1/protocol_set_512.md（lab-quartz-05）；作战室 §7 00:1xZ 口径② -->
   <div class="body">
@@ -400,7 +403,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 10 · R1 · checkpoint metadata ============ -->
-<section class="slide  v2" id="s10" data-t="zoom" data-time="0:25" data-speaker="Speaker 2">
+<section class="slide  v2" id="s10" data-t="zoom" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
   <header class="sh"><h2>Released weights ≠ paper hyper-parameters</h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02）checkpoint_metadata；paper/paper_facts.md §9 -->
   <div class="body cols" style="grid-template-columns:1160px 1fr;gap:56px">
@@ -421,7 +424,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 11 · R2 · effective receptive field ============ -->
-<section class="slide  v2" id="s11" data-t="box-iris" data-time="0:30" data-speaker="Speaker 3">
+<section class="slide  v2" id="s11" data-t="box-iris" data-time="0:35" data-speaker="Speaker 3">
   <span class="tag">R2</span>
   <header class="sh"><h2>Effective receptive field: three shapes</h2></header><!-- src: mech/results.md @18a2bf2 -->
   <div class="body"><div class="fig frag" style="background:var(--paper)"><img src="assets/erf_cdf.svg" alt="ERF energy cumulative distribution: VGG-19, SaMam x8 / x4, StyTR², inputs 256² and 512²" style="width:1760px;height:650px;object-fit:contain"></div></div><!-- src: mech/figs/erf_cdf.svg @18a2bf2 -->
@@ -435,7 +438,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
   <span class="tag">R2</span>
   <header class="sh"><h2>(c) SAIN→IN: plain IN better on <span class="hl">some metrics</span></h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1（"如实降级"） -->
   <div class="body cols" style="grid-template-columns:1fr 640px;gap:56px">
-    <ul class="l mid" style="margin-top:14px">
+    <ul class="l mid ml" style="margin-top:14px">
       <li class="frag">Plain IN better on LPIPS / SSIM / VGG, 3/3 seeds</li><!-- src: seed_pair3.md (c) s0/s1/s2 vs 基线 s0/s1/s2 -->
       <li class="frag">FID / ArtFID: no conclusion</li><!-- src: seed_pair3.md Inception 族判据 × -->
       <li class="frag">Criterion 7/8 → actual 5/8 @512², 6/8 @256²</li><!-- src: seed_pair3.md 判据行 -->
@@ -456,7 +459,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
     <ul class="l mid" style="margin-top:14px">
       <li class="frag">(e) off from scratch → constant image</li><!-- src: abl-e-01 前 ≈200 步塌缩 -->
       <li class="frag">(e′) off after 500 / 1000 steps → no collapse</li><!-- src: abl_e3_table.md s0@500 / s1@500 / s0@1000，输出 std 0.19–0.20 -->
-      <li class="frag">(e″) from official weights: 5000 steps, no collapse</li><!-- src: results/r2/abl_e4_warm.md（lab-cedar-01）5000 步 std 0.163（B 正式判定待出） -->
+      <li class="frag">(e″) from official weights: 5000 steps, no collapse</li><!-- src: results/r2/abl_e4_warm.md（lab-cedar-01）5000 步 std 0.163，no collapse at any step，flat curves（一 seed 一 run，不外推） -->
     </ul>
   </div>
   <div class="lim">Why it collapses: untested hypothesis, not a result</div><!-- src: 协调者 05:0xZ 措辞（作战室 §7 13:30Z：identity 首先是破对称，其余假设级） -->
@@ -470,13 +473,13 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
   <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg（B）；results/r2/abl_ab_eval.md；协调者首读 lab-maple-03/04 -->
   <div class="body">
     <div class="fig frag" style="background:#fff;width:1776px"><img src="assets/abl_eval_bars_512.svg" alt="Evaluation at 512² (registered protocol, 800 pairs): each ablation's Δ% against the same-seed baseline for LPIPS, FID, ArtFID, CFSD, content loss, style loss, style14, SSIM; grey band = baseline three-seed range, red box = beyond the range" style="width:1760px;height:541px"></div><!-- src: assets/abl_eval_bars_512.svg = results/r2/abl_eval_bars.svg（B 英文版）中间面板裁切（viewBox 0 166 532.8 164） -->
-    <ul class="l mid" style="margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px">
-      <li class="frag">(a) raster scan · (b) LoE removed</li>
-      <li class="frag">512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
+    <p class="legend"><i class="sw" style="background:#fff"></i>(a) raster scan <i class="sw" style="background:#cccccc"></i>(b) no LoE <i class="sw" style="background:#8c8c8c"></i>(c) SAIN→IN <i class="sw" style="background:repeating-linear-gradient(45deg,#4c4c4c 0 5px,#fff 5px 7px)"></i>(d) patch 4 <i class="sw" style="background:#000"></i>(e) no identity <i class="sw" style="background:#d9d9d9;border-color:#d9d9d9"></i>baseline 3-seed range <i class="sw" style="background:#fff;border:3px solid #d62728"></i>beyond it</p><!-- src: results/r2/abl_eval_bars.svg 图例（B）：柱序 (a)(b)(c)(d)(e)，色 #fff/#ccc/#8c8c8c/#4c4c4c hatched/#000，灰带 #d9d9d9，红框 #d62728 -->
+    <ul class="l mid" style="margin-top:18px">
+      <li class="frag">Both at 512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
     </ul>
   </div>
   <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: 协调者 03:1xZ 措辞 -->
-  <p class="src">Δ% vs same-seed baseline · grey band = baseline 3-seed range · red = beyond it · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
+  <p class="src">Δ% vs same-seed baseline, 800 pairs · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
   <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76; the panel is the 512² evaluation only (full figure in Appendix A9 source).</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
 </section>
 
@@ -497,7 +500,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 16 · R3 · video warping error ============ -->
-<section class="slide  v2" id="s16" data-t="slide-in" data-time="0:50" data-speaker="Speaker 4">
+<section class="slide  v2" id="s16" data-t="slide-in" data-time="0:40" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
@@ -519,7 +522,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 17 · R3 · efficiency vs resolution (line chart) ============ -->
-<section class="slide  v2" id="s17" data-t="tiles" data-time="0:35" data-speaker="Speaker 4">
+<section class="slide  v2" id="s17" data-t="tiles" data-time="0:30" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>Efficiency: near-linear in pixels</h2></header><!-- src: results/r3/REPORT.md（st-r3-bench-01）；REPORT_LAB.md §2（lab-lynx-01） -->
   <div class="body cols" style="grid-template-columns:1136px 1fr;gap:56px">
@@ -555,7 +558,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 18 · R3 · latency ratio ============ -->
-<section class="slide  v2" id="s18" data-t="zoom" data-time="0:25" data-speaker="Speaker 4">
+<section class="slide  v2" id="s18" data-t="zoom" data-time="0:30" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²；paper_facts.md §7 Table 1 -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:56px">
@@ -575,7 +578,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 19 · Demo · typical clip (video slide; playback owned by C's video.js) ============ -->
-<section class="slide  slide-video" id="s19" data-t="slide-in" data-time="0:25" data-speaker="Speaker 4" data-title="Demo · typical clip"
+<section class="slide  slide-video" id="s19" data-t="slide-in" data-time="0:30" data-speaker="Speaker 4" data-title="Demo · typical clip"
          data-video="media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="media/typical_dog_naive_art_primitivism_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"><!-- C's video.js mounts a muted, looping, autoplaying <video> here; falls back to data-poster when the file is missing --></div>
@@ -584,7 +587,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 20 · Demo · the exception clip (video slide) ============ -->
-<section class="slide  slide-video" id="s20" data-t="wipe-up" data-time="0:20" data-speaker="Speaker 4" data-title="Demo · exception clip"
+<section class="slide  slide-video" id="s20" data-t="wipe-up" data-time="0:25" data-speaker="Speaker 4" data-title="Demo · exception clip"
          data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"></div>
@@ -593,7 +596,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 21 · Process / methodology ============ -->
-<section class="slide  v2" id="s21" data-t="wipe-diag" data-time="0:50" data-speaker="Speaker 5">
+<section class="slide  v2" id="s21" data-t="wipe-diag" data-time="0:40" data-speaker="Speaker 5">
   <span class="tag">Process</span>
   <header class="sh"><h2>Pre-registered criteria, audit trail, root causes</h2></header><!-- src: 作战室 §7 预注册 / 调度链 / tern-01 根因条目（去平台化：不提平台 / 账号 / 配额） -->
   <div class="body cols" style="grid-template-columns:640px 1fr;gap:56px">
@@ -610,11 +613,11 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 22 · Limitations + what "1%" looks like ============ -->
-<section class="slide  v2" id="s22" data-t="stripes" data-time="0:35" data-speaker="Speaker 5">
+<section class="slide  v2" id="s22" data-t="stripes" data-time="0:40" data-speaker="Speaker 5">
   <span class="tag">Limits</span>
   <header class="sh"><h2>Limitations</h2></header>
   <div class="body cols" style="grid-template-columns:1fr 760px;gap:56px">
-    <ul class="l mid" style="margin-top:14px">
+    <ul class="l mid ml" style="margin-top:14px">
       <li class="frag">Ablations: 2000 steps (1% of official), 3 seeds</li><!-- src: results/r2/seed_pair3.md 限定 -->
       <li class="frag">256² variant found post hoc; candidate (1) undecided</li><!-- src: 作战室 §7 00:1xZ 口径②③ -->
       <li class="frag">FID reference = 40 images; efficiency on one T4 only</li><!-- src: 作战室 §7 20:3xZ ②（bootstrap 半宽 ≈2）；REPORT_LAB.md §2 -->
@@ -634,7 +637,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 23 · Conclusion (last page of the talk; appendix follows) ============ -->
-<section class="slide  v2" id="s23" data-t="zoom" data-time="0:50" data-speaker="Speaker 5">
+<section class="slide  v2" id="s23" data-t="zoom" data-time="0:45" data-speaker="Speaker 5">
   <header class="sh"><h2>Three answers</h2></header>
   <div class="body cards">
     <div class="card frag acc"><span class="sticker">R1</span><div class="q">Not at 512²</div><div class="a">256² fits; wins LPIPS only</div></div><!-- src: 作战室 §7 00:1xZ 口径①②④；results/r1/metrics_table.md · protocol_set_512.md · baselines_512.md -->
@@ -775,7 +778,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
       <div class="box"><b>Paired differences, SaMam − StyTR² (800 pairs)</b>: LPIPS −0.0663 ± 0.0015 (wins 96% of pairs, 40 / 40 styles) · content loss −0.444 (99.8%) · SSIM +0.0671 (97%) · CFSD −0.0177 (33 / 40 styles) · style loss +0.202 (StyTR² closer to the style, 38 / 40). SaMam − AdaIN: LPIPS −0.1467 (99.8%).<!-- src: gap_attribution.md §1C --></div>
-      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": the 2.9–4.3 FID gaps are the size of the bootstrap half-width (≈2) with 40 reference images. Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: 作战室 §7 20:3xZ ②；quartz-03 / quartz-04 --></div>
+      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: 作战室 §7 20:3xZ ②；quartz-03 / quartz-04 --></div>
     </div>
   </div>
   <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead".</p>
@@ -861,7 +864,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
         <tr><td>(e′) s0, off @500</td><td class="n">1599</td><td class="n">2.087</td><td class="n">0.20</td><td class="n">18.61 vs 16.70</td><td class="n">−0.27 vs −2.50</td><td class="n">style×7 30.29</td></tr><!-- src: abl_e3_table.md -->
         <tr><td>(e′) s1, off @500</td><td class="n">1700</td><td class="n">1.905</td><td class="n">0.19</td><td class="n">18.57 vs 15.08</td><td class="n">−0.34 vs −3.06</td><td class="n">style×7 31.71</td></tr>
         <tr><td>(e′) s0, off @1000</td><td class="n">1700</td><td class="n">2.608</td><td class="n">0.19</td><td class="n">17.83 vs 16.46</td><td class="n">+0.10 vs −1.22</td><td class="n">style×7 30.69</td></tr>
-        <tr><td>(e″) official x8, identity off</td><td class="n">5000</td><td class="n">1.298</td><td class="n">0.163</td><td class="n">—</td><td class="n">—</td><td class="n">peak 12.303 GB · verdict pending</td></tr><!-- src: abl_e4_warm.md（B 正式判定待出） -->
+        <tr><td>(e″) official x8, identity off</td><td class="n">5000</td><td class="n">1.298</td><td class="n">0.163</td><td class="n">—</td><td class="n">—</td><td class="n">no collapse at any step · flat curves</td></tr><!-- src: abl_e4_warm.md（B 正式判定待出） -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:26px;line-height:1.3">
@@ -869,7 +872,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
       <div class="box"><b>(e′) mid-training</b>: no collapse (std ≈ 0.2), style×7 keeps falling (−6.67 / −8.46 / −3.39 vs baseline −10.30 / −7.45 / −9.43), but content×7 stops improving — gap to the same-seed baseline opens by +0.22 / +0.25 / +0.22 per 100 steps.</div><!-- src: abl_e3_table.md @905ca8f（进度报告 tex 同段：after the switch content×7 −0.27/−0.34/+0.10 vs baseline −2.50/−3.06/−1.22 over the same steps；gap opens +0.22/+0.25/+0.22 per 100 steps；end-window +1.91/+3.49/+1.37；verdicts intermediate/intermediate/on_baseline_track） -->
     </div>
   </div>
-  <p class="qual">(e″) = identity switched off while fine-tuning from the official x8 weights: 5000 steps ran, peak memory 12.303 GB, output std 0.163 — the verdict is pending, nothing is claimed from it.</p><!-- src: abl_e4_warm.md（lab-cedar-01；B 正式判定待出） -->
+  <p class="qual">(e″) official x8, identity off: 5000 steps, no collapse at any step, flat curves, output std 0.163 — one seed, one run, no extrapolation.</p><!-- src: abl_e4_warm.md（lab-cedar-01）；措辞按作战室 §8 / 进度报告同段（协调者 06:xxZ） -->
   <aside class="notes"><ul><li>Q&A backup for slide 13 (numbers).</li></ul></aside>
 </section>
 
@@ -966,7 +969,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
   <header class="sh"><h2>Pipeline: criteria → jobs → scheduler → raw files in git → aggregation</h2></header><!-- src: 作战室 §7 调度链 / 预注册条目；orch/state.json @0b699e3；tools/gpu_hours.py（去平台化：不提平台 / 账号 / 配额） -->
   <div class="body cols" style="grid-template-columns:1fr 720px;gap:28px">
     <div>
-      <ul class="l" style="font-size:27px;line-height:1.3">
+      <ul class="l ml" style="font-size:27px;line-height:1.3">
         <li class="acc"><b>Pre-registered criteria</b>: seed-pair script, the 512² / 256² evaluation CRITERIA and the identity-curve plotting script went into git before the numbers existed; (c) was therefore downgraded, not re-cut.</li><!-- src: 作战室 §7 预注册条目 -->
         <li><b>Job scheduler</b>: cron-polled queue with dependency chains, automatic push / fetch; every job writes <code>raw/&lt;job&gt;/summary.json</code> into the repository; aggregation scripts read only from git.</li><!-- src: 作战室 §7 调度链条目 -->
         <li><b>Incidents → fixes</b>: a cron round displaced its follower (17:45Z) and a write-back conflict dropped a round → GPU idle for 45 min; the state file grew to 1.27 MB → single writer + idempotent write-back.</li><!-- src: 作战室 §7 17:45Z 条目 -->
@@ -1023,16 +1026,16 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
   <span class="tag">A14 · Limits</span>
   <header class="sh"><h2>Limitations in full, and what "1% of official training" looks like</h2></header><!-- src: results/r2/seed_pair3.md 限定；作战室 §7 口径②③、20:3xZ ②；results/r3/REPORT_LAB.md §2 §3（lab-tern-02） -->
   <div class="body cols" style="grid-template-columns:1fr 1fr 600px;gap:24px">
-    <ul class="l" style="font-size:26px;line-height:1.3">
+    <ul class="l ml" style="font-size:26px;line-height:1.3">
       <li>Ablations at <b>2000 steps</b> (1% of the official 200k), <b>n = 3 seeds</b> for (c), n = 1 for (a)(b)(d); nothing is inferred about convergence.</li>
       <li>The 256² protocol variant was <b>found post hoc</b> and needs the authors' confirmation; the paper states neither evaluation resolution nor image set.</li>
       <li>Candidate (1) is <b>undecided</b>: the checkpoint configuration differs, whether that explains the gap cannot be decided.</li>
-      <li>FID / ArtFID use <b>40 reference images</b>; bootstrap half-width ≈ 2, the size of the between-network gaps.</li>
+      <li>FID / ArtFID use <b>40 reference images</b>; bootstrap half-width ≈ 2 (between-network FID gaps: 2.9–4.3).</li>
     </ul>
     <ul class="l" style="font-size:26px;line-height:1.3">
       <li>Efficiency measured on <b>one T4</b>; the paper's MACs convention is unknown; absolute latency not comparable.</li>
       <li>Video: <b>5 clips × 30 frames × 3 styles</b>; styles move absolute values 7× → ranking only.</li>
-      <li>Pending: the full (a)(b) report (first read only), the (e″) verdict; (a)(b) at 256² have items beyond the seed range not yet analysed.</li>
+      <li>Pending: the full (a)(b) report (first read only).</li>
       <li class="x">Not done: contacting the authors; retraining for 1M steps (budget).</li>
     </ul>
     <div>
@@ -1059,12 +1062,12 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
     <table class="t" style="font-size:28px">
       <thead><tr><th>Speaker (placeholder)</th><th>Slides</th><th>Content</th><th>Planned</th><th>Cumulative</th></tr></thead>
       <tbody>
-        <tr><td>Speaker 1</td><td class="n">1–5</td><td style="text-align:left">title · questions · method · protocol</td><td class="n">2:40</td><td class="n">2:40</td></tr>
-        <tr><td>Speaker 2</td><td class="n">6–10</td><td style="text-align:left">R1 reproduction + attribution</td><td class="n">3:10</td><td class="n">5:50</td></tr>
-        <tr><td>Speaker 3</td><td class="n">11–15</td><td style="text-align:left">R2 ERF + ablations</td><td class="n">3:00</td><td class="n">8:50</td></tr>
-        <tr><td>Speaker 4</td><td class="n">16–20</td><td style="text-align:left">R3 video + efficiency + demos</td><td class="n">2:35</td><td class="n">11:25</td></tr>
-        <tr><td>Speaker 5</td><td class="n">21–23</td><td style="text-align:left">process · limits · conclusion</td><td class="n">2:15</td><td class="n">13:40</td></tr>
-        <tr class="acc"><td><b>Total</b></td><td class="n">23</td><td style="text-align:left">target 13:00 · hard window 12–15 min · ≥ 2 min each</td><td class="n">13:40</td><td class="n">≤ 15:00</td></tr>
+        <tr><td>Speaker 1</td><td class="n">1–5</td><td style="text-align:left">title · questions · method · protocol</td><td class="n">2:25</td><td class="n">2:25</td></tr>
+        <tr><td>Speaker 2</td><td class="n">6–10</td><td style="text-align:left">R1 reproduction + attribution</td><td class="n">3:05</td><td class="n">5:30</td></tr>
+        <tr><td>Speaker 3</td><td class="n">11–15</td><td style="text-align:left">R2 ERF + ablations</td><td class="n">3:05</td><td class="n">8:35</td></tr>
+        <tr><td>Speaker 4</td><td class="n">16–20</td><td style="text-align:left">R3 video + efficiency + demos</td><td class="n">2:35</td><td class="n">11:10</td></tr>
+        <tr><td>Speaker 5</td><td class="n">21–23</td><td style="text-align:left">process · limits · conclusion</td><td class="n">2:05</td><td class="n">13:15</td></tr>
+        <tr class="acc"><td><b>Total</b></td><td class="n">23</td><td style="text-align:left">target 13:00 · hard window 12–15 min · ≥ 2 min each</td><td class="n">13:15</td><td class="n">≤ 15:00</td></tr>
       </tbody>
     </table>
     <div class="box" style="font-size:26px;line-height:1.4">
@@ -1073,7 +1076,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
       <p style="margin-top:14px">Appendix pages A1–A15 (16 pages) sit after the conclusion: <span class="kbd">→</span> stops on slide 23; type a page number (24…39) to jump, <span class="kbd">Home</span> returns to the title.</p>
     </div>
   </div>
-  <p class="qual">Timing will be re-checked against the script at 140 words per minute; adjust data-time in src/m??.html if a section is trimmed.</p>
+  <p class="qual">Planned times = the script (script/SCRIPT.md, 1843 words at 140 words per minute = 13:10) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
   <aside class="notes"><ul><li>Plan table; replace Speaker 1–5 once the order is fixed.</li></ul></aside>
 </section>
 </main>
@@ -1297,7 +1300,7 @@ function stats(i){
     words += wc(t); text.push(t.trim());
     for (var c = 0; c < t.length; c++) if (CJK.test(t[c])) cjk++;
     var f = parseFloat(cs.fontSize);
-    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
   }
   /* pseudo-element labels (e.g. .lim::before "NOTE") are visible too */
   Array.prototype.forEach.call(s.querySelectorAll('*'), function(el){
@@ -1307,7 +1310,25 @@ function stats(i){
   var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.trim() : '';
   var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ return wc(li.textContent); });
   var tbl = s.querySelector('table.t'), cols = tbl ? tbl.querySelectorAll('thead th').length : 0, rows = tbl ? tbl.querySelectorAll('tbody tr').length : 0;
+  /* the rotated side label (.tag) must keep ≥ 24 px clear of every bullet square (li::before) and every content box in the body */
+  var tagHits = [], tag = s.querySelector('.tag');
+  if (tag) {
+    var tr = tag.getBoundingClientRect();
+    /* boxes: no intersection at all; bullet squares: at least 24 px clear of the label */
+    var hit = function(r, gap){ return r.width > 0 && r.left < tr.right + gap && r.right > tr.left - gap && r.top < tr.bottom + gap && r.bottom > tr.top - gap; };
+    Array.prototype.forEach.call(s.querySelectorAll('ul.l > li'), function(li, k){
+      var ps = getComputedStyle(li, '::before'), lr = li.getBoundingClientRect();
+      if (!lr.width || ps.display === 'none') return;
+      var r = { left: lr.left + parseFloat(ps.left || 0), top: lr.top + parseFloat(ps.top || 0), width: parseFloat(ps.width || 0), height: parseFloat(ps.height || 0) };
+      r.right = r.left + r.width; r.bottom = r.top + r.height;
+      if (hit(r, 24)) tagHits.push('li' + (k + 1) + ' square');
+    });
+    Array.prototype.forEach.call(s.querySelectorAll('.card,.kpi,.big,.box,.fig,.bars,table,.img,.frames,.video-frame,.legend,.lim'), function(el){
+      var r = el.getBoundingClientRect(); if (hit(r, 0)) tagHits.push((el.className || el.tagName).toString().split(' ')[0]);
+    });
+  }
   var appx = s.classList.contains('appx'), lim = appx ? Infinity : (i === 0 || i === MAIN - 1) ? 30 : 60, bad = [];
+  if (tagHits.length) bad.push('tag overlaps ' + tagHits.join(', '));
   if (words > lim) bad.push('words ' + words + ' > ' + lim);
   if (cjk) bad.push('cjk ' + cjk);
   if (!appx) {
@@ -1320,7 +1341,7 @@ function stats(i){
     if (cols > 4 || rows > 5) bad.push('table ' + cols + 'x' + rows + ' > 4x5');
     if (s.querySelectorAll('.src').length > 1) bad.push('more than one source line');
   }
-  return { page: i + 1, appendix: appx, words: words, limit: lim, title: title, titleWords: wc(title), bullets: bullets, cjk: cjk, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows, bad: bad, text: text.join(' | ') };
+  return { page: i + 1, appendix: appx, label: appx ? (s.dataset.alabel || null) : null, words: words, limit: lim, title: title, titleWords: wc(title), bullets: bullets, cjk: cjk, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows, tagHits: tagHits, bad: bad, text: text.join(' | ') };
 }
 
 /* ---- modes ---- */

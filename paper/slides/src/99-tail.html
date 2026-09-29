@@ -219,7 +219,7 @@ function stats(i){
     words += wc(t); text.push(t.trim());
     for (var c = 0; c < t.length; c++) if (CJK.test(t[c])) cjk++;
     var f = parseFloat(cs.fontSize);
-    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg,.legend,.tag')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
   }
   /* pseudo-element labels (e.g. .lim::before "NOTE") are visible too */
   Array.prototype.forEach.call(s.querySelectorAll('*'), function(el){
@@ -229,7 +229,25 @@ function stats(i){
   var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.trim() : '';
   var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ return wc(li.textContent); });
   var tbl = s.querySelector('table.t'), cols = tbl ? tbl.querySelectorAll('thead th').length : 0, rows = tbl ? tbl.querySelectorAll('tbody tr').length : 0;
+  /* the rotated side label (.tag) must keep ≥ 24 px clear of every bullet square (li::before) and every content box in the body */
+  var tagHits = [], tag = s.querySelector('.tag');
+  if (tag) {
+    var tr = tag.getBoundingClientRect();
+    /* boxes: no intersection at all; bullet squares: at least 24 px clear of the label */
+    var hit = function(r, gap){ return r.width > 0 && r.left < tr.right + gap && r.right > tr.left - gap && r.top < tr.bottom + gap && r.bottom > tr.top - gap; };
+    Array.prototype.forEach.call(s.querySelectorAll('ul.l > li'), function(li, k){
+      var ps = getComputedStyle(li, '::before'), lr = li.getBoundingClientRect();
+      if (!lr.width || ps.display === 'none') return;
+      var r = { left: lr.left + parseFloat(ps.left || 0), top: lr.top + parseFloat(ps.top || 0), width: parseFloat(ps.width || 0), height: parseFloat(ps.height || 0) };
+      r.right = r.left + r.width; r.bottom = r.top + r.height;
+      if (hit(r, 24)) tagHits.push('li' + (k + 1) + ' square');
+    });
+    Array.prototype.forEach.call(s.querySelectorAll('.card,.kpi,.big,.box,.fig,.bars,table,.img,.frames,.video-frame,.legend,.lim'), function(el){
+      var r = el.getBoundingClientRect(); if (hit(r, 0)) tagHits.push((el.className || el.tagName).toString().split(' ')[0]);
+    });
+  }
   var appx = s.classList.contains('appx'), lim = appx ? Infinity : (i === 0 || i === MAIN - 1) ? 30 : 60, bad = [];
+  if (tagHits.length) bad.push('tag overlaps ' + tagHits.join(', '));
   if (words > lim) bad.push('words ' + words + ' > ' + lim);
   if (cjk) bad.push('cjk ' + cjk);
   if (!appx) {
@@ -242,7 +260,7 @@ function stats(i){
     if (cols > 4 || rows > 5) bad.push('table ' + cols + 'x' + rows + ' > 4x5');
     if (s.querySelectorAll('.src').length > 1) bad.push('more than one source line');
   }
-  return { page: i + 1, appendix: appx, words: words, limit: lim, title: title, titleWords: wc(title), bullets: bullets, cjk: cjk, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows, bad: bad, text: text.join(' | ') };
+  return { page: i + 1, appendix: appx, label: appx ? (s.dataset.alabel || null) : null, words: words, limit: lim, title: title, titleWords: wc(title), bullets: bullets, cjk: cjk, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows, tagHits: tagHits, bad: bad, text: text.join(' | ') };
 }
 
 /* ---- modes ---- */

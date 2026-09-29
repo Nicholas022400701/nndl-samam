@@ -4,12 +4,12 @@
   <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg（B）；results/r2/abl_ab_eval.md；协调者首读 lab-maple-03/04 -->
   <div class="body">
     <div class="fig frag" style="background:#fff;width:1776px"><img src="assets/abl_eval_bars_512.svg" alt="Evaluation at 512² (registered protocol, 800 pairs): each ablation's Δ% against the same-seed baseline for LPIPS, FID, ArtFID, CFSD, content loss, style loss, style14, SSIM; grey band = baseline three-seed range, red box = beyond the range" style="width:1760px;height:541px"></div><!-- src: assets/abl_eval_bars_512.svg = results/r2/abl_eval_bars.svg（B 英文版）中间面板裁切（viewBox 0 166 532.8 164） -->
-    <ul class="l mid" style="margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px">
-      <li class="frag">(a) raster scan · (b) LoE removed</li>
-      <li class="frag">512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
+    <p class="legend"><i class="sw" style="background:#fff"></i>(a) raster scan <i class="sw" style="background:#cccccc"></i>(b) no LoE <i class="sw" style="background:#8c8c8c"></i>(c) SAIN→IN <i class="sw" style="background:repeating-linear-gradient(45deg,#4c4c4c 0 5px,#fff 5px 7px)"></i>(d) patch 4 <i class="sw" style="background:#000"></i>(e) no identity <i class="sw" style="background:#d9d9d9;border-color:#d9d9d9"></i>baseline 3-seed range <i class="sw" style="background:#fff;border:3px solid #d62728"></i>beyond it</p><!-- src: results/r2/abl_eval_bars.svg 图例（B）：柱序 (a)(b)(c)(d)(e)，色 #fff/#ccc/#8c8c8c/#4c4c4c hatched/#000，灰带 #d9d9d9，红框 #d62728 -->
+    <ul class="l mid" style="margin-top:18px">
+      <li class="frag">Both at 512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
     </ul>
   </div>
   <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: 协调者 03:1xZ 措辞 -->
-  <p class="src">Δ% vs same-seed baseline · grey band = baseline 3-seed range · red = beyond it · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
+  <p class="src">Δ% vs same-seed baseline, 800 pairs · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
   <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76; the panel is the 512² evaluation only (full figure in Appendix A9 source).</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
 </section>

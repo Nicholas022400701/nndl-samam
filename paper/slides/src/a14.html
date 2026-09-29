@@ -3,16 +3,16 @@
   <span class="tag">A14 · Limits</span>
   <header class="sh"><h2>Limitations in full, and what "1% of official training" looks like</h2></header><!-- src: results/r2/seed_pair3.md 限定；作战室 §7 口径②③、20:3xZ ②；results/r3/REPORT_LAB.md §2 §3（lab-tern-02） -->
   <div class="body cols" style="grid-template-columns:1fr 1fr 600px;gap:24px">
-    <ul class="l" style="font-size:26px;line-height:1.3">
+    <ul class="l ml" style="font-size:26px;line-height:1.3">
       <li>Ablations at <b>2000 steps</b> (1% of the official 200k), <b>n = 3 seeds</b> for (c), n = 1 for (a)(b)(d); nothing is inferred about convergence.</li>
       <li>The 256² protocol variant was <b>found post hoc</b> and needs the authors' confirmation; the paper states neither evaluation resolution nor image set.</li>
       <li>Candidate (1) is <b>undecided</b>: the checkpoint configuration differs, whether that explains the gap cannot be decided.</li>
-      <li>FID / ArtFID use <b>40 reference images</b>; bootstrap half-width ≈ 2, the size of the between-network gaps.</li>
+      <li>FID / ArtFID use <b>40 reference images</b>; bootstrap half-width ≈ 2 (between-network FID gaps: 2.9–4.3).</li>
     </ul>
     <ul class="l" style="font-size:26px;line-height:1.3">
       <li>Efficiency measured on <b>one T4</b>; the paper's MACs convention is unknown; absolute latency not comparable.</li>
       <li>Video: <b>5 clips × 30 frames × 3 styles</b>; styles move absolute values 7× → ranking only.</li>
-      <li>Pending: the full (a)(b) report (first read only), the (e″) verdict; (a)(b) at 256² have items beyond the seed range not yet analysed.</li>
+      <li>Pending: the full (a)(b) report (first read only).</li>
       <li class="x">Not done: contacting the authors; retraining for 1M steps (budget).</li>
     </ul>
     <div>
