@@ -1015,22 +1015,6 @@
  "runs": [
   {
    "actions": [
-    "st-r2-abl-c-s1-ev-01 COMPLETE",
-    "st-r2-base-s1-ev-01 COMPLETE",
-    "fetched st-r2-abl-c-s1-ev-01 206 files",
-    "fetched st-r2-base-s1-ev-01 201 files",
-    "pushed st-r1-erf-stytr2-01"
-   ],
-   "at": "2026-09-28T11:22:32Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "hiddenGpu": false,
-   "quotaRemainH": 1.47,
-   "unknown": false
-  },
-  {
-   "actions": [
     "st-r1-erf-stytr2-01 COMPLETE",
     "fetched st-r1-erf-stytr2-01 15 files"
    ],
@@ -2116,6 +2100,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T17:53:53Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2160,5 +2154,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T17:33:48Z"
+ "updatedAt": "2026-09-29T17:53:53Z"
 }
