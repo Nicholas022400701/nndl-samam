@@ -1014,20 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [
-    "adopted st-r2-eval-01",
-    "st-r2-eval-01 ERROR",
-    "fetched st-r2-eval-01 28 files",
-    "pushed st-r2-abl-e-01"
-   ],
-   "at": "2026-09-28T02:04:34Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 14.439,
-   "unknown": false
-  },
-  {
    "actions": [],
    "at": "2026-09-28T02:19:47Z",
    "cpuBusy": 0,
@@ -2142,6 +2128,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T07:30:12Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2186,5 +2182,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T07:10:08Z"
+ "updatedAt": "2026-09-29T07:30:12Z"
 }
