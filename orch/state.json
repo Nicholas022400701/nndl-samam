@@ -1014,15 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [],
-   "at": "2026-09-28T06:45:20Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "quotaRemainH": 7.357,
-   "unknown": false
-  },
-  {
    "actions": [
     "st-r2-abl-c-01 COMPLETE",
     "fetched st-r2-abl-c-01 30 files",
@@ -2136,6 +2127,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T13:12:06Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2180,5 +2181,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T12:52:01Z"
+ "updatedAt": "2026-09-29T13:12:06Z"
 }
