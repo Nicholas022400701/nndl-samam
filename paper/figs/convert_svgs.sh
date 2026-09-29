@@ -25,6 +25,7 @@ declare -A MAP=(
   [r2_loss_curves.pdf]=results/r2/abl_overview.svg
   [method_overview.pdf]=mech/figs/method_overview.svg
   [r1_attribution_chain.pdf]=mech/figs/r1_attribution_chain.svg
+  [r1_attribution_chain_compact.pdf]=mech/figs/r1_attribution_chain_compact.svg
   [r3_video_frames.pdf]=results/r3/video_demo/poster_typical_dog_grid.svg
   [r2_abl_c_curves.pdf]=results/r2/abl_c_curves.svg
   [r2_abl_d_curves.pdf]=results/r2/abl_d_curves.svg

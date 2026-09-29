@@ -35,26 +35,36 @@ for d in a.docs:
     if os.path.isfile(pdf):
         m = re.search(r'^Pages:\s+(\d+)', run(['pdfinfo', pdf]), re.M); pages = int(m.group(1)) if m else -1
         boxes = run(['pdftotext', pdf, '-']).count('figure not yet produced')
+        # widow heuristic (2026-09-29, after a one-line paragraph tail landed under a top float and looked like table
+        # overflow): a short line (< 60 chars) ending with '.', preceded by a blank line, not table-like (no double space).
+        widows = []
+        for pg in range(1, max(pages, 0) + 1):
+            prev = ''
+            for line in run(['pdftotext', '-f', str(pg), '-l', str(pg), '-layout', pdf, '-']).split('\n'):
+                s = line.strip()
+                if s and len(s) < 60 and s.endswith('.') and '  ' not in s and prev == '': widows.append(f'p{pg}: {s}')
+                prev = s
         shutil.copyfile(pdf, f'{a.build}/{d}.pdf')
     else:
-        pages, boxes = -1, -1; fail.append(f'{d}: no PDF produced')
+        pages, boxes, widows = -1, -1, []; fail.append(f'{d}: no PDF produced')
     if pages > a.limit: fail.append(f'{d}: {pages} pages > limit {a.limit}')
     if errs: fail.append(f'{d}: {len(errs)} LaTeX error(s), first: {errs[0][:120]}')
     if boxes > 0: fail.append(f'{d}: {boxes} missing-figure box(es) in the PDF')
-    rows.append((d, pages, over, under, len(errs), todo, boxes, errs[:5]))
+    rows.append((d, pages, over, under, len(errs), todo, boxes, errs[:5], widows))
 if not a.cjk_ok: fail.append('figure sources contain CJK text (see check_fig_cjk output)')
 if not a.statics_ok: fail.append('check_tex.py reported problems')
 
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
 sha = os.environ.get('GITHUB_SHA', '')[:7] or 'local'; runid = os.environ.get('GITHUB_RUN_ID', '')
-hdr = '| document | pages | limit | Overfull | Underfull | LaTeX errors | \\todo | missing figures |\n|---|---|---|---|---|---|---|---|\n'
-tab = hdr + ''.join(f'| {d} | {p if p >= 0 else "none"} | {a.limit} | {o} | {u} | {e} | {t} | {b if b >= 0 else "-"} |\n'
-                    for d, p, o, u, e, t, b, _ in rows)
+hdr = '| document | pages | limit | Overfull | Underfull | LaTeX errors | \\todo | missing figures | widow lines? |\n|---|---|---|---|---|---|---|---|---|\n'
+tab = hdr + ''.join(f'| {d} | {p if p >= 0 else "none"} | {a.limit} | {o} | {u} | {e} | {t} | {b if b >= 0 else "-"} | {len(w)} |\n'
+                    for d, p, o, u, e, t, b, _, w in rows)
 md = [f'# Paper build report\n', f'Built {now} from source commit `{sha}`' + (f' (run {runid})' if runid else '') +
       f' with {a.engine}; PDFs in this directory are overwritten by every build and are not hand-edited.\n', tab,
       f'Status: {"OK" if not fail else "FAILED - " + "; ".join(fail)}\n']
-for d, *_, errs in rows:
+for d, *_, errs, widows in rows:
     if errs: md.append(f'\nFirst LaTeX errors in {d}/main.log:\n```\n' + '\n'.join(errs) + '\n```\n')
+    if widows: md.append(f'\nPossible widow lines in {d}.pdf (heuristic, check by eye):\n```\n' + '\n'.join(widows) + '\n```\n')
 if a.statics_log and os.path.isfile(a.statics_log):
     md.append('\nStatic checks (paper/verify/check_tex.py):\n```\n' + open(a.statics_log, encoding='utf-8', errors='replace').read().strip() + '\n```\n')
 if a.cjk_log and os.path.isfile(a.cjk_log):
@@ -65,6 +75,6 @@ if os.environ.get('GITHUB_STEP_SUMMARY'):
     open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8').write('\n'.join(md[:4]))
 if os.environ.get('GITHUB_OUTPUT'):
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
-        for d, p, o, u, e, t, b, _ in rows: f.write(f'pages_{d}={p}\noverfull_{d}={o}\nerrors_{d}={e}\ntodo_{d}={t}\n')
+        for d, p, o, u, e, t, b, _, _w in rows: f.write(f'pages_{d}={p}\noverfull_{d}={o}\nerrors_{d}={e}\ntodo_{d}={t}\n')
         f.write(f'status={"ok" if not fail else "fail"}\nsummary={"; ".join(fail) or "all checks passed"}\n')
 sys.exit(1 if fail else 0)
