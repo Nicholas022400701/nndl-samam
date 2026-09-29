@@ -1014,16 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [],
-   "at": "2026-09-28T10:52:18Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 2.13,
-   "unknown": false
-  },
-  {
    "actions": [
     "st-r2-abl-c-s1-01 COMPLETE",
     "st-r2-base-s1-01 COMPLETE",
@@ -2123,6 +2113,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T17:13:43Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2167,5 +2167,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T16:53:38Z"
+ "updatedAt": "2026-09-29T17:13:43Z"
 }
