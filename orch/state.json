@@ -1014,21 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [
-    "lab-juniper-01 COMPLETE",
-    "pushed lab-otter-01",
-    "pushed lab-otter-02",
-    "fetched lab-juniper-01 1 files"
-   ],
-   "at": "2026-09-28T15:54:15Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 29.976,
-   "unknown": false
-  },
-  {
    "actions": [],
    "at": "2026-09-28T16:14:23Z",
    "cpuBusy": 0,
@@ -2100,6 +2085,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T23:35:34Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2144,5 +2139,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T23:15:30Z"
+ "updatedAt": "2026-09-29T23:35:34Z"
 }
