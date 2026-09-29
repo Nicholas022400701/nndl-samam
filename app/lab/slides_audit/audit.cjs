@@ -2,9 +2,12 @@
  * with the keyboard, screenshot every 200 ms for 3 s from the flip, again across the loop boundary (8.5–9.5 s), once
  * after leaving and once after re-entering; record currentTime / paused / geometry with every shot.
  *
- *   NODE_PATH=<dir with playwright> node audit.cjs --html <deck.html> --width 1920 --height 1080 --target 1 \
+ *   NODE_PATH=<dir with playwright> node audit.cjs --html <deck.html> --width 1920 --height 1080 --video-slide 1 \
  *        --out results/r3/slides_audit/1920x1080 [--avoid ".page-number,.frame-border,h1"] [--chromium /usr/local/bin/chromium]
  *
+ * The video slide is located by its markup, not by its page number: --video-slide N takes the N-th (1-based) section
+ * matching --video-selector (default ".slide-video"), so a deck that gains or loses pages needs no new arguments;
+ * --target <0-based slide index> is kept as an explicit override for harnesses without the class.
  * Writes <out>/shot_*.png and <out>/audit.json (the contact sheet and the pixel checks are made by contact_sheet.py).
  */
 const fs = require('fs');
@@ -22,7 +25,9 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   const query = arg('query', '');                          // e.g. --query noevents (harness: class-only fallback)
   const width = parseInt(arg('width', '1920'), 10);
   const height = parseInt(arg('height', '1080'), 10);
-  const target = parseInt(arg('target', '1'), 10);            // slide index of the video slide (0-based)
+  const targetOverride = arg('target', null);                 // explicit 0-based slide index (harness / fallback)
+  const videoSlide = parseInt(arg('video-slide', '1'), 10);   // N-th video slide, 1-based, located by --video-selector
+  const videoSelector = arg('video-selector', '.slide-video');
   const out = path.resolve(arg('out', `audit_${width}x${height}`));
   const avoid = arg('avoid', '.page-number,.frame-border,h1');
   const executablePath = arg('chromium', process.env.CHROMIUM || '/usr/local/bin/chromium');
@@ -39,6 +44,21 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   await page.goto('file://' + html + (query ? '?' + query : ''));
   await page.waitForFunction(() => window.__deckVideo && window.__deckVideo.videos.length > 0, null, { timeout: 15000 });
   await sleep(settle);
+  // resolve the target slide from the markup (page numbers change between deck versions; the class does not)
+  const located = await page.evaluate(([selector, nth]) => {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const videoSlides = slides.filter((s) => s.matches(selector));
+    const section = videoSlides[nth - 1] || null;
+    return { slideCount: slides.length, videoSlideCount: videoSlides.length, videoSlideIds: videoSlides.map((s) => s.id || null),
+             index: section ? slides.indexOf(section) : -1, id: section ? section.id || null : null };
+  }, [videoSelector, videoSlide]);
+  let target;
+  if (targetOverride !== null) target = parseInt(targetOverride, 10);
+  else if (located.index >= 0) target = located.index;
+  else { console.error(`no ${videoSelector} slide #${videoSlide} (found ${located.videoSlideCount})`); await browser.close(); process.exit(3); }
+  const isLastSlide = target === located.slideCount - 1;      // leave backwards when there is no next slide
+  const leaveKey = isLastSlide ? 'ArrowLeft' : 'ArrowRight';
+  const returnKey = isLastSlide ? 'ArrowRight' : 'ArrowLeft';
 
   const probe = (index) => page.evaluate((i) => {
     const sections = document.querySelectorAll('.slide');
@@ -112,12 +132,12 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   await scheduleShots('enter', t0, 0, 3000, 200);            // 0 … 3 s
   await scheduleShots('loop', t0, 8500, 9500, 200);          // loop boundary (clip = 9.0 s)
   const beforeLeave = await probe(target);
-  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press(leaveKey);
   await sleep(400);
   const afterLeave = await shot('left', t0);            // 0.4 s after the key: the outgoing slide may still be animating
   await sleep(700);                                     // let the deck finish its transition (it ignores keys while busy)
   const afterLeaveSettled = await probe(target);
-  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press(returnKey);
   await sleep(1000);
   const afterReturn = await shot('return', t0);
   // geometry of the elements the video must not collide with (only visible ones on the active slide or outside slides);
@@ -138,10 +158,11 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   }, avoid);
   const finalState = await probe(target);
   const log = await page.evaluate(() => window.__deckVideo.log);
-  const summary = { html, viewport: { width, height }, target, hasDeck, initial, flipAtMs: t0, shots, beforeLeave, afterLeave, afterLeaveSettled, afterReturn, finalState, geometry, log, consoleErrors, failedRequests,
+  const summary = { html, viewport: { width, height }, target, located: { ...located, selector: videoSelector, nth: videoSlide, override: targetOverride !== null, leaveKey },
+                    hasDeck, initial, flipAtMs: t0, shots, beforeLeave, afterLeave, afterLeaveSettled, afterReturn, finalState, geometry, log, consoleErrors, failedRequests,
                     chromium: await browser.version() };
   fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(summary, null, 1));
-  console.log(JSON.stringify({ out, shots: shots.length, firstFrame: log.filter((e) => e.event === 'firstframe'), playing: log.filter((e) => e.event === 'playing'),
+  console.log(JSON.stringify({ out, target, sectionId: located.id, videoSlides: located.videoSlideCount, slides: located.slideCount, shots: shots.length, firstFrame: log.filter((e) => e.event === 'firstframe'), playing: log.filter((e) => e.event === 'playing'),
                                afterLeavePaused: afterLeave.paused, afterReturn: { paused: afterReturn.paused, currentTime: afterReturn.currentTimeBefore }, consoleErrors }));
   await browser.close();
   process.exit(0);

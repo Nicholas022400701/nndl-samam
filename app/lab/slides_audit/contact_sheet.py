@@ -3,7 +3,7 @@
   python contact_sheet.py <audit dir> [--thumb 384] [--columns 6]
 
 Checks written to <dir>/checks.json and printed:
-  (1) first frame delay  – 'firstframe' log entry of the first entry (ms since the slide change) and the first shot whose
+  (1) first frame delay  – 'firstframe' log entry of the audited slide's entry (ms since the slide change) and the first shot whose
                            video region differs from the poster / previous shot;
   (2) frames advance     – mean |Δ| of the video region between consecutive 'enter' shots (> 1.0/255 means a new frame);
   (3) no controls        – controls attribute absent, pointer-events none (from audit.json; the visual check is the sheet);
@@ -65,7 +65,13 @@ def main() -> int:
     left = next(s for s in shots if s["phase"] == "left")
     back = next(s for s in shots if s["phase"] == "return")
     settled = audit.get("afterLeaveSettled") or {}
-    first_frame_log = [e for e in audit["log"] if e["event"] == "firstframe"]
+    # the 'firstframe' entry of the audited slide's own entry: the log is deck-wide (the slide visited before the target
+    # may itself be a video slide), so keep the entries logged at or after the flip and, when audit.json says which
+    # video slide was audited (located.nth, 1-based = index into __deckVideo.videos), only that video's entries
+    flip_at = audit.get("flipAtMs") or 0
+    nth = (audit.get("located") or {}).get("nth")
+    first_frame_log = [e for e in audit["log"] if e["event"] == "firstframe" and e.get("t", flip_at) >= flip_at - 1
+                       and (nth is None or e.get("slide") == nth - 1)]
     advancing = [s["diff_prev"] for s in enter[1:] if s["diff_prev"] is not None]
     first_visible = next((s["sinceFlipMs"] for s in enter if s["currentTimeBefore"] > 0), None)
     ratio = rect["w"] / rect["h"] if rect["h"] else 0
