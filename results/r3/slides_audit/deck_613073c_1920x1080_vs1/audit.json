@@ -1,0 +1,803 @@
+{
+ "html": "/data/samam/paper/slides/index.html",
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "target": 18,
+ "located": {
+  "slideCount": 23,
+  "videoSlideCount": 2,
+  "videoSlideIds": [
+   "s19",
+   "s20"
+  ],
+  "index": 18,
+  "id": "s19",
+  "selector": ".slide-video",
+  "nth": 1,
+  "override": false,
+  "leaveKey": "ArrowRight"
+ },
+ "hasDeck": true,
+ "initial": {
+  "currentTime": 0,
+  "paused": true,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": false,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "frame": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "now": 1692.5
+ },
+ "flipAtMs": 4411.799999998882,
+ "shots": [
+  {
+   "file": "shot_00_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 57,
+   "currentTimeBefore": 0.056384,
+   "currentTimeAfter": 0.256609,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 1553.40283203125,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_01_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 432,
+   "currentTimeBefore": 0.265638,
+   "currentTimeAfter": 0.612994,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 133.40304565429688,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_02_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 784,
+   "currentTimeBefore": 0.617029,
+   "currentTimeAfter": 0.976673,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_03_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 1146,
+   "currentTimeBefore": 0.979471,
+   "currentTimeAfter": 1.26662,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_04_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 1438,
+   "currentTimeBefore": 1.271469,
+   "currentTimeAfter": 1.579373,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_05_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 1748,
+   "currentTimeBefore": 1.581777,
+   "currentTimeAfter": 1.918685,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_06_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 2094,
+   "currentTimeBefore": 1.926945,
+   "currentTimeAfter": 2.267932,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_07_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 2437,
+   "currentTimeBefore": 2.270792,
+   "currentTimeAfter": 2.600191,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_08_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 2770,
+   "currentTimeBefore": 2.603112,
+   "currentTimeAfter": 2.958351,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_09_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 3129,
+   "currentTimeBefore": 2.962415,
+   "currentTimeAfter": 3.320645,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_10_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 3493,
+   "currentTimeBefore": 3.326275,
+   "currentTimeAfter": 3.665257,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_11_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 3848,
+   "currentTimeBefore": 3.681761,
+   "currentTimeAfter": 4.000612,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_12_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 4171,
+   "currentTimeBefore": 4.004704,
+   "currentTimeAfter": 4.302301,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_13_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 4471,
+   "currentTimeBefore": 4.304556,
+   "currentTimeAfter": 4.632163,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_14_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 4820,
+   "currentTimeBefore": 4.653643,
+   "currentTimeAfter": 4.974687,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_15_enter.png",
+   "phase": "enter",
+   "sinceFlipMs": 5143,
+   "currentTimeBefore": 4.976888,
+   "currentTimeAfter": 5.319106,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_16_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 8512,
+   "currentTimeBefore": 8.345438,
+   "currentTimeAfter": 8.6828,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_17_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 8852,
+   "currentTimeBefore": 8.685069,
+   "currentTimeAfter": 8.991593,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_18_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 9160,
+   "currentTimeBefore": 8.993889,
+   "currentTimeAfter": 0.138674,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_19_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 9518,
+   "currentTimeBefore": 0.141178,
+   "currentTimeAfter": 0.483339,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_20_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 9869,
+   "currentTimeBefore": 0.492235,
+   "currentTimeAfter": 0.810751,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_21_loop.png",
+   "phase": "loop",
+   "sinceFlipMs": 10196,
+   "currentTimeBefore": 0.81954,
+   "currentTimeAfter": 1.112338,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_22_left.png",
+   "phase": "left",
+   "sinceFlipMs": 10915,
+   "currentTimeBefore": 1.121094,
+   "currentTimeAfter": 1.121094,
+   "paused": true,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  },
+  {
+   "file": "shot_23_return.png",
+   "phase": "return",
+   "sinceFlipMs": 13168,
+   "currentTimeBefore": 0.797314,
+   "currentTimeAfter": 1.111176,
+   "paused": false,
+   "readyState": 4,
+   "active": true,
+   "blocked": false,
+   "failed": false,
+   "rect": {
+    "x": 112,
+    "y": 28,
+    "w": 1696,
+    "h": 954
+   }
+  }
+ ],
+ "beforeLeave": {
+  "currentTime": 1.115754,
+  "paused": false,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": true,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 112,
+   "y": 28,
+   "w": 1696,
+   "h": 954
+  },
+  "frame": {
+   "x": 104,
+   "y": 20,
+   "w": 1712,
+   "h": 970
+  },
+  "now": 14904.099999999627
+ },
+ "afterLeave": {
+  "currentTime": 1.121094,
+  "paused": true,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": true,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 112,
+   "y": 28,
+   "w": 1696,
+   "h": 954
+  },
+  "frame": {
+   "x": 104,
+   "y": 20,
+   "w": 1712,
+   "h": 970
+  },
+  "now": 15327
+ },
+ "afterLeaveSettled": {
+  "currentTime": 1.121094,
+  "paused": true,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": false,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "frame": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0
+  },
+  "now": 16556
+ },
+ "afterReturn": {
+  "currentTime": 0.797314,
+  "paused": false,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": true,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 112,
+   "y": 28,
+   "w": 1696,
+   "h": 954
+  },
+  "frame": {
+   "x": 104,
+   "y": 20,
+   "w": 1712,
+   "h": 970
+  },
+  "now": 17580.199999999255
+ },
+ "finalState": {
+  "currentTime": 1.129244,
+  "paused": false,
+  "readyState": 4,
+  "ended": false,
+  "muted": true,
+  "loop": true,
+  "controls": false,
+  "hasControlsAttr": false,
+  "autoplayAttr": false,
+  "videoWidth": 1920,
+  "videoHeight": 1080,
+  "pointerEvents": "none",
+  "objectFit": "contain",
+  "active": true,
+  "blocked": false,
+  "failed": false,
+  "rect": {
+   "x": 112,
+   "y": 28,
+   "w": 1696,
+   "h": 954
+  },
+  "frame": {
+   "x": 104,
+   "y": 20,
+   "w": 1712,
+   "h": 970
+  },
+  "now": 17912.099999999627
+ },
+ "geometry": {
+  "viewport": {
+   "w": 1920,
+   "h": 1080
+  },
+  "avoid": {
+   "tag#17": {
+    "x": 16,
+    "y": 400,
+    "w": 66,
+    "h": 138.859375,
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "video-frame#18": {
+    "x": 104,
+    "y": 20,
+    "w": 1712,
+    "h": 970,
+    "border": [
+     8,
+     8,
+     8,
+     8
+    ]
+   },
+   "video-line#19": {
+    "x": 104,
+    "y": 996,
+    "w": 1712,
+    "h": 35.59375,
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "#hud#26": {
+    "x": 0,
+    "y": 1062,
+    "w": 1920,
+    "h": 18,
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "#pager#27": {
+    "x": 1793.984375,
+    "y": 1021,
+    "w": 108.015625,
+    "h": 33,
+    "border": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "#spk#28": {
+    "x": 18,
+    "y": 1017,
+    "w": 120.484375,
+    "h": 37,
+    "border": [
+     3,
+     3,
+     3,
+     3
+    ]
+   }
+  }
+ },
+ "log": [
+  {
+   "event": "enter",
+   "slide": 0,
+   "t": 4411.4
+  },
+  {
+   "event": "firstframe",
+   "slide": 0,
+   "sinceEnterMs": 30,
+   "currentTime": 0.02857,
+   "t": 4441
+  },
+  {
+   "event": "playing",
+   "slide": 0,
+   "sinceEnterMs": 30,
+   "t": 4441
+  },
+  {
+   "event": "leave",
+   "slide": 0,
+   "currentTime": 1.121094,
+   "t": 14909.6
+  },
+  {
+   "event": "enter",
+   "slide": 1,
+   "t": 14909.7
+  },
+  {
+   "event": "firstframe",
+   "slide": 1,
+   "sinceEnterMs": 57,
+   "currentTime": 0.05652,
+   "t": 14966.5
+  },
+  {
+   "event": "playing",
+   "slide": 1,
+   "sinceEnterMs": 57,
+   "t": 14966.6
+  },
+  {
+   "event": "leave",
+   "slide": 1,
+   "currentTime": 1.648121,
+   "t": 16558.2
+  },
+  {
+   "event": "enter",
+   "slide": 0,
+   "t": 16558.3
+  },
+  {
+   "event": "firstframe",
+   "slide": 0,
+   "sinceEnterMs": 225,
+   "currentTime": 0.000348,
+   "t": 16783.2
+  },
+  {
+   "event": "playing",
+   "slide": 0,
+   "sinceEnterMs": 225,
+   "t": 16783.3
+  }
+ ],
+ "consoleErrors": [
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ],
+ "failedRequests": [
+  "media/01_title.mp4 (net::ERR_FILE_NOT_FOUND)",
+  "media/03_scan.mp4 (net::ERR_FILE_NOT_FOUND)",
+  "media/06_chain.mp4 (net::ERR_FILE_NOT_FOUND)"
+ ],
+ "chromium": "153.0.8010.12"
+}

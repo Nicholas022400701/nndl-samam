@@ -1,26 +1,14 @@
 /* video.css — styling of the video slides (linked in <head>; video.js is loaded at the end of <body>).
  *
  * The deck provides the mount point  <div class="video-frame"></div>  inside every  section.slide.slide-video  and
- * positions it (index.html 57c8a75: left 112px, top 28px, 1696×954, 8px ink border, global box-sizing: border-box).
- * video.js appends a <video> to it.
- *
- * One override of the deck's frame, with the reason:
- *   - box-sizing: content-box  — under the deck's global border-box the 8px border eats into the 1696×954 box and the
- *     content area becomes 1680×938 (ratio 1.791, not 16:9), so object-fit: contain would letter-box the 1920×1080
- *     video by 6px left and right. Content-box keeps the video area exactly 1696×954 (16:9); the outer box grows to
- *     1712×970, so it is re-centred (left 104px) and lifted to top 20px: bottom edge 990px < .video-line top 996px,
- *     and on a 1280×720 viewport the deck's fixed-position #spk / #pager badges (viewport px) stay below it.
- *     Equivalent in index.html (border-box): width 1712px; height 970px; left 104px; top 20px.
+ * positions it (index.html 613073c: left 104px, top 20px, 1712×970 border-box with the 8px ink border, i.e. a video
+ * area of exactly 1696×954 = 16:9, bottom edge 990px above .video-line at 996px). video.js appends a <video> to it.
+ * This file does not touch the frame's geometry any more (an earlier content-box override for the 57c8a75 frame was
+ * removed when the deck adopted the equivalent border-box values — both together would grow the frame to 1728×986).
  * Custom properties (may be set by the deck):
  *   --video-inset : inset of the auto-created frame when the deck has no .video-frame (default 0)
  *   --poster      : set by video.js from data-poster; shown by the print view instead of the paused video
  */
-.slide-video .video-frame {
-  box-sizing: content-box;
-  left: 104px;
-  top: 20px;
-}
-
 /* A frame created by video.js (deck without a mount point): fill the safe area given by --video-inset. */
 .slide-video .video-frame.video-frame--auto {
   position: absolute;
