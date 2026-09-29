@@ -15,6 +15,11 @@ declare -A MAP=(
   [r2_pilot_curves.pdf]=results/r2/train01_losses.svg
   [r2_seed_pair_curves.pdf]=results/r2/seed_pair_curves.svg
   [r2_abl_e2_curves.pdf]=results/r2/abl_e2_curves.svg
+  [r2_abl_e3_curves.pdf]=results/r2/abl_e3_curves.svg
+  [r2_seed_pair3_curves.pdf]=results/r2/seed_pair3_curves.svg
+  [r2_abl_b_curves.pdf]=results/r2/abl_b_train_curves.svg
+  [r2_loss_curves.pdf]=results/r2/abl_overview.svg
+  [method_overview.pdf]=mech/figs/method_overview.svg
   [r2_abl_c_curves.pdf]=results/r2/abl_c_curves.svg
   [r2_abl_d_curves.pdf]=results/r2/abl_d_curves.svg
   [r2_abl_e_curves.pdf]=results/r2/abl_e_curves.svg
@@ -38,5 +43,7 @@ done
 # Raster demo grid used by final/main.tex (fig:qual): copied as is.
 GRID=results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg
 if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/r3_demo_grid.jpg"; else echo "missing $GRID (skipped)"; fi
-# Not produced by any script yet: method_overview.pdf (team drawing), r1_qualitative.pdf,
-# r2_loss_curves.pdf (final: all variants in one figure), r3_video_frames.pdf, r3_highres.pdf.
+# Pending sources (figure list sent 2026-09-29): mech/figs/method_overview.svg (A, method figure),
+# results/r2/abl_overview.svg (B, ablation overview after lab-maple-03/04). Dropped: r1_qualitative.pdf,
+# r3_video_frames.pdf, r3_highres.pdf (bitmaps that exist only in Kaggle outputs; final/main.tex now uses
+# r3_video_quality.pdf and r3_speed.pdf instead).

@@ -4,7 +4,7 @@
 
 - 2026-09-28：`progress/main.tex`（Week 9 进度报告）与 `final/main.tex` 里凡是 GitHub 上已有的数字都已填入。**每个数字旁有 `% src:` 注释**，写明仓库文件路径与读取时的 commit（`@2deadc3` = `2deadc3e27fbdfa8a35d735ae854b6468ae27c70`，2026-09-28T16:17:45Z；`app/NOTES.md` 用 `@ba54c85`）。没跑出的数仍是 `\todo{}`，占位文字写明将产出它的 kernel（第二账号 `lab-*`，预计 09-29）。
 - 新宏 `\caveat{}`（橙色无衬线）：从作战室 §8 / results 文件**原句照搬**的限定语（"效率/视频全是 x8、必须标版本"、参数量/MACs 口径差的固定措辞（协调者 09-28 修正：不再写"Table 1 = x4"）、图源不同、FID 800 vs 40 张、seed 成对结论降级措辞、identity 项措辞、"2000 步 = 官方 1%"）。写正文时翻译成英文即可，不得删、不得软化。
-- 正文段落仍然一个都没写（课程 AI ≤ 30% 规矩）。
+- 2026-09-29（区梓灏经协调者 02:1xZ）：**AI 率要求解除，正文由 D 写**（降 AI 率由区梓灏自行处理）；每段的数字仍带 `% src`；只写作战室 §7/§8 已定的结论，`\caveat{}` 限定语原句带入、不弱化；只引 `refs.bib` 已核文献。顺序：先 `progress/main.tex`（Week 9），再 `final/main.tex`（9–12 页）。方法图由 A 自绘 SVG、消融总览图由 B 画（图清单 2026-09-29 直发 A/B）；答辩幻灯片由 agent F 做（`paper/slides/`，读本目录的 tex）。
 
 共享机器上没有 TeX 发行版，本目录的 `.tex` 没有编译过，只做了程序检查（`verify/check_tex.py`：括号配对、`\begin/\end` 配对、`\cite` 键全在 `refs.bib`、`\ref` 标签全有定义、bib 字段齐全）。写完后请在本地或 Overleaf 用 **XeLaTeX** 编译（作者名是中文，靠 `xeCJK`；pdfLaTeX 会报错）。
 
@@ -57,23 +57,24 @@ magick -density 300 mech/figs/erf_r512.svg paper/figs/r1_erf.pdf              # 
 | --- | --- | --- |
 | `r1_erf.pdf` | `mech/figs/erf_r512.svg`（A；`r1_erf_r256.pdf` ← `erf_r256.svg`，`r1_erf_cdf.pdf` ← `erf_cdf.svg`） | progress/final |
 | `r2_pilot_curves.pdf` | `results/r2/train01_losses.svg`（B） | progress |
-| `r2_seed_pair_curves.pdf` | `results/r2/seed_pair_curves.svg`（B） | progress |
+| `r2_seed_pair_curves.pdf` | `results/r2/seed_pair_curves.svg`（B，两 seed） | 备用（progress 已改用下一行） |
+| `r2_seed_pair3_curves.pdf` | `results/r2/seed_pair3_curves.svg`（B，三 seed） | progress |
+| `r2_abl_b_curves.pdf` | `results/r2/abl_b_train_curves.svg`（B，lab-maple-02 去 LoE vs 基线三 seed / heron-02 / (c)） | progress |
+| `r2_abl_e3_curves.pdf` | `results/r2/abl_e3_curves.svg`（B，(e′) 三运行） | 备用 |
 | `r2_abl_e2_curves.pdf` | `results/r2/abl_e2_curves.svg`（B） | progress |
 | `r2_abl_{c,d,e}_curves.pdf` | `results/r2/abl_{c,d,e}_curves.svg`（B） | 备用 |
 | `r3_efficiency.pdf` | `results/r3/fig_bench_scaling.svg`（C） | progress/final |
 | `r3_video_stability.pdf` | `results/r3/fig_video_stability.svg`（C，老号 st-r3-video-01；progress 已改用下一行） | — |
-| `r3_video_quality.pdf` | `results/r3/fig_lab_video_quality.svg`（C，lab-tern-03） | progress |
-| `r3_speed.pdf` | `results/r3/fig_lab_speed.svg`（C，lab-lynx-01；表注引用，未插图） | — |
+| `r3_video_quality.pdf` | `results/r3/fig_lab_video_quality.svg`（C，lab-tern-03） | progress/final（final 的 fig:video 改用它） |
+| `r3_speed.pdf` | `results/r3/fig_lab_speed.svg`（C，lab-lynx-01：x4/x8/AdaIN/StyTR² 延迟与峰值显存 vs 像素） | final（fig:speed，取代原 r3_highres） |
 | `r3_demo_grid.jpg` | `results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg`（C，lab-tern-02；脚本直接复制） | final |
-| `method_overview.pdf` | 团队自绘（不能复制论文图），暂无 | progress/final 方法节 |
-| `r1_qualitative.pdf` | 暂无（A 的样例网格在 Kaggle 输出里；lab-tern-02 会出演示网格 JPEG） | final |
-| `r2_loss_curves.pdf` | 暂无（final 用：全模型 + 全部消融一图） | final |
-| `r3_video_frames.pdf` | 暂无（帧在 Kaggle 输出里，不进仓库） | final |
-| `r3_highres.pdf` | 暂无（4032×3024 样例在 st-r3-bench-01 输出里） | final |
+| `method_overview.pdf` | `mech/figs/method_overview.svg`（A 自绘，不复制论文图；图清单 2026-09-29 已发，待） | progress/final 方法节 |
+| `r2_loss_curves.pdf` | `results/r2/abl_overview.svg`（B，消融总览：基线三 seed + (b)(c)(d)(e)(e′) 四项损失曲线；maple-03/04 落地后画，待） | final |
+| `r1_qualitative.pdf`、`r3_video_frames.pdf`、`r3_highres.pdf` | 已弃用：位图只在 Kaggle 输出里，不进仓库；final 改用 `r3_demo_grid.jpg` / `r3_video_quality.pdf` / `r3_speed.pdf` | — |
 
 ## 写作规矩（来自 BRIEF 与课程要求）
 
-- 期末报告 AI 生成内容 ≤ 30%，相似度 ≤ 20%。`.tex` 里只有骨架：节标题、要点条目、表格模板、图占位、论文抄录的公式与数字、参考文献。正文段落由组员自己写，不要把条目直接改写成段落；方法图必须自己画。
+- **正文由 D 写，每段的数字仍带 `% src`**（2026-09-29 区梓灏指示：AI 率要求已解除，降 AI 率由区梓灏自行处理；相似度 ≤ 20% 仍在——不抄论文原句，论文数字只出现在 `\pv{}` 里）。写作约束：只写作战室 §7/§8 已定的结论；`\caveat{}` 限定语原句带入、不弱化；只引 `refs.bib` 已核文献；方法图由 A 自绘 SVG（不复制论文图），消融总览图由 B 画，其余图是 A/B/C 的结果 SVG。
 - 页数 9–12 页（期末）。`final/main.tex` 文件头有建议的分页预算。
 - 引文献只引 `refs.bib` 里有的；要加新文献先核实 arXiv 号或 DOI，再照现有格式加注释（可把 id 加进 `verify/fetch_meta.py` 复跑）。
 - **匿名规则只在 Kaggle 内**：kernel/dataset 标题、slug、上传代码、输出里不得出现真实姓名、GitHub/Kaggle 账号、邮箱、学号、学校，kernel 前缀 `st-`。`paper/`、GitHub 私有仓库、Notion 不受此限。作者栏已于 2026-09-29 按区梓灏定的名单填入两份 tex（组长 区梓灏 第一位，其后 庞一诺、姚堰水、陈梓涵、王思皓；英文正文用“拼音 (中文)”，拼音拼写与顺序格式待区梓灏确认，见 `\author` 旁的 `% TODO`）；区梓灏为通讯作者（`\thanks` 脚注，邮箱已填；邮箱只进 paper/，不进 Kaggle——含禁词 bnbu；不要从邮箱推学号）；学号 / 单位仍是 `\todo{}`（未提供，不编；区梓灏说“再说”，不再问）；`final/main.tex` 末尾的贡献表只有五行姓名 + 空栏，分工由区梓灏分配（表下 `\todo{}` 列出四条工作流），agent 不代填。姓名只进 paper/ 与 Notion，不进 Kaggle 任何东西。

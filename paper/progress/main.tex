@@ -1,13 +1,14 @@
 % =====================================================================
 % nndl-samam · AI3003 NNDL course project · PROGRESS REPORT (Week 9, 5%) · SKELETON, NUMBERS FILLED
 % ---------------------------------------------------------------------
-% RULE (course requirement, applies to the final report and is followed here
-% too): AI-generated content <= 30%, similarity <= 20%. This file is a
-% SKELETON produced by agent D: the six sections the course asks for in the
-% progress report (a Abstract, b Introduction, c Related works, d Methodology,
-% e Progress/Current Status, f Next Steps and Plan), bullet cues, tables,
-% figure placeholders and the bibliography. Running text is to be written by
-% team members; do not paste the bullets into prose.
+% WRITING RULE (changed 2026-09-29, 区梓灏 via the coordinator 02:1xZ): the
+% course's AI-content requirement no longer binds this file; the running text
+% of the six sections (a Abstract, b Introduction, c Related works,
+% d Methodology, e Progress/Current Status, f Next Steps and Plan) is written
+% by agent D. Constraints kept: every number in a paragraph carries a
+% "% src:" comment; only conclusions already fixed in the 作战室 page §7/§8
+% are stated; \caveat{} qualifiers are carried verbatim and never softened;
+% only refs.bib entries (all verified, see lit_notes.md) are cited.
 %
 % Numbers (filled 2026-09-28 by agent D):
 %   * every number from OUR experiments carries a "% src:" comment giving the
@@ -107,7 +108,7 @@
 \begin{figure}[t]
 \centering
 \figfile{../figs/method_overview.pdf}{0.95\textwidth}
-\caption{\samam{} architecture with the components we ablate. \todo{redraw; do not copy the paper's figure}}
+\caption{\samam{} architecture with the four style-injection points (SAIN, SConv, S7, SCM) and the components ablated in this work; drawn by the team from the paper's text (\texttt{mech/figs/method\_overview.svg}), not copied from the paper's figures. \todo{A: SVG pending (figure list sent 2026-09-29)}}
 \label{fig:method}
 \end{figure}
 
@@ -306,7 +307,7 @@ SSIM$\uparrow$ & 0.580 & 0.517 ($-11\%$) & 0.517 ($-11\%$) & 0.559 & 0.471 ($-16
   \item (d) patch 4: 3.146~s/step at batch 2, i.e.\ $3.25\times$ the per-image training cost of the baseline; inference 0.646 vs.\ 0.243~s/pair in the same evaluation kernel ($2.66\times$); the outputs keep the content almost unchanged (LPIPS 0.24, SSIM 0.80) with a much higher style loss --- \caveat{只作趋势，不能归因 patch size}（batch 2、2696 步，与基线不是等价预算）. % src: results/r2/abl_d_compare.json run.abl.secPerStep @2deadc3; results/r2/abl_cd_table.md 推理 s/对 @2deadc3; 作战室 §8 B (d)
   \item (e) no identity loss: 1.316~s/step (one forward instead of three), 4048 steps; from the step-500 window on, content$\times7\approx13.9$--$14.1$ and style$\times7\approx95$--$102$ stay flat while the output is a constant image (Table~\ref{tab:abl}: LPIPS 0.96, style loss 13.4). Wording to use: \caveat{identity loss 在这里的角色是破对称/防止停在常数平台}（不写“不可或缺”）. % src: results/r2/abl_e_compare.json run.abl / atMarks @2deadc3; results/r2/abl_e2.md 表 (e) 列 @2deadc3; 作战室 §8 B (e)
   \item (e$'$) identity on for the first $N$ steps then off, three runs, each read against the baseline of the same seed at equal steps (the other seed's baseline as noise reference; verdict rule as in \texttt{train/abl\_e2\_plot.py}, fixed before the runs): s0 off@500 (st-r2-abl-e2-01, 1599 steps / 3337~s, 2.087~s/step), s1 off@500 (lab-heron-01, 1700 steps / 3238.6~s, 1.905~s/step), s0 off@1000 (lab-heron-02, 1700 steps / 4433.2~s, 2.608~s/step); peak 14.624~GB each. Verdicts: intermediate / intermediate / on\_baseline\_track. None collapses: output std 0.19--0.20 throughout ($10^{-4}$ when (e) collapsed); end-window content$\times7$ 18.61 / 18.57 / 17.83 vs.\ the (e) plateau 13.87. After the switch, content$\times7$ changes by $-0.27$ / $-0.34$ / $+0.10$ while the same-seed baselines change by $-2.50$ / $-3.06$ / $-1.22$ over the same steps; style$\times7$ by $-6.67$ / $-8.46$ / $-3.39$ (baselines $-10.30$ / $-7.45$ / $-9.43$). End-window (e$'$) $-$ same-seed baseline content$\times7$: $+1.91$ / $+3.49$ / $+1.37$ (two-seed baseline difference 1.48 / 1.38 / 1.38); the gap opens at $+0.22$ / $+0.25$ / $+0.22$ per 100 steps after the switch, so its size follows the number of steps after the switch (1099 / 1200 / 700). The on\_baseline\_track verdict of s0 off@1000 is a threshold effect: $+1.37$ lies within $2\sigma$ of the baseline window (1.38) and equals the two-seed baseline difference (1.38) after only 700 steps off, while its shape (content stops falling, $+0.10$ vs.\ baseline $-1.22$) matches the other two runs (Table~\ref{tab:e3}). Wording (verbatim; unchanged from the single-run version except for the count): \caveat{identity 项的角色首先是破对称；脱离平台后去掉它不塌回，但 content 项停止下降——它可能持续贡献 content 保真；现在是 3 个 seed/切换点的一致观察，仍不是收敛后的结论（2000 步 = 官方 1\%）} \caveat{切换点 500 vs 1000 没有质的差别} --- the earlier single-run clause \caveat{单 seed、一个切换点，作为假设记录，不作结论} is superseded. % src: results/r2/abl_e3.md (summary paragraph; per-run headers; “关后走势” lines) and results/r2/abl_e3_table.md @905ca8f (blobs 7ab1424 / f940e29); first caveat verbatim = abl_e3.md summary paragraph = REPORT.md §6.10 @905ca8f; second caveat verbatim 作战室 §8 B (e′) entry 21:4xZ (“切换点 500 vs 1000 没有质的差别”; coordinator message 21:4xZ “无质的差别”); superseded clause results/r2/abl_e2.md @2deadc3; raw results/r2/raw/lab-heron-01/artifacts/summary.json, lab-heron-02/artifacts/summary.json (blob 3a517d3) @905ca8f
-  \item (b) no LoE, training run only so far (lab-maple-02: seed 0, second account, 2000 steps / 6866.9~s, 3.433~s/step vs.\ baseline 3.873 / 3.854 / 3.766, peak 14.393 vs.\ 14.624~GB, 19.114~M vs.\ 19.772~M parameters, stopped by max\_steps; no collapse, output std 0.20). End window (steps 1800--1999, mean of 200 steps) against the baselines of seeds 0 / 1 / 2 at equal steps; rule as stated in \texttt{results/r2/abl\_b\_train.md}: beyond seed noise iff $|\Delta|$ vs.\ the same-seed baseline exceeds the three-seed range and the value lies outside the baseline interval. content$\times7$ 13.91 vs.\ 15.96 / 14.81 / 16.01 ($\Delta$ $-2.05$, $-13\%$; range 1.20; outside $\Rightarrow$ beyond seed noise); style$\times7$ 28.02 vs.\ 25.50 / 33.28 / 30.81 ($+2.53$, $+10\%$; range 7.78; inside $\Rightarrow$ not beyond); id1$\times70$ 1.20 vs.\ 1.23 / 1.37 / 2.06 ($-0.03$; range 0.83; not beyond); id2$\times1$ 20.00 vs.\ 21.98 / 21.70 / 23.85 ($-1.98$; range 2.15; below the interval but $|\Delta|<$ range $\Rightarrow$ not beyond): 1/4 losses beyond seed noise. Size of the reference effect: (c) SAIN$\to$IN, three-seed mean minus baseline mean, is $-3.05$ / $-6.77$ / $-0.55$ / $-5.89$ on the four losses (all lower); (b) lowers content and leaves style at baseline level. Same-account check (lab-heron-02: seed 0, identical configuration up to step 1000): the content$\times7$ gap at steps 400--499 / 900--999 is $-0.07$ / $-0.95$ against it vs.\ $-1.21$ / $-1.58$ against the old-account baseline s0; no same-account baseline exists beyond step 1000. Verbatim: \caveat{训练损失只是训练目标的取值，不是评测指标；(b) 的评测结论等评测 kernel 出数}. Evaluation: \todo{lab-maple-03 (B's evaluation of lab-maple-02 at $512^2$ / $256^2$, 预计 09-29)}. % src: results/r2/abl_b_train.md / .json @fd71bec (blob 6d54804 / e9763bb; meta, refs, endWindow.*, sameAccount); raw results/r2/raw/lab-maple-02/artifacts/{losses.json,summary.json} @50d133b (blob 4bce0d7 / 088c198); every window mean re-derived from the raw losses.json of the eight runs by paper/../tools/edit_b_train.py; curves results/r2/abl_b_train_curves.svg @fd71bec (not included)
+  \item (b) no LoE, training run only so far (lab-maple-02: seed 0, second account, 2000 steps / 6866.9~s, 3.433~s/step vs.\ baseline 3.873 / 3.854 / 3.766, peak 14.393 vs.\ 14.624~GB, 19.114~M vs.\ 19.772~M parameters, stopped by max\_steps; no collapse, output std 0.20). End window (steps 1800--1999, mean of 200 steps) against the baselines of seeds 0 / 1 / 2 at equal steps; rule as stated in \texttt{results/r2/abl\_b\_train.md}: beyond seed noise iff $|\Delta|$ vs.\ the same-seed baseline exceeds the three-seed range and the value lies outside the baseline interval. content$\times7$ 13.91 vs.\ 15.96 / 14.81 / 16.01 ($\Delta$ $-2.05$, $-13\%$; range 1.20; outside $\Rightarrow$ beyond seed noise); style$\times7$ 28.02 vs.\ 25.50 / 33.28 / 30.81 ($+2.53$, $+10\%$; range 7.78; inside $\Rightarrow$ not beyond); id1$\times70$ 1.20 vs.\ 1.23 / 1.37 / 2.06 ($-0.03$; range 0.83; not beyond); id2$\times1$ 20.00 vs.\ 21.98 / 21.70 / 23.85 ($-1.98$; range 2.15; below the interval but $|\Delta|<$ range $\Rightarrow$ not beyond): 1/4 losses beyond seed noise. Size of the reference effect: (c) SAIN$\to$IN, three-seed mean minus baseline mean, is $-3.05$ / $-6.77$ / $-0.55$ / $-5.89$ on the four losses (all lower); (b) lowers content and leaves style at baseline level. Same-account check (lab-heron-02: seed 0, identical configuration up to step 1000): the content$\times7$ gap at steps 400--499 / 900--999 is $-0.07$ / $-0.95$ against it vs.\ $-1.21$ / $-1.58$ against the old-account baseline s0; no same-account baseline exists beyond step 1000. Verbatim: \caveat{训练损失只是训练目标的取值，不是评测指标；(b) 的评测结论等评测 kernel 出数}. Evaluation: \todo{lab-maple-03 (B's evaluation of lab-maple-02 at $512^2$ / $256^2$, 预计 09-29)}. Curves: Fig.~\ref{fig:ablb}. % src: results/r2/abl_b_train.md / .json @fd71bec (blob 6d54804 / e9763bb; meta, refs, endWindow.*, sameAccount); raw results/r2/raw/lab-maple-02/artifacts/{losses.json,summary.json} @50d133b (blob 4bce0d7 / 088c198); every window mean re-derived from the raw losses.json of the eight runs by paper/../tools/edit_b_train.py; curves results/r2/abl_b_train_curves.svg @fd71bec (not included)
   \item Not yet run (all second Kaggle account, \todo{预计 09-29}): (a) zigzag$\to$raster \todo{lab-maple-01}; (e$''$) paper loss weights without identity \todo{lab-cedar-01}. Landed since the previous version: the seed-2 pair for (c) (lab-otter-01..04), the two further (e$'$) runs (lab-heron-01/02) and the (b) training run (lab-maple-02), all above; (d) and (e) remain single-seed. % src: 作战室 §8 / orch/plan/*.json (job ids)
   \item Reading limits (verbatim): \caveat{2000 步 = 官方 1\%，n=2 seed，不推断收敛后}, updated for (c) to \caveat{仍是 n=3 seed、2000 步 = 官方 200k 的 1\%，不推断收敛后（论文 Table 2）}; the paper's Table~2 numbers (\pv{SAIN$\to$IN: ArtFID 26.305$\to$30.112}) are for the 1M-iteration schedule and are not compared with ours numerically. % src: results/r2/seed_pair.md 结论 @2deadc3; results/r2/seed_pair3.md §4 @9ad0cc1 and 作战室 §8 B (second caveat verbatim); paper/paper_facts.md Table 2
 \end{itemize}
@@ -328,8 +329,8 @@ s0 off@1000 (lab-heron-02) & 0 & 1000 & 1700 & 2.608 & 17.83 / 16.46 / 15.08 & $
 \end{table}
 \begin{figure}[t]
 \centering
-\figfile{../figs/r2_seed_pair_curves.pdf}{0.95\textwidth}
-\caption{(c) SAIN$\to$IN vs.\ baseline, seeds 0 and 1: weighted content/style/identity losses vs.\ step (100-step windows). Source: \texttt{results/r2/seed\_pair\_curves.svg}.}
+\figfile{../figs/r2_seed_pair3_curves.pdf}{0.95\textwidth}
+\caption{(c) SAIN$\to$IN (red) vs.\ baseline (blue), paired seeds 0 / 1 / 2 (solid / dashed / dotted): content$\times7$ and style$\times7$ vs.\ step, 100-step running means. Source: \texttt{results/r2/seed\_pair3\_curves.svg} (B, @9ad0cc1).}
 \label{fig:seedpair}
 \end{figure}
 \begin{figure}[t]
@@ -337,6 +338,12 @@ s0 off@1000 (lab-heron-02) & 0 & 1000 & 1700 & 2.608 & 17.83 / 16.46 / 15.08 & $
 \figfile{../figs/r2_abl_e2_curves.pdf}{0.95\textwidth}
 \caption{(e$'$) identity loss switched off at step 500 (vertical line) vs.\ baseline seeds 0/1 and (e): content$\times7$, style$\times7$ (100-step running means) and output pixel std (log axis). Source: \texttt{results/r2/abl\_e2\_curves.svg}.}
 \label{fig:e2}
+\end{figure}
+\begin{figure}[t]
+\centering
+\figfile{../figs/r2_abl_b_curves.pdf}{0.98\textwidth}
+\caption{(b) LoE removed (lab-maple-02, seed 0, orange) against the baseline seeds 0 / 1 / 2, the same-account reference run lab-heron-02 and the three (c) SAIN$\to$IN runs (grey): content$\times7$, style$\times7$ (log axis), id1$\times70$ and id2$\times1$ vs.\ step, 100-step running means. The window means quoted in the text are computed from the same \texttt{losses.json}. Source: \texttt{results/r2/abl\_b\_train\_curves.svg} (B, @fd71bec).}
+\label{fig:ablb}
 \end{figure}
 
 \begin{table}[t]
