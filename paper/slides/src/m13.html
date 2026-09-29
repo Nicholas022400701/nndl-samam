@@ -1,0 +1,38 @@
+<!-- ============ 13 · 消融 (a)(b)(d) ============ -->
+<section class="slide" id="s13" data-t="rotate-in" data-time="0:35" data-speaker="Speaker 4">
+  <span class="tag">R2 · 消融 (a)(b)(d)</span>
+  <header class="sh"><h2>(a) 光栅扫描、(b) 去 LoE：2000 步 512² 评测三列<span class="hl">均在三 seed 极差内</span>；(b) 训练 content×7 <span class="n">−13%</span> 超极差——<span class="hl">训练侧有别、评测侧未分</span></h2></header><!-- src: results/r2/abl_b_train.md @fd71bec；results/r2/raw/lab-maple-03|04 metrics_r512.json（协调者首读，B 报告待推） -->
+  <div class="body cols" style="grid-template-columns:1fr 1fr 1fr 470px;gap:24px;margin-top:6px">
+    <div class="box" style="padding:18px 20px;font-size:23px"><span class="sticker" style="font-size:24px">(b) 去 LoE · lab-maple-02</span>
+      <ul class="l" style="margin-top:14px;font-size:22px;line-height:1.3">
+        <li class="frag">2000 步 · <span class="n">3.433</span> s/step · <span class="n">14.393 GB</span> · 参数 <span class="n">19.114 M</span></li><!-- src: results/r2/abl_b_train.md -->
+        <li class="frag acc">content×7 末窗 <span class="n">13.91</span> vs 基线 <span class="n">15.96 / 14.81 / 16.01</span>：Δ <span class="n">−2.05</span>（−13%），基线极差 <span class="n">1.20</span> → 超噪声</li>
+        <li class="frag">style×7 <span class="n">28.02</span> vs <span class="n">25.50 / 33.28 / 30.81</span> → 噪声内</li>
+        <li class="frag">id1 <span class="n">1.20</span> vs <span class="n">1.23 / 1.37 / 2.06</span>；id2 <span class="n">20.00</span> vs <span class="n">21.98 / 21.70 / 23.85</span></li>
+      </ul>
+      <div class="box ink frag" style="margin-top:12px;padding:12px 18px;font-size:23px">评测 @512²（maple-03）：LPIPS <span class="n">0.4740</span> · FID <span class="n">23.18</span> · ArtFID <span class="n">35.65</span><br><span class="xs">基线 s0 <span class="n">0.4977 / 22.92 / 35.82</span>；三 seed 极差 <span class="n">0.0255 / 1.44 / 1.76</span> → 三列均在极差内</span></div><!-- src: results/r2/raw/lab-maple-03/artifacts/metrics_r512.json（协调者首读）；极差 results/r2/seed_pair3.md -->
+    </div>
+    <div class="box" style="padding:18px 20px"><span class="sticker" style="font-size:24px">(a) zigzag → 光栅 · lab-maple-01</span>
+      <ul class="l" style="margin-top:14px;font-size:22px;line-height:1.3">
+        <li class="frag">四方向 zigzag → 单方向光栅；训练 2000 步（maple-01），评测 maple-04</li><!-- src: 作战室 §8 R2：(a) lab-maple-01/04 -->
+        <li class="frag acc">评测 @512²：LPIPS <span class="n">0.4925</span> · FID <span class="n">24.08</span> · ArtFID <span class="n">37.43</span> vs 基线 s0 <span class="n">0.4977 / 22.92 / 35.82</span></li><!-- src: results/r2/raw/lab-maple-04/artifacts/metrics_r512.json（协调者首读） -->
+        <li class="frag">三列均在三 seed 极差（<span class="n">0.0255 / 1.44 / 1.76</span>）内；256² 变体有超极差项（B 长文待推）</li><!-- src: 协调者首读；results/r2/seed_pair3.md 极差 -->
+      </ul>
+      <div class="ph frag" style="height:90px;margin-top:12px;font-size:22px">256² 明细（哪几项超极差）· 待填（B 统一参照后）</div>
+    </div>
+    <div class="box" style="padding:18px 20px"><span class="sticker" style="font-size:24px">(d) patch 4 · batch 2 · 2696 步</span>
+      <ul class="l" style="margin-top:14px;font-size:22px;line-height:1.3">
+        <li class="frag">@512²：LPIPS <span class="n">0.2427</span> · FID <span class="n">30.62</span> · ArtFID <span class="n">39.29</span> · CFSD <span class="n">0.0689</span></li><!-- src: results/r2 st-r2-abl-d-ev-01 -->
+        <li class="frag">内容 <span class="n">0.618</span> · 风格 <span class="n">4.849</span> · style14 <span class="n">3.352</span> · SSIM <span class="n">0.797</span></li>
+        <li class="frag">每张训练 <span class="n">3.25×</span>、推理 <span class="n">2.66×</span> 于 patch 8</li>
+        <li class="frag acc">内容更保真、风格更弱、成本 3×——<b>只作趋势</b>（batch 与步数都不同）</li><!-- src: results/r2 (d) 报告措辞 -->
+      </ul>
+    </div>
+    <div>
+      <div class="img frag" style="background:#fff;height:560px;overflow:hidden"><img src="assets/abl_eval_bars.svg" alt="消融评测 Δ%（对三 seed 均值；灰带 = 极差，红框 = 超极差）results/r2/abl_eval_bars.svg" style="height:100%;width:100%;object-fit:contain"></div><!-- src: results/r2/abl_eval_bars.svg @19c029f -->
+      <div class="xs" style="margin-top:6px">B：各消融相对三 seed 基线均值的 Δ%；灰带 = 三 seed 极差，红框 = 超极差（<code>results/r2/abl_eval_bars.svg</code>；四板训练曲线 <code>abl_overview.svg</code>）</div>
+    </div>
+  </div>
+  <p class="qual">(a)(b) 评测为首读（B 长文待推）；只写"512² 三列均在三 seed 极差内"，<b>不写"无影响"</b>；2000 步 = 官方 1%，n=1 run。</p>
+  <aside class="notes"><ul><li>(b) 去 LoE 训练损失更低（content −13%），但 512² 评测三列都落在三个基线 seed 的极差内——训练侧有别、评测侧未分。</li><li>(a) 光栅扫描同样三列在极差内；注意措辞：不是"无影响"，是"2000 步、一个 run 下分不出来"。</li><li>(d) patch 4：内容更保真、风格更弱、成本 3×，只作趋势。</li></ul></aside>
+</section>

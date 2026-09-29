@@ -1,0 +1,47 @@
+<!-- ============ 15 · 效率 ============ -->
+<section class="slide" id="s15" data-t="tiles" data-time="0:50" data-speaker="Speaker 4">
+  <span class="tag">R3 · 效率</span>
+  <header class="sh"><h2>效率：mamba-ssm 内核下 SaMam 512² 全程 <span class="n">108–111 ms</span>，与 AdaIN 同级、StyTR² 的 <span class="n">0.23</span>；<span class="hl">线性斜率成立、论文比值不成立</span></h2></header><!-- src: results/r3/REPORT.md（st-r3-bench-01）；REPORT_LAB.md §2（lab-lynx-01） -->
+  <div class="body cols" style="grid-template-columns:840px 1fr;margin-top:6px">
+    <div>
+      <div class="img" style="background:var(--paper)">
+      <svg viewBox="0 0 840 440" width="840" height="440" font-family="Courier New,monospace" font-size="20" font-weight="700" class="draw" id="chart15">
+        <!-- log10(ms) 纵轴 1..4.2 → y 400..40 ; x: 256/512/1024/2048 → 120/320/520/720 -->
+        <g stroke="#0a0a0a" stroke-width="2" stroke-opacity=".25"><path d="M100 400H800M100 310H800M100 220H800M100 130H800M100 40H800"/></g>
+        <g fill="#0a0a0a"><text x="30" y="405">10¹</text><text x="30" y="315">10²</text><text x="30" y="225">10³</text><text x="30" y="135">10⁴</text><text x="120" y="432" text-anchor="middle">256²</text><text x="320" y="432" text-anchor="middle">512²</text><text x="520" y="432" text-anchor="middle">1024²</text><text x="720" y="432" text-anchor="middle">2048²</text><text x="22" y="24">ms（内容分支，T4，log）</text></g>
+        <!-- 纯 torch: 678.3 / 2786.4 / 11127.6 / OOM -->
+        <polyline points="120,235.2 320,179.9 520,125.8" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-dasharray="14 10"/><!-- src: results/r3/REPORT.md 纯 torch 路径 -->
+        <text x="540" y="117.8" fill="#0a0a0a">纯 torch → OOM@2048²</text>
+        <!-- StyTR²: 71.8 / 363.5 / OOM -->
+        <polyline points="120,322.9 320,259.6" fill="none" stroke="#0a0a0a" stroke-width="7"/><!-- src: results/r3/REPORT.md StyTR² -->
+        <text x="336" y="249.60000000000002" fill="#0a0a0a">StyTR² → OOM@1024²（斜率 1.17，2 点）</text>
+        <!-- AdaIN: 17.0 / 69.2 / 280.5 / 1075.2 -->
+        <polyline points="120,379.3 320,324.4 520,269.7 720,217.2" fill="none" stroke="#0a0a0a" stroke-width="5"/><!-- src: results/r3/REPORT.md AdaIN -->
+        <text x="400" y="358.4" fill="#0a0a0a">AdaIN 斜率 1.00</text>
+        <!-- SaMam mamba-ssm: 35.4 / 84.7 / 322.8 / 1370.5 -->
+        <polyline points="120,350.6 320,316.5 520,264.2 720,207.7" fill="none" stroke="#ffe600" stroke-width="12"/><polyline points="120,350.6 320,316.5 520,264.2 720,207.7" fill="none" stroke="#0a0a0a" stroke-width="3"/><!-- src: results/r3/REPORT.md SaMam-mamba 内容分支 -->
+        <text x="400" y="276.5" fill="#0a0a0a">SaMam 斜率 0.89 / 0.73</text>
+      </svg>
+      </div>
+      <div class="frag" style="margin-top:10px;font-size:22px">log–log 斜率（ms 对像素数）：SaMam <span class="n">0.89 / 0.73</span>、AdaIN <span class="n">1.00</span>、StyTR² <span class="n">1.17</span>（2 点）；纯 torch 比 mamba-ssm 慢 <span class="n">33–34×</span>（512² 全程 <span class="n">3791</span> vs <span class="n">110.8</span> ms）。<!-- src: results/r3/REPORT.md；REPORT_LAB.md §2 --></div>
+    </div>
+    <div>
+      <table class="t" style="font-size:22px">
+        <thead><tr><th>@512² · T4 · batch 1</th><th>参数 M<br>numel / thop</th><th>MACs G<br>thop / counter</th><th>全程 ms</th><th>峰值 MiB</th></tr></thead>
+        <tbody>
+          <tr class="frag acc"><td>SaMam x8</td><td class="n">19.772 / 18.568</td><td class="n">30.65 / 34.98</td><td class="n">110.8</td><td class="n">251</td></tr><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 -->
+          <tr class="frag"><td>SaMam x4</td><td class="n">20.141 / 18.937</td><td class="n">103.86 / 121.20</td><td class="n">400.8</td><td class="n">729</td></tr>
+          <tr class="frag"><td>AdaIN</td><td class="n">7.011 / 7.011</td><td class="n">189.83 / 189.81</td><td class="n">101.5</td><td class="n">271</td></tr>
+          <tr class="frag"><td>StyTR²</td><td class="n">35.394 / 22.787</td><td class="n">141.68 / 399.16</td><td class="n">420.6</td><td class="n">1364</td></tr>
+          <tr class="frag dim"><td>论文 SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper/paper_facts.md §7 Table 1 -->
+        </tbody>
+      </table>
+      <div class="cols c2" style="margin-top:12px;gap:20px">
+        <div class="box frag xs" style="padding:12px 16px"><b>比值</b>：SaMam / StyTR² 全程延迟 <span class="n">0.233</span>（bench：108.4 / 472.9 ms）vs 论文 <span class="n">0.088</span>（0.034 / 0.385）；1024²：x8 <span class="n">428.7</span> ms、x4 <span class="n">1733.0</span> ms。<!-- src: results/r3/REPORT.md full 512²；REPORT_LAB.md §2 1024² --></div>
+        <div class="box frag xs" style="padding:12px 16px"><b>高分辨率</b> 4032×3024：SaMam <span class="n">4.66 s / 7.4 GB</span>、AdaIN <span class="n">3.15 s / 6.7 GB</span>、StyTR² 在 2048×1536 即 OOM。<!-- src: results/r3/REPORT.md 高分辨率 --></div>
+      </div>
+    </div>
+  </div>
+  <p class="qual">论文 77.1 G 的 MACs 口径不明（我们四种口径无一落在 ±5% 内）；跨硬件绝对延迟不可比，只比同卡相对值与斜率。</p>
+  <aside class="notes"><ul><li>折线：SaMam 随分辩率近线性（斜率 &lt;1），StyTR² 1024² 就 OOM。</li><li>参数量对得上论文，MACs 对不上任何口径；延迟比值 0.23 vs 论文 0.088。</li><li>没有 mamba-ssm 内核时慢 34×——效率主张依赖 CUDA 内核。</li></ul></aside>
+</section>

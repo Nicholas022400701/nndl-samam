@@ -1,0 +1,19 @@
+<!-- ============ 8 · R1 · 归因链（视频位 06_chain） ============ -->
+<section class="slide v2" data-t="wipe-diag" data-time="0:55" data-speaker="Speaker 2">
+  <span class="tag">R1</span>
+  <header class="sh"><h2>四条候选，逐层排除</h2></header><!-- src: results/r1/gap_attribution.md；作战室 §7 20:3xZ ③ -->
+  <div class="body">
+    <div style="margin-bottom:30px"><span class="sticker">我们 − 论文：SaMam +10.38，StyTR² −5.34 → 符号相反</span></div><!-- src: ArtFID Δ，results/r1/gap_attribution.md §1C（StyTR² +0.0352 / −4.08 / −5.34） -->
+    <div class="vid" data-video="06_chain.mp4" style="height:520px">
+      <div class="fb chainfb"><div class="cf">
+        <span>(2) 参考池翻转 → 排除</span><!-- src: gap_attribution.md quartz-01 / quartz-03 -->
+        <span>(4) 抄自 StyleID → 排除</span><!-- src: paper_facts.md §11 D 逐位核 0/8、0/24 -->
+        <span>(3) 图源 / 协议 → 512² 排除 · 256² 变体</span><!-- src: gap_attribution.md quartz-04；protocol_set_512.md -->
+        <span>(1) 发布权重 ≠ 论文 → 未判定 · 非必需</span><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+      </div></div>
+      <video muted loop playsinline preload="none" poster="assets/poster_06.svg"></video>
+    </div>
+  </div>
+  <p class="src">src: results/r1/gap_attribution.md · paper_facts.md §11 · 口径③ · 附录 A2</p>
+  <aside class="notes"><ul><li>事实：我们 − 论文，SaMam +0.0797 / +6.04 / +10.38，StyTR² +0.0352 / −4.08 / −5.34——符号相反，不能用一个协议偏移平移两行。</li><li>(2) 参考池：quartz-01 N_r 40→1000，x8 FID 28.40→14.37、LPIPS 0.442–0.449 不动；quartz-03 四网同池 N_r=40/200/1000，x8 FID 28.40 / 19.78 / 15.64 始终最高，x8&lt;StyTR² 频率 0.0 → 排除。</li><li>(4) 抄表：D 逐位核，SaMam Table 1 的 StyleID/StyTR² 行 vs StyleID 自报 0/8 格相同；两表共有 6 基线 0/24 格相同 → 排除。</li><li>(3) 图源 / 协议：quartz-04 StyleID 公开集（20+40，全 512²）x8 0.4845 / 21.33 / 33.15 否、StyTR² 0.5445 / 19.15 / 31.12 否；图源只让四网共同平移 ΔFID −1.2…−2.7 → 512² 排除；256² 变体见上一页。</li><li>(1) 发布 x8 ≠ 论文报告的模型：ckpt 字段证实配置差（第 10 页）= 事实；是否解释差距 = 无法判定；256² 变体下非必需。不写"发布权重复现不出论文行"。</li><li>管线锚：我们跑的 StyTR² 对 StyleID 自表：LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40——尺子是对的。</li></ul></aside>
+</section>

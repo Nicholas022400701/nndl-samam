@@ -1,0 +1,15 @@
+<!-- ============ 5 · 复现协议 ============ -->
+<section class="slide v2" data-t="wipe-up" data-time="0:35" data-speaker="Speaker 1">
+  <span class="tag">协议</span>
+  <header class="sh"><h2>复现协议：判据先写死</h2></header><!-- src: 作战室 §7 预注册判据条目 -->
+  <div class="body cols" style="grid-template-columns:720px 1fr;gap:56px">
+    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">次训练 / 评测作业</div><div class="s">单卡 T4 GPU · 合计 ≈40 h</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：gpu:true 全部状态 44 个作业，wallH 合计 40.147 h（40 完成 / 2 时间盒 / 2 失败） -->
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">20 内容 × 40 风格 = 800 张 · 512²</li><!-- src: results/r1/gap_attribution.md（StyleID 协议 20+40）；作战室 §7 20:5xZ -->
+      <li class="frag">LPIPS · FID · ArtFID · CFSD</li>
+      <li class="frag">容差 0.02 / 2.0 / 3.0 出数前写死</li><!-- src: results/r1/raw/lab-quartz-04 styleid_eval.py CRITERIA -->
+    </ul>
+  </div>
+  <p class="src">src: orch/state.json @0b699e3 + tools/gpu_hours.py（44 个 GPU 作业 · 40.147 h）· quartz-04 CRITERIA</p>
+  <aside class="notes"><ul><li>流水线：判据 → 训练 / 评测作业 → 作业调度器（cron 轮询、依赖链、自动推 / 取回）→ raw 落仓 → 聚合口径（附录 A12）。</li><li>算力：单卡 T4 GPU，44 次作业合计 ≈40 GPU-hours（40 完成、2 时间盒停止、2 失败；数字来自 orch/state.json，tools/gpu_hours.py 算）。</li><li>协议：20×40 = 800 张、512²、FID 参考 = 40 张风格图——这是后面"参考池敏感"的伏笔。</li><li>三个"不"：不先看数再定判据；不改口径去凑论文；不写"接近论文"（CFSD 只报数字）。</li></ul></aside>
+</section>

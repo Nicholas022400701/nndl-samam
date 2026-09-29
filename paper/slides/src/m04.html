@@ -1,0 +1,28 @@
+<!-- ============ 4 · 方法要点 + 扫描动画 ============ -->
+<section class="slide v2" data-t="slide-in" data-time="0:35" data-speaker="Speaker 1">
+  <span class="tag">方法</span>
+  <header class="sh"><h2>线性复杂度 · 全局感受野</h2></header><!-- src: paper/paper_facts.md 结构段 -->
+  <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
+    <div class="vid" data-video="03_scan.mp4" style="height:540px">
+      <div class="fb scanfb">
+        <svg viewBox="0 0 640 400" width="100%" height="100%">
+          <g stroke="#f3f0e7" stroke-opacity=".35" stroke-width="2">
+            <path d="M80 40H560M80 100H560M80 160H560M80 220H560M80 280H560M80 340H560M80 40V340M160 40V340M240 40V340M320 40V340M400 40V340M480 40V340M560 40V340"/>
+          </g>
+          <polyline class="zz" points="110,70 530,70 530,130 110,130 110,190 530,190 530,250 110,250 110,310 530,310" fill="none" stroke="#ffe600" stroke-width="10" stroke-linejoin="miter"/>
+          <text x="80" y="385" fill="#f3f0e7" font-family="Impact,Arial Black,sans-serif" font-size="40">ZIGZAG · 4 DIRECTIONS</text>
+          <g class="dirs" fill="#ffe600" font-family="Impact,Arial Black,sans-serif" font-size="40"><text x="590" y="80">→</text><text x="590" y="150">←</text><text x="590" y="220">↓</text><text x="590" y="290">↑</text></g>
+        </svg>
+      </div>
+      <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
+    </div>
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">线性 O(L) vs 注意力 O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
+      <li class="frag">四方向 zigzag 扫描</li>
+      <li class="frag">S7 · SAIN · SConv 注入风格</li>
+    </ul>
+  </div>
+  <div class="lim">论文超参 ≠ 官方代码默认 → 第 10 页</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
+  <p class="src">src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退）</p>
+  <aside class="notes"><ul><li>token 序列长度 L 上状态空间递推是 O(L)，注意力是 O(L²)——这是高分辨率的卖点，第 17 页效率折线会验证斜率。</li><li>全局依赖靠四方向 zigzag 扫描（左图：蛇形走完整个 patch 网格）；局部靠 LoE / SConv / SCM。</li><li>论文写 4× patch、λ 10/1/50、1M 迭代；官方代码默认 patch 8、7/7/70/1、200k——第 10 页用 ckpt 字段核对。</li></ul></aside>
+</section>

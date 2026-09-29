@@ -9,7 +9,9 @@
   纯 HTML/CSS/JS，零外部依赖；file:// 直接打开。
   每个数字旁有 <!- src: 仓库路径 @commit -> 注释；口径以作战室 §7 00:1xZ「口径（定）」与 §8 为准。
   键位：→ / Space / PageDown / 点击 = 下一步；← / PageUp / Shift+点击 = 上一步；Home / End；
-        N = 讲者备注；P = 打印视图；A = 自动播放；F = 全屏；? = 帮助。URL #n 定位第 n 页。
+        N = 讲者备注；P = 打印视图；A = 自动播放；F = 全屏；? = 帮助。URL #n / 输入数字 = 定位第 n 页。
+  结论页之后为附录（Q&A 用，不在演讲流内；→ 在结论页停住，输入页码进入）。
+  源码：src/00-head.html + src/m??-*.html（主流）+ src/a??-*.html（附录）+ src/99-tail.html，由 tools/build.py 拼成本文件；请改 src/，不要直接改 index.html。
 -->
 <style>
 :root{
@@ -38,7 +40,7 @@ sup{font-size:.6em;vertical-align:super}
 .slide-video{padding:0}
 .slide-video .video-frame{position:absolute;left:112px;top:28px;width:1696px;height:954px;border:var(--bw) solid var(--ink);background:#000;overflow:hidden}
 .slide-video .video-frame video,.slide-video .video-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.slide-video .video-line{position:absolute;left:230px;right:200px;top:996px;font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-video .video-line{position:absolute;left:190px;right:210px;top:994px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slide::after{content:"";position:absolute;inset:0;border:14px solid var(--ink);pointer-events:none}
 
 /* ---- header / body / qualifier ---- */
@@ -114,10 +116,10 @@ tr.frag{transform:none}
 .vid .cap{position:absolute;left:0;bottom:0;background:var(--acc);color:var(--ink);font-family:var(--fh);font-size:22px;padding:4px 12px;z-index:2}
 
 /* ---- HUD ---- */
-#hud{position:fixed;left:0;right:0;bottom:0;height:18px;background:var(--ink);z-index:50}
+#hud{position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--ink);z-index:50}
 #bar{height:100%;width:0;background:var(--acc);transition:width .3s}
-#pager{position:fixed;right:18px;bottom:26px;font-family:var(--fm);font-size:20px;color:var(--paper);background:var(--ink);padding:4px 12px;z-index:50}
-#spk{position:fixed;left:18px;bottom:26px;font-family:var(--fh);font-size:20px;color:var(--ink);background:var(--acc);border:3px solid var(--ink);padding:3px 12px;z-index:50;letter-spacing:.05em}
+#pager{position:absolute;right:18px;bottom:26px;font-family:var(--fm);font-size:20px;color:var(--paper);background:var(--ink);padding:4px 12px;z-index:50}
+#spk{position:absolute;left:18px;bottom:26px;font-family:var(--fh);font-size:20px;color:var(--ink);background:var(--acc);border:3px solid var(--ink);padding:3px 12px;z-index:50;letter-spacing:.05em}
 #notes{position:fixed;top:0;right:0;bottom:18px;width:34vw;min-width:360px;background:var(--ink);color:var(--paper);padding:28px;font-size:20px;line-height:1.4;z-index:60;display:none;overflow:auto;border-left:8px solid var(--acc)}
 #notes.on{display:block}
 #notes h3{font-family:var(--fh);font-size:26px;margin-bottom:8px;color:var(--acc)}
@@ -186,267 +188,194 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .frag{transform:none}
 }
+
+/* ---- v2 主流页：大字、少字（03:3xZ：字数压迫感是大忌；每页 ≤120 字、≤3 要点、正文 ≥40px、来源行 28px 一行）---- */
+.v2{padding:60px 72px 120px 72px}
+.v2 .sh{margin-bottom:40px}
+.v2 .sh h2{font-size:84px;line-height:1.06}
+.v2 .tag{font-size:40px;padding:14px 20px 12px;top:380px}
+.v2 ul.l{font-size:56px;line-height:1.2}
+.v2 ul.l li{padding-left:80px;margin:0 0 44px}
+.v2 ul.l li::before{width:40px;height:40px;top:.18em}
+.v2 ul.l.mid{font-size:48px}.v2 ul.l.mid li{margin-bottom:34px}
+.v2 .src{position:absolute;left:168px;right:200px;bottom:44px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#333;font-weight:400}
+.v2 .src code{font-size:26px;padding:0 8px}
+.v2 .lim{position:absolute;left:72px;bottom:118px;display:inline-block;font-size:40px;line-height:1.2;border:6px solid var(--ink);padding:10px 24px;background:var(--paper);max-width:1776px;white-space:nowrap}
+.v2 .lim::before{content:"限定";background:var(--acc);padding:2px 12px;margin-right:18px;font-family:var(--fh);letter-spacing:.06em}
+.v2 .kpi{display:grid;gap:40px}
+.v2 .kpi .k{border:var(--bw) solid var(--ink);padding:30px 36px;background:var(--paper)}
+.v2 .kpi .k.acc{background:var(--acc)}.v2 .kpi .k.ink{background:var(--ink);color:var(--paper)}
+.v2 .kpi .v{font-family:var(--fm);font-weight:700;font-size:150px;line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v2 .kpi .l{font-family:var(--fh);font-size:44px;margin-top:18px;letter-spacing:.03em}
+.v2 .kpi .s{font-size:40px;margin-top:10px}
+.v2 .bars{gap:18px}
+.v2 .bars .row{grid-template-columns:340px 1fr 300px;font-size:44px;gap:24px}
+.v2 .bars .bar{height:64px;border-width:6px}
+.v2 .bars .h{font-family:var(--fh);font-size:40px;letter-spacing:.06em;margin:14px 0 4px}
+.v2 table.t{font-size:36px}
+.v2 table.t th{font-size:32px;padding:16px 22px}
+.v2 table.t td{padding:16px 22px}
+.v2 table.t td.n{font-size:36px}
+.v2 .sticker{font-size:40px;padding:8px 24px 6px;border-width:6px}
+.v2 .fig{border:var(--bw) solid var(--ink);background:#fff;display:block;overflow:hidden}
+.v2 .fig img{display:block}
+.v2 .vid .cap{display:none}
+.v2 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.v2 .cards .card{border:var(--bw) solid var(--ink);padding:34px 36px;background:var(--paper);min-height:520px}
+.v2 .cards .card .q{font-family:var(--fh);font-size:76px;line-height:1;margin:30px 0 26px;white-space:nowrap}
+.v2 .cards .card .a{font-size:40px;line-height:1.3}
+.v2 .kpi.three{grid-template-columns:1fr 1fr 1fr}.v2 .kpi.three .k{min-height:340px;display:flex;flex-direction:column;justify-content:center}.v2 .kpi.three .v{font-size:118px}
+.v2 .kpi.tall .k{min-height:560px;display:flex;flex-direction:column;justify-content:center}.v2 .kpi.tall .v{font-size:220px}
+.v2 .chainfb{padding:34px 40px}.v2 .chainfb .cf span{font-size:64px;line-height:1.72}
+/* 附录页：Q&A 用，允许密；分步全开 */
+.appx .frag{opacity:1;transform:none}
+.appx .abadge{position:absolute;right:72px;top:22px;background:var(--ink);color:var(--acc);font-family:var(--fh);font-size:26px;padding:6px 14px;letter-spacing:.08em;z-index:3}
 </style>
 <link rel="stylesheet" href="video.css"><!-- 归 C：视频页样式（media/ 同属 C） -->
 </head>
 <body>
 <div id="stage">
 <main id="deck">
-
-<!-- ============ 1 · 标题页 ============ -->
-<section class="slide" id="s1" data-t="box-iris" data-time="0:20" data-speaker="Speaker 1">
-  <div class="body" style="height:900px">
-    <div class="vid" data-video="01_title.mp4" style="position:absolute;left:0;top:0;width:1120px;height:620px">
+<!-- ============ 1 · 标题页（全场唯一出现姓名的页） ============ -->
+<section class="slide  v2" id="s1" data-t="box-iris" data-time="0:20" data-speaker="Speaker 1">
+  <div class="body" style="height:920px">
+    <div class="vid" data-video="01_title.mp4" style="position:absolute;left:0;top:0;width:1776px;height:600px">
       <div class="fb t1">
         <div class="t1w"><span>S</span><span>a</span><span>M</span><span>a</span><span>m</span></div>
-        <div class="t1sub">复现 · 归因 · 消融 · 视频 / 效率</div>
+        <div class="t1sub">复现 · 归因 · 消融 · 视频 / 效率</div><!-- src: 作战室 §0 项目卡 -->
         <i class="t1blk"></i><i class="t1cur"></i>
       </div>
       <video muted loop playsinline preload="none" poster="assets/poster_01.svg"></video>
-      <span class="cap">motion/01_title · 无视频时为 CSS 回退</span>
     </div>
-    <div style="position:absolute;left:1180px;top:0;width:600px">
-      <span class="sticker">AI3003 NNDL · Course Project</span>
-      <div class="box" style="margin-top:40px;font-size:34px;line-height:1.3">复现 <b>SaMam</b>（CVPR 2025）——Mamba 骨干的任意图像风格迁移；<!-- src: 作战室 §0 项目卡 -->
-        <br>复现 → 归因 → 消融 → 视频 / 效率扩展</div>
-      <div style="margin-top:40px"><span class="sticker inv r">答辩 · Week 14</span></div>
-    </div>
-    <div style="position:absolute;left:0;top:690px;right:0">
-      <div class="big" style="font-size:92px">区梓灏 · 庞一诺 · 姚堰水 · 陈梓涵 · 王思皓</div>
-      <div class="small" style="margin-top:14px">组长 区梓灏 · 5 人 · 讲者顺序未定（其余页以 Speaker 1–5 占位，见末页分段表）</div>
-    </div>
+    <div style="position:absolute;left:0;top:664px;right:0;font-family:var(--fh);font-size:84px;line-height:1.1">区梓灏 · 庞一诺 · 姚堰水 · 陈梓涵 · 王思皓</div>
+    <div style="position:absolute;left:0;top:806px"><span class="sticker">AI3003 NNDL</span>&nbsp;&nbsp;&nbsp;<span class="sticker inv r">答辩 · Week 14</span></div>
   </div>
-  <aside class="notes"><ul><li>一句话开场：我们复现 CVPR 2025 的 SaMam（Mamba 做任意风格迁移），并回答课程三问：能否复现、能否迁移、各组件贡献。</li><li>报组名与分工顺序（Speaker 1–5）。</li><li>注意：本页是全场唯一出现姓名的页面。</li></ul></aside>
+  <aside class="notes"><ul><li>一句话开场：我们复现 CVPR 2025 的 SaMam（Mamba 做任意风格迁移），回答课程三问：能否复现、能否搬走、谁在起作用。</li><li>报组名与讲者顺序（其余页以 Speaker 1–5 占位，分段表在附录 A15）。</li><li>本页是全场唯一出现姓名的页面；不含学号、邮箱。</li></ul></aside>
 </section>
 
-<!-- ============ 2 · 主张 + 课程三问 ============ -->
-<section class="slide" id="s2" data-t="wipe-left" data-time="0:45" data-speaker="Speaker 1">
-  <span class="tag">主张</span>
-  <header class="sh"><h2>官方 x8 权重在 512² 上<span class="hl">不复现</span>论文行；降到 256² 三列落入容差、CFSD 不符；<br>同协议下它<span class="hl">赢 LPIPS、不赢 FID / ArtFID</span></h2></header><!-- src: 作战室 §7 00:1xZ 口径（定）①④ -->
-  <div class="body cols c3" style="margin-top:36px">
-    <div class="box frag"><span class="sticker">课程问题 ①</span>
-      <div class="big" style="font-size:72px;margin:20px 0 10px">能复现吗？</div>
-      <p>R1：官方权重 × 3 图源 × 2 分辨率 × 3 网同协议</p><p class="small" style="margin-top:12px">→ 第 5–9 页</p></div>
-    <div class="box frag"><span class="sticker">课程问题 ②</span>
-      <div class="big" style="font-size:72px;margin:20px 0 10px">能搬走吗？</div>
-      <p>R3：视频时序一致性 + 分辨率效率基准 + 演示</p><p class="small" style="margin-top:12px">→ 第 14–17 页</p></div>
-    <div class="box frag"><span class="sticker">课程问题 ③</span>
-      <div class="big" style="font-size:72px;margin:20px 0 10px">谁在起作用？</div>
-      <p>R2：消融 (a)(b)(c)(d)(e)(e′)(e″) + 有效感受野</p><p class="small" style="margin-top:12px">→ 第 10–13 页</p></div>
+<!-- ============ 2 · 课程三问 ============ -->
+<section class="slide  v2" id="s2" data-t="wipe-left" data-time="0:30" data-speaker="Speaker 1">
+  <span class="tag">三问</span>
+  <header class="sh"><h2>三个问题</h2></header>
+  <div class="body cards">
+    <div class="card frag"><span class="sticker">①</span><div class="q">能复现吗？</div><div class="a">R1 · 官方权重 × 3 图源 × 2 分辨率</div></div>
+    <div class="card frag"><span class="sticker">②</span><div class="q">能搬走吗？</div><div class="a">R3 · 视频时序 + 效率基准</div></div>
+    <div class="card frag"><span class="sticker">③</span><div class="q">谁在起作用？</div><div class="a">R2 · 消融 + 有效感受野</div></div>
   </div>
-  <div class="frag" style="margin-top:36px;font-size:30px"><span class="sticker inv">方法学</span>&nbsp; 预注册判据 · 两账号 · 调度器 · 事故留痕 → 第 18 页；局限 → 第 19 页</div>
-  <p class="qual">所有数字可追溯到仓库 <code>results/</code>、<code>mech/</code>、<code>paper/paper_facts.md</code> 与作战室；措辞不超出作战室 §7 口径。</p>
-  <aside class="notes"><ul><li>先给结论，再说三问怎么对应到 R1/R2/R3。</li><li>强调「不复现」是 512² 下的判定；256² 是事后找到的协议变体（需作者确认）。</li><li>主结论：三图源 512² 上 x8 LPIPS 优于 StyTR²/AdaIN，FID/ArtFID 不占优。</li></ul></aside>
+  <p class="src">src: 作战室 §7 口径（定）①②④ · R1 → 第 6–10 页 · R2 → 第 11–15 页 · R3 → 第 16–20 页</p>
+  <aside class="notes"><ul><li>先给三问，再给答案的预告：512² 下官方 x8 权重不复现论文行；降到 256² 三列落入容差但 CFSD 不符；同协议下它赢 LPIPS、不赢 FID / ArtFID（口径①②④）。</li><li>R1 = 复现 + 归因（第 6–10 页）；R2 = 消融 (a)(b)(c)(d)(e)(e′)(e″) + 有效感受野（第 11–15 页）；R3 = 视频时序一致性 + 分辨率效率基准 + 演示（第 16–20 页）。</li><li>方法学与局限在第 21–22 页；所有数字可追溯到仓库 results/、mech/、paper/paper_facts.md 与作战室。</li></ul></aside>
 </section>
 
-<!-- ============ 3 · SaMam 是什么 ============ -->
-<section class="slide" id="s3" data-t="blinds" data-time="0:55" data-speaker="Speaker 1">
+<!-- ============ 3 · SaMam 方法总览（图） ============ -->
+<section class="slide  v2" id="s3" data-t="blinds" data-time="0:40" data-speaker="Speaker 1">
   <span class="tag">方法</span>
-  <header class="sh"><h2>SaMam：用 Mamba 做任意风格迁移——<span class="hl">线性复杂度</span>下的全局感受野，风格经 S7 / SAIN / SConv 注入解码器</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
-  <div class="body cols" style="grid-template-columns:1300px 1fr;margin-top:10px">
-    <div>
-      <div class="img frag" style="background:#fff"><img src="assets/method_overview.svg" alt="SaMam 方法总览（A：mech/figs/method_overview.svg，1600×770，四个风格注入点、消融标签 a–e、zigzag/光栅小图、损失框）" style="width:1300px;height:626px"></div><!-- src: mech/figs/method_overview.svg @25d759a（论文原文 + 上游 b0911ac file:line 注于 SVG 注释） -->
-      <div class="xs" style="margin-top:6px">方法总览（A 绘，按论文原文与官方代码 b0911ac 逐行核对；红字 = 消融点 a–e）· 结构默认：patch 8（x4 权重 4）· C=256 · N=16 · VSSM×2 + LoE · SAVSSG×2（各 SAVSSM×2）<!-- src: paper/paper_facts.md 结构段；method_overview.svg 注释 --></div>
-    </div>
-    <div>
-      <div class="vid" data-video="03_scan.mp4" style="height:246px">
-        <div class="fb scanfb">
-          <svg viewBox="0 0 640 400" width="100%" height="100%">
-            <g stroke="#f3f0e7" stroke-opacity=".35" stroke-width="2">
-              <path d="M80 40H560M80 100H560M80 160H560M80 220H560M80 280H560M80 340H560M80 40V340M160 40V340M240 40V340M320 40V340M400 40V340M480 40V340M560 40V340"/>
-            </g>
-            <polyline class="zz" points="110,70 530,70 530,130 110,130 110,190 530,190 530,250 110,250 110,310 530,310" fill="none" stroke="#ffe600" stroke-width="10" stroke-linejoin="miter"/>
-            <text x="80" y="385" fill="#f3f0e7" font-family="Impact,Arial Black,sans-serif" font-size="26">ZIGZAG SCAN · 4 DIRECTIONS</text>
-            <g class="dirs" fill="#ffe600" font-family="Impact,Arial Black,sans-serif" font-size="40"><text x="590" y="80">→</text><text x="590" y="150">←</text><text x="590" y="220">↓</text><text x="590" y="290">↑</text></g>
-          </svg>
-        </div>
-        <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
-        <span class="cap">motion/03_scan · 回退：SVG 描画</span>
-      </div>
-      <div class="box" style="margin-top:20px;font-size:24px;line-height:1.3;padding:18px 22px">
-        <ul class="l small" style="font-size:24px">
-          <li class="frag">token 序列长度 L 上 <b>O(L)</b>，注意力为 O(L²)——高分辨率的卖点</li>
-          <li class="frag">全局依赖靠 <b>四方向 zigzag 扫描</b>；局部靠 LoE / SConv / SCM</li>
-          <li class="frag">论文写 4× patch、λ 10/1/50、1M 迭代；<b>官方代码默认 patch 8、7/7/70/1、200k</b> → 第 8 页</li><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
-        </ul>
-      </div>
-    </div>
-  </div>
-  <p class="qual">结构与记号按 <code>paper/paper_facts.md</code> 与 <code>mech/figs/method_overview.svg</code>（论文原文 + 官方代码逐项核对）；"Highlight" 未核到出处，不写。</p>
-  <aside class="notes"><ul><li>一句话：把图像切 patch → Mamba 编码器 → 风格通过 S7（预测 A、D）/SAIN/SConv/SCM 注入到 Mamba 解码器；图上红字 a–e 就是我们的五个消融点。</li><li>指右上：四方向 zigzag 扫描是"全局感受野 + 线性复杂度"的来源。</li><li>埋伏笔：论文超参与官方代码默认值不同（第 8 页 ckpt 元数据会印证）。</li></ul></aside>
+  <header class="sh"><h2>SaMam：Mamba 风格迁移</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
+  <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam 方法总览（A：mech/figs/method_overview.svg，1600×770，四个风格注入点、消融标签 a–e、zigzag/光栅小图、损失框）" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a（论文原文 + 上游 b0911ac file:line 注于 SVG 注释） -->
+  <p class="src">图：mech/figs/method_overview.svg（A 绘，论文原文 + 官方代码 b0911ac 逐项核对）· 红字 = 消融点 a–e</p>
+  <aside class="notes"><ul><li>一句话：图像切 patch → Mamba 编码器（VSSM×2 + LoE）→ 风格通过 S7（预测 A、D）/ SAIN / SConv / SCM 注入 Mamba 解码器（SAVSSG×2，各 SAVSSM×2）→ 上采样解码。</li><li>图上红字 a–e 就是我们的五个消融点：(a) zigzag→光栅、(b) 去 LoE、(c) SAIN→IN、(d) patch 8→4、(e)(e′) identity 损失。</li><li>结构默认：patch 8（x4 权重 4）、C=256、N=16；损失 VGG-19：L = L_c + λ_s L_s + λ_id1 L_id1 + λ_id2 L_id2。</li><li>"Highlight" 未核到出处，不写。</li></ul></aside>
 </section>
 
-<!-- ============ 4 · 复现协议与流水线 ============ -->
-<section class="slide" id="s4" data-t="slide-in" data-time="0:40" data-speaker="Speaker 1">
+<!-- ============ 4 · 方法要点 + 扫描动画 ============ -->
+<section class="slide  v2" id="s4" data-t="slide-in" data-time="0:35" data-speaker="Speaker 1">
+  <span class="tag">方法</span>
+  <header class="sh"><h2>线性复杂度 · 全局感受野</h2></header><!-- src: paper/paper_facts.md 结构段 -->
+  <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
+    <div class="vid" data-video="03_scan.mp4" style="height:540px">
+      <div class="fb scanfb">
+        <svg viewBox="0 0 640 400" width="100%" height="100%">
+          <g stroke="#f3f0e7" stroke-opacity=".35" stroke-width="2">
+            <path d="M80 40H560M80 100H560M80 160H560M80 220H560M80 280H560M80 340H560M80 40V340M160 40V340M240 40V340M320 40V340M400 40V340M480 40V340M560 40V340"/>
+          </g>
+          <polyline class="zz" points="110,70 530,70 530,130 110,130 110,190 530,190 530,250 110,250 110,310 530,310" fill="none" stroke="#ffe600" stroke-width="10" stroke-linejoin="miter"/>
+          <text x="80" y="385" fill="#f3f0e7" font-family="Impact,Arial Black,sans-serif" font-size="40">ZIGZAG · 4 DIRECTIONS</text>
+          <g class="dirs" fill="#ffe600" font-family="Impact,Arial Black,sans-serif" font-size="40"><text x="590" y="80">→</text><text x="590" y="150">←</text><text x="590" y="220">↓</text><text x="590" y="290">↑</text></g>
+        </svg>
+      </div>
+      <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
+    </div>
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">线性 O(L) vs 注意力 O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
+      <li class="frag">四方向 zigzag 扫描</li>
+      <li class="frag">S7 · SAIN · SConv 注入风格</li>
+    </ul>
+  </div>
+  <div class="lim">论文超参 ≠ 官方代码默认 → 第 10 页</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
+  <p class="src">src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退）</p>
+  <aside class="notes"><ul><li>token 序列长度 L 上状态空间递推是 O(L)，注意力是 O(L²)——这是高分辨率的卖点，第 17 页效率折线会验证斜率。</li><li>全局依赖靠四方向 zigzag 扫描（左图：蛇形走完整个 patch 网格）；局部靠 LoE / SConv / SCM。</li><li>论文写 4× patch、λ 10/1/50、1M 迭代；官方代码默认 patch 8、7/7/70/1、200k——第 10 页用 ckpt 字段核对。</li></ul></aside>
+</section>
+
+<!-- ============ 5 · 复现协议 ============ -->
+<section class="slide  v2" id="s5" data-t="wipe-up" data-time="0:35" data-speaker="Speaker 1">
   <span class="tag">协议</span>
-  <header class="sh"><h2><span class="n cu" data-v="44" data-d="0">44</span> 个 Kaggle kernel、两个账号、一个调度器：<br>把复现做成一条<span class="hl">可审计的流水线</span>——判据先写死，再看数</h2></header><!-- src: results/r*/raw/ 下 slug 目录计数 @18a2bf2 = 44 -->
-  <div class="body" style="margin-top:20px">
-    <div class="img" style="background:var(--paper)">
-    <svg viewBox="0 0 1776 300" width="1776" height="300" font-family="Helvetica Neue,Arial,Noto Sans SC,sans-serif" font-size="26" font-weight="700">
-      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0a0a0a"/></marker></defs>
-      <g class="frag"><rect x="20" y="40" width="300" height="200" fill="#ffe600" stroke="#0a0a0a" stroke-width="8"/><text x="170" y="100" text-anchor="middle" font-size="32">① 预注册判据</text><text x="170" y="150" text-anchor="middle" font-size="22">CRITERIA 写进脚本</text><text x="170" y="185" text-anchor="middle" font-size="20" font-family="Courier New,monospace">seed_pair.py · styleid_eval.py</text><text x="170" y="215" text-anchor="middle" font-size="20" font-family="Courier New,monospace">abl_e2_plot.py</text></g><!-- src: 作战室 §7 预注册判据条目 -->
-      <line x1="320" y1="140" x2="372" y2="140" stroke="#0a0a0a" stroke-width="8" marker-end="url(#ar2)"/>
-      <g class="frag"><rect x="380" y="40" width="300" height="200" fill="none" stroke="#0a0a0a" stroke-width="8"/><text x="530" y="100" text-anchor="middle" font-size="32">② Kaggle kernel</text><text x="530" y="150" text-anchor="middle" font-size="22">st-*（账号 A）→ lab-*（账号 B）</text><text x="530" y="185" text-anchor="middle" font-size="22">T4 · 生成器 common/</text><text x="530" y="215" text-anchor="middle" font-size="20" font-family="Courier New,monospace">A.json 登记 needH / timeout</text></g><!-- src: 作战室 §7 双账号条目 -->
-      <line x1="680" y1="140" x2="732" y2="140" stroke="#0a0a0a" stroke-width="8" marker-end="url(#ar2)"/>
-      <g class="frag"><rect x="740" y="40" width="300" height="200" fill="none" stroke="#0a0a0a" stroke-width="8"/><text x="890" y="100" text-anchor="middle" font-size="32">③ 调度器</text><text x="890" y="150" text-anchor="middle" font-size="22">cron 轮询 · 依赖链 · 自动推 / 取回</text><text x="890" y="185" text-anchor="middle" font-size="22">sched-bot 提交到 main</text><text x="890" y="215" text-anchor="middle" font-size="20" font-family="Courier New,monospace">plan.json · state.json</text></g><!-- src: 作战室 §7 调度链条目 -->
-      <line x1="1040" y1="140" x2="1092" y2="140" stroke="#0a0a0a" stroke-width="8" marker-end="url(#ar2)"/>
-      <g class="frag"><rect x="1100" y="40" width="300" height="200" fill="none" stroke="#0a0a0a" stroke-width="8"/><text x="1250" y="100" text-anchor="middle" font-size="32">④ raw 落仓</text><text x="1250" y="150" text-anchor="middle" font-size="22">results/r*/raw/&lt;slug&gt;/</text><text x="1250" y="185" text-anchor="middle" font-size="22">summary.json · metrics · 图</text><text x="1250" y="215" text-anchor="middle" font-size="20" font-family="Courier New,monospace">git = 唯一真源</text></g>
-      <line x1="1400" y1="140" x2="1452" y2="140" stroke="#0a0a0a" stroke-width="8" marker-end="url(#ar2)"/>
-      <g class="frag"><rect x="1460" y="40" width="300" height="200" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="8"/><text x="1610" y="100" text-anchor="middle" font-size="32" fill="#f3f0e7">⑤ 聚合 → 口径</text><text x="1610" y="150" text-anchor="middle" font-size="22" fill="#f3f0e7">results/*.md 报告</text><text x="1610" y="185" text-anchor="middle" font-size="22" fill="#f3f0e7">作战室 §7「口径（定）」</text><text x="1610" y="215" text-anchor="middle" font-size="22" fill="#ffe600">→ 论文 / slides</text></g>
-    </svg>
-    </div>
-    <div class="cols c3" style="margin-top:28px">
-      <div class="box frag"><span class="sticker">评测协议</span>
-        <p style="margin-top:14px"><b class="n">20</b> 内容 × <b class="n">40</b> 风格 = <b class="n">800</b> 张输出，<b>512²</b>；<!-- src: results/r1/gap_attribution.md（StyleID 协议 20+40）；作战室 §7 20:5xZ -->
-        FID 参考 = 40 张风格图（N<sub>r</sub>=40）<!-- src: results/r1/gap_attribution.md §quartz-01 -->
-        <br><span class="small">LPIPS · FID · ArtFID · CFSD · VGG 内容/风格 · SSIM · 延迟</span></p></div>
-      <div class="box frag"><span class="sticker">GPU 墙钟（账号 A，本周）</span>
-        <p class="n" style="margin-top:14px;font-size:30px">A 1.10 h · B ≈23.4 h · C 0.63 h · E ≈0.05 h</p><!-- src: 作战室 §7 GPU 墙钟条目 -->
-        <p class="small">账号 A 配额 <span class="n">29.506 / 30 h</span> 用尽 → 账号 B 30 h（lab-* kernel）</p><!-- src: 作战室 §7 双账号条目 -->
-      </div>
-      <div class="box frag"><span class="sticker">三个"不"</span>
-        <ul class="l" style="margin-top:14px;font-size:28px"><li>不先看数再定判据</li><li>不改口径去凑论文</li><li>不写"接近论文"（CFSD 只报数字）</li></ul><!-- src: 作战室 §7 00:1xZ 口径（定） -->
-      </div>
-    </div>
+  <header class="sh"><h2>复现协议：判据先写死</h2></header><!-- src: 作战室 §7 预注册判据条目 -->
+  <div class="body cols" style="grid-template-columns:720px 1fr;gap:56px">
+    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">次训练 / 评测作业</div><div class="s">单卡 T4 GPU · 合计 ≈40 h</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：gpu:true 全部状态 44 个作业，wallH 合计 40.147 h（40 完成 / 2 时间盒 / 2 失败） -->
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">20 内容 × 40 风格 = 800 张 · 512²</li><!-- src: results/r1/gap_attribution.md（StyleID 协议 20+40）；作战室 §7 20:5xZ -->
+      <li class="frag">LPIPS · FID · ArtFID · CFSD</li>
+      <li class="frag">容差 0.02 / 2.0 / 3.0 出数前写死</li><!-- src: results/r1/raw/lab-quartz-04 styleid_eval.py CRITERIA -->
+    </ul>
   </div>
-  <p class="qual">kernel 数按 <code>results/r*/raw/</code> 目录计（@18a2bf2：44 个 slug，另有 orch 冒烟 1 个；其后 quartz-06 等继续落仓）。</p>
-  <aside class="notes"><ul><li>流水线五步：判据 → kernel → 调度器 → raw 落仓 → 聚合口径。</li><li>协议：20×40=800 张、512²、40 张风格图作 FID 参考——这是后面"参考池敏感"的伏笔。</li><li>账号 A 30 小时用尽后切到账号 B；一切 raw 进 git，沙箱丢了也不怕（第 17 页）。</li></ul></aside>
+  <p class="src">src: orch/state.json @0b699e3 + tools/gpu_hours.py（44 个 GPU 作业 · 40.147 h）· quartz-04 CRITERIA</p>
+  <aside class="notes"><ul><li>流水线：判据 → 训练 / 评测作业 → 作业调度器（cron 轮询、依赖链、自动推 / 取回）→ raw 落仓 → 聚合口径（附录 A12）。</li><li>算力：单卡 T4 GPU，44 次作业合计 ≈40 GPU-hours（40 完成、2 时间盒停止、2 失败；数字来自 orch/state.json，tools/gpu_hours.py 算）。</li><li>协议：20×40 = 800 张、512²、FID 参考 = 40 张风格图——这是后面"参考池敏感"的伏笔。</li><li>三个"不"：不先看数再定判据；不改口径去凑论文；不写"接近论文"（CFSD 只报数字）。</li></ul></aside>
 </section>
 
-<!-- ============ 5 · R1 官方权重 vs 论文行 ============ -->
-<section class="slide" id="s5" data-t="wipe-up" data-time="0:45" data-speaker="Speaker 2">
-  <span class="tag">R1 · 复现</span>
-  <header class="sh"><h2>512² 下官方 x8 权重：LPIPS <span class="n">0.4695</span> / FID <span class="n">24.11</span> / ArtFID <span class="n">36.89</span>——<span class="hl">三列全在论文行之外</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；论文行 paper/paper_facts.md §7 Table 1 -->
-  <div class="body cols" style="grid-template-columns:560px 1fr;margin-top:10px">
-    <div>
-      <div class="box ink" style="padding:20px 28px">
-        <div class="xs" style="color:var(--acc);font-family:var(--fh);font-size:24px;letter-spacing:.06em">Δ = 我们 x8@512² − 论文 Table 1</div>
-        <div class="big n" style="font-size:96px;margin-top:6px">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="small">LPIPS（容差 ±0.02）</div><!-- src: results/r1/gap_attribution.md §1C；容差 quartz-04 CRITERIA -->
-        <div class="big n" style="font-size:96px;margin-top:10px">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="small">FID（容差 ±2.0）</div>
-        <div class="big n" style="font-size:96px;margin-top:10px">+<span class="cu" data-v="10.38" data-d="2">10.38</span></div><div class="small">ArtFID（容差 ±3.0）</div>
-      </div>
-      <div class="frag" style="margin-top:24px"><span class="sticker">参数量对得上</span> <span class="n" style="font-size:28px">thop 18.568 M vs 论文 18.50 M（+0.4%）</span></div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 -->
-    </div>
-    <div>
-      <table class="t">
-        <thead><tr><th>模型 · 分辨率</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>延迟 s</th></tr></thead>
-        <tbody>
-          <tr class="dim"><td>论文 Table 1 · SaMam</td><td class="n">0.3884</td><td class="n">17.946</td><td class="n">26.305</td><td class="n">0.2703</td><td class="n">0.034</td></tr><!-- src: paper/paper_facts.md §7 Table 1 p.6 -->
-          <tr class="acc frag"><td><b>我们 · x8 @ 512²</b></td><td class="n"><span class="cu" data-v="0.4695" data-d="4">0.4695</span></td><td class="n"><span class="cu" data-v="24.11" data-d="2">24.11</span></td><td class="n"><span class="cu" data-v="36.89" data-d="2">36.89</span></td><td class="n">0.1341</td><td class="n">0.133</td></tr><!-- src: results/r1/metrics_table.md x8@512（T4） -->
-          <tr class="frag"><td>我们 · x8 @ 256²</td><td class="n">0.4353</td><td class="n">21.64</td><td class="n">32.50</td><td class="n">0.0684</td><td class="n">0.050</td></tr><!-- src: results/r1/metrics_table.md x8@256 -->
-          <tr class="frag"><td>我们 · x4 @ 512²</td><td class="n">0.5327</td><td class="n">21.28</td><td class="n">34.15</td><td class="n">0.1826</td><td class="n">0.412</td></tr><!-- src: results/r1/metrics_table.md x4@512 -->
-          <tr class="frag"><td>我们 · x4 @ 256²</td><td class="n">0.4984</td><td class="n">22.45</td><td class="n">35.14</td><td class="n">0.0890</td><td class="n">—</td></tr><!-- src: results/r1/metrics_table.md x4@256（延迟未列） -->
-        </tbody>
-      </table>
-      <div class="cols c2" style="margin-top:24px">
-        <div class="box frag small"><b>协议</b>：20 内容 × 40 风格 = 800 张；内容 512² / 256²；T4 单卡；参数 numel x8 <span class="n">19.772 M</span>、x4 <span class="n">20.141 M</span>；thop MACs <span class="n">30.65 / 103.86 G</span>（论文 77.1 G，口径不明）。<!-- src: results/r1/metrics_table.md；results/r3/REPORT_LAB.md §2 --></div>
-        <div class="box frag small"><b>论文的空白</b>：Table 1 没写评测分辨率与图集（<code>paper_facts.md</code> §5 第 58 行）；基线"following their official code with default configurations"。<!-- src: paper/paper_facts.md §5 第 58 行；§11 原句 --></div>
-      </div>
+<!-- ============ 6 · R1 · 512² 不复现 ============ -->
+<section class="slide  v2" id="s6" data-t="tiles" data-time="0:35" data-speaker="Speaker 2">
+  <span class="tag">R1</span>
+  <header class="sh"><h2>512²：官方 x8 <span class="hl">不复现</span>论文行</h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；作战室 §7 00:1xZ 口径① -->
+  <div class="body">
+    <div style="margin-bottom:36px"><span class="sticker">Δ = 我们 x8@512² − 论文 Table 1</span></div>
+    <div class="kpi three">
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="l">LPIPS · 容差 ±0.02</div></div><!-- src: results/r1/gap_attribution.md §1C；0.4695 − 0.3884 -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="l">FID · 容差 ±2.0</div></div><!-- src: 24.11 − 17.946（paper_facts.md §7 Table 1） -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="10.38" data-d="2">10.38</span></div><div class="l">ArtFID · 容差 ±3.0</div></div><!-- src: 36.89 − 26.305 -->
     </div>
   </div>
-  <p class="qual">口径①：512² 下任何协议发布 x8 都不复现论文行。参数量对上而指标对不上——差距在别处，下一页归因。</p>
-  <aside class="notes"><ul><li>左侧三个 Δ 全部出界（容差是预注册的 ±0.02 / ±2 / ±3）。</li><li>表：x8/x4 各两个分辨率；256² 的数更好——伏笔到第 7 页。</li><li>参数量 18.568 M 对论文 18.50 M 对得上，说明权重结构没错，差在训练或评测协议。</li></ul></aside>
+  <div class="lim">参数量 18.568 M 对上论文 18.50 M</div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 thop（+0.4%） -->
+  <p class="src">src: results/r1/metrics_table.md @18a2bf2 · paper_facts.md §7 Table 1 · 附录 A1</p>
+  <aside class="notes"><ul><li>官方 x8 权重、512²、我们的集：LPIPS 0.4695 / FID 24.11 / ArtFID 36.89 / CFSD 0.1341 / 0.133 s；论文 Table 1：0.3884 / 17.946 / 26.305 / 0.2703 / 0.034 s。三个 Δ 全部出预注册容差（±0.02 / ±2 / ±3）。</li><li>x8@256² 0.4353 / 21.64 / 32.50；x4@512² 0.5327 / 21.28 / 34.15；x4@256² 0.4984 / 22.45 / 35.14——256² 的数更好，伏笔到下一页。</li><li>参数量 thop 18.568 M 对论文 18.50 M（+0.4%）对得上：权重结构没错，差在训练或评测协议。numel 19.772 / 20.141 M；MACs 30.65 / 103.86 G（论文 77.1 G 口径不明）。</li><li>论文的空白：Table 1 没写评测分辨率与图集（paper_facts.md §5 第 58 行）。</li></ul></aside>
 </section>
 
-<!-- ============ 6 · 归因链 ============ -->
-<section class="slide" id="s6" data-t="tiles" data-time="1:00" data-speaker="Speaker 2">
-  <span class="tag">R1 · 归因</span>
-  <header class="sh"><h2>差幅<span class="hl">不同量级</span>——SaMam 一侧另有原因：四条候选，逐层排除</h2></header><!-- src: results/r1/gap_attribution.md；作战室 §7 20:3xZ ③ -->
-  <div class="body cols" style="grid-template-columns:1120px 1fr;margin-top:6px">
-    <div>
-      <div class="box acc" style="padding:16px 24px;font-size:28px"><b>事实</b>：我们 − 论文 &nbsp;SaMam <span class="n">+0.0797 / +6.04 / +10.38</span>；StyTR² <span class="n">+0.0352 / −4.08 / −5.34</span>（符号相反）→ 不能用一个协议偏移平移两行。</div><!-- src: results/r1/gap_attribution.md §1C；作战室 §7 20:3xZ ③ -->
-      <ul class="l" style="margin-top:18px;font-size:26px;line-height:1.28">
-        <li class="frag x"><b>候选 (2) 三网 FID 排序随参考池翻转？</b><br><span class="small">quartz-01：N<sub>r</sub> 40→1000，x8 FID <span class="n">28.40→14.37</span>、LPIPS <span class="n">0.442–0.449</span> 不动；quartz-03 四网同池 N<sub>r</sub>=40/200/1000，x8 FID <span class="n">28.40 / 19.78 / 15.64</span> 始终最高，x8&lt;StyTR² 频率 <span class="n">0.0</span></span> <span class="sticker inv" style="font-size:24px">排除</span></li><!-- src: results/r1/gap_attribution.md quartz-01/quartz-03 -->
-        <li class="frag x"><b>候选 (4) 论文基线行非同集重测（抄自 StyleID）？</b><br><span class="small">D 逐位核：SaMam Table 1 的 StyleID/StyTR² 行 vs StyleID 自报 <span class="n">0/8</span> 格相同；两表共有 6 基线 <span class="n">0/24</span> 格相同</span> <span class="sticker inv" style="font-size:24px">排除</span></li><!-- src: paper/paper_facts.md §11；作战室 §7 20:3xZ D 核 -->
-        <li class="frag x"><b>候选 (3) 图源 / 评测协议？</b><br><span class="small">quartz-04 StyleID 公开集（20+40，全 512²）：x8 <span class="n">0.4845 / 21.33 / 33.15</span> 否；StyTR² <span class="n">0.5445 / 19.15 / 31.12</span> 否 → neither_close；图源只让四网共同平移 ΔFID <span class="n">−1.2…−2.7</span></span> <span class="sticker" style="font-size:24px">512² 排除 → 256² 见下页</span></li><!-- src: results/r1/gap_attribution.md quartz-04；results/r1/raw/lab-quartz-04/artifacts/report.md -->
-        <li class="frag"><b>候选 (1) 发布 x8 ≠ 论文报告的模型？</b><br><span class="small">ckpt 字段证实配置差（第 8 页）= 事实；是否解释差距 = 无法判定；256² 变体下非必需</span> <span class="sticker inv" style="font-size:24px">未判定 · 非必需</span></li><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
-      </ul>
-    </div>
-    <div>
-      <div class="vid" data-video="06_chain.mp4" style="height:330px">
-        <div class="fb chainfb">
-          <div class="cf"><span>(2) 参考池</span><span>(4) 抄表</span><span>(3) 图源@512²</span><span>(1) 权重≠模型</span></div>
-        </div>
-        <video muted loop playsinline preload="none" poster="assets/poster_06.svg"></video>
-        <span class="cap">motion/06_chain · 回退：CSS 划除循环</span>
-      </div>
-      <div class="box frag" style="margin-top:22px;font-size:26px;line-height:1.35"><span class="sticker">管线锚</span>
-        <p style="margin-top:12px">我们跑的 StyTR² 对 StyleID 论文自表 StyTR² 行：LPIPS <span class="n">−0.0000</span> · CFSD <span class="n">−0.0000</span> · FID <span class="n">+0.26</span> · ArtFID <span class="n">+0.40</span></p><!-- src: results/r1/gap_attribution.md 附加锚（quartz-04 vs StyleID Table 1 StyTR² 列 0.5445/18.890/30.720/0.3011） -->
-        <p class="small" style="margin-top:8px">→ 我们的评测管线 = StyleID 协议，差距不在我们的尺子上。</p></div>
+<!-- ============ 7 · R1 · 256² 变体 ============ -->
+<section class="slide  v2" id="s7" data-t="push-up" data-time="0:35" data-speaker="Speaker 2">
+  <span class="tag">R1</span>
+  <header class="sh"><h2>降到 256²：三列<span class="hl">落入容差</span></h2></header><!-- src: results/r1/protocol_set_512.md（lab-quartz-05）；作战室 §7 00:1xZ 口径② -->
+  <div class="body">
+    <div style="margin-bottom:36px"><span class="sticker">Δ = x8 · 内容 / 输出 / 评测 256² − 论文</span></div>
+    <div class="kpi three">
+      <div class="k frag"><div class="v">+<span class="cu" data-v="0.0010" data-d="4">0.0010</span></div><div class="l">LPIPS · 容差 ±0.02</div></div><!-- src: 0.3894 − 0.3884（protocol_set_512.md x8·B） -->
+      <div class="k frag"><div class="v">+<span class="cu" data-v="1.25" data-d="2">1.25</span></div><div class="l">FID · 容差 ±2.0</div></div><!-- src: 19.20 − 17.946 -->
+      <div class="k frag"><div class="v">+<span class="cu" data-v="1.76" data-d="2">1.76</span></div><div class="l">ArtFID · 容差 ±3.0</div></div><!-- src: 28.06 − 26.305 -->
     </div>
   </div>
-  <p class="qual">候选 (1) 只写"未判定、非必需"；不写"发布权重复现不出论文行"。（口径③）</p>
-  <aside class="notes"><ul><li>先说事实：SaMam 与 StyTR² 的差幅符号相反，不能是一个统一的协议偏移。</li><li>逐条：参考池——排序不翻转；抄表——0/24；图源——四网共同平移，512² 仍不靠近；剩下的 (1) 不判定。</li><li>右下"管线锚"：我们的 StyTR² 数字与 StyleID 论文自表几乎逐位相同，尺子是对的。</li></ul></aside>
+  <div class="lim">CFSD 不符 · 事后找到 · 需作者确认</div><!-- src: CFSD 0.0895 vs 论文 0.2703；口径② -->
+  <p class="src">src: results/r1/protocol_set_512.md（quartz-05）· variant_set_256.md @cca2148 · 附录 A3</p>
+  <aside class="notes"><ul><li>唯一让三列同时进容差的做法：内容、输出、评测全部 256²（x8·B：0.3894 / 19.20 / 28.06）。上游默认（风格短边 256、内容 512²）x8·A 0.4650 / 21.14 / 32.43 仍出界。</li><li>但 CFSD 0.0895 对论文 0.2703 不符；FID 的另一种读数（参考 = 输入 256²）Δ +2.03 出界 0.03——所以叫"事后找到的协议变体，需作者确认"，不叫"首要来源"。</li><li>quartz-06 同一变体四网：x8 − StyTR² 成对 LPIPS −0.0788（胜 98.4%）、x8 − AdaIN −0.1431（99.6%）；512² 时 −0.060 / 91.8%、−0.123 / 96.9% → 主结论两个分辨率都成立。StyTR²@256（0.4682 / 18.03 / 27.94）不靠近论文 StyTR² 行 → 变体解释得了 x8 行、解释不了 StyTR² 行，不是论文整表协议。</li><li>旁证：论文 Table III 十二行 ArtFID 26.29–29.72 与 x8@256² 同量程。</li></ul></aside>
 </section>
 
-<!-- ============ 7 · 256² 变体 ============ -->
-<section class="slide" id="s7" data-t="push-up" data-time="0:45" data-speaker="Speaker 2">
-  <span class="tag">R1 · 协议</span>
-  <header class="sh"><h2>把内容 / 输出 / 评测都降到 256²：三列<span class="hl">落入容差</span>（Δ <span class="n">+0.0010 / +1.25 / +1.76</span>），CFSD 不符</h2></header><!-- src: results/r1/protocol_set_512.md（lab-quartz-05）；作战室 §7 00:1xZ -->
-  <div class="body cols" style="grid-template-columns:1fr 620px;margin-top:6px">
-    <div>
-      <table class="t">
-        <thead><tr><th>StyleID 公开集 · 发布权重</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th></tr></thead>
-        <tbody>
-          <tr class="dim"><td>论文 Table 1 · SaMam</td><td class="n">0.3884</td><td class="n">17.946</td><td class="n">26.305</td><td class="n">0.2703</td></tr><!-- src: paper/paper_facts.md §7 -->
-          <tr class="frag"><td>x8 · A 上游默认（风格短边 256、内容 512²）</td><td class="n">0.4650</td><td class="n">21.14</td><td class="n">32.43</td><td class="n">0.2926</td></tr><!-- src: results/r1/protocol_set_512.md x8·A -->
-          <tr class="acc frag"><td><b>x8 · B 变体（内容/输出/评测 256²）</b></td><td class="n ok"><span class="cu" data-v="0.3894" data-d="4">0.3894</span></td><td class="n ok"><span class="cu" data-v="19.20" data-d="2">19.20</span></td><td class="n ok"><span class="cu" data-v="28.06" data-d="2">28.06</span></td><td class="n bad">0.0895</td></tr><!-- src: results/r1/protocol_set_512.md x8·B（FID 参考=原图读数） -->
-          <tr class="frag"><td>x4 · A 上游默认</td><td class="n">0.5179</td><td class="n">19.22</td><td class="n">30.70</td><td class="n">—</td></tr><!-- src: results/r1/protocol_set_512.md x4·A -->
-          <tr class="frag"><td>x4 · B 变体 256²</td><td class="n">0.4486</td><td class="n">20.58</td><td class="n">31.26</td><td class="n">—</td></tr><!-- src: results/r1/protocol_set_512.md x4·B -->
-          <tr class="frag dim"><td>论文 Table 1 · StyTR²</td><td class="n">0.4992</td><td class="n">25.204</td><td class="n">39.285</td><td class="n">0.4226</td></tr><!-- src: paper/paper_facts.md §7 -->
-          <tr class="frag"><td>StyTR² · 同一 256² 变体（quartz-06）</td><td class="n">0.4682</td><td class="n">18.03</td><td class="n">27.94</td><td class="n">—</td></tr><!-- src: results/r1/variant_set_256.md @cca2148（协调者转述首读） -->
-        </tbody>
-      </table>
-      <div class="frag" style="margin-top:16px;font-size:24px"><span class="sticker inv" style="font-size:24px">预注册容差</span>&nbsp; |ΔLPIPS| ≤ <span class="n">0.02</span> 且 |ΔFID| ≤ <span class="n">2.0</span> 且 |ΔArtFID| ≤ <span class="n">3.0</span>（写死在 CRITERIA，出数前）<!-- src: results/r1/raw/lab-quartz-04 styleid_eval.py CRITERIA；作战室 §7 20:5xZ --></div>
-      <div class="frag xs" style="margin-top:10px">FID 另一读数（参考 = 输入 256²）Δ <span class="n">+2.03</span>，出界 <span class="n">0.03</span>；风格尺寸几乎不起作用（对 quartz-04 ΔLPIPS <span class="n">−0.019</span> / ΔFID <span class="n">−0.19</span>）。<!-- src: results/r1/protocol_set_512.md；作战室 §7 00:1xZ --></div>
-    </div>
-    <div>
-      <div class="img" style="height:210px;overflow:hidden"><img src="assets/q05_comparison_grid.svg" alt="quartz-05 对比网格：行=内容/风格对，列=内容、风格、x8、StyTR²、AdaIN、x4" style="height:100%;width:100%;object-fit:cover;object-position:top"></div>
-      <div class="xs" style="margin-top:4px">lab-quartz-05 输出网格（StyleID 公开集）· 列：内容 · 风格 · x8 · StyTR² · AdaIN · x4</div>
-      <div class="box frag" style="margin-top:12px;font-size:22px;line-height:1.3;padding:14px 18px"><span class="sticker" style="font-size:21px">quartz-06 · 同一 256² 变体四网</span>
-        <p style="margin-top:8px">x8 − StyTR² 成对 LPIPS <span class="n">−0.0788</span>（胜 98.4%）、x8 − AdaIN <span class="n">−0.1431</span>（99.6%）；512² 时 <span class="n">−0.060 / 91.8%</span>、<span class="n">−0.123 / 96.9%</span> → 主结论在两个分辨率都成立。</p><!-- src: results/r1/variant_set_256.md @cca2148 (i) -->
-        <p style="margin-top:6px">FID(原图参考) AdaIN <span class="n">17.93</span> &lt; StyTR² <span class="n">18.03</span> &lt; x8 <span class="n">19.20</span> &lt; x4 <span class="n">20.58</span>；ArtFID StyTR² <span class="n">27.94</span> &lt; x8 <span class="n">28.06</span> &lt; AdaIN <span class="n">29.01</span>。</p><!-- src: results/r1/variant_set_256.md @cca2148 (ii) -->
-        <p style="margin-top:6px"><b>StyTR²@256 不靠近论文 StyTR² 行</b> → 变体解释得了 x8 行、解释不了 StyTR² 行，<b>不是论文整表协议</b>。</p><!-- src: results/r1/variant_set_256.md @cca2148 (iii) --></div>
-      <div class="frag xs" style="margin-top:8px"><b>旁证</b>：论文 Table III 十二行 ArtFID <span class="n">26.29–29.72</span> 与 x8@256² 同量程；论文未写 Table 1 评测分辨率。<!-- src: paper/paper_facts.md §5 第 58 行；作战室 §7 00:1xZ 旁证 --></div>
+<!-- ============ 8 · R1 · 归因链（视频位 06_chain） ============ -->
+<section class="slide  v2" id="s8" data-t="wipe-diag" data-time="0:55" data-speaker="Speaker 2">
+  <span class="tag">R1</span>
+  <header class="sh"><h2>四条候选，逐层排除</h2></header><!-- src: results/r1/gap_attribution.md；作战室 §7 20:3xZ ③ -->
+  <div class="body">
+    <div style="margin-bottom:30px"><span class="sticker">我们 − 论文：SaMam +10.38，StyTR² −5.34 → 符号相反</span></div><!-- src: ArtFID Δ，results/r1/gap_attribution.md §1C（StyTR² +0.0352 / −4.08 / −5.34） -->
+    <div class="vid" data-video="06_chain.mp4" style="height:520px">
+      <div class="fb chainfb"><div class="cf">
+        <span>(2) 参考池翻转 → 排除</span><!-- src: gap_attribution.md quartz-01 / quartz-03 -->
+        <span>(4) 抄自 StyleID → 排除</span><!-- src: paper_facts.md §11 D 逐位核 0/8、0/24 -->
+        <span>(3) 图源 / 协议 → 512² 排除 · 256² 变体</span><!-- src: gap_attribution.md quartz-04；protocol_set_512.md -->
+        <span>(1) 发布权重 ≠ 论文 → 未判定 · 非必需</span><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+      </div></div>
+      <video muted loop playsinline preload="none" poster="assets/poster_06.svg"></video>
     </div>
   </div>
-  <p class="qual">口径②：256² 一律称"事后找到的协议变体，需作者确认"，不写"首要来源"；它解释不了论文 StyTR² 行；CFSD 只报数字，不写"接近论文"。</p>
-  <aside class="notes"><ul><li>唯一让三列同时进容差的做法：内容、输出、评测全部 256²。</li><li>但 CFSD 0.0895 对 0.2703 不符；FID 的另一种读数出界 0.03——所以是"变体"，不是"答案"。</li><li>quartz-06：同一变体下 StyTR² 不靠近论文 StyTR² 行——所以它不是论文整表的协议；主结论（x8 赢 LPIPS）在 256² 也成立。</li><li>x4 两种协议都不靠近。</li></ul></aside>
-</section>
-
-<!-- ============ 8 · ckpt 元数据 ============ -->
-<section class="slide" id="s8" data-t="wipe-diag" data-time="0:30" data-speaker="Speaker 2">
-  <span class="tag">R1 · 权重</span>
-  <header class="sh"><h2>发布的 ckpt 自己说：x8 训了 <span class="n">200k</span> 步、x4 <span class="n">400k</span> 步——论文写的是 <span class="hl n">1M</span></h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02）；lab_summary.json checkpoint_metadata @5267fc6；论文 paper/paper_facts.md §9 -->
-  <div class="body cols" style="grid-template-columns:1fr 520px;margin-top:6px">
-    <div>
-      <table class="t">
-        <thead><tr><th>hyper_parameters 字段</th><th>论文</th><th>x8 ckpt</th><th>x4 ckpt</th></tr></thead>
-        <tbody>
-          <tr class="frag"><td>iterations（= global_step，七个计数器全等）</td><td class="n">1,000,000</td><td class="n"><span class="cu" data-v="200000" data-d="0">200000</span></td><td class="n"><span class="cu" data-v="400000" data-d="0">400000</span></td></tr><!-- src: results/r3/REPORT_LAB.md §5 -->
-          <tr class="frag"><td>batch</td><td class="n">8</td><td class="n">8</td><td class="n">4</td></tr>
-          <tr class="frag"><td>lr</td><td class="n">1e-4</td><td class="n">1e-4（末 2e-5）</td><td class="n">—</td></tr><!-- src: results/r3/REPORT_LAB.md §5（x4 lr 字段本页不列） -->
-          <tr class="frag"><td>λ style / content / id1 / id2</td><td class="n">10 / 1 / 1 / 50</td><td class="n">7 / 7 / 70 / 1</td><td class="n">style 10 · 其余见报告</td></tr><!-- src: paper/paper_facts.md §9；REPORT_LAB.md §5 -->
-          <tr class="frag"><td>patch</td><td class="n">4×（记号）</td><td class="n">8</td><td class="n">4</td></tr>
-          <tr class="frag"><td>gpus</td><td class="n">—</td><td class="n">无此键</td><td class="n">['0','1']</td></tr>
-          <tr class="frag acc"><td><b>与论文 8 项对照</b></td><td></td><td class="n">同 2 · 异 6</td><td class="n">同 3 · 异 5</td></tr><!-- src: results/r3/REPORT_LAB.md §5 -->
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <div class="box ink"><div class="xs" style="color:var(--acc);font-family:var(--fh);letter-spacing:.06em;font-size:24px">两份完整 Lightning 2.3.0 ckpt</div>
-        <p style="margin-top:12px;font-size:28px;line-height:1.35">hyper_parameters 含全部 argparse 参数；训练计数器直接可读，无需推断。</p><!-- src: results/r3/REPORT_LAB.md §5 --></div>
-      <div class="box frag" style="margin-top:22px;font-size:27px;line-height:1.35"><span class="sticker">两层读法</span>
-        <p style="margin-top:12px">① 配置差是<b>事实</b>（字段证实）。</p><p>② 是否解释指标差距——<b>无法判定</b>，且 256² 变体下<b>非必需</b>。</p>
-        <p class="small" style="margin-top:10px">参数量/延迟指向 x8，超参 x4 多一项相同——不写结论。</p></div><!-- src: 作战室 §7 00:1xZ 口径（定）③；§8 lynx-02 -->
-    </div>
-  </div>
-  <p class="qual">CPU kernel 37 s 读出；对照仅列 ckpt 字段与论文文本，不评价作者。（口径③）</p>
-  <aside class="notes"><ul><li>直接读 ckpt 的 hyper_parameters：x8 200k 步、x4 400k 步，论文 1M。</li><li>损失权重也与论文不同（7/7/70/1 vs 10/1/1/50）。</li><li>我们的措辞：配置差是事实；是否解释差距不判定。</li></ul></aside>
+  <p class="src">src: results/r1/gap_attribution.md · paper_facts.md §11 · 口径③ · 附录 A2</p>
+  <aside class="notes"><ul><li>事实：我们 − 论文，SaMam +0.0797 / +6.04 / +10.38，StyTR² +0.0352 / −4.08 / −5.34——符号相反，不能用一个协议偏移平移两行。</li><li>(2) 参考池：quartz-01 N_r 40→1000，x8 FID 28.40→14.37、LPIPS 0.442–0.449 不动；quartz-03 四网同池 N_r=40/200/1000，x8 FID 28.40 / 19.78 / 15.64 始终最高，x8&lt;StyTR² 频率 0.0 → 排除。</li><li>(4) 抄表：D 逐位核，SaMam Table 1 的 StyleID/StyTR² 行 vs StyleID 自报 0/8 格相同；两表共有 6 基线 0/24 格相同 → 排除。</li><li>(3) 图源 / 协议：quartz-04 StyleID 公开集（20+40，全 512²）x8 0.4845 / 21.33 / 33.15 否、StyTR² 0.5445 / 19.15 / 31.12 否；图源只让四网共同平移 ΔFID −1.2…−2.7 → 512² 排除；256² 变体见上一页。</li><li>(1) 发布 x8 ≠ 论文报告的模型：ckpt 字段证实配置差（第 10 页）= 事实；是否解释差距 = 无法判定；256² 变体下非必需。不写"发布权重复现不出论文行"。</li><li>管线锚：我们跑的 StyTR² 对 StyleID 自表：LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40——尺子是对的。</li></ul></aside>
 </section>
 
 <!-- ============ 9 · 同协议三网 ============ -->
-<section class="slide" id="s9" data-t="stripes" data-time="0:50" data-speaker="Speaker 3">
+<section class="slide " id="s9" data-t="stripes" data-time="0:50" data-speaker="Speaker 3">
   <span class="tag">R1 · 三网</span>
   <header class="sh"><h2>同协议、三个图源：SaMam x8 <span class="hl">赢 LPIPS</span>（对 StyTR² 40/40 组风格），<span class="hl">不赢 FID / ArtFID</span></h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；gap_attribution.md §1C；作战室 §7 20:3xZ ② -->
   <div class="body cols" style="grid-template-columns:900px 1fr;margin-top:6px">
@@ -486,7 +415,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 10 · ERF ============ -->
-<section class="slide" id="s10" data-t="zoom" data-time="0:35" data-speaker="Speaker 3">
+<section class="slide " id="s10" data-t="zoom" data-time="0:35" data-speaker="Speaker 3">
   <span class="tag">R2 · 机理</span>
   <header class="sh"><h2>有效感受野：VGG 是<span class="hl">紧团</span>、SaMam 是<span class="hl">尖峰 + 十字长条</span>、StyTR² 是<span class="hl">尖峰 + 均匀底噪</span>——三种结构三种形状</h2></header><!-- src: mech/results.md @18a2bf2 -->
   <div class="body cols" style="grid-template-columns:760px 1fr;margin-top:6px">
@@ -524,7 +453,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 11 · 消融 (c) SAIN→IN ============ -->
-<section class="slide" id="s11" data-t="box-iris" data-time="0:50" data-speaker="Speaker 3">
+<section class="slide " id="s11" data-t="box-iris" data-time="0:50" data-speaker="Speaker 3">
   <span class="tag">R2 · 消融 (c)</span>
   <header class="sh"><h2>(c) SAIN→IN：2000 步、三 seed 上 LPIPS / SSIM / VGG 三项<span class="hl">都更好</span>——但预注册判据 <span class="n">5/8</span>，<span class="hl">如实降级</span></h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1 -->
   <div class="body" style="margin-top:6px">
@@ -550,7 +479,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 12 · 消融 (e) identity ============ -->
-<section class="slide" id="s12" data-t="blinds" data-time="0:45" data-speaker="Speaker 3">
+<section class="slide " id="s12" data-t="blinds" data-time="0:45" data-speaker="Speaker 3">
   <span class="tag">R2 · 消融 (e)</span>
   <header class="sh"><h2>(e) 去 identity：从头训前 ≈200 步<span class="hl">塌成常数图</span>；先训 500 步再去掉——<span class="hl">不塌回</span>，content 停止下降</h2></header><!-- src: results/r2 abl-e-01；results/r2/abl_e3_table.md @905ca8f -->
   <div class="body cols" style="grid-template-columns:600px 1fr;margin-top:6px">
@@ -578,7 +507,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 13 · 消融 (a)(b)(d) ============ -->
-<section class="slide" id="s13" data-t="rotate-in" data-time="0:35" data-speaker="Speaker 4">
+<section class="slide " id="s13" data-t="rotate-in" data-time="0:35" data-speaker="Speaker 4">
   <span class="tag">R2 · 消融 (a)(b)(d)</span>
   <header class="sh"><h2>(a) 光栅扫描、(b) 去 LoE：2000 步 512² 评测三列<span class="hl">均在三 seed 极差内</span>；(b) 训练 content×7 <span class="n">−13%</span> 超极差——<span class="hl">训练侧有别、评测侧未分</span></h2></header><!-- src: results/r2/abl_b_train.md @fd71bec；results/r2/raw/lab-maple-03|04 metrics_r512.json（协调者首读，B 报告待推） -->
   <div class="body cols" style="grid-template-columns:1fr 1fr 1fr 470px;gap:24px;margin-top:6px">
@@ -617,7 +546,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 14 · R3 视频 ============ -->
-<section class="slide" id="s14" data-t="wipe-left" data-time="0:50" data-speaker="Speaker 4">
+<section class="slide " id="s14" data-t="wipe-left" data-time="0:50" data-speaker="Speaker 4">
   <span class="tag">R3 · 视频</span>
   <header class="sh"><h2>搬到视频：逐帧 warping error <span class="hl">15/15 段最低</span>——SaMam <span class="n">0.00451</span> &lt; StyTR² <span class="n">0.00671</span> &lt; AdaIN <span class="n">0.00849</span></h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
   <div class="body cols" style="grid-template-columns:860px 1fr;margin-top:6px">
@@ -656,7 +585,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 15 · 效率 ============ -->
-<section class="slide" id="s15" data-t="tiles" data-time="0:50" data-speaker="Speaker 4">
+<section class="slide " id="s15" data-t="tiles" data-time="0:50" data-speaker="Speaker 4">
   <span class="tag">R3 · 效率</span>
   <header class="sh"><h2>效率：mamba-ssm 内核下 SaMam 512² 全程 <span class="n">108–111 ms</span>，与 AdaIN 同级、StyTR² 的 <span class="n">0.23</span>；<span class="hl">线性斜率成立、论文比值不成立</span></h2></header><!-- src: results/r3/REPORT.md（st-r3-bench-01）；REPORT_LAB.md §2（lab-lynx-01） -->
   <div class="body cols" style="grid-template-columns:840px 1fr;margin-top:6px">
@@ -704,7 +633,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 16 · 演示 · 典型格（视频页，播放逻辑归 C 的 video.js） ============ -->
-<section class="slide slide-video" id="s16" data-t="slide-in" data-time="0:25" data-speaker="Speaker 4"
+<section class="slide  slide-video" id="s16" data-t="slide-in" data-time="0:25" data-speaker="Speaker 4"
          data-video="media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="media/typical_dog_naive_art_primitivism_grid.svg">
   <span class="tag">演示 · 典型格</span>
   <div class="video-frame"><!-- C 的 video.js 在此挂 <video>（无控件、静音、自动播放、循环）；缺文件时挂 data-poster --></div>
@@ -713,7 +642,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 17 · 演示 · 例外格（视频页） ============ -->
-<section class="slide slide-video" id="s17" data-t="wipe-up" data-time="0:20" data-speaker="Speaker 4"
+<section class="slide  slide-video" id="s17" data-t="wipe-up" data-time="0:20" data-speaker="Speaker 4"
          data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
   <span class="tag">演示 · 例外格</span>
   <div class="video-frame"></div>
@@ -722,7 +651,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 </section>
 
 <!-- ============ 18 · 事故与方法学 ============ -->
-<section class="slide" id="s18" data-t="wipe-diag" data-time="0:50" data-speaker="Speaker 5">
+<section class="slide " id="s18" data-t="wipe-diag" data-time="0:50" data-speaker="Speaker 5">
   <span class="tag">方法学</span>
   <header class="sh"><h2>方法学：判据先写死、双账号、隐藏会话、<span class="hl mono">CUDA_VISIBLE_DEVICES</span>——把事故变成<span class="hl">可审计记录</span></h2></header><!-- src: 作战室 §7 全部时间戳条目 -->
   <div class="body cols" style="grid-template-columns:1fr 760px;margin-top:6px">
@@ -750,7 +679,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
 </section>
 
 <!-- ============ 19 · 局限 ============ -->
-<section class="slide" id="s19" data-t="stripes" data-time="0:30" data-speaker="Speaker 5">
+<section class="slide " id="s19" data-t="stripes" data-time="0:30" data-speaker="Speaker 5">
   <span class="tag">局限</span>
   <header class="sh"><h2>局限：n = 3 seed、2000 步 = 官方 1%、单卡 T4、256² 变体事后找到、(a)(b) 评测未聚合</h2></header>
   <div class="body cols" style="grid-template-columns:1fr 1fr 560px;gap:28px;margin-top:10px">
@@ -782,7 +711,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
 </section>
 
 <!-- ============ 20 · 结论 + 分段 ============ -->
-<section class="slide" id="s20" data-t="zoom" data-time="0:40" data-speaker="Speaker 5">
+<section class="slide " id="s20" data-t="zoom" data-time="0:40" data-speaker="Speaker 5">
   <span class="tag">结论</span>
   <header class="sh"><h2>结论：能复现的复现了、不能的<span class="hl">说清了为什么</span>；组件贡献<span class="hl">如实降级</span>；视频 / 效率扩展<span class="hl">成立于排序、不成立于比值</span></h2></header>
   <div class="body cols" style="grid-template-columns:1fr 720px;margin-top:6px">
@@ -813,17 +742,17 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
   <p class="qual">口径以作战室 §7「口径（定）」为准；"待填"块（(a)(b) 长文明细、方法图 A、演示视频）由协调者发数后替换。</p>
   <aside class="notes"><ul><li>三句结论各 15 秒，然后交 Q&amp;A。</li><li>准备被问：为什么 256² 不叫"首要来源"——因为 CFSD 不符、且是事后找到。</li></ul></aside>
 </section>
-
 </main>
 <div id="wipe"></div>
-</div>
 <div id="hud"><div id="bar"></div></div>
-<div id="pager">01 / 20</div>
+<div id="pager">01 / 23</div>
 <div id="spk">Speaker 1</div>
+</div>
 <aside id="notes"></aside>
 <div id="help"><h2>键位</h2>
 <p><span class="kbd">→</span> <span class="kbd">Space</span> <span class="kbd">PageDown</span> 点击 = 下一步 · <span class="kbd">←</span> <span class="kbd">PageUp</span> <span class="kbd">Backspace</span> Shift+点击 = 上一步 · <span class="kbd">Home</span> / <span class="kbd">End</span></p>
-<p><span class="kbd">N</span> 讲者备注 · <span class="kbd">P</span> 打印视图（每页一屏、无动效）· <span class="kbd">A</span> 自动播放 · <span class="kbd">F</span> 全屏 · <span class="kbd">?</span> 本帮助 · URL <span class="kbd">#n</span> 定位第 n 页 · <span class="kbd">?novideo</span> 禁用视频</p></div>
+<p><span class="kbd">N</span> 讲者备注 · <span class="kbd">P</span> 打印视图（每页一屏、无动效）· <span class="kbd">A</span> 自动播放 · <span class="kbd">F</span> 全屏 · <span class="kbd">?</span> 本帮助 · URL <span class="kbd">#n</span> 定位第 n 页 · <span class="kbd">?novideo</span> 禁用视频</p>
+<p>输入<span class="kbd">数字</span>（可接 <span class="kbd">Enter</span>）= 跳到第 n 页；结论页之后是<b>附录</b>（Q&amp;A 用，不在演讲流内：<span class="kbd">→</span> 在结论页停住，输入 24… 进入附录，<span class="kbd">Home</span> 回首页）</p></div>
 <style>
 /* ---- fallback animations for video slots ---- */
 .t1{background:#0a0a0a;color:#f3f0e7;overflow:hidden}
@@ -855,6 +784,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
 var N = slides.length, idx = -1, busy = false, autoT = null, t0 = null;
+var MAIN = slides.filter(function(s){ return !s.classList.contains('appx'); }).length; /* 主流页数；其后为附录（Q&A） */
 var stage = document.getElementById('stage'), wipe = document.getElementById('wipe');
 var bar = document.getElementById('bar'), pager = document.getElementById('pager'), spk = document.getElementById('spk');
 var notes = document.getElementById('notes'), help = document.getElementById('help');
@@ -933,15 +863,16 @@ function renderNotes(){
   if (!notes.classList.contains('on')) return;
   var s = slides[idx], a = s.querySelector('.notes'), nx = slides[idx + 1];
   var h2 = nx && nx.querySelector('h2');
-  notes.innerHTML = '<h3>' + (idx + 1) + ' / ' + N + ' · ' + (s.dataset.speaker || '') + '</h3>' +
+  notes.innerHTML = '<h3>' + label(idx) + ' · ' + (s.dataset.speaker || '') + '</h3>' +
     '<div class="meta">本页计划 ' + (s.dataset.time || '—') + ' · 累计计划 ' + cum(idx) + ' · 已用 <span id="clk">' + clock() + '</span></div>' +
     (a ? a.innerHTML : '<p>（无备注）</p>') +
     (nx ? '<div class="next">下一页 → ' + (h2 ? h2.textContent : '标题页') + '</div>' : '<div class="next">最后一页</div>');
 }
 setInterval(function(){ var c = document.getElementById('clk'); if (c) c.textContent = clock(); }, 1000);
+function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : 'A' + (i - MAIN + 1) + ' / ' + (N - MAIN) + ' · 第 ' + (i + 1) + ' 页'; }
 function hud(){
-  bar.style.width = ((idx + 1) / N * 100) + '%';
-  pager.textContent = String(idx + 1).padStart(2, '0') + ' / ' + N;
+  bar.style.width = (Math.min(1, (idx + 1) / MAIN) * 100) + '%';
+  pager.textContent = label(idx);
   spk.textContent = slides[idx].dataset.speaker || '';
   renderNotes();
 }
@@ -1004,6 +935,7 @@ function next(){
   var fs = frags(slides[idx]), k = -1;
   for (var i = 0; i < fs.length; i++) if (!fs[i].classList.contains('on')) { k = i; break; }
   if (k >= 0) { fs[k].classList.add('on'); reveal(fs[k]); applyFrames(slides[idx]); return true; }
+  if (idx === MAIN - 1) return false;            /* 结论页停住：附录不在演讲流内，数字键进入 */
   if (idx < N - 1) { go(idx + 1); return true; }
   return false;
 }
@@ -1011,6 +943,29 @@ function prev(){
   var fs = frags(slides[idx]).filter(function(f){ return f.classList.contains('on'); });
   if (fs.length) { fs[fs.length - 1].classList.remove('on'); applyFrames(slides[idx]); return; }
   if (idx > 0) go(idx - 1);
+}
+
+/* ---- 数字键跳页 ---- */
+var digits = '', digT = null;
+function jumpDigits(){ clearTimeout(digT); var n = parseInt(digits, 10); digits = ''; if (n >= 1 && n <= N) go(n - 1); else hud(); }
+
+/* ---- 字数 / 字号统计（自检用；口径：中文与全角计 1、其余字符计 0.5，去空白，不含页码 / 讲者标）---- */
+function stats(i){
+  var s = slides[i], w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), n, cjk = 0, oth = 0, minF = 1e9, minT = 1e9, minS = 1e9;
+  while ((n = w.nextNode())) {
+    var el = n.parentElement, t = n.textContent.replace(/\s+/g, '');
+    if (!t || !el || el.closest('.notes,script,style')) continue;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
+    for (var c = 0; c < t.length; c++) { if (/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(t[c])) cjk++; else oth++; }
+    var f = parseFloat(cs.fontSize);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+  }
+  var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.replace(/\s+/g, '') : '';
+  var tl = 0; for (var k = 0; k < title.length; k++) tl += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(title[k]) ? 1 : .5;
+  var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ var x = li.textContent.replace(/\s+/g, ''), c = 0; for (var k = 0; k < x.length; k++) c += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(x[k]) ? 1 : .5; return c; });
+  var tbl = s.querySelector('table.t'), cols = tbl ? tbl.querySelectorAll('thead th').length : 0, rows = tbl ? tbl.querySelectorAll('tbody tr').length : 0;
+  return { page: i + 1, appendix: s.classList.contains('appx'), cjk: cjk, other: oth, chars: cjk + oth / 2, title: tl, bullets: bullets, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows };
 }
 
 /* ---- modes ---- */
@@ -1047,10 +1002,12 @@ Array.prototype.forEach.call(document.querySelectorAll('.vid'), function(box){
 addEventListener('keydown', function(e){
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   var k = e.key;
-  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'ArrowDown' || k === 'Enter') { e.preventDefault(); next(); }
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'ArrowDown' || (k === 'Enter' && !digits)) { e.preventDefault(); next(); }
   else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') { e.preventDefault(); prev(); }
   else if (k === 'Home') { e.preventDefault(); go(0); }
-  else if (k === 'End') { e.preventDefault(); go(N - 1); }
+  else if (k === 'End') { e.preventDefault(); go(MAIN - 1); }
+  else if (/^[0-9]$/.test(k)) { e.preventDefault(); digits += k; pager.textContent = '→ ' + digits; clearTimeout(digT); digT = setTimeout(jumpDigits, 900); }
+  else if (k === 'Enter' && digits) { e.preventDefault(); jumpDigits(); }
   else if (k === 'n' || k === 'N') toggleNotes();
   else if (k === 'p' || k === 'P') setPrint(!document.body.classList.contains('print'));
   else if (k === 'a' || k === 'A') toggleAuto();
@@ -1072,7 +1029,7 @@ var h = parseInt(location.hash.slice(1), 10);
 go(h >= 1 && h <= N ? h - 1 : 0);
 if (q.has('print')) setPrint(true);
 if (q.has('all')) frags(slides[idx]).forEach(function(f){ f.classList.add('on'); reveal(f); applyFrames(slides[idx]); });
-window.DECK = { go: go, next: next, prev: prev, setPrint: setPrint, count: N, current: function(){ return idx; } };
+window.DECK = { go: go, next: next, prev: prev, setPrint: setPrint, count: N, main: MAIN, current: function(){ return idx; }, stats: stats };
 })();
 </script>
 <script src="video.js"></script><!-- 归 C：视频页播放逻辑（监听 document 上的 slidechange，读 .slide-video 的 data-video / data-poster，挂到 .video-frame） -->

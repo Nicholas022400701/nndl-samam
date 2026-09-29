@@ -1,0 +1,37 @@
+<!-- ============ 10 · ERF ============ -->
+<section class="slide" id="s10" data-t="zoom" data-time="0:35" data-speaker="Speaker 3">
+  <span class="tag">R2 · 机理</span>
+  <header class="sh"><h2>有效感受野：VGG 是<span class="hl">紧团</span>、SaMam 是<span class="hl">尖峰 + 十字长条</span>、StyTR² 是<span class="hl">尖峰 + 均匀底噪</span>——三种结构三种形状</h2></header><!-- src: mech/results.md @18a2bf2 -->
+  <div class="body cols" style="grid-template-columns:760px 1fr;margin-top:6px">
+    <div>
+      <div class="img" style="background:var(--paper)">
+      <svg viewBox="0 0 760 300" width="760" height="300" font-family="Impact,Arial Black,Noto Sans SC,sans-serif" font-size="24">
+        <!-- three schematic ERF shapes (示意，形状描述来自 mech/results.md 文字) -->
+        <g class="frag"><rect x="20" y="20" width="220" height="220" fill="none" stroke="#0a0a0a" stroke-width="6"/><rect x="105" y="105" width="50" height="50" fill="#0a0a0a"/><rect x="95" y="95" width="70" height="70" fill="none" stroke="#0a0a0a" stroke-width="4"/><text x="130" y="280" text-anchor="middle">VGG-19 relu4_1</text></g>
+        <g class="frag"><rect x="270" y="20" width="220" height="220" fill="none" stroke="#0a0a0a" stroke-width="6"/><rect x="290" y="122" width="180" height="16" fill="#ffe600" stroke="#0a0a0a" stroke-width="3"/><rect x="372" y="40" width="16" height="180" fill="#ffe600" stroke="#0a0a0a" stroke-width="3"/><rect x="366" y="116" width="28" height="28" fill="#0a0a0a"/><text x="380" y="280" text-anchor="middle">SaMam x8</text></g>
+        <g class="frag"><rect x="520" y="20" width="220" height="220" fill="none" stroke="#0a0a0a" stroke-width="6"/><g fill="#0a0a0a" fill-opacity=".18"><rect x="535" y="35" width="190" height="190"/></g><g fill="#0a0a0a" fill-opacity=".35"><rect x="548" y="60" width="12" height="12"/><rect x="600" y="90" width="12" height="12"/><rect x="680" y="70" width="12" height="12"/><rect x="560" y="180" width="12" height="12"/><rect x="700" y="200" width="12" height="12"/><rect x="640" y="150" width="12" height="12"/><rect x="690" y="130" width="12" height="12"/><rect x="580" y="120" width="12" height="12"/></g><rect x="616" y="116" width="28" height="28" fill="#0a0a0a"/><text x="630" y="280" text-anchor="middle">StyTR²</text></g>
+      </svg>
+      </div>
+      <div class="xs" style="margin-top:8px">示意图；实测热图见 <code>mech/figs/erf_r512.svg</code> / <code>erf_r256.svg</code> / <code>erf_cdf.svg</code></div>
+      <div class="img frag" style="margin-top:10px;background:var(--paper);height:250px;overflow:hidden"><img src="assets/erf_cdf.svg" alt="ERF 累积分布（mech/figs/erf_cdf.svg）" style="height:100%;width:100%;object-fit:contain"></div>
+    </div>
+    <div>
+      <table class="t" style="font-size:24px">
+        <thead><tr><th>ERF 边长 px（50% / 99% 能量）</th><th>输入 256²</th><th>输入 512²</th><th>形状</th></tr></thead>
+        <tbody>
+          <tr class="frag"><td>VGG-19 relu4_1</td><td class="n">23 / 57</td><td class="n">23 / 57</td><td>紧致固定团</td></tr><!-- src: mech/results.md -->
+          <tr class="frag acc"><td>SaMam x8 · 编码器</td><td class="n">21 / 247</td><td class="n">23 / 491</td><td>尖峰 + 十字条纹</td></tr>
+          <tr class="frag acc"><td>SaMam x8 · 全网</td><td class="n">67 / 253</td><td class="n">117 / 505</td><td>随输入放大</td></tr>
+          <tr class="frag"><td>SaMam x4 · 编码器</td><td class="n">11 / 241</td><td class="n">13 / 481</td><td>同 x8</td></tr>
+          <tr class="frag"><td>SaMam x4 · 全网</td><td class="n">111 / 251</td><td class="n">223 / 503</td><td>同 x8</td></tr>
+          <tr class="frag"><td>StyTR² · 嵌入</td><td class="n">11 / 15</td><td class="n">11 / 15</td><td>局部</td></tr>
+          <tr class="frag"><td>StyTR² · 内容编码器</td><td class="n">153 / 255</td><td class="n">301 / 509</td><td>尖峰 + 均匀底噪</td></tr>
+          <tr class="frag"><td>StyTR² · 全网</td><td class="n">43 / 255</td><td class="n">47 / 507</td><td>各向同性</td></tr>
+        </tbody>
+      </table>
+      <div class="box frag" style="margin-top:14px;font-size:23px;line-height:1.3;padding:14px 20px">99% 能量边长随输入 <b>256² → 512²</b> 几乎翻倍（<span class="n">247→491</span>、<span class="n">255→509</span>）：SaMam 与 StyTR² 都是<b>全局</b>；区别在<b>各向异性</b>（十字）vs <b>各向同性</b>（底噪）；VGG 不随输入变。<!-- src: mech/results.md --></div>
+    </div>
+  </div>
+  <p class="qual">ERF 由输入梯度幅度测得（<code>mech/results.md</code>）；只描述形状与尺度，不推断"形状 → 质量"的因果。</p>
+  <aside class="notes"><ul><li>三种结构三种形状：VGG 团、SaMam 十字（扫描方向留下的长程条纹）、StyTR² 均匀底噪（注意力）。</li><li>50% 能量在很小的中心（尖峰），99% 覆盖全图——全局但稀疏。</li><li>不下因果结论。</li></ul></aside>
+</section>

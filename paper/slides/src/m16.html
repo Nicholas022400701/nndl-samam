@@ -1,0 +1,8 @@
+<!-- ============ 16 · 演示 · 典型格（视频页，播放逻辑归 C 的 video.js） ============ -->
+<section class="slide slide-video" id="s16" data-t="slide-in" data-time="0:25" data-speaker="Speaker 4"
+         data-video="media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="media/typical_dog_naive_art_primitivism_grid.svg">
+  <span class="tag">演示 · 典型格</span>
+  <div class="video-frame"><!-- C 的 video.js 在此挂 <video>（无控件、静音、自动播放、循环）；缺文件时挂 data-poster --></div>
+  <p class="video-line"><b>DAVIS dog × Naive Art Primitivism</b> · E_warp：输入 <span class="n">0.00080</span> · SaMam <span class="n">0.00758</span> · +blend <span class="n">0.00170</span> · StyTR² <span class="n">0.01250</span> · AdaIN <span class="n">0.02052</span> → SaMam &lt; StyTR² &lt; AdaIN（15 格中 14 格）</p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[]；REPORT_LAB.md §1 -->
+  <aside class="notes"><ul><li>视频内已有标题、每瓦片 E_warp 与 Legend；讲排序：SaMam 最稳，+blend 逼近输入帧。</li><li>3×2 网格：Input / SaMam / SaMam+flow blend；StyTR² / AdaIN / Legend。</li></ul></aside>
+</section>

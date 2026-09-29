@@ -1,0 +1,293 @@
+</main>
+<div id="wipe"></div>
+<div id="hud"><div id="bar"></div></div>
+<div id="pager">01 / 23</div>
+<div id="spk">Speaker 1</div>
+</div>
+<aside id="notes"></aside>
+<div id="help"><h2>键位</h2>
+<p><span class="kbd">→</span> <span class="kbd">Space</span> <span class="kbd">PageDown</span> 点击 = 下一步 · <span class="kbd">←</span> <span class="kbd">PageUp</span> <span class="kbd">Backspace</span> Shift+点击 = 上一步 · <span class="kbd">Home</span> / <span class="kbd">End</span></p>
+<p><span class="kbd">N</span> 讲者备注 · <span class="kbd">P</span> 打印视图（每页一屏、无动效）· <span class="kbd">A</span> 自动播放 · <span class="kbd">F</span> 全屏 · <span class="kbd">?</span> 本帮助 · URL <span class="kbd">#n</span> 定位第 n 页 · <span class="kbd">?novideo</span> 禁用视频</p>
+<p>输入<span class="kbd">数字</span>（可接 <span class="kbd">Enter</span>）= 跳到第 n 页；结论页之后是<b>附录</b>（Q&amp;A 用，不在演讲流内：<span class="kbd">→</span> 在结论页停住，输入 24… 进入附录，<span class="kbd">Home</span> 回首页）</p></div>
+<style>
+/* ---- fallback animations for video slots ---- */
+.t1{background:#0a0a0a;color:#f3f0e7;overflow:hidden}
+.t1w{position:absolute;left:40px;top:60px;font-family:Impact,"Arial Black",sans-serif;font-size:330px;line-height:.9;letter-spacing:-.02em}
+.t1w span{display:inline-block;animation:slam .55s cubic-bezier(.2,.9,.2,1) both}
+.t1w span:nth-child(1){animation-delay:.05s}.t1w span:nth-child(2){animation-delay:.2s}.t1w span:nth-child(3){animation-delay:.35s;color:#ffe600}.t1w span:nth-child(4){animation-delay:.5s}.t1w span:nth-child(5){animation-delay:.65s}
+@keyframes slam{from{transform:translateY(-130%) skewX(-10deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+.t1sub{position:absolute;left:44px;top:420px;font-family:Impact,"Arial Black","Noto Sans SC",sans-serif;font-size:64px;letter-spacing:.06em;animation:wipeL .6s 1s both}
+.t1blk{position:absolute;right:-40px;bottom:60px;width:360px;height:120px;background:#ffe600;animation:slideIn .6s 1.2s both}
+.t1cur{position:absolute;left:44px;top:520px;width:48px;height:64px;background:#f3f0e7;animation:blink 1s steps(1) 1.8s infinite}
+@keyframes blink{50%{opacity:0}}
+.scanfb{background:#0a0a0a}
+.scanfb .zz{stroke-dasharray:3600;stroke-dashoffset:3600;animation:zzdraw 5s linear infinite}
+@keyframes zzdraw{to{stroke-dashoffset:0}}
+.scanfb .dirs text{opacity:.25;animation:dirblink 5s steps(1) infinite}
+.scanfb .dirs text:nth-child(1){animation-delay:0s}.scanfb .dirs text:nth-child(2){animation-delay:1.25s}.scanfb .dirs text:nth-child(3){animation-delay:2.5s}.scanfb .dirs text:nth-child(4){animation-delay:3.75s}
+@keyframes dirblink{0%{opacity:1}25%{opacity:.25}}
+.chainfb{background:#0a0a0a;color:#f3f0e7;padding:26px 30px}
+.chainfb .cf span{display:block;font-family:Impact,"Arial Black","Noto Sans SC",sans-serif;font-size:44px;line-height:1.5;position:relative;width:max-content}
+.chainfb .cf span::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:10px;background:#ffe600;transform:scaleX(0);transform-origin:left;animation:strike 8s cubic-bezier(.7,0,.2,1) infinite}
+.chainfb .cf span:nth-child(1)::after{animation-delay:1s}.chainfb .cf span:nth-child(2)::after{animation-delay:2.5s}.chainfb .cf span:nth-child(3)::after{animation-delay:4s}
+.chainfb .cf span:nth-child(4)::after{background:transparent;border:5px dashed #ffe600;height:0;top:50%;animation:strike 8s cubic-bezier(.7,0,.2,1) infinite;animation-delay:5.5s}
+@keyframes strike{0%{transform:scaleX(0)}8%{transform:scaleX(1)}85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+</style>
+<script src="assets/video/manifest.js"></script>
+<script>
+(function(){
+'use strict';
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+var N = slides.length, idx = -1, busy = false, autoT = null, t0 = null;
+var MAIN = slides.filter(function(s){ return !s.classList.contains('appx'); }).length; /* 主流页数；其后为附录（Q&A） */
+var stage = document.getElementById('stage'), wipe = document.getElementById('wipe');
+var bar = document.getElementById('bar'), pager = document.getElementById('pager'), spk = document.getElementById('spk');
+var notes = document.getElementById('notes'), help = document.getElementById('help');
+var q = new URLSearchParams(location.search);
+var VID = (window.DECK_VIDEOS && window.DECK_VIDEOS.enabled && !q.has('novideo') && !RM) ? window.DECK_VIDEOS : null;
+var OVERLAY = { blinds: [8, 35], stripes: [10, 28], tiles: [24, 16] };
+
+/* ---- viewport fit ---- */
+function fit(){
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.documentElement.style.setProperty('--s', s);
+  stage.style.zoom = document.body.classList.contains('print') ? Math.min(1, innerWidth / 1920) : '';
+}
+addEventListener('resize', fit); fit();
+
+/* ---- helpers ---- */
+function frags(s){ return Array.prototype.slice.call(s.querySelectorAll('.frag')); }
+function fmtNum(v, d){ return v >= 10000 ? String(Math.round(v)) : v.toFixed(d); }
+function countUp(el){
+  if (el.dataset.done) return; el.dataset.done = '1';
+  var v = parseFloat(el.dataset.v), d = +el.dataset.d || 0;
+  if (RM || isNaN(v)) { if (!isNaN(v)) el.textContent = fmtNum(v, d); return; }
+  var start = performance.now(), dur = 900;
+  el.textContent = fmtNum(0, d);
+  (function step(t){
+    var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmtNum(v * e, d);
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+function draw(svg){
+  if (svg.dataset.done) return; svg.dataset.done = '1';
+  if (RM) return;
+  var ps = Array.prototype.slice.call(svg.querySelectorAll('polyline,path')).filter(function(p){
+    var st = p.getAttribute('stroke'); return st && st !== 'none' && !p.hasAttribute('stroke-dasharray');
+  });
+  svg.classList.add('pre');
+  ps.forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+  void svg.getBoundingClientRect();
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    svg.classList.remove('pre'); svg.classList.add('on');
+    ps.forEach(function(p){ p.style.strokeDashoffset = 0; });
+  }); });
+}
+function applyFrames(s){
+  Array.prototype.forEach.call(s.querySelectorAll('.frames'), function(fr){
+    var imgs = fr.querySelectorAll('img'), k = 0;
+    Array.prototype.forEach.call(s.querySelectorAll('.frag.on[data-frames]'), function(f){
+      if (s.querySelector(f.dataset.frames) === fr) k = Math.max(k, +f.dataset.frame || 0);
+    });
+    Array.prototype.forEach.call(imgs, function(im, i){ im.classList.toggle('cur', i === k); });
+  });
+}
+function reveal(root){
+  Array.prototype.forEach.call(root.querySelectorAll('.cu'), function(c){ if (!c.closest('.frag:not(.on)')) countUp(c); });
+  if (root.matches && root.matches('.cu')) countUp(root);
+  Array.prototype.forEach.call(root.querySelectorAll('.draw'), function(d){ if (!d.closest('.frag:not(.on)')) draw(d); });
+  if (root.matches && root.matches('.draw')) draw(root);
+}
+function playVideos(s, on){
+  Array.prototype.forEach.call(s.querySelectorAll('.vid.has video'), function(v){
+    if (on) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+  });
+}
+function activate(s, all){
+  frags(s).forEach(function(f){ f.classList.toggle('on', !!all); });
+  applyFrames(s); reveal(s); playVideos(s, true);
+}
+
+/* ---- HUD / notes ---- */
+function secs(t){ if (!t) return 0; var a = t.split(':'); return (+a[0]) * 60 + (+a[1] || 0); }
+function mmss(x){ x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); }
+function cum(i){ var s = 0; for (var k = 0; k <= i; k++) s += secs(slides[k].dataset.time); return mmss(s); }
+function clock(){ return t0 ? mmss((performance.now() - t0) / 1000) : '0:00'; }
+function renderNotes(){
+  if (!notes.classList.contains('on')) return;
+  var s = slides[idx], a = s.querySelector('.notes'), nx = slides[idx + 1];
+  var h2 = nx && nx.querySelector('h2');
+  notes.innerHTML = '<h3>' + label(idx) + ' · ' + (s.dataset.speaker || '') + '</h3>' +
+    '<div class="meta">本页计划 ' + (s.dataset.time || '—') + ' · 累计计划 ' + cum(idx) + ' · 已用 <span id="clk">' + clock() + '</span></div>' +
+    (a ? a.innerHTML : '<p>（无备注）</p>') +
+    (nx ? '<div class="next">下一页 → ' + (h2 ? h2.textContent : '标题页') + '</div>' : '<div class="next">最后一页</div>');
+}
+setInterval(function(){ var c = document.getElementById('clk'); if (c) c.textContent = clock(); }, 1000);
+function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : 'A' + (i - MAIN + 1) + ' / ' + (N - MAIN) + ' · 第 ' + (i + 1) + ' 页'; }
+function hud(){
+  bar.style.width = (Math.min(1, (idx + 1) / MAIN) * 100) + '%';
+  pager.textContent = label(idx);
+  spk.textContent = slides[idx].dataset.speaker || '';
+  renderNotes();
+}
+function setHash(){ if (location.hash !== '#' + (idx + 1)) history.replaceState(null, '', '#' + (idx + 1)); }
+
+/* ---- transitions ---- */
+function buildOverlay(type){
+  var cfg = OVERLAY[type], n = cfg[0], d = cfg[1], html = '';
+  for (var i = 0; i < n; i++) {
+    var pos = type === 'blinds' ? 'top:' + (i * 100 / n) + '%' :
+              type === 'stripes' ? 'left:' + (i * 100 / n) + '%' :
+              'left:' + ((i % 6) * 100 / 6) + '%;top:' + (Math.floor(i / 6) * 25) + '%';
+    var order = type === 'tiles' ? ((i % 6) + Math.floor(i / 6)) : i;
+    html += '<i style="' + pos + ';transition-delay:' + (order * d) + 'ms"></i>';
+  }
+  wipe.innerHTML = html;
+  var last = type === 'tiles' ? 8 : n - 1;
+  return last * d + 290;
+}
+function cleanClasses(el){ el.className = el.className.replace(/\b(in|out)-[\w-]+/g, '').replace(/\s+/g, ' ').trim(); }
+/* 对外接口（C 的 video.js 依赖）：每次当前页变化时派发 slidechange，当前页在切页动效开始时即带 class active */
+function emit(n, el, prevEl){ document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: n, el: el, prevEl: prevEl || null } })); }
+function go(n){
+  n = Math.max(0, Math.min(N - 1, n));
+  if (busy || n === idx) return;
+  var cur = idx >= 0 ? slides[idx] : null, nxt = slides[n], back = n < idx, type = nxt.dataset.t || 'wipe-left';
+  if (t0 === null && idx >= 0) t0 = performance.now();
+  idx = n; hud(); setHash();
+  if (cur) playVideos(cur, false);
+  if (RM || !cur || document.body.classList.contains('print')) {
+    if (cur) cur.classList.remove('active');
+    nxt.classList.add('active'); emit(n, nxt, cur); activate(nxt, back); return;
+  }
+  busy = true;
+  if (OVERLAY[type]) {
+    var wait = buildOverlay(type);
+    cur.classList.add('leaving'); nxt.classList.add('active', 'under'); emit(n, nxt, cur);
+    wipe.className = 'on ' + type;
+    void wipe.offsetWidth;
+    requestAnimationFrame(function(){ wipe.classList.add('cover'); });
+    setTimeout(function(){
+      cur.classList.remove('active', 'leaving'); nxt.classList.remove('under'); activate(nxt, back);
+      wipe.classList.remove('cover'); wipe.classList.add('uncover');
+      setTimeout(function(){ wipe.className = ''; wipe.innerHTML = ''; busy = false; }, wait);
+    }, wait);
+    return;
+  }
+  cur.classList.add('leaving', 'out-' + type);
+  nxt.classList.add('active', 'entering', 'in-' + type);
+  emit(n, nxt, cur);
+  activate(nxt, back);
+  setTimeout(function(){
+    cur.classList.remove('active', 'leaving'); cleanClasses(cur);
+    nxt.classList.remove('entering'); cleanClasses(nxt);
+    busy = false;
+  }, 680);
+}
+function next(){
+  if (idx < 0) return go(0);
+  var fs = frags(slides[idx]), k = -1;
+  for (var i = 0; i < fs.length; i++) if (!fs[i].classList.contains('on')) { k = i; break; }
+  if (k >= 0) { fs[k].classList.add('on'); reveal(fs[k]); applyFrames(slides[idx]); return true; }
+  if (idx === MAIN - 1) return false;            /* 结论页停住：附录不在演讲流内，数字键进入 */
+  if (idx < N - 1) { go(idx + 1); return true; }
+  return false;
+}
+function prev(){
+  var fs = frags(slides[idx]).filter(function(f){ return f.classList.contains('on'); });
+  if (fs.length) { fs[fs.length - 1].classList.remove('on'); applyFrames(slides[idx]); return; }
+  if (idx > 0) go(idx - 1);
+}
+
+/* ---- 数字键跳页 ---- */
+var digits = '', digT = null;
+function jumpDigits(){ clearTimeout(digT); var n = parseInt(digits, 10); digits = ''; if (n >= 1 && n <= N) go(n - 1); else hud(); }
+
+/* ---- 字数 / 字号统计（自检用；口径：中文与全角计 1、其余字符计 0.5，去空白，不含页码 / 讲者标）---- */
+function stats(i){
+  var s = slides[i], w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), n, cjk = 0, oth = 0, minF = 1e9, minT = 1e9, minS = 1e9;
+  while ((n = w.nextNode())) {
+    var el = n.parentElement, t = n.textContent.replace(/\s+/g, '');
+    if (!t || !el || el.closest('.notes,script,style')) continue;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
+    for (var c = 0; c < t.length; c++) { if (/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(t[c])) cjk++; else oth++; }
+    var f = parseFloat(cs.fontSize);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+  }
+  var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.replace(/\s+/g, '') : '';
+  var tl = 0; for (var k = 0; k < title.length; k++) tl += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(title[k]) ? 1 : .5;
+  var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ var x = li.textContent.replace(/\s+/g, ''), c = 0; for (var k = 0; k < x.length; k++) c += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(x[k]) ? 1 : .5; return c; });
+  var tbl = s.querySelector('table.t'), cols = tbl ? tbl.querySelectorAll('thead th').length : 0, rows = tbl ? tbl.querySelectorAll('tbody tr').length : 0;
+  return { page: i + 1, appendix: s.classList.contains('appx'), cjk: cjk, other: oth, chars: cjk + oth / 2, title: tl, bullets: bullets, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows };
+}
+
+/* ---- modes ---- */
+function toggleNotes(){ notes.classList.toggle('on'); document.body.classList.toggle('notes-on', notes.classList.contains('on')); renderNotes(); fit(); }
+function setPrint(on){
+  document.body.classList.toggle('print', on);
+  if (on) { slides.forEach(function(s){ frags(s).forEach(function(f){ f.classList.add('on'); }); applyFrames(s); }); slides.forEach(function(s){ playVideos(s, false); }); }
+  else { slides.forEach(function(s, i){ if (i !== idx) frags(s).forEach(function(f){ f.classList.remove('on'); }); }); if (idx >= 0) { slides[idx].scrollIntoView && null; playVideos(slides[idx], true); } }
+  fit();
+  if (on && idx >= 0) slides[idx].scrollIntoView();
+}
+function toggleAuto(){
+  if (autoT) { clearInterval(autoT); autoT = null; spk.style.background = ''; return; }
+  spk.style.background = '#fff';
+  autoT = setInterval(function(){ if (!next()) { clearInterval(autoT); autoT = null; spk.style.background = ''; } }, +(q.get('auto') || 3500));
+}
+function fullscreen(){ try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) {} }
+
+/* ---- videos ---- */
+Array.prototype.forEach.call(document.querySelectorAll('.vid'), function(box){
+  var video = box.querySelector('video'), name = box.dataset.video;
+  if (!VID || !video || !name) return;
+  if (VID.files && VID.files[name] === false) return;
+  video.addEventListener('loadeddata', function(){
+    box.classList.add('has');
+    var s = box.closest('.slide'); if (s && s.classList.contains('active') && !document.body.classList.contains('print')) playVideos(s, true);
+  });
+  video.addEventListener('error', function(){ box.classList.remove('has'); }, { once: true });
+  video.preload = 'auto';
+  video.src = name.indexOf('/') >= 0 ? name : (VID.dir || 'media/') + name;
+});
+
+/* ---- input ---- */
+addEventListener('keydown', function(e){
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var k = e.key;
+  if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'ArrowDown' || (k === 'Enter' && !digits)) { e.preventDefault(); next(); }
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') { e.preventDefault(); prev(); }
+  else if (k === 'Home') { e.preventDefault(); go(0); }
+  else if (k === 'End') { e.preventDefault(); go(MAIN - 1); }
+  else if (/^[0-9]$/.test(k)) { e.preventDefault(); digits += k; pager.textContent = '→ ' + digits; clearTimeout(digT); digT = setTimeout(jumpDigits, 900); }
+  else if (k === 'Enter' && digits) { e.preventDefault(); jumpDigits(); }
+  else if (k === 'n' || k === 'N') toggleNotes();
+  else if (k === 'p' || k === 'P') setPrint(!document.body.classList.contains('print'));
+  else if (k === 'a' || k === 'A') toggleAuto();
+  else if (k === 'f' || k === 'F') fullscreen();
+  else if (k === '?' || k === 'h' || k === 'H') help.classList.toggle('on');
+  else if (k === 'Escape') { help.classList.remove('on'); if (document.body.classList.contains('print')) setPrint(false); }
+});
+stage.addEventListener('click', function(e){
+  if (document.body.classList.contains('print')) return;
+  if (e.shiftKey) prev(); else next();
+});
+help.addEventListener('click', function(){ help.classList.remove('on'); });
+addEventListener('hashchange', function(){ var n = parseInt(location.hash.slice(1), 10); if (n >= 1 && n <= N && n - 1 !== idx) go(n - 1); });
+addEventListener('beforeprint', function(){ setPrint(true); });
+addEventListener('afterprint', function(){ setPrint(false); });
+
+/* ---- start ---- */
+var h = parseInt(location.hash.slice(1), 10);
+go(h >= 1 && h <= N ? h - 1 : 0);
+if (q.has('print')) setPrint(true);
+if (q.has('all')) frags(slides[idx]).forEach(function(f){ f.classList.add('on'); reveal(f); applyFrames(slides[idx]); });
+window.DECK = { go: go, next: next, prev: prev, setPrint: setPrint, count: N, main: MAIN, current: function(){ return idx; }, stats: stats };
+})();
+</script>
+<script src="video.js"></script><!-- 归 C：视频页播放逻辑（监听 document 上的 slidechange，读 .slide-video 的 data-video / data-poster，挂到 .video-frame） -->
+</body>
+</html>
