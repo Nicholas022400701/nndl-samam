@@ -4,27 +4,27 @@
   "height": 1080
  },
  "1_first_frame_ms": {
-  "log_first_entry": 24,
-  "first_shot_with_currentTime_gt_0_ms": 52,
+  "log_first_entry": 20,
+  "first_shot_with_currentTime_gt_0_ms": 47,
   "pass": true
  },
  "2_frames_advance": {
   "mean_abs_diff_between_consecutive_enter_shots": [
-   62.37,
-   28.34,
-   19.35,
-   15.17,
+   67.49,
+   28.81,
+   16.98,
+   22.61,
+   22.14,
+   22.27,
+   25.35,
+   24.06,
+   27.57,
+   22.3,
+   21.68,
+   20.66,
+   15.21,
    22.78,
-   20.9,
-   24.53,
-   25.05,
-   20.46,
-   26.8,
-   23.88,
-   18.93,
-   16.96,
-   23.6,
-   20.89
+   20.9
   ],
   "pass": true
  },
@@ -37,16 +37,16 @@
  },
  "4_geometry": {
   "video_rect": {
-   "x": 96,
-   "y": 32,
-   "w": 1728,
-   "h": 972
+   "x": 112,
+   "y": 28,
+   "w": 1696,
+   "h": 954
   },
   "safe_area": {
-   "x": 88,
-   "y": 24,
-   "w": 1744,
-   "h": 988
+   "x": 104,
+   "y": 20,
+   "w": 1712,
+   "h": 970
   },
   "aspect": 1.7778,
   "inside_safe_area": true,
@@ -61,40 +61,40 @@
  "5_loop_boundary": {
   "shots": [
    {
-    "ms": 8506,
-    "currentTime": 8.394,
-    "luma": 76.4,
-    "diff_prev": 25.85
+    "ms": 8507,
+    "currentTime": 8.507,
+    "luma": 75.9,
+    "diff_prev": 26.47
    },
    {
-    "ms": 8831,
-    "currentTime": 8.719,
-    "luma": 76.0,
-    "diff_prev": 24.04
+    "ms": 8820,
+    "currentTime": 8.819,
+    "luma": 75.8,
+    "diff_prev": 20.48
    },
    {
-    "ms": 9187,
+    "ms": 9160,
     "currentTime": 0,
     "luma": 74.1,
-    "diff_prev": 27.58
+    "diff_prev": 27.67
    },
    {
-    "ms": 9599,
-    "currentTime": 0.276,
+    "ms": 9500,
+    "currentTime": 0.296,
     "luma": 74.2,
-    "diff_prev": 20.24
+    "diff_prev": 20.25
    },
    {
-    "ms": 9963,
-    "currentTime": 0.64,
+    "ms": 9856,
+    "currentTime": 0.652,
     "luma": 73.7,
-    "diff_prev": 23.87
+    "diff_prev": 23.89
    },
    {
-    "ms": 10289,
-    "currentTime": 0.967,
-    "luma": 74.1,
-    "diff_prev": 20.62
+    "ms": 10242,
+    "currentTime": 1.038,
+    "luma": 74.0,
+    "diff_prev": 20.64
    }
   ],
   "pass": true
@@ -103,34 +103,18 @@
   "paused_after_leave": true,
   "paused_after_leave_settled": true,
   "return_paused": false,
-  "return_currentTime": 0.802,
+  "return_currentTime": 0.803,
   "pass": true
  },
  "console_errors": [
   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
   "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
-  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
   "Failed to load resource: net::ERR_FILE_NOT_FOUND"
  ],
  "failed_requests": [
-  "assets/poster_01.svg (net::ERR_FILE_NOT_FOUND)",
-  "assets/poster_03.svg (net::ERR_FILE_NOT_FOUND)",
-  "assets/poster_06.svg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r1/raw/lab-quartz-05/artifacts/comparison_grid.jpg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/mech/figs/erf_cdf.svg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r3/raw/lab-tern-03/artifacts/previews/compare_blackswan_Cubism__pyotr-konchalovsky_still-life-with-violin-1916_f015.jpg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_256.jpg (net::ERR_FILE_NOT_FOUND)",
-  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_1024.jpg (net::ERR_FILE_NOT_FOUND)",
-  "assets/video/manifest.js (net::ERR_FILE_NOT_FOUND)"
+  "media/01_title.mp4 (net::ERR_FILE_NOT_FOUND)",
+  "media/03_scan.mp4 (net::ERR_FILE_NOT_FOUND)",
+  "media/06_chain.mp4 (net::ERR_FILE_NOT_FOUND)"
  ],
  "all_pass": true
 }

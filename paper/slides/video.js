@@ -14,6 +14,9 @@
  *   - the page being hidden pauses the active video, becoming visible resumes it;
  *   - a media error replaces the <video> with the poster image;
  *   - body.print (print view of the deck) pauses the videos and video.css shows the poster instead;
+ *   - URL ?novideo (the deck's switch for all clips): only the poster image is mounted, no <video> at all;
+ *   - prefers-reduced-motion: reduce: the video is mounted but never starts by itself — the poster and a hint stay
+ *     until the presenter presses a key or clicks (that first key / click is consumed, it does not change the slide);
  *   - window.__deckVideo exposes the videos and a timing log (used by the frame-sampling audit).
  */
 (function () {
@@ -23,6 +26,8 @@
   var log = [];
   var pendingRetry = null;
   var eventsSeen = false;                                // becomes true after the first slidechange event
+  var NO_VIDEO = /(^|[?&])novideo(=|&|$)/.test(window.location.search);
+  var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   function now() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
 
@@ -98,6 +103,18 @@
     return video;
   }
 
+  function posterOnly(section, index) {
+    var poster = section.getAttribute('data-poster');
+    if (!poster) { return; }
+    var img = document.createElement('img');
+    img.className = 'video-poster-fallback';
+    img.alt = 'video poster';
+    img.src = poster;
+    stageFor(section).appendChild(img);
+    section.classList.add('video-disabled');
+    record({ event: 'poster-only', slide: index });
+  }
+
   function fail(section, video, poster) {
     if (section.classList.contains('video-failed')) { return; }
     section.classList.add('video-failed');
@@ -113,13 +130,14 @@
 
   function requestRetry(video) {
     if (pendingRetry) { return; }
-    pendingRetry = function () {
+    pendingRetry = function (event) {
       document.removeEventListener('keydown', pendingRetry, true);
       document.removeEventListener('pointerdown', pendingRetry, true);
       document.removeEventListener('click', pendingRetry, true);
       pendingRetry = null;
       if (video.__current && video.paused && !document.hidden && !printMode()) {
-        record({ event: 'retry', slide: video.__index });
+        record({ event: 'retry', slide: video.__index, via: event && event.type });
+        if (event && event.stopPropagation) { event.stopPropagation(); event.preventDefault(); }   // this key starts the video, it does not turn the page
         attemptPlay(video);
       }
     };
@@ -156,6 +174,12 @@
     record({ event: 'enter', slide: video.__index });
     try { video.currentTime = 0; } catch (error) { /* not seekable yet: play() starts at 0 anyway */ }
     if (document.hidden || printMode()) { return; }       // resumed by the visibility / print observers
+    if (REDUCED_MOTION) {                                 // the deck runs without motion: poster + hint, play on request
+      record({ event: 'reduced-motion-wait', slide: video.__index });
+      video.__slide.classList.add('video-blocked');
+      requestRetry(video);
+      return;
+    }
     attemptPlay(video);
   }
 
@@ -226,7 +250,9 @@
 
   function init() {
     var sections = document.querySelectorAll('.slide-video');
-    for (var i = 0; i < sections.length; i++) { build(sections[i], i); }
+    for (var i = 0; i < sections.length; i++) {
+      if (NO_VIDEO) { posterOnly(sections[i], i); } else { build(sections[i], i); }
+    }
     document.addEventListener('slidechange', onSlideChange);
     document.addEventListener('visibilitychange', onVisibility);
     observeActiveClass();
@@ -234,7 +260,7 @@
     videos.forEach(function (video) {
       if (isCurrent(video.__slide)) { enter(video); }
     });
-    window.__deckVideo = { videos: videos, log: log, version: '1.1' };
+    window.__deckVideo = { videos: videos, log: log, version: '1.2', noVideo: NO_VIDEO, reducedMotion: REDUCED_MOTION };
   }
 
   if (document.readyState === 'loading') {

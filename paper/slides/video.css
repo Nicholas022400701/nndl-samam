@@ -1,21 +1,24 @@
 /* video.css — styling of the video slides (linked in <head>; video.js is loaded at the end of <body>).
  *
  * The deck provides the mount point  <div class="video-frame"></div>  inside every  section.slide.slide-video  and
- * positions it (index.html: left 96px, top 36px, 1728×972, 8px ink border). video.js appends a <video> to it.
+ * positions it (index.html 57c8a75: left 112px, top 28px, 1696×954, 8px ink border, global box-sizing: border-box).
+ * video.js appends a <video> to it.
  *
- * Overrides of the deck's frame, with the reason:
- *   - box-sizing: content-box  — with the deck's global border-box the 8px border eats into the 1728×972 box and the
- *     content area becomes 1712×956 (ratio 1.791, not 16:9), so object-fit: contain would letter-box the 1920×1080
- *     video by 6px on each side. Content-box keeps the video area exactly 1728×972; the outer box grows to 1744×988,
- *     so it is re-centred horizontally (left 88px) and lifted to top 24px to stay above the .video-line (top 1014px).
+ * One override of the deck's frame, with the reason:
+ *   - box-sizing: content-box  — under the deck's global border-box the 8px border eats into the 1696×954 box and the
+ *     content area becomes 1680×938 (ratio 1.791, not 16:9), so object-fit: contain would letter-box the 1920×1080
+ *     video by 6px left and right. Content-box keeps the video area exactly 1696×954 (16:9); the outer box grows to
+ *     1712×970, so it is re-centred (left 104px) and lifted to top 20px: bottom edge 990px < .video-line top 996px,
+ *     and on a 1280×720 viewport the deck's fixed-position #spk / #pager badges (viewport px) stay below it.
+ *     Equivalent in index.html (border-box): width 1712px; height 970px; left 104px; top 20px.
  * Custom properties (may be set by the deck):
  *   --video-inset : inset of the auto-created frame when the deck has no .video-frame (default 0)
  *   --poster      : set by video.js from data-poster; shown by the print view instead of the paused video
  */
 .slide-video .video-frame {
   box-sizing: content-box;
-  left: 88px;
-  top: 24px;
+  left: 104px;
+  top: 20px;
 }
 
 /* A frame created by video.js (deck without a mount point): fill the safe area given by --video-inset. */

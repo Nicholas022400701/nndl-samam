@@ -32,17 +32,18 @@ mp4 的来源与校验：`results/r3/video_demo/README.md`（同名文件、同 
 - 进入视频页（`slidechange` 的 `el`）：`currentTime = 0` 后 `play()`，在切页动效开始的那一刻；离开（`prevEl`）：`pause()`。
 - `play()` 被拒（自动播放策略）：海报保持可见，页面加 class `video-blocked`（右下角提示“press any key to play”），下一次 keydown / pointerdown / click 时重试一次。
 - `document.hidden` → 暂停；回到可见且仍在该页 → 续播。`body.print` → 暂停并由 video.css 改显海报。
+- URL `?novideo`（deck 关掉全部视频的开关）：不建 `<video>`，只挂海报 `<img>`；`prefers-reduced-motion: reduce`：建 `<video>` 但不自动起播，海报 + 提示停在页上，第一次按键/点击只起播、不翻页。
 - 媒体加载失败 → 页面加 `video-failed`，用海报 `<img>` 顶替。
 - 兜底：不派发 `slidechange` 的容器也能用——按 `active`（且非 `leaving`）class 驱动；派发了事件就只听事件，class 观察只做“丢了 `active` 就暂停”的保险。
 - `window.__deckVideo = {videos, log, version}`：`log` 记 enter / playing / firstframe（含 `sinceEnterMs`），供抽帧审核读。
 
 ## video.css 对容器的一处覆盖（请 F 知悉）
 
-index.html 的 `.slide-video .video-frame{left:96px;top:36px;width:1728px;height:972px;border:8px …}` 在全局 `box-sizing:border-box` 下，内容区只剩 1712×956（比例 1.791），`object-fit:contain` 会在 1920×1080 视频四周留 6 px 黑边。video.css 改为 `box-sizing:content-box; left:88px; top:24px`：视频区恰好 1728×972（16:9，无黑边），外框 1744×988 水平居中，下沿 1012 px 仍在 `.video-line`（top 1014）之上。若 F 愿意把这三行收进 index.html，video.css 里的这段可删。
+index.html（57c8a75）的 `.slide-video .video-frame{left:112px;top:28px;width:1696px;height:954px;border:8px …}` 在全局 `box-sizing:border-box` 下，内容区只剩 1680×938（比例 1.791），`object-fit:contain` 会在 1920×1080 视频左右各留 6 px 黑边。video.css 改为 `box-sizing:content-box; left:104px; top:20px`：视频区恰好 1696×954（16:9，无黑边），外框 1712×970 水平居中，下沿 990 px 在 `.video-line`（top 996）之上，720p 视口下也不被固定定位的 `#spk`/`#pager` 压到。若 F 愿意收进 index.html，等价写法（border-box）是 `width:1712px;height:970px;left:104px;top:20px`，video.css 里的这段可删。
 
 ## 抽帧视觉审核
 
-`app/lab/slides_audit/audit.cjs`（Playwright + 本机 chromium，`file://` 打开 index.html）先 `DECK.go(14)` 到第 15 页、点亮其 `.frag`，再用真实 ArrowRight 翻到第 16 页；自翻页起 0–3 s 每 200 ms 截一帧、8.5–9.5 s（循环边界）再截、离开后一帧、返回后一帧；`contact_sheet.py` 出 6 项检查 + 联系表。结果在 `results/r3/slides_audit/deck_1920x1080/`、`deck_1280x720/`（audit.json、checks.json 入仓，PNG 不入仓）。
+`app/lab/slides_audit/audit.cjs`（Playwright + 本机 chromium，`file://` 打开 index.html；对 57c8a75 的 index.html 跑）先 `DECK.go(14)` 到第 15 页、点亮其 `.frag`，再用真实 ArrowRight 翻到第 16 页；自翻页起 0–3 s 每 200 ms 截一帧、8.5–9.5 s（循环边界）再截、离开后一帧、返回后一帧；`contact_sheet.py` 出 6 项检查 + 联系表。结果在 `results/r3/slides_audit/deck_1920x1080/`、`deck_1280x720/`（audit.json、checks.json 入仓，PNG 不入仓）。
 
 ```
 NODE_PATH=<playwright 所在 node_modules> node app/lab/slides_audit/audit.cjs --html paper/slides/index.html \
