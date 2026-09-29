@@ -152,9 +152,9 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 ## 18 · Latency ratio: ordering holds, ratio does not (Speaker 4 · 0:30 · 71 words)
 
-**EN** Does the paper's speed claim hold? [click ×2] [点击 ×2] The ordering does: SaMam is faster than StyTR-squared. The ratio does not: 0.233 on our GPU against 0.088 in the paper. [click] [点击] The full pipeline at 512 squared takes 108 to 111 milliseconds, AdaIN-level. [click] [点击] Parameters match the paper; MACs do not, under any counting convention we tried. [click] [点击] At 4032 by 3024, SaMam takes 4.7 seconds; StyTR-squared does not fit in memory. Different hardware — same-GPU ratios only. [next] [下一页]
+**EN** Does the paper's speed claim hold? [click ×2] [点击 ×2] The ordering does: SaMam is faster than StyTR-squared. The ratio does not: 0.229 on our GPU against 0.088 in the paper. [click] [点击] The full pipeline at 512 squared takes 108 to 111 milliseconds, AdaIN-level. [click] [点击] Parameters match the paper; MACs do not, under any counting convention we tried. [click] [点击] At 4032 by 3024, SaMam takes 4.7 seconds; StyTR-squared does not fit in memory. Different hardware — same-GPU ratios only. [next] [下一页]
 
-**中** 论文的速度主张成立吗？[click ×2] [点击 ×2] 排序成立：SaMam 比 StyTR 平方快。比值不成立：我们的 GPU 上是 0.233，论文是 0.088。[click] [点击] 512 平方的完整流水线耗时 108 到 111 毫秒，与 AdaIN 同级。[click] [点击] 参数量与论文吻合；MACs 在我们试过的任何计数口径下都不吻合。[click] [点击] 在 4032 乘 3024 下，SaMam 用 4.7 秒；StyTR 平方放不进显存。硬件不同——只比同一 GPU 上的比值。[next] [下一页]
+**中** 论文的速度主张成立吗？[click ×2] [点击 ×2] 排序成立：SaMam 比 StyTR 平方快。比值不成立：我们的 GPU 上是 0.229，论文是 0.088。[click] [点击] 512 平方的完整流水线耗时 108 到 111 毫秒，与 AdaIN 同级。[click] [点击] 参数量与论文吻合；MACs 在我们试过的任何计数口径下都不吻合。[click] [点击] 在 4032 乘 3024 下，SaMam 用 4.7 秒；StyTR 平方放不进显存。硬件不同——只比同一 GPU 上的比值。[next] [下一页]
 
 <!-- src: results/r3/REPORT.md · results/r3/REPORT_LAB.md §2 · Appendix A11 -->
 
