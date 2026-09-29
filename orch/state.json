@@ -1014,15 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [],
-   "at": "2026-09-27T20:43:26Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 14.721,
-   "unknown": false
-  },
-  {
    "actions": [
     "st-r2-train-01 CANCEL_ACKNOWLEDGED",
     "fetched st-r2-train-01 131 files",
@@ -2139,6 +2130,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T05:09:43Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2183,5 +2184,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T04:49:38Z"
+ "updatedAt": "2026-09-29T05:09:43Z"
 }
