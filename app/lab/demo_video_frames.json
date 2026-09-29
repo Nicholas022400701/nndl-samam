@@ -671,7 +671,8 @@
    "resolution": "1920x1080",
    "codec": "h264",
    "crf": 18,
-   "render_seconds": 29.9
+   "render_seconds": 29.9,
+   "sha256": "6295b3a1498902a0d26b69664a5ca18e5af429725cf4ec0811189b33dc7bd7c7"
   },
   {
    "file": "results/r3/video_demo/typical_dog_naive_art_primitivism_flicker.mp4",
@@ -691,7 +692,8 @@
     "stytr2": 0.1451545298613351,
     "adain": 0.14536553467142171
    },
-   "render_seconds": 72.6
+   "render_seconds": 72.6,
+   "sha256": "34b8dd5d832363aa93d110f865ebfdd6286fa405bda41b572b14509bfb89b643"
   },
   {
    "file": "results/r3/video_demo/exception_cows_rococo_grid.mp4",
@@ -704,7 +706,8 @@
    "resolution": "1920x1080",
    "codec": "h264",
    "crf": 18,
-   "render_seconds": 22.5
+   "render_seconds": 22.5,
+   "sha256": "892071986decc508b3d537bf4838bb85965bc4253796d0501e7207a4137021dc"
   },
   {
    "file": "results/r3/video_demo/exception_cows_rococo_flicker.mp4",
@@ -724,7 +727,8 @@
     "stytr2": 0.042221805979979446,
     "adain": 0.028333932675164323
    },
-   "render_seconds": 38.7
+   "render_seconds": 38.7,
+   "sha256": "7ae762e463ec7ff6bba7c3036dc90c1e634f8824c92ed46312e30dfd5f6fd26b"
   }
  ],
  "fetch": {
@@ -732,5 +736,35 @@
   "downloaded": 0,
   "already_present": 300,
   "seconds": 10.6
- }
+ },
+ "posters": [
+  {
+   "file": "results/r3/video_demo/poster_typical_dog_grid.svg",
+   "cell": "typical",
+   "sequence": "dog",
+   "style": "Naive_Art_Primitivism__henri-rousseau_the-wedding-party",
+   "genre": "naive_art_primitivism",
+   "mode": "grid",
+   "frame_index": 15,
+   "jpeg_quality": 80,
+   "jpeg_bytes": 429060,
+   "svg_bytes": 572718,
+   "resolution": "1920x1080",
+   "sha256": "13d231a65c11a20478d89fc0d456c5acd74106214d4595f8908f5dad24e2dbef"
+  },
+  {
+   "file": "results/r3/video_demo/poster_exception_cows_grid.svg",
+   "cell": "exception",
+   "sequence": "cows",
+   "style": "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777",
+   "genre": "rococo",
+   "mode": "grid",
+   "frame_index": 20,
+   "jpeg_quality": 80,
+   "jpeg_bytes": 367195,
+   "svg_bytes": 490251,
+   "resolution": "1920x1080",
+   "sha256": "a85376c3665befb0b50b9f3d21a386dc8da173e1b422e116bdf9852a14bf076f"
+  }
+ ]
 }
