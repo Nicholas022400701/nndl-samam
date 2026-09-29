@@ -72,3 +72,34 @@
 - 不推断机制（为什么在固定像素位置、为什么与内容无关、与 856×480 vs 512×512 尺寸的关系等不在本报告内）。
 - 其它四个 cell 只看了 7/30 帧；samam+feat 流未查；地标为人工读数（±0.1 尺度不确定度）。
 - 所有交付物（视频、幻灯片、REPORT、zip）未改动。
+
+## 8. cows × Rococo 三家帧级指标（runs[] 直拷，供论文/幻灯引用）
+
+来源：`results/r3/raw/lab-tern-03/artifacts/summary.json` 的 `runs[]`（sequence = cows，style = Rococo…），每流 30 帧均值；定义与全表见 `results/r3/REPORT_LAB.md`（style / content = 上游 SaMam 训练用的 VGG 风格 / 内容损失，越小越接近风格图 / 内容帧；LPIPS(O,C) = AlexNet LPIPS，输出 vs 内容帧；CFSD = relu3\_1 自相似 KL，每 5 帧取中央 480 px；E\_warp 同 §1 定义）。数字原样四位小数。
+
+| 流 | style\_upstream ↓ | style\_relu1\_4 ↓ | content\_upstream ↓ | content\_relu4\_1 | content\_relu5\_1 | LPIPS(O,C) ↓ | CFSD ↓ | E\_warp ↓ |
+|---|---|---|---|---|---|---|---|---|
+| samam | 1.2093 | 0.3994 | 0.8448 | 0.3622 | 0.4826 | 0.3519 | 0.0579 | 0.00043 |
+| samam+blend | 1.4198 | 0.4588 | 0.8089 | 0.3510 | 0.4579 | 0.3673 | 0.0576 | 0.00011 |
+| samam+feat | 1.6283 | 0.7410 | 1.1249 | 0.4904 | 0.6345 | 0.4676 | 0.0694 | 0.00019 |
+| stytr2 | 1.0536 | 0.2979 | 1.5710 | 0.6634 | 0.9076 | 0.4781 | 0.0916 | 0.00246 |
+| stytr2+blend | 1.1262 | 0.3085 | 1.5009 | 0.6271 | 0.8738 | 0.4939 | 0.0849 | 0.00048 |
+| adain | 1.1307 | 0.2490 | 1.8766 | 0.7795 | 1.0971 | 0.5557 | 0.1056 | 0.00152 |
+| adain+blend | 1.3610 | 0.4729 | 2.0081 | 0.8392 | 1.1689 | 0.5935 | 0.1033 | 0.00034 |
+
+15 cell 均值（plain 三流，同 summary 的 `streams` 表）：
+
+| 流 | style\_upstream | content\_upstream | LPIPS(O,C) | CFSD | E\_warp |
+|---|---|---|---|---|---|
+| samam | 1.1152 | 1.2036 | 0.4004 | 0.0590 | 0.00451 |
+| stytr2 | 0.8253 | 1.8398 | 0.5049 | 0.1131 | 0.00671 |
+| adain | 0.9309 | 2.1386 | 0.5675 | 0.1399 | 0.00849 |
+
+事实（只读数字）：
+- 本 cell 三家 plain 流的 style\_upstream：SaMam 1.2093 > AdaIN 1.1307 > StyTR² 1.0536（SaMam 最高 = 离风格图最远）；content\_upstream：SaMam 0.8448 < StyTR² 1.5710 < AdaIN 1.8766；LPIPS(O,C)：SaMam 0.3519 < StyTR² 0.4781 < AdaIN 0.5557；CFSD：SaMam 0.0579 < StyTR² 0.0916 < AdaIN 0.1056。
+- 15 cell 均值同向：style\_upstream SaMam 1.1152 > AdaIN 0.9309 > StyTR² 0.8253；content\_upstream SaMam 1.2036 < StyTR² 1.8398 < AdaIN 2.1386。
+- cows × Rococo 的 style\_upstream 在 samam 的 15 个 cell 里从高到低排第 6（最高 dog × Naive_Art_Primitivism 1.4241）。
+- cows × Rococo 的 style\_upstream 在 stytr2 的 15 个 cell 里从高到低排第 3（最高 kite-surf × Naive_Art_Primitivism 1.1291）。
+- cows × Rococo 的 style\_upstream 在 adain 的 15 个 cell 里从高到低排第 6（最高 kite-surf × Naive_Art_Primitivism 1.5610）。
+- SaMam 五个 Rococo cell 的 style\_upstream：blackswan 1.0794、camel 1.1407、cows 1.2093、dog 1.2691、kite-surf 1.0913。
+- +blend / +feat 两种稳定化流的 style\_upstream 都比 plain 高（SaMam 1.4198 / 1.6283 vs 1.2093），与 REPORT\_LAB.md 的全表趋势一致。

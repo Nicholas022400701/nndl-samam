@@ -40,6 +40,12 @@ STREAMS = ["input", "samam", "samam+blend", "stytr2", "adain"]
 LABELS = {"input": "Input frames", "samam": "SaMam", "samam+blend": "SaMam + flow blend", "stytr2": "StyTR²", "adain": "AdaIN"}
 NOTES = {"input": "unstylised · reference E_warp (flow error only)", "samam": "state-space model, frame by frame", "samam+blend": "α = 0.5 · RAFT flow · occlusion mask",
          "stytr2": "transformer, frame by frame", "adain": "AdaIN, frame by frame"}
+SHORT = {"input": "input", "samam": "SaMam", "samam+blend": "SaMam+blend", "stytr2": "StyTR²", "adain": "AdaIN"}
+# caption under the style thumbnail in the legend card (painter, title); anything else falls back to the slug
+STYLE_CAPTION = {"Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777": ("style: Chardin,", "Portrait of a Young Girl (1777)"),
+                 "Naive_Art_Primitivism__henri-rousseau_the-wedding-party": ("style: Rousseau,", "The Wedding Party"),
+                 "Cubism__pyotr-konchalovsky_still-life-with-violin-1916": ("style: Konchalovsky,", "Still Life with Violin (1916)")}
+THUMB = 236  # px, side of the style thumbnail in the legend card
 WIDTH, HEIGHT, FPS, LOOPS = 1920, 1080, 10, 3
 MAX_BYTES = 30 * 1024 * 1024  # delivery cap per clip (coordinator spec: <= 30 MB, <= 15 s)
 POSTER_MAX_BYTES = 600 * 1024  # cap per poster SVG (JPEG quality is lowered until it fits)
@@ -68,6 +74,25 @@ def short_style(style: str) -> str:
     genre, _, rest = style.partition("__")
     artist, _, title = rest.partition("_")
     return f"{genre.replace('_', ' ')} · {artist}, {title}" if rest else genre
+
+
+def style_caption(style: str) -> tuple[str, str]:
+    if style in STYLE_CAPTION:
+        return STYLE_CAPTION[style]
+    _, _, rest = style.partition("__")
+    artist, _, title = rest.partition("_")
+    return (f"style: {artist.split('-')[-1].capitalize()},", title.replace("-", " ").capitalize())
+
+
+def load_style_image(style: str, styles_dir: Path | None) -> Image.Image | None:
+    """The 512x512 style image the job used (``<style>.jpg`` in the style pool directory); None if absent -> no thumbnail."""
+    if styles_dir is None:
+        return None
+    for suffix in (".jpg", ".png", ".jpeg"):
+        path = styles_dir / f"{style}{suffix}"
+        if path.exists():
+            return Image.open(path).convert("RGB")
+    return None
 
 
 # ----------------------------------------------------------------------------------------------------------------------- select
@@ -208,8 +233,11 @@ def frame_paths(entry: dict, frames_root: Path) -> dict[str, list[Path]]:
 
 
 def compose_frame(entry: dict, arrays: dict[str, list[np.ndarray]], t: int, mode: str, gain: float,
-                  flicker_means: dict[str, list[float]] | None = None) -> Image.Image:
-    """One 1920 x 1080 canvas for frame index ``t``: title, subtitle, five labelled tiles and the legend card."""
+                  flicker_means: dict[str, list[float]] | None = None, style_image: Image.Image | None = None) -> Image.Image:
+    """One 1920 x 1080 canvas for frame index ``t``: title, subtitle, five labelled tiles and the legend card.
+
+    With ``style_image`` the legend card also shows the style image as a thumbnail (right side, with painter and title), so the
+    viewer can judge the stylisation strength of every tile against the style; the legend text moves into a narrower column."""
     sequence, style = entry["sequence"], entry["style"]
     count = len(arrays["input"])
     errors, per_frame = entry["warping_error"], entry["warping_error_per_frame"]
@@ -247,32 +275,53 @@ def compose_frame(entry: dict, arrays: dict[str, list[np.ndarray]], t: int, mode
     # info card (bottom right)
     x, y = 1280, 550
     draw.rectangle([x, y + 80, x + 639, y + 439], outline=YELLOW, width=4)
-    lines = [f"frame t = {t:02d} / {count - 1}   ·   {FPS} fps, looped ×{LOOPS}", f"{count} frames, {arrays['input'][0].shape[1]}×{arrays['input'][0].shape[0]} px",
-             "", "Order of E_warp in this cell:"]
-    order = sorted(STREAMS[1:], key=lambda s: errors[s])
-    lines.append("   " + "  <  ".join(LABELS[s] for s in order))
-    lines += ["", "Flow blend: Õ_t = O_t + α·M_t·(W_t(Õ_t−1) − O_t)", "   α = 0.5, W_t = backward-flow warp, M_t = occlusion mask",
-              "", "Same frames, same style image, same run for all streams." if mode == "grid" else
-              "Heat map = raw |Δ| between consecutive frames; bright = change.",
-              "[…] = E_warp of the current pair (t−1 → t); mean over 29 pairs." if mode == "grid" else "E_warp values are flow-compensated (see grid video)."]
-    for index, line in enumerate(lines):
-        draw.text((x + 18, y + 92 + index * 28), line, font=small, fill=WHITE if index else YELLOW)
     draw.text((x + 12, y + 4), "Legend", font=font(34), fill=YELLOW)
+    order = sorted(STREAMS[1:], key=lambda s: errors[s])
+    if style_image is None:
+        lines = [f"frame t = {t:02d} / {count - 1}   ·   {FPS} fps, looped ×{LOOPS}", f"{count} frames, {arrays['input'][0].shape[1]}×{arrays['input'][0].shape[0]} px",
+                 "", "Order of E_warp in this cell:"]
+        lines.append("   " + "  <  ".join(LABELS[s] for s in order))
+        lines += ["", "Flow blend: Õ_t = O_t + α·M_t·(W_t(Õ_t−1) − O_t)", "   α = 0.5, W_t = backward-flow warp, M_t = occlusion mask",
+                  "", "Same frames, same style image, same run for all streams." if mode == "grid" else
+                  "Heat map = raw |Δ| between consecutive frames; bright = change.",
+                  "[…] = E_warp of the current pair (t−1 → t); mean over 29 pairs." if mode == "grid" else "E_warp values are flow-compensated (see grid video)."]
+        for index, line in enumerate(lines):
+            draw.text((x + 18, y + 92 + index * 28), line, font=small, fill=WHITE if index else YELLOW)
+    else:
+        tx, ty = x + 639 - 14 - THUMB, y + 80 + 14
+        draw.rectangle([tx - 3, ty - 3, tx + THUMB + 2, ty + THUMB + 2], outline=WHITE, width=2)
+        canvas.paste(style_image.resize((THUMB, THUMB), Image.LANCZOS), (tx, ty))
+        cy = ty + THUMB + 8
+        for line in style_caption(style):
+            text, cap_font = fit_text(draw, line, THUMB + 6, 18, 13)
+            draw.text((tx + (THUMB - draw.textlength(text, font=cap_font)) / 2, cy), text, font=cap_font, fill=WHITE)
+            cy += cap_font.size + 5
+        column = tx - 12 - (x + 18)
+        lines = [f"frame t = {t:02d} / {count - 1}  ·  {FPS} fps, looped ×{LOOPS}", f"{count} frames, {arrays['input'][0].shape[1]}×{arrays['input'][0].shape[0]} px",
+                 "", "E_warp order in this cell:", "  " + " < ".join(SHORT[s] for s in order), "",
+                 "Flow blend (yellow tile):", "  Õ_t = O_t + α·M_t·(W_t(Õ_t−1) − O_t)", "  α = 0.5 · W_t backward-flow warp", "  M_t occlusion mask", ""]
+        lines += (["[…] = E_warp of the current pair (t−1 → t),", "mean over the 29 pairs. Same frames, same", "style image, same run for all streams."]
+                  if mode == "grid" else
+                  ["Heat map = raw |Δ| between consecutive frames;", "bright = change. E_warp values are", "flow-compensated (see grid video)."])
+        for index, line in enumerate(lines):
+            text, line_font = fit_text(draw, line, column, 18, 14)
+            draw.text((x + 18, y + 92 + index * 24), text, font=line_font, fill=WHITE if index else YELLOW)
     draw.text((24, HEIGHT - 42), "Frames: DAVIS 2017 (val) · style image: WikiArt subset · flow: RAFT (torchvision) · numbers: runs[] of the same job",
               font=small, fill=GREY)
     return canvas
 
 
-def render_cell(entry: dict, frames_root: Path, out_dir: Path, mode: str, gain: float = 2.0) -> dict:
+def render_cell(entry: dict, frames_root: Path, out_dir: Path, mode: str, gain: float = 2.0, styles_dir: Path | None = None) -> dict:
     """Write the PNG frames of one video and encode them; ``mode`` is 'grid' or 'flicker'."""
     sequence, style = entry["sequence"], entry["style"]
+    style_image = load_style_image(style, styles_dir)
     paths = frame_paths(entry, frames_root)
     count = len(paths["input"])
     arrays = {stream: [load_rgb(p) for p in files] for stream, files in paths.items()}
     flicker_means = {stream: [] for stream in STREAMS}
     work = Path(tempfile.mkdtemp(prefix=f"{mode}_{sequence}_"))
     for t in range(count):
-        compose_frame(entry, arrays, t, mode, gain, flicker_means).save(work / f"{t:05d}.png", compress_level=1)
+        compose_frame(entry, arrays, t, mode, gain, flicker_means, style_image).save(work / f"{t:05d}.png", compress_level=1)
     out_dir.mkdir(parents=True, exist_ok=True)
     output = out_dir / f"{entry['id']}_{sequence}_{style.split('__')[0].lower()}_{mode}.mp4"
     crf = 18
@@ -289,7 +338,8 @@ def render_cell(entry: dict, frames_root: Path, out_dir: Path, mode: str, gain: 
     info = json.loads(probe.stdout)
     report = {"file": str(output.relative_to(ROOT)) if output.is_relative_to(ROOT) else str(output), "mode": mode, "sequence": sequence, "style": style,
               "frames": count, "duration_s": float(info["format"]["duration"]), "bytes": int(info["format"]["size"]),
-              "resolution": f"{info['streams'][0]['width']}x{info['streams'][0]['height']}", "codec": info["streams"][0]["codec_name"], "crf": crf}
+              "resolution": f"{info['streams'][0]['width']}x{info['streams'][0]['height']}", "codec": info["streams"][0]["codec_name"], "crf": crf,
+              "style_thumbnail": style_image is not None}
     report["sha256"] = sha256_of(output)
     if mode == "flicker":
         report["mean_abs_difference"] = {s: float(np.nanmean(v)) for s, v in flicker_means.items()}
@@ -305,13 +355,15 @@ def sha256_of(path: Path) -> str:
 
 
 # ----------------------------------------------------------------------------------------------------------------------- poster
-def poster_svg(entry: dict, frames_root: Path, out_dir: Path, t: int, mode: str = "grid", quality: int = 80, max_bytes: int = POSTER_MAX_BYTES) -> dict:
+def poster_svg(entry: dict, frames_root: Path, out_dir: Path, t: int, mode: str = "grid", quality: int = 80, max_bytes: int = POSTER_MAX_BYTES,
+               styles_dir: Path | None = None) -> dict:
     """One frame of a cell as a 1920 x 1080 SVG with the JPEG embedded as a data URI (text file, so it can live in the repository).
 
     The JPEG starts at ``quality`` and is lowered in steps of 5 until the SVG is below ``max_bytes``."""
     paths = frame_paths(entry, frames_root)
     arrays = {stream: [load_rgb(p) for p in files] for stream, files in paths.items()}
-    canvas = compose_frame(entry, arrays, t, mode, 2.0)
+    style_image = load_style_image(entry["style"], styles_dir)
+    canvas = compose_frame(entry, arrays, t, mode, 2.0, style_image=style_image)
     genre = entry["style"].split("__")[0].lower()
     output = out_dir / f"poster_{entry['id']}_{entry['sequence']}_{mode}.svg"
     while True:
@@ -333,7 +385,7 @@ def poster_svg(entry: dict, frames_root: Path, out_dir: Path, t: int, mode: str 
     output.write_text(svg)
     return {"file": str(output.relative_to(ROOT)), "cell": entry["id"], "sequence": entry["sequence"], "style": entry["style"], "genre": genre, "mode": mode,
             "frame_index": t, "jpeg_quality": quality, "jpeg_bytes": len(jpeg), "svg_bytes": output.stat().st_size, "resolution": f"{WIDTH}x{HEIGHT}",
-            "sha256": sha256_of(output)}
+            "style_thumbnail": style_image is not None, "sha256": sha256_of(output)}
 
 
 # ----------------------------------------------------------------------------------------------------------------------- readme
@@ -345,11 +397,14 @@ def write_readme(manifest: dict, out_dir: Path) -> Path:
              "## mp4 (not in the repository)", "",
              "The mp4 files and the 300 source frames are not pushed to GitHub (text-only pushes, and they are large). Before the talk a team member copies the four files "
              "below into the media directory of the slides (path as given in `paper/slides/README`) and checks them against the sha256 values.", "",
+             "Grid videos and posters: the legend card (bottom right) shows the style image of the cell as a 236 px thumbnail with its caption "
+             "(\"style: Chardin, Portrait of a Young Girl (1777)\" / \"style: Rousseau, The Wedding Party\"), read from `results/r3/frames_demo/style/<style>.jpg` "
+             "(the 512×512 file the job used); no frame is annotated. The flicker videos are the earlier render without the thumbnail.", "",
              "| File | Content | Duration | Resolution / codec | Bytes | crf | sha256 |", "|---|---|---|---|---|---|---|"]
     for video in manifest.get("videos", []):
         cell = next(c for c in manifest["cells"] if c["sequence"] == video["sequence"] and c["style"] == video["style"])
-        what = ("side-by-side grid: input / SaMam / SaMam+blend / StyTR² / AdaIN; tile label = stream name + mean E_warp [current frame pair] + ×k of input"
-                if video["mode"] == "grid"
+        what = ("side-by-side grid: input / SaMam / SaMam+blend / StyTR² / AdaIN; tile label = stream name + mean E_warp [current frame pair] + ×k of input; "
+                "legend card with the style-image thumbnail" if video["mode"] == "grid"
                 else "per-stream frame difference: heat map of mean\\|RGB Δ\\| between consecutive frames, ×2 gain (motion included, no flow compensation; illustration only)")
         what = f"{cell['id']} cell {video['sequence']} × {video['style'].split('__')[0]} — {what}"
         lines.append(f"| `{Path(video['file']).name}` | {what} | {video['duration_s']:.1f} s | {video['resolution']} {video['codec']} yuv420p | {video['bytes']:,} | "
@@ -367,8 +422,8 @@ def write_readme(manifest: dict, out_dir: Path) -> Path:
                      + " | ".join(f"{cell['warping_error'][s]:.5f}" for s in STREAMS) + " |")
     lines += ["", "## Reproduction (CPU only, about 5 minutes)", "", "```", "python app/lab/demo_video.py select --summary results/r3/raw/lab-tern-03/artifacts/summary.json",
               "python app/lab/demo_video.py fetch  --kernel <owner>/<slug>          # the group's notebook account / slug of the video job; downloads only the 300 listed frames",
-              "python app/lab/demo_video.py render --modes grid,flicker              # 4 mp4 files -> results/r3/video_demo/",
-              "python app/lab/demo_video.py poster --cells typical:15,exception:20   # 2 poster SVGs",
+              "python app/lab/demo_video.py render --modes grid,flicker              # 4 mp4 files -> results/r3/video_demo/ (--styles: dir with <style>.jpg for the legend thumbnail)",
+              "python app/lab/demo_video.py poster --cells typical:15,exception:20   # 2 poster SVGs (same --styles)",
               "python app/lab/demo_video.py readme                                   # this file (sha256 recomputed)", "```", "",
               "Requirements: python3 + Pillow + numpy, ffmpeg (libx264), the notebook platform's CLI + SDK (fetch step only), the Noto Sans SC font (glyph coverage for ², Δ, Õ); no torch, no GPU.", ""]
     path = out_dir / "README.md"
@@ -388,11 +443,13 @@ def main() -> int:
     p_render.add_argument("--frames", type=Path, default=ROOT / "results/r3/frames_demo/frames")
     p_render.add_argument("--out", type=Path, default=ROOT / "results/r3/video_demo")
     p_render.add_argument("--modes", default="grid,flicker")
+    p_render.add_argument("--styles", type=Path, default=ROOT / "results/r3/frames_demo/style", help="directory with <style>.jpg (512x512 style pool); missing -> no thumbnail")
     p_poster = sub.add_parser("poster")
     p_poster.add_argument("--frames", type=Path, default=ROOT / "results/r3/frames_demo/frames")
     p_poster.add_argument("--out", type=Path, default=ROOT / "results/r3/video_demo")
     p_poster.add_argument("--cells", default="typical:15,exception:20", help="<cell id>:<frame index>, comma separated")
     p_poster.add_argument("--quality", type=int, default=80)
+    p_poster.add_argument("--styles", type=Path, default=ROOT / "results/r3/frames_demo/style")
     p_readme = sub.add_parser("readme")
     p_readme.add_argument("--out", type=Path, default=ROOT / "results/r3/video_demo")
     args = parser.parse_args()
@@ -416,7 +473,7 @@ def main() -> int:
         for item in args.cells.split(","):
             cell_id, _, index = item.partition(":")
             entry = next(c for c in manifest["cells"] if c["id"] == cell_id)
-            report = poster_svg(entry, args.frames, args.out, int(index), quality=args.quality)
+            report = poster_svg(entry, args.frames, args.out, int(index), quality=args.quality, styles_dir=args.styles)
             reports.append(report)
             print(report)
         manifest["posters"] = reports
@@ -431,15 +488,20 @@ def main() -> int:
         print("wrote", write_readme(manifest, args.out))
     else:
         manifest = json.loads(MANIFEST.read_text())
-        reports = []
+        videos = manifest.get("videos", [])
         for entry in manifest["cells"]:
             for mode in args.modes.split(","):
                 started = time.time()
-                report = render_cell(entry, args.frames, args.out, mode)
+                report = render_cell(entry, args.frames, args.out, mode, styles_dir=args.styles)
                 report["render_seconds"] = round(time.time() - started, 1)
-                reports.append(report)
                 print(report)
-        manifest["videos"] = reports
+                for k, old in enumerate(videos):  # re-rendering a subset of the modes keeps the other entries
+                    if old["file"] == report["file"]:
+                        videos[k] = report
+                        break
+                else:
+                    videos.append(report)
+        manifest["videos"] = videos
         MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     return 0
 

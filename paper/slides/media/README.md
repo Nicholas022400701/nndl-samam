@@ -4,10 +4,12 @@ The two demo videos played by the video slides (`section.slide.slide-video`; loc
 
 | File | In repo | Bytes | sha256 | Content |
 |---|---|---|---|---|
-| `typical_dog_naive_art_primitivism_grid.mp4` | no | 20,955,649 | `6295b3a1498902a0d26b69664a5ca18e5af429725cf4ec0811189b33dc7bd7c7` | typical cell: DAVIS dog × Naive Art Primitivism, 1920×1080, H.264 yuv420p, 10 fps, 9.0 s (30 frames × 3 loops), crf 18 |
-| `exception_cows_rococo_grid.mp4` | no | 9,744,254 | `892071986decc508b3d537bf4838bb85965bc4253796d0501e7207a4137021dc` | exception cell: DAVIS cows × Rococo, same parameters |
-| `typical_dog_naive_art_primitivism_grid.svg` | yes | 572,711 | `fd013d98dd9a3993b8ffe3ffbdbe6aa460c613c2ae14af6ba4b1939aa5cf4090` | poster: frame 15 of the typical cell, JPEG q80 embedded as a data URI |
-| `exception_cows_rococo_grid.svg` | yes | 490,244 | `956f33d8d03ef2a54ce679e4cf4083a06a850ecf3cfe43999706eaf074e32668` | poster: frame 20 of the exception cell, same format |
+| `typical_dog_naive_art_primitivism_grid.mp4` | no | 20,984,835 | `8a8a1f44606042af7063e4d8e67a05bcf21c6a377f293f3af22660d5a4b29471` | typical cell: DAVIS dog × Naive Art Primitivism, 1920×1080, H.264 yuv420p, 10 fps, 9.0 s (30 frames × 3 loops), crf 18; legend card shows the style image ("style: Rousseau, The Wedding Party") |
+| `exception_cows_rococo_grid.mp4` | no | 9,767,594 | `a0b5df74dec868d1801c824f9a9581d49653848ee95bf91edd4f6250205fadfc` | exception cell: DAVIS cows × Rococo, same parameters; legend card shows the style image ("style: Chardin, Portrait of a Young Girl (1777)") |
+| `typical_dog_naive_art_primitivism_grid.svg` | yes | 592,391 | `f4c6672daaa2a700cf8f91aed79e99e12c61216738dd628ed324720fb7a94ae1` | poster: frame 15 of the typical cell, JPEG q80 embedded as a data URI |
+| `exception_cows_rococo_grid.svg` | yes | 501,136 | `af8b01918705327bd7730618097ed0297cc040e9f0fba1d0eaf0ffc4ddcf3af1` | poster: frame 20 of the exception cell, same format |
+
+Revision (v3 deck): the two grid videos and both posters were re-rendered with the style-image thumbnail in the legend card (same file names, resolution, duration and frame rate; frames and numbers unchanged). Previous versions: mp4 `6295b3a1…d7c7` / `892071…21dc`, svg `fd013d…5090` / `956f33…2668`.
 
 Origin and verification of the mp4 files: `results/r3/video_demo/README.md` (same file names, same sha256; the two "flicker" versions are not used in the slides). Backup: the group's private dataset `lab-demo-video` on the notebook platform (four mp4 files + two posters). All on-frame text of the videos and posters is English.
 

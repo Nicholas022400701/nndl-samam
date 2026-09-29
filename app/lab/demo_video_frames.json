@@ -667,12 +667,13 @@
    "style": "Naive_Art_Primitivism__henri-rousseau_the-wedding-party",
    "frames": 30,
    "duration_s": 9.0,
-   "bytes": 20955649,
+   "bytes": 20984835,
    "resolution": "1920x1080",
    "codec": "h264",
    "crf": 18,
-   "render_seconds": 29.9,
-   "sha256": "6295b3a1498902a0d26b69664a5ca18e5af429725cf4ec0811189b33dc7bd7c7"
+   "style_thumbnail": true,
+   "sha256": "8a8a1f44606042af7063e4d8e67a05bcf21c6a377f293f3af22660d5a4b29471",
+   "render_seconds": 34.1
   },
   {
    "file": "results/r3/video_demo/typical_dog_naive_art_primitivism_flicker.mp4",
@@ -702,12 +703,13 @@
    "style": "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777",
    "frames": 30,
    "duration_s": 9.0,
-   "bytes": 9744254,
+   "bytes": 9767594,
    "resolution": "1920x1080",
    "codec": "h264",
    "crf": 18,
-   "render_seconds": 22.5,
-   "sha256": "892071986decc508b3d537bf4838bb85965bc4253796d0501e7207a4137021dc"
+   "style_thumbnail": true,
+   "sha256": "a0b5df74dec868d1801c824f9a9581d49653848ee95bf91edd4f6250205fadfc",
+   "render_seconds": 24.3
   },
   {
    "file": "results/r3/video_demo/exception_cows_rococo_flicker.mp4",
@@ -747,10 +749,11 @@
    "mode": "grid",
    "frame_index": 15,
    "jpeg_quality": 80,
-   "jpeg_bytes": 429060,
-   "svg_bytes": 572711,
+   "jpeg_bytes": 443819,
+   "svg_bytes": 592391,
    "resolution": "1920x1080",
-   "sha256": "fd013d98dd9a3993b8ffe3ffbdbe6aa460c613c2ae14af6ba4b1939aa5cf4090"
+   "style_thumbnail": true,
+   "sha256": "f4c6672daaa2a700cf8f91aed79e99e12c61216738dd628ed324720fb7a94ae1"
   },
   {
    "file": "results/r3/video_demo/poster_exception_cows_grid.svg",
@@ -761,10 +764,11 @@
    "mode": "grid",
    "frame_index": 20,
    "jpeg_quality": 80,
-   "jpeg_bytes": 367195,
-   "svg_bytes": 490244,
+   "jpeg_bytes": 375365,
+   "svg_bytes": 501136,
    "resolution": "1920x1080",
-   "sha256": "956f33d8d03ef2a54ce679e4cf4083a06a850ecf3cfe43999706eaf074e32668"
+   "style_thumbnail": true,
+   "sha256": "af8b01918705327bd7730618097ed0297cc040e9f0fba1d0eaf0ffc4ddcf3af1"
   }
  ]
 }
