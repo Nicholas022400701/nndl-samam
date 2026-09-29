@@ -29,11 +29,17 @@ def main(d, expect_fallback=False):
     fb_before = [s["t"] for s in samples if s["fbVisible"] and not s["has"]]
     fb_after = [s["t"] for s in samples if s["fbVisible"] and s["has"]]
     ev = {e["ev"]: e["t"] for e in events if e.get("slide") == landing and e["ev"] in ("loadstart", "loadedmetadata", "loadeddata", "playing", "error")}
+    # the deck's first paint: the leading frames show the blank document (luma 255) and then the page background
+    # (luma ~238) until the landing page is painted; that first painted frame is a page paint, not a poster/clip
+    # hand-over, so it and everything before it are excluded from both jump windows (rows[:first_paint + 1]).
+    # If the landing page's box itself is that light (no frame below the threshold) nothing is excluded.
+    first_paint = next((i for i, r in enumerate(rows) if r["luma"] < 235), None)
+    skip = set(range(first_paint + 1)) if first_paint is not None else set()
     # frames around the take-over (has) and their jumps
-    around = [r for r in rows if t_has is not None and r["mad_prev"] is not None and abs(r["t_page_ms"] - t_has) <= 250]
+    around = [r for i, r in enumerate(rows) if i not in skip and t_has is not None and r["mad_prev"] is not None and abs(r["t_page_ms"] - t_has) <= 250]
     max_jump_takeover = max((r["mad_prev"] for r in around), default=None)
-    # frames before the take-over, skipping the first paint of the deck (previous frame = blank page, luma > 200)
-    before = [r for r, p in zip(rows[1:], rows) if t_has is not None and r["mad_prev"] is not None and r["t_page_ms"] < t_has - 30 and p["luma"] < 200]
+    # frames before the take-over (after the first paint)
+    before = [r for i, r in enumerate(rows) if i not in skip and t_has is not None and r["mad_prev"] is not None and r["t_page_ms"] < t_has - 30]
     max_jump_before = max((r["mad_prev"] for r in before), default=None)
     # first frame in which the box content starts moving after the take-over (letters dropping etc.)
     first_motion = next((r["t_page_ms"] for r in rows if t_has is not None and r["t_page_ms"] > t_has + 60 and (r["mad_prev"] or 0) > 1.0), None)
@@ -47,7 +53,7 @@ def main(d, expect_fallback=False):
                "fallback_visible_before_takeover_ms": [fb_before[0], fb_before[-1]] if fb_before else None,
                "fallback_visible_after_takeover": bool(fb_after),
                "max_box_jump_before_takeover": max_jump_before, "max_box_jump_at_takeover": max_jump_takeover,
-               "first_motion_after_takeover_ms": first_motion, "clip_started": bool(playing), "fallback_motion_frames": fb_motion,
+               "first_paint_frame_index": first_paint, "first_motion_after_takeover_ms": first_motion, "clip_started": bool(playing), "fallback_motion_frames": fb_motion,
                "failed_requests": b.get("failedRequests"), "console_errors": b.get("consoleErrors"),
                "expect_fallback": expect_fallback,
                "pass": ((bool(fb_before) and fb_motion >= 3) if expect_fallback else (not fb_before and not fb_after and (max_jump_takeover is None or max_jump_takeover < 2.0) and bool(playing)))}

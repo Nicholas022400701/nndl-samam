@@ -1,0 +1,119 @@
+{
+ "deck_commit": "9a1f2d81a9ee5704e0d4d09eadc6838dda4e9e6d",
+ "index_html_blob": "261963a9d19d42a7f5f7ec093b2a8b1f93d2065f",
+ "video_page_audit_from": "9a1f2d81a9ee5704e0d4d09eadc6838dda4e9e6d",
+ "carried_over": "nothing: the page CSS (src/00-head.html), the engine (src/99-tail.html), page 20 (src/m20.html) and the two grid clips + posters changed since 0e6feb3, so all five video pages, the harness and the load-time screencasts were re-run on 9a1f2d8",
+ "changed_since_0e6feb3": [
+  "paper/slides/README.md",
+  "paper/slides/index.html",
+  "paper/slides/media/README.md",
+  "paper/slides/media/exception_cows_rococo_grid.svg",
+  "paper/slides/media/typical_dog_naive_art_primitivism_grid.svg",
+  "paper/slides/script/SCRIPT.md",
+  "paper/slides/src/00-head.html",
+  "paper/slides/src/99-tail.html",
+  "paper/slides/src/a05.html",
+  "paper/slides/src/a10.html",
+  "paper/slides/src/a11.html",
+  "paper/slides/src/a15.html",
+  "paper/slides/src/m16.html",
+  "paper/slides/src/m18.html",
+  "paper/slides/src/m20.html",
+  "paper/slides/src/m23.html"
+ ],
+ "removed_since_0e6feb3": [],
+ "video_related_files_at_9a1f2d8": {
+  "paper/slides/src/m01.html": {
+   "blob": "d331c9ef829a69df7362aa8ae0f8992a7ae39886",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/src/m04.html": {
+   "blob": "c5d920cde1b2337810954a060ab7999165d51512",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/src/m08.html": {
+   "blob": "60e6566b5b141e7c0dfef1fafdf6277c2983a9e8",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/src/m19.html": {
+   "blob": "e90fb7248c3075a58297f6b46789c7ac737f4fd1",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/src/m20.html": {
+   "blob": "614126bc9130d772ecb15ff3a1617a2eacc545ee",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/src/00-head.html": {
+   "blob": "00d9ff641585037ca0fe5fb70427bcace9452652",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/src/99-tail.html": {
+   "blob": "1dd35e3622e0d7258b6f6cf1477f593a1bda1080",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/video.js": {
+   "blob": "cdf8851df4f3a97f44d1524c01bbdab4746885c4",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/video.css": {
+   "blob": "f995d43552c04d9d11a8221ee2da9bb592b89674",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/assets/poster_01.svg": {
+   "blob": "952482fc4603e591b4b526e3eeeff476510950b7",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/assets/poster_03.svg": {
+   "blob": "b6f155d40c41842038797502b90f371c4e12a0bc",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/assets/poster_06.svg": {
+   "blob": "f879ac4633d3387e6e49278d94960b3eaf2c2edd",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/assets/video/manifest.js": {
+   "blob": "a2a657b8f97e22555273f60660df41d7ecf14dc9",
+   "changed_since_0e6feb3": false
+  },
+  "paper/slides/media/README.md": {
+   "blob": "f02eb0326ebf141ed662340294e82b5cad0490ad",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/media/typical_dog_naive_art_primitivism_grid.svg": {
+   "blob": "a8c72947d6c56ea395d2503fdbc05e309bc448ba",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/media/exception_cows_rococo_grid.svg": {
+   "blob": "481a8a5f220d36c5e6a5f2b4a9519322c664cedf",
+   "changed_since_0e6feb3": true
+  },
+  "paper/slides/index.html": {
+   "blob": "261963a9d19d42a7f5f7ec093b2a8b1f93d2065f",
+   "changed_since_0e6feb3": true
+  }
+ },
+ "run_on_9a1f2d8": {
+  "deck_9a1f2d8_<WxH>_vs1..5": "video pages 1/4/8/19/20 x 1920x1080 / 1280x720: 10/10 all_pass (checks.json); run with the folder tag v3pre on the index.html rebuilt from the 9a1f2d8 src/ (same blob 261963a9) minutes before the commit landed, folders renamed afterwards; deck_9a1f2d8_run.log = the run's summary lines",
+  "harness_9a1f2d8_*": "video.js harness 1080 / 720 / 1080 ?noevents: 3/3 all_pass",
+  "load_9a1f2d8_*": "page-load screencasts p1 / p1_720 / p8_deeplink / p1_novideo / p1_missing_clip: 5/5 pass (report.json); poster -> frame 0 hand-over 0.66 / 0.87 / 0.72 mean abs diff (0-255); fallback never visible with a clip present, visible and animating with ?novideo and with the clip file missing",
+  "shots_9a1f2d8": "39 pages, headless Chromium 1920x1080, clips enabled (query ?x): see shots_9a1f2d8.log / stats.tsv"
+ },
+ "not_rerun": [
+  "endframe_30f3bd7_* (end frames of pages 1/8: clips 01_title / 06_chain and their posters unchanged, sha256 below)"
+ ],
+ "tool_change": "app/lab/slides_audit/burst_report.py: the deck's first painted frame (blank document -> page background -> landing page) is now excluded from the take-over jump window, as it already was from the before-take-over window; on this faster load it fell inside the +-250 ms window (first run: jump_at 227.66 / 227.69 / 12.39 = the page paint, hand-over itself 0.66 / 0.87 / 0.72) and produced three false fails; the reports in load_9a1f2d8_* are from the re-run with the fixed script",
+ "mp4_sha256": {
+  "01_title.mp4": "b3916a6c6d417ae5abf1114e55fe68aae9e803301f613089aed1b61e7f5b9416",
+  "03_scan.mp4": "ff0b9560eaed2ce91d41336d3073cee000e7df67baf69bc4356ba4af2f3062dc",
+  "06_chain.mp4": "7de4ce3e2c209cf7c9d3441e24e3e8e3d7d5555f9189c324becd089211fa25bc",
+  "typical_dog_naive_art_primitivism_grid.mp4": "8a8a1f44606042af7063e4d8e67a05bcf21c6a377f293f3af22660d5a4b29471",
+  "exception_cows_rococo_grid.mp4": "a0b5df74dec868d1801c824f9a9581d49653848ee95bf91edd4f6250205fadfc"
+ },
+ "mp4_bytes": {
+  "01_title.mp4": 414060,
+  "03_scan.mp4": 782038,
+  "06_chain.mp4": 891618,
+  "typical_dog_naive_art_primitivism_grid.mp4": 20984835,
+  "exception_cows_rococo_grid.mp4": 9767594
+ }
+}

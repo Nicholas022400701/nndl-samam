@@ -1,0 +1,6 @@
+results/r3/slides_audit/load_9a1f2d8_p1 pass=True landing s1 has@459 err@None fb_before None fb_after False fb_motion 0 jump_before 0.0 jump_at 0.66 motion@1040 started True events {'loadedmetadata': 415, 'loadeddata': 425, 'playing': 832} reqfail 0
+results/r3/slides_audit/load_9a1f2d8_p1_720 pass=True landing s1 has@757 err@None fb_before None fb_after False fb_motion 0 jump_before 0.0 jump_at 0.87 motion@1161 started True events {'loadstart': 246, 'loadedmetadata': 310, 'loadeddata': 740, 'playing': 743} reqfail 0
+results/r3/slides_audit/load_9a1f2d8_p8_deeplink pass=True landing s8 has@819 err@None fb_before None fb_after False fb_motion 0 jump_before 0.0 jump_at 0.72 motion@1904 started True events {'loadstart': 333, 'loadedmetadata': 514, 'loadeddata': 799, 'playing': 800} reqfail 0
+results/r3/slides_audit/load_9a1f2d8_p1_novideo pass=True landing s1 has@None err@None fb_before [253, 2528] fb_after False fb_motion 39 jump_before None jump_at None motion@None started False events {} reqfail 0
+results/r3/slides_audit/load_9a1f2d8_p1_missing_clip pass=True landing s1 has@None err@None fb_before [439, 3830] fb_after False fb_motion 27 jump_before None jump_at None motion@None started False events {'loadstart': 394, 'error': 403} reqfail 1
+clip restored, sha256 unchanged

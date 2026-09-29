@@ -1,0 +1,3 @@
+{"viewport": {"width": 1920, "height": 1080}, "kind": "slide-video", "section": "s19", "1_first_frame_ms": true, "2_frames_advance": true, "3_no_controls": true, "4_geometry": true, "5_loop_boundary": true, "6_leave_return": true, "all_pass": true}
+first frame: {"log_first_entry": 29, "first_shot_with_currentTime_gt_0_ms": 55, "events": {"loadeddata": -3811, "vid_has": null, "playing": 29, "first_frame_presented": 191, "first_frame_mediaTime": 0.2}, "blank": null, "criterion": "video.js firstframe <= 400 ms", "poster_from_ms": null, "pass": true} 
+contact sheet: results/r3/slides_audit/deck_v3pre_1920x1080_vs4/contact_sheet.png
