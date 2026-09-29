@@ -1,0 +1,20 @@
+{
+  "name": "samam-deck-motion",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Remotion clips for the AI3003 NNDL SaMam defence deck (Title / Scan / Chain + Deck = all three in sequence)",
+  "scripts": {
+    "compositions": "remotion compositions src/index.ts",
+    "render:title": "remotion render src/index.ts Title ../media/01_title.mp4 --codec=h264 --crf=18 --muted",
+    "render:scan": "remotion render src/index.ts Scan ../media/03_scan.mp4 --codec=h264 --crf=18 --muted",
+    "render:chain": "remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=18 --muted",
+    "render:deck": "remotion render src/index.ts Deck ../media/deck_motion.mp4 --codec=h264 --crf=18 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.454",
+    "@remotion/fonts": "4.0.454",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "remotion": "4.0.454"
+  }
+}

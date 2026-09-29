@@ -41,7 +41,7 @@
 ```html
 <section class="slide slide-video" data-video="media/<文件名>.mp4" data-poster="media/<文件名>.svg">
   <span class="tag">…</span>
-  <div class="video-frame"></div>   <!-- 挂载点：1728×972（16:9）居中，left 96 / top 36，粗黑边框；<video> 用 object-fit:contain 不裁切 -->
+  <div class="video-frame"></div>   <!-- 挂载点：1696×954（16:9）居中，left 112 / top 28，粗黑边框；<video> 用 object-fit:contain 不裁切 -->
   <p class="video-line">一行句子</p> <!-- 视频内已有标题与 Legend，页内不叠字 -->
 </section>
 ```
@@ -57,6 +57,7 @@
 
 ```bash
 cd paper/slides/motion && npm install
+bash tools/subset_fonts.sh   # 生成 public/fonts/（Noto Sans SC Black 子集 + Liberation Mono Bold，OFL；二进制不入仓）
 npx remotion render src/index.ts Title ../media/01_title.mp4 --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Scan  ../media/03_scan.mp4  --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=18 --muted
@@ -93,7 +94,8 @@ npx remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=
 
 - HTML 中**每个数字旁**有 `<!-- src: 仓库路径 @commit -->` 注释；口径以作战室 §7「口径（定）」与 §8 为准，不加码。
 - 姓名只在第 1 页；其余页 Speaker 1–5 占位；不含学号、邮箱、账号名。
-- 待替换块（页面上以虚线框"待填"标出）：第 3 页方法图 A（`assets/method_A.svg`）；第 13 页 (a)(b) 256² 明细与训练曲线（B 长文推后）；第 12 页 (e″) B 正式判定。
+- 图片全部自包含在 `assets/`（`method_overview.svg` / `erf_cdf.svg` / `abl_e3_curves.svg` / `abl_eval_bars.svg` 为 `mech/figs/`、`results/` 同名文件的拷贝；`q04_/q05_comparison_grid.svg`、`tern03_blackswan_cubism_f015.svg`、`tern02_overview_256/512/1024.svg` 为 C 交付的内嵌 JPEG SVG）。放映时零网络请求。
+- 待替换块（页面上以虚线框"待填"标出）：第 13 页 (a)(b) 256² 明细（B 长文推后）；第 12 页 (e″) B 正式判定；第 18 页"双账号"条目措辞待组长定。
 
 ## 6. 自检
 
