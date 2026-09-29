@@ -34,7 +34,22 @@
    "paperSecRatio": 0.08831168831168831,
    "macsThopSamamOverStytr2At512": 0.21207762663858518,
    "paperMacsRatio": 0.060070120763537196,
-   "macsTorchSamamOverStytr2At512": 0.08762734231545184
+   "macsTorchSamamOverStytr2At512": 0.08762734231545184,
+   "note": "secSamamOverStytr2At512 与 macsThopSamamOverStytr2At512 = 内容分支口径（bench.py 原字段）；macsTorchSamamOverStytr2At512 = full 口径；full / content 两个子表各给完整口径（full = 内容 + 风格分支，论文 Table 1 协议）。",
+   "full": {
+    "secSamamOverStytr2At512": 0.22925736824668824,
+    "samamMs": 108.4,
+    "stytr2Ms": 472.9,
+    "macsThopSamamOverStytr2At512": 0.21634035478219174,
+    "macsTorchSamamOverStytr2At512": 0.08762734231545184
+   },
+   "content": {
+    "secSamamOverStytr2At512": 0.2329526027577911,
+    "samamMs": 84.7,
+    "stytr2Ms": 363.5,
+    "macsThopSamamOverStytr2At512": 0.21207762663858518,
+    "macsTorchSamamOverStytr2At512": 0.08989984693210046
+   }
   },
   "methods": {
    "samam:mamba": {

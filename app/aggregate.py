@@ -115,7 +115,9 @@ def md(summary):
             L.append(f"| {k} | build error | | | | | | | | | |"); continue
         g = lambda R, f: (r['res'].get(R, {}).get(f) if not r['res'].get(R, {}).get('oom') else 'OOM')
         L.append(f"| {k} | {r['paramsM']} | {g('256', 'ms')} | {g('512', 'ms')} | {g('512', 'fullMs')} | {g('1024', 'ms')} | {g('2048', 'ms')} | {g('512', 'peakMemMB')} | {g('2048', 'peakMemMB')} | {r['fit']['latency']['slope'] if r['fit']['latency'] else ''} | {r['fit']['memory']['slope'] if r['fit']['memory'] else ''} |")
-    L += ['', f"- 512² full 口径（内容 + 风格分支）SaMam/StyTR² 延迟比 **{b['ratio']['secSamamOverStytr2At512']:.3f}**（论文 0.034/0.385 = {b['ratio']['paperSecRatio']:.3f}，RTX 3090）；MACs 比 thop 口径 {b['ratio']['macsThopSamamOverStytr2At512']:.3f} / torch 算子口径 {b['ratio'].get('macsTorchSamamOverStytr2At512', float('nan')):.3f}（论文 {b['ratio']['paperMacsRatio']:.3f}）。",
+    F, C = b['ratio'].get('full', {}), b['ratio'].get('content', {})
+    # 口径：bench.py 顶层 ratio.secSamamOverStytr2At512 = 内容分支 84.67/363.47 ms = 0.233；full（内容 + 风格分支，论文协议）= 108.42/472.92 ms = 0.229。此前这句把 0.233 标成了 full，08:2xZ 改正。
+    L += ['', f"- 512² SaMam/StyTR² 延迟比：**full 口径（内容 + 风格分支，论文协议）{F.get('secSamamOverStytr2At512', float('nan')):.3f}**（{F.get('samamMs')} / {F.get('stytr2Ms')} ms，中位数）；内容分支口径 {C.get('secSamamOverStytr2At512', float('nan')):.3f}（{C.get('samamMs')} / {C.get('stytr2Ms')} ms）；论文 0.034/0.385 = {b['ratio']['paperSecRatio']:.3f}（RTX 3090）。MACs 比：full 口径 thop {F.get('macsThopSamamOverStytr2At512', float('nan')):.3f} / torch 算子 {F.get('macsTorchSamamOverStytr2At512', float('nan')):.3f}，内容分支 thop {C.get('macsThopSamamOverStytr2At512', float('nan')):.3f} / torch 算子 {C.get('macsTorchSamamOverStytr2At512', float('nan')):.3f}（论文 {b['ratio']['paperMacsRatio']:.3f}）。",
           '- 斜率 = log(延迟或显存) 对 log(像素数) 的最小二乘斜率；1.0 = 线性。StyTR² 只有 256²/512² 两点（1024² 起 OOM）。', '']
     L += ['## 2. 高分辨率样例（内容图 4:3，长边 1024/2048/3072/4032，3 个风格取均值）', '', '| 方法 | 长边 | 尺寸 | 单张 s | 峰值 MB | 风格数 | OOM |', '|---|---|---|---|---|---|---|']
     for e in summary['hires'].values():
@@ -138,9 +140,22 @@ def main():
     summary = {'generatedFrom': {'bench': 'st-r3-bench-01', 'video': 'st-r3-video-01'}, 'wallH': {'bench': round((mb or {}).get('elapsedSec', 0) / 3600, 3), 'video': round((mv or {}).get('elapsedSec', 0) / 3600, 3)}}
     if b:
         rat = dict(b['ratio'])
-        s5, t5 = b['methods'].get('samam:mamba', {}).get('res', {}).get('512', {}).get('full', {}), b['methods'].get('stytr2', {}).get('res', {}).get('512', {}).get('full', {})
+        s5c, t5c = b['methods'].get('samam:mamba', {}).get('res', {}).get('512', {}), b['methods'].get('stytr2', {}).get('res', {}).get('512', {})
+        s5, t5 = s5c.get('full', {}), t5c.get('full', {})
         if s5.get('macsTorchG') and t5.get('macsTorchG'):
             rat['macsTorchSamamOverStytr2At512'] = s5['macsTorchG'] / t5['macsTorchG']
+        # 口径说明：bench.py 写入的 secSamamOverStytr2At512 / macsThopSamamOverStytr2At512 是内容分支（content branch）口径；
+        # macsTorchSamamOverStytr2At512（上面）是 full 口径。下面把两套口径各自完整给出，REPORT.md 的比值句只用 full / content 两个子表。
+        def ratios(s, t):
+            r = {}
+            if s.get('sec') and t.get('sec'):
+                r['secSamamOverStytr2At512'] = s['sec'] / t['sec']; r['samamMs'] = round(s['sec'] * 1000, 1); r['stytr2Ms'] = round(t['sec'] * 1000, 1)
+            for k in ('macsThopG', 'macsTorchG'):
+                if s.get(k) and t.get(k):
+                    r[k.replace('G', 'SamamOverStytr2At512')] = s[k] / t[k]
+            return r
+        rat['note'] = 'secSamamOverStytr2At512 与 macsThopSamamOverStytr2At512 = 内容分支口径（bench.py 原字段）；macsTorchSamamOverStytr2At512 = full 口径；full / content 两个子表各给完整口径（full = 内容 + 风格分支，论文 Table 1 协议）。'
+        rat['full'] = ratios(s5, t5); rat['content'] = ratios(s5c, t5c)
         summary['bench'] = {'env': b['env'], 'paper': b['paper'], 'mambaVersion': (mb or {}).get('steps', {}).get('mamba', {}).get('version'), 'ratio': rat, 'methods': benchTables(b, a.out)}
     if h:
         summary['hires'] = hiresTable(h)
