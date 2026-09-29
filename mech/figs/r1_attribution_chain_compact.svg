@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454" viewBox="0 0 1000 454">
+<!--
+mech/figs/r1_attribution_chain_compact.svg — compact R1 gap-attribution figure for the final report (fig:attrib).
+
+Coordinator spec (2026-09-29 03:3xZ): the full chain figure (r1_attribution_chain.svg) can only be set at 0.6 text
+width in the final report, which prints at about 5 pt; this compact version is designed for 0.75 text width
+(17 cm text width -&gt; 12.7 cm figure width). Canvas 1000 px wide, so 1 px = 0.127 mm = 0.36 pt: body 20 px = 7.2 pt,
+titles 24 px = 8.6 pt, chip labels 20 px bold = 7.2 pt. Height / width &lt;= 0.6. Visible words &lt;= 70, English only,
+no job slugs or platform names, at most two readings per box. Content: observation + four candidate boxes (title,
+one test line of &lt;= 8 words, status chip ruled out / holds, limited / undecided) + main-conclusion bar, same reading as
+r1_attribution_chain.svg and results/r1/gap_attribution.md §6:
+  (2) reference pool  -&gt; ruled out   (pool_scan_512.json: x8 FID order unchanged at 40 / 200 / 1000 references)
+  (4) copied rows     -&gt; ruled out   (paper_facts.md §11: SaMam Table 1 StyleID row differs from StyleID's own table)
+  (3) image set / protocol -&gt; holds, limited (protocol_set_512 / variant_set_256: 512² protocols not close, 256² output
+      variant fits the x8 row only; post hoc, needs the authors' confirmation)
+  (1) released weights vs paper config -&gt; undecided (lab_summary checkpoint_metadata: 6 of 8 compared fields differ;
+      not required once the 256² variant explains the three columns)
+  main conclusion unchanged: paired LPIPS of x8 below StyTR² and AdaIN at 512² and at the 256² variant; FID / ArtFID
+      never ahead (baselines_512 / styleid_set_512 / variant_set_256 paired blocks).
+Colours and chip styles follow r1_attribution_chain.svg (black and white + #c0392b). Text stays as &lt;text&gt; so that
+paper/figs/svg2pdf_chromium.py converts it to a PDF with embedded fonts.
+
+-->
+<rect x="0" y="0" width="1000" height="454" fill="#fff"/>
+<rect x="20.0" y="20.0" width="960.0" height="56.0" rx="8" fill="#f3f3f3" stroke="#000" stroke-width="2"/>
+<text x="32.0" y="57.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">Released x8 at 512² misses the paper's row</text>
+<polyline points="500.0,76.0 500.0,104.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="500.0,104.0 504.5,94.0 495.5,94.0" fill="#000"/>
+<rect x="20.0" y="104.0" width="960.0" height="226.0" rx="12" fill="#fff" stroke="#999" stroke-width="1.5" stroke-dasharray="8,6"/>
+<rect x="32.0" y="116.0" width="460.0" height="80.0" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="372.5" y="126.0" width="109.5" height="32.0" rx="16" fill="#000" stroke="#000" stroke-width="2"/>
+<text x="427.2" y="149.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:bold;">ruled out</text>
+<text x="44.0" y="152.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">(2) Reference pool</text>
+<text x="44.0" y="182.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">x8 FID rank stable, 40–1000 refs</text>
+<rect x="508.0" y="116.0" width="460.0" height="80.0" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="848.5" y="126.0" width="109.5" height="32.0" rx="16" fill="#000" stroke="#000" stroke-width="2"/>
+<text x="903.2" y="149.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:bold;">ruled out</text>
+<text x="520.0" y="152.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">(4) Copied rows?</text>
+<text x="520.0" y="182.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">StyleID row ≠ its own paper</text>
+<rect x="32.0" y="212.0" width="460.0" height="106.0" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="329.1" y="222.0" width="152.9" height="32.0" rx="16" fill="#fff" stroke="#c0392b" stroke-width="2.5"/>
+<text x="405.6" y="245.0" text-anchor="middle" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:bold;">holds, limited</text>
+<text x="44.0" y="248.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">(3) Image set/protocol</text>
+<text x="44.0" y="278.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">512² misses · 256² variant fits</text>
+<text x="44.0" y="304.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">post hoc, needs authors' confirmation</text>
+<rect x="508.0" y="212.0" width="460.0" height="106.0" rx="8" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="834.0" y="222.0" width="124.0" height="32.0" rx="16" fill="#fff" stroke="#000" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="896.0" y="245.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:bold;">undecided</text>
+<text x="520.0" y="248.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">(1) Released weights</text>
+<text x="520.0" y="278.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">6/8 fields ≠ paper; not required at 256²</text>
+<polyline points="500.0,330.0 500.0,358.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="500.0,358.0 504.5,348.0 495.5,348.0" fill="#000"/>
+<rect x="20.0" y="358.0" width="960.0" height="76.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<text x="32.0" y="394.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:24px;font-weight:bold;">Main conclusion unchanged: </text>
+<text x="369.3" y="394.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">LPIPS below StyTR²/AdaIN at both resolutions;</text>
+<text x="32.0" y="420.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:20px;font-weight:normal;">FID/ArtFID not ahead</text>
+</svg>
