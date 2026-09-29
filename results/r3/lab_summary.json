@@ -498,9 +498,367 @@
    "ratio": 1.3486902269621297
   }
  },
+ "checkpoint_metadata": {
+  "facts": {
+   "samam_x8": {
+    "file": "lab-weights/SaMam_patchsize_x8.ckpt",
+    "bytes": 289298344,
+    "sha256": "8873fa5f815eb545598b88f0c0cc4f799878f05bac40840d629cb1f4d5d56d24",
+    "lightning": "2.3.0",
+    "epoch": 0,
+    "global_step": 200000,
+    "batch_completed": 200000,
+    "optimizer_step_completed": 200000,
+    "scheduler_completed": 200000,
+    "epoch_completed": 0,
+    "val_batches_completed": 5000,
+    "adam_step_min": 200000.0,
+    "adam_step_max": 200000.0,
+    "adam_entries": 186,
+    "adam_lr": 2e-05,
+    "adam_initial_lr": 0.0001,
+    "adam_betas": [
+     0.9,
+     0.999
+    ],
+    "adam_weight_decay": 0,
+    "scheduler_last_epoch": 200000,
+    "scheduler_last_lr": 2e-05,
+    "state_keys": 214,
+    "numel_total": 32716979,
+    "numel_model": 19772007,
+    "numel_loss_func": 12944972,
+    "checkpoint_path": "./logs/version_0/checkpoints/epoch=0-step=200000.ckpt",
+    "n_hparams": 26,
+    "gpus": null,
+    "n_processes": null,
+    "all_step_counters_equal": true,
+    "iterations_hparam": 200000,
+    "steps_equal_iterations": true,
+    "val_runs": 200,
+    "val_batches_per_run": 25.0,
+    "lr_end_ratio": 0.2,
+    "lr_ratio_code_formula": 0.2,
+    "lr_code_formula_matches": true,
+    "implied_decay_constant": 2e-05,
+    "samples_seen_if_single_process": 1600000
+   },
+   "samam_x4": {
+    "file": "lab-weights/SaMam_patchsize_x4.ckpt",
+    "bytes": 293723688,
+    "sha256": "94ac844bdc573b7ec58e9b7d46521377a1992db591765fa45e2b44b4dcac3164",
+    "lightning": "2.3.0",
+    "epoch": 0,
+    "global_step": 400000,
+    "batch_completed": 400000,
+    "optimizer_step_completed": 400000,
+    "scheduler_completed": 400000,
+    "epoch_completed": 0,
+    "val_batches_completed": 5200,
+    "adam_step_min": 400000.0,
+    "adam_step_max": 400000.0,
+    "adam_entries": 186,
+    "adam_lr": 2e-05,
+    "adam_initial_lr": 0.0001,
+    "adam_betas": [
+     0.9,
+     0.999
+    ],
+    "adam_weight_decay": 0,
+    "scheduler_last_epoch": 400000,
+    "scheduler_last_lr": 2e-05,
+    "state_keys": 214,
+    "numel_total": 33085747,
+    "numel_model": 20140775,
+    "numel_loss_func": 12944972,
+    "checkpoint_path": "./logs/version_16/checkpoints/epoch=0-step=400000.ckpt",
+    "n_hparams": 27,
+    "gpus": [
+     "0",
+     "1"
+    ],
+    "n_processes": 2,
+    "all_step_counters_equal": true,
+    "iterations_hparam": 400000,
+    "steps_equal_iterations": true,
+    "val_runs": 400,
+    "val_batches_per_run": 13.0,
+    "lr_end_ratio": 0.2,
+    "lr_ratio_code_formula": 0.1111111111111111,
+    "lr_code_formula_matches": false,
+    "implied_decay_constant": 1e-05,
+    "effective_batch": 8,
+    "samples_seen": 3200000
+   }
+  },
+  "hyper_parameters": {
+   "iterations": {
+    "code_default": "200_000",
+    "code_line": 52,
+    "paper": 1000000,
+    "samam_x8": 200000,
+    "samam_x4": 400000
+   },
+   "batch_size": {
+    "code_default": "8",
+    "code_line": 74,
+    "paper": 8,
+    "samam_x8": 8,
+    "samam_x4": 4
+   },
+   "gpus": {
+    "code_default": "0",
+    "code_line": 50,
+    "paper": null,
+    "samam_x8": "（无此键）",
+    "samam_x4": [
+     "0",
+     "1"
+    ]
+   },
+   "lr": {
+    "code_default": "0.0001",
+    "code_line": 98,
+    "paper": 0.0001,
+    "samam_x8": 0.0001,
+    "samam_x4": 0.0001
+   },
+   "style_weight": {
+    "code_default": "7.0",
+    "code_line": 92,
+    "paper": 10.0,
+    "samam_x8": 7.0,
+    "samam_x4": 10.0
+   },
+   "content_weight": {
+    "code_default": "7.0",
+    "code_line": 93,
+    "paper": 1.0,
+    "samam_x8": 7.0,
+    "samam_x4": 7.0
+   },
+   "lambda1": {
+    "code_default": "70.0",
+    "code_line": 95,
+    "paper": 1.0,
+    "samam_x8": 70.0,
+    "samam_x4": 70.0
+   },
+   "lambda2": {
+    "code_default": "1.0",
+    "code_line": 96,
+    "paper": 50.0,
+    "samam_x8": 1.0,
+    "samam_x4": 1.0
+   },
+   "if_identity_loss": {
+    "code_default": "1",
+    "code_line": 94,
+    "paper": null,
+    "samam_x8": 1,
+    "samam_x4": 1
+   },
+   "val_interval": {
+    "code_default": "1000",
+    "code_line": 59,
+    "paper": null,
+    "samam_x8": 1000,
+    "samam_x4": 1000
+   },
+   "patch_size": {
+    "code_default": "8",
+    "code_line": 82,
+    "paper": 4,
+    "samam_x8": 8,
+    "samam_x4": 4
+   },
+   "nVSSMs": {
+    "code_default": "2",
+    "code_line": 78,
+    "paper": null,
+    "samam_x8": 2,
+    "samam_x4": 2
+   },
+   "nSAVSSMs": {
+    "code_default": "2",
+    "code_line": 79,
+    "paper": null,
+    "samam_x8": 2,
+    "samam_x4": 2
+   },
+   "nSAVSSGs": {
+    "code_default": "2",
+    "code_line": 80,
+    "paper": null,
+    "samam_x8": 2,
+    "samam_x4": 2
+   },
+   "embed_dim": {
+    "code_default": "256",
+    "code_line": 81,
+    "paper": null,
+    "samam_x8": 256,
+    "samam_x4": 256
+   },
+   "representation_dim": {
+    "code_default": "64",
+    "code_line": 83,
+    "paper": null,
+    "samam_x8": 64,
+    "samam_x4": 64
+   },
+   "d_state": {
+    "code_default": "16",
+    "code_line": 84,
+    "paper": null,
+    "samam_x8": 16,
+    "samam_x4": 16
+   },
+   "expand": {
+    "code_default": "2.0",
+    "code_line": 85,
+    "paper": null,
+    "samam_x8": 2.0,
+    "samam_x4": 2.0
+   },
+   "compress_ratio": {
+    "code_default": "8",
+    "code_line": 86,
+    "paper": null,
+    "samam_x8": 8,
+    "samam_x4": 8
+   },
+   "squeeze_factor": {
+    "code_default": "8",
+    "code_line": 87,
+    "paper": null,
+    "samam_x8": 8,
+    "samam_x4": 8
+   },
+   "mamba_from_trion": {
+    "code_default": "1",
+    "code_line": 88,
+    "paper": null,
+    "samam_x8": 1,
+    "samam_x4": 1
+   },
+   "content": {
+    "code_default": "/home/liuhd/dataset_ST/train2017",
+    "code_line": 65,
+    "paper": null,
+    "samam_x8": "/home/lwh/Desktop/lhd/dataset/train2017",
+    "samam_x4": "/home/lwh/Desktop/lhd/dataset/train2017"
+   },
+   "style": {
+    "code_default": "/home/liuhd/dataset_ST/train",
+    "code_line": 67,
+    "paper": null,
+    "samam_x8": "/home/lwh/Desktop/lhd/dataset/train",
+    "samam_x4": "/home/lwh/Desktop/lhd/dataset/train"
+   },
+   "test_content": {
+    "code_default": "./test_images/content",
+    "code_line": 70,
+    "paper": null,
+    "samam_x8": "./test_images/content",
+    "samam_x4": "./test_images/content"
+   },
+   "test_style": {
+    "code_default": "./test_images/style",
+    "code_line": 72,
+    "paper": null,
+    "samam_x8": "./test_images/style",
+    "samam_x4": "./test_images/style"
+   },
+   "log_dir": {
+    "code_default": "./",
+    "code_line": 54,
+    "paper": null,
+    "samam_x8": "./",
+    "samam_x4": "./"
+   },
+   "checkpoint": {
+    "code_default": "None",
+    "code_line": 56,
+    "paper": null,
+    "samam_x8": null,
+    "samam_x4": null
+   }
+  },
+  "differs_from_code": {
+   "samam_x8": [
+    "content",
+    "style"
+   ],
+   "samam_x4": [
+    "iterations",
+    "batch_size",
+    "gpus",
+    "style_weight",
+    "patch_size",
+    "content",
+    "style"
+   ]
+  },
+  "matches_paper": {
+   "samam_x8": [
+    "batch_size",
+    "lr"
+   ],
+   "samam_x4": [
+    "lr",
+    "style_weight",
+    "patch_size"
+   ]
+  },
+  "differs_from_paper": {
+   "samam_x8": [
+    "iterations",
+    "style_weight",
+    "content_weight",
+    "lambda1",
+    "lambda2",
+    "patch_size"
+   ],
+   "samam_x4": [
+    "iterations",
+    "batch_size",
+    "content_weight",
+    "lambda1",
+    "lambda2"
+   ]
+  },
+  "repo_test_pairs": {
+   "content": 5,
+   "style": 4,
+   "pairs": 20
+  },
+  "paper_training": {
+   "iterations": 1000000,
+   "batch_size": 8,
+   "lr": 0.0001,
+   "style_weight": 10.0,
+   "content_weight": 1.0,
+   "lambda1": 1.0,
+   "lambda2": 50.0,
+   "patch_size": 4
+  },
+  "upstream_commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "environment": {
+   "torch": "2.10.0+cpu",
+   "cuda": null,
+   "gpu": null,
+   "python": "3.12.13",
+   "device_count": 0,
+   "runtime_device_count": 0,
+   "visible_devices": null
+  },
+  "elapsed_s": 12.0
+ },
  "sources": {
   "video": "lab-tern-03",
   "speed": "lab-lynx-01",
-  "demo": "lab-tern-02"
+  "demo": "lab-tern-02",
+  "checkpoint_metadata": "lab-lynx-02"
  }
 }

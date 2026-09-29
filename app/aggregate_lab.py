@@ -2,7 +2,8 @@
 
 Inputs (fetched by the scheduler): ``results/r3/raw/lab-tern-03/artifacts/summary.json`` (video; lab-tern-01 is the
 abandoned first attempt and is only used as a fallback), ``results/r3/raw/lab-lynx-01/artifacts/summary.json`` (size and
-speed) and ``results/r3/raw/lab-tern-02/artifacts/summary.json`` (demonstration). Outputs go to ``results/r3/``:
+speed), ``results/r3/raw/lab-tern-02/artifacts/summary.json`` (demonstration) and ``results/r3/raw/lab-lynx-02/artifacts/summary.json``
+(training metadata of the released checkpoints, a CPU job). Outputs go to ``results/r3/``:
 ``REPORT_LAB.md``, ``lab_summary.json``, ``fig_lab_video_quality.svg`` and ``fig_lab_speed.svg``.
 Missing inputs are skipped so the script can run as soon as the first job returns. Summaries produced by the CPU dry run
 (``environment.gpu`` empty) are ignored unless ``LAB_ALLOW_CPU=1`` is set, so rehearsal copies can never leak into the report.
@@ -25,17 +26,31 @@ OLD_VIDEO = {  # first-account run (st-r3-video-01, 856x480, three other style i
     "adain": (0.00910, 96.3), "adain+blend": (0.00196, 0.9), "stytr2": (0.00738, 526.2), "stytr2+blend": (0.00159, 1.0),
 }
 PAPER = {"macs_g_full_512": 77.1, "params_m": 18.50, "seconds_full_512": 0.034}
+# What the paper states about training (paper/paper_facts.md §4 / §9, agent D, from the CVF PDF p.5–6): the loss is
+# L = Lc + λs·Ls + λid1·Lid1 + λid2·Lid2 with λs = 10, λid1 = 1 (pixel-level identity), λid2 = 50 (feature-level identity);
+# 1M iterations, batch 8, Adam lr 1e-4 halved every 0.25M iterations; inputs rescaled to 256×256; encoder notation 4× (4H×4W → H×W).
+# Code names: content_weight ↔ coefficient of Lc (1 in the paper), style_weight ↔ λs, lambda1 ↔ λid1, lambda2 ↔ λid2.
+PAPER_TRAINING = {"iterations": 1_000_000, "batch_size": 8, "lr": 0.0001, "style_weight": 10.0, "content_weight": 1.0, "lambda1": 1.0,
+                  "lambda2": 50.0, "patch_size": 4}
+PAPER_LR_SCHEDULE = "lr 每 0.25M 迭代减半（p.6）"
+CODE_LR_DECAY = 0.00002  # TRAIN/lightning_module/lightningmodel.py:149  return 1 / (1 + 0.00002 * iter)
+SAMAM_CLONE = Path(os.environ.get("SAMAM_CLONE", "/kaggle/tmp/SaMam"))  # pinned checkout, only used to count TRAIN/test_images
+HPARAM_ORDER = ["iterations", "batch_size", "gpus", "lr", "style_weight", "content_weight", "lambda1", "lambda2", "if_identity_loss", "val_interval",
+                "patch_size", "nVSSMs", "nSAVSSMs", "nSAVSSGs", "embed_dim", "representation_dim", "d_state", "expand", "compress_ratio",
+                "squeeze_factor", "mamba_from_trion", "content", "style", "test_content", "test_style", "log_dir", "checkpoint"]
 
 
-def load(*slugs: str) -> Optional[dict]:
-    """Return the first available summary among ``slugs`` (with ``_slug`` recording which one was used)."""
+def load(*slugs: str, cpu_job: bool = False) -> Optional[dict]:
+    """Return the first available summary among ``slugs`` (with ``_slug`` recording which one was used).
+
+    ``cpu_job=True`` is for jobs that run on the CPU by design (checkpoint metadata); their summaries have no GPU entry."""
     for slug in slugs:
         path = RAW / slug / "artifacts" / "summary.json"
         if not path.exists():
             print(f"missing {path}")
             continue
         data = json.loads(path.read_text())
-        if not data.get("environment", {}).get("gpu") and os.environ.get("LAB_ALLOW_CPU") != "1":
+        if not cpu_job and not data.get("environment", {}).get("gpu") and os.environ.get("LAB_ALLOW_CPU") != "1":
             print(f"ignoring {path}: no GPU in environment (CPU dry run)")
             continue
         data["_slug"] = slug
@@ -341,6 +356,194 @@ def demo_readings(demo: dict, table: dict) -> list[str]:
     return lines
 
 
+def _counter(report: dict, suffix: str) -> Optional[int]:
+    """One ``loops`` counter of a checkpoint report by the end of its dotted path (``None`` when absent)."""
+    for key, value in (report.get("loop_counters") or {}).items():
+        if key.endswith(suffix):
+            return value
+    return None
+
+
+def _same(a, b) -> Optional[bool]:
+    if a is None or b is None:
+        return None
+    try:
+        return math.isclose(float(a), float(b), rel_tol=1e-9)
+    except (TypeError, ValueError):
+        return str(a).replace("_", "") == str(b).replace("_", "")
+
+
+def _ckpt_facts(report: dict) -> dict:
+    """The counters of one checkpoint plus arithmetic on them (all values come from the raw summary)."""
+    hp = report.get("hyper_parameters") or {}
+    optimizer = (report.get("optimizer_states") or [{}])[0]
+    group = (optimizer.get("param_groups") or [{}])[0]
+    scheduler = (report.get("lr_schedulers") or [{}])[0]
+    state = report.get("state_dict") or {}
+    gpus = hp.get("gpus")
+    n_processes = len(gpus) if isinstance(gpus, list) else (1 if isinstance(gpus, str) and gpus else None)
+    facts = {
+        "file": report.get("file"), "bytes": report.get("bytes"), "sha256": report.get("sha256"),
+        "lightning": report.get("pytorch-lightning_version"), "epoch": report.get("epoch"), "global_step": report.get("global_step"),
+        "batch_completed": _counter(report, "epoch_loop.batch_progress.total.completed"),
+        "optimizer_step_completed": _counter(report, "optimizer.step.total.completed"),
+        "scheduler_completed": _counter(report, "scheduler_progress.total.completed"),
+        "epoch_completed": _counter(report, "fit_loop.epoch_progress.total.completed"),
+        "val_batches_completed": _counter(report, "val_loop.batch_progress.total.completed"),
+        "adam_step_min": optimizer.get("step_min"), "adam_step_max": optimizer.get("step_max"), "adam_entries": optimizer.get("n_state_entries"),
+        "adam_lr": group.get("lr"), "adam_initial_lr": group.get("initial_lr"), "adam_betas": group.get("betas"), "adam_weight_decay": group.get("weight_decay"),
+        "scheduler_last_epoch": scheduler.get("last_epoch"), "scheduler_last_lr": (scheduler.get("_last_lr") or [None])[0],
+        "state_keys": state.get("keys"), "numel_total": state.get("numel_total"), "numel_model": state.get("numel_model_prefix"),
+        "numel_loss_func": (state.get("by_prefix") or {}).get("loss_func", {}).get("numel"),
+        "checkpoint_path": next(iter((report.get("callbacks") or {}).get("content", {}).values()), {}).get("best_model_path"),
+        "n_hparams": len(hp), "gpus": gpus, "n_processes": n_processes,
+    }
+    steps = [facts["global_step"], facts["batch_completed"], facts["optimizer_step_completed"], facts["scheduler_completed"],
+             facts["adam_step_min"], facts["adam_step_max"], facts["scheduler_last_epoch"]]
+    facts["all_step_counters_equal"] = all(v is not None and float(v) == float(steps[0]) for v in steps)
+    facts["iterations_hparam"] = hp.get("iterations")
+    facts["steps_equal_iterations"] = _same(facts["global_step"], hp.get("iterations"))
+    if hp.get("iterations") and hp.get("val_interval"):
+        facts["val_runs"] = hp["iterations"] // hp["val_interval"]
+        facts["val_batches_per_run"] = (facts["val_batches_completed"] or 0) / facts["val_runs"]
+    if facts["adam_initial_lr"] and facts["scheduler_last_lr"] is not None and facts["scheduler_last_epoch"]:
+        ratio = facts["scheduler_last_lr"] / facts["adam_initial_lr"]
+        facts["lr_end_ratio"] = ratio
+        facts["lr_ratio_code_formula"] = 1 / (1 + CODE_LR_DECAY * facts["scheduler_last_epoch"])
+        facts["lr_code_formula_matches"] = math.isclose(ratio, facts["lr_ratio_code_formula"], rel_tol=1e-6)
+        facts["implied_decay_constant"] = (1 / ratio - 1) / facts["scheduler_last_epoch"]
+    if hp.get("batch_size") and n_processes and facts["global_step"]:
+        facts["effective_batch"] = hp["batch_size"] * n_processes
+        facts["samples_seen"] = facts["global_step"] * facts["effective_batch"]
+    return facts
+
+
+def _repo_test_pairs() -> Optional[dict]:
+    """Number of validation pairs the pinned checkout would form from TRAIN/test_images (content × style), if the clone is present."""
+    root = SAMAM_CLONE / "TRAIN" / "test_images"
+    if not root.exists():
+        return None
+    content = sorted(p.name for p in (root / "content").iterdir() if p.is_file())
+    style = sorted(p.name for p in (root / "style").iterdir() if p.is_file())
+    return {"content": len(content), "style": len(style), "pairs": len(content) * len(style)}
+
+
+def checkpoint_section(meta: dict) -> tuple[list[str], dict]:
+    """Training metadata of the two released checkpoints next to the code defaults and the paper's training description."""
+    reports = meta.get("checkpoints", {})
+    defaults = meta.get("upstream_defaults", {}).get("arguments", {})
+    names = [n for n in ("samam_x8", "samam_x4") if n in reports]
+    facts = {n: _ckpt_facts(reports[n]) for n in names}
+    lines = [f"## 5. 官方 checkpoint 的训练元数据（{meta.get('_slug')}，CPU，第二账号）", ""]
+    lines.append("- 来源：两份发布 ckpt 各 `torch.load(map_location=\"cpu\", weights_only=False)` 一次，只读元数据；代码默认取自 b0911ac "
+                 "`TRAIN/train_SaMam.py` 的 argparse（行号见表）；\"论文\"列取自 D 的 `paper/paper_facts.md` §4 / §9（CVF PDF p.5–6）。"
+                 "表里只并排数字，判断在本节末尾的\"读数\"里，并标明哪些是算术、哪些是推断。")
+    lines.append("")
+    lines.append("| 字段 | " + " | ".join(names) + " |")
+    lines.append("|---|" + "---|" * len(names))
+    rows = [("文件 / bytes / sha256[:12]", lambda f: f"{f['file']} / {f['bytes']:,} / {(f['sha256'] or '')[:12]}"),
+            ("pytorch-lightning_version / epoch", lambda f: f"{f['lightning']} / {f['epoch']}"),
+            ("global_step", lambda f: f"{f['global_step']}"),
+            ("loops: fit_loop batch_progress.total.completed", lambda f: f"{f['batch_completed']}"),
+            ("loops: optimizer.step.total.completed / scheduler_progress.total.completed", lambda f: f"{f['optimizer_step_completed']} / {f['scheduler_completed']}"),
+            ("loops: epoch_progress.total.completed", lambda f: f"{f['epoch_completed']}"),
+            ("loops: val_loop batch_progress.total.completed", lambda f: f"{f['val_batches_completed']}"),
+            ("Adam state: step min / max（条目数）", lambda f: f"{fmt(f['adam_step_min'], 0)} / {fmt(f['adam_step_max'], 0)}（{f['adam_entries']}）"),
+            ("Adam param_group: lr（末） / initial_lr / betas / weight_decay", lambda f: f"{f['adam_lr']} / {f['adam_initial_lr']} / {f['adam_betas']} / {f['adam_weight_decay']}"),
+            ("LambdaLR: last_epoch / _last_lr", lambda f: f"{f['scheduler_last_epoch']} / {f['scheduler_last_lr']}"),
+            ("state_dict: 键数 / numel 总 / model.* / loss_func.*", lambda f: f"{f['state_keys']} / {f['numel_total']:,} / {f['numel_model']:,} / {f['numel_loss_func']:,}"),
+            ("ModelCheckpoint.best_model_path（作者路径，照录）", lambda f: f"`{f['checkpoint_path']}`"),
+            ("hyper_parameters 键数 / gpus", lambda f: f"{f['n_hparams']} / {f['gpus']}")]
+    for label, cell in rows:
+        lines.append(f"| {label} | " + " | ".join(cell(facts[n]) for n in names) + " |")
+    lines.append("")
+    lines.append("| hyper_parameter | " + " | ".join(names) + " | 代码默认（train_SaMam.py 行） | 论文 |")
+    lines.append("|---|" + "---|" * len(names) + "---|---|")
+    keys = [k for k in HPARAM_ORDER if any(k in (reports[n].get("hyper_parameters") or {}) for n in names)]
+    keys += sorted(k for n in names for k in (reports[n].get("hyper_parameters") or {}) if k not in keys)
+    hparam_table = {}
+    differs_from_code = {n: [] for n in names}
+    matches_paper = {n: [] for n in names}
+    differs_from_paper = {n: [] for n in names}
+    for key in keys:
+        default = defaults.get(key, {})
+        paper = PAPER_TRAINING.get(key)
+        cells = []
+        row = {"code_default": default.get("default"), "code_line": default.get("line"), "paper": paper}
+        for n in names:
+            value = (reports[n].get("hyper_parameters") or {}).get(key, "（无此键）")
+            row[n] = value
+            same_code = _same(value, default.get("default")) if key in (reports[n].get("hyper_parameters") or {}) else None
+            if same_code is False:
+                differs_from_code[n].append(key)
+            if paper is not None and key in (reports[n].get("hyper_parameters") or {}):
+                (matches_paper if _same(value, paper) else differs_from_paper)[n].append(key)
+            mark = "" if same_code in (True, None) else " **≠代码**"
+            cells.append(f"{json.dumps(value, ensure_ascii=False) if isinstance(value, (list, dict)) else value}{mark}")
+        paper_cell = "—" if paper is None else (f"{paper}（记号 4H×4W → H×W）" if key == "patch_size" else f"{paper}")
+        lines.append(f"| {key} | " + " | ".join(cells) + f" | {default.get('default', '—')}（{default.get('line', '—')}） | {paper_cell} |")
+        hparam_table[key] = row
+    lines.append("")
+    lines.append(f"- 论文的 lr 调度：{PAPER_LR_SCHEDULE}；代码：`lr0 / (1 + {CODE_LR_DECAY} · iter)`，按 step 更新（lightningmodel.py:149,157）。")
+    lines.append("")
+    lines.append("**读数（算术直接来自上表；标\"推断\"的是解释）**")
+    lines.append("")
+    repo_pairs = _repo_test_pairs()
+    for n in names:
+        f = facts[n]
+        lines.append(f"- {n}：global_step = batch_progress.completed = optimizer.step.completed = scheduler.completed = Adam step(min=max) = "
+                     f"LambdaLR.last_epoch = {f['global_step']}：{'七个计数器全部相等' if f['all_step_counters_equal'] else '计数器不一致（见上表）'}；"
+                     f"hyper_parameters.iterations = {f['iterations_hparam']}，{'等于' if f['steps_equal_iterations'] else '不等于'}实际步数；"
+                     f"epoch = {f['epoch']}、epoch_progress.completed = {f['epoch_completed']}（EndlessDataset 无穷 epoch，由 max_steps 终止）。")
+        if "lr_end_ratio" in f:
+            lines.append(f"  - lr：末值 {f['scheduler_last_lr']} = initial_lr × {f['lr_end_ratio']:.4f}；代码公式在 iter = {f['scheduler_last_epoch']} 处给 "
+                         f"{f['lr_ratio_code_formula']:.4f} → {'一致' if f['lr_code_formula_matches'] else '不一致'}；"
+                         f"由末值反推的衰减常数 (1/比值 − 1)/iter = {f['implied_decay_constant']:.2e}（代码 {CODE_LR_DECAY:.0e}）。")
+        if "val_runs" in f:
+            lines.append(f"  - 验证：val_interval {reports[n]['hyper_parameters'].get('val_interval')} → {f['val_runs']} 次验证，"
+                         f"每次 {f['val_batches_per_run']:.0f} 个 batch（batch 1，val_loop 计数 {f['val_batches_completed']} ÷ {f['val_runs']}）。")
+        if "effective_batch" in f:
+            lines.append(f"  - gpus = {f['gpus']} → {f['n_processes']} 个进程（推断：Lightning 多卡默认 DDP，每进程各自计数）；"
+                         f"每步样本 = batch_size {reports[n]['hyper_parameters'].get('batch_size')} × {f['n_processes']} = {f['effective_batch']}；"
+                         f"共 {f['global_step']} × {f['effective_batch']} = {f['samples_seen']:,} 对样本。")
+        else:
+            batch = reports[n]["hyper_parameters"].get("batch_size")
+            f["samples_seen_if_single_process"] = f["global_step"] * batch if batch and f["global_step"] else None
+            lines.append(f"  - hyper_parameters 无 `gpus` 键（{f['n_hparams']} 键）→ 进程数无法从 ckpt 读出；若单进程，每步样本 = batch_size {batch}，"
+                         f"共 {f['global_step']} × {batch} = {f['samples_seen_if_single_process']:,} 对样本（推断，见下一条验证计数）。")
+        if "effective_batch" in f and PAPER_TRAINING.get("batch_size") == f["effective_batch"]:
+            lines.append(f"  - batch_size {reports[n]['hyper_parameters'].get('batch_size')} 按进程数折算后每步 {f['effective_batch']} 对 = 代码默认 / 论文的 8（推断，依赖 DDP 假设）。")
+        lines.append(f"  - 与代码默认不同的 hyper_parameter：{', '.join(differs_from_code[n]) or '无'}；"
+                     f"与论文训练描述相同的项：{', '.join(matches_paper[n]) or '无'}；不同的项：{', '.join(differs_from_paper[n]) or '无'}。")
+    if len(names) == 2:
+        a, b = (facts[n] for n in names)
+        va, vb = a.get("val_batches_per_run"), b.get("val_batches_per_run")
+        if va and vb and b.get("n_processes"):
+            split_ok = math.ceil(va / b["n_processes"]) == round(vb)
+            lines.append(f"- 两份 ckpt 的每次验证 batch 数 {va:.0f} vs {vb:.0f}：ceil({va:.0f} / {b['n_processes']}) = {math.ceil(va / b['n_processes'])}"
+                         + (f" = {vb:.0f} → 与「{names[0]} 单进程跑完整验证集、{names[1]} 用 {b['n_processes']} 个进程平分同一 {va:.0f} 对验证集」一致（推断；"
+                            f"若 {names[0]} 也是双进程，完整集为 {2 * va:.0f} 对，{names[1]} 每次应为 {math.ceil(2 * va / b['n_processes']):.0f} 而非 {vb:.0f}）"
+                            if split_ok else f"，与 {names[1]} 的计数不符") + "。"
+                         + (f" 仓库 b0911ac 的 `TRAIN/test_images` 为 {repo_pairs['content']} content × {repo_pairs['style']} style = {repo_pairs['pairs']} 对"
+                            f"{'，等于' if repo_pairs['pairs'] == round(va) else '，不等于'} ckpt 里的 {va:.0f}（作者训练时的验证目录与仓库快照不同）。" if repo_pairs else ""))
+        seen_a = a.get("samples_seen") or a.get("samples_seen_if_single_process")
+        if seen_a and b.get("samples_seen"):
+            lines.append(f"- 样本量：{names[1]} {b['samples_seen']:,} / {names[0]} {seen_a:,} = {b['samples_seen'] / seen_a:.2f}×"
+                         f"（步数 {b['global_step'] / a['global_step']:.1f}×，每步样本 {b['effective_batch'] / (seen_a / a['global_step']):.1f}×；{names[0]} 按单进程计）。")
+        lines.append(f"- 与 §2 的对照：§2 按参数量 / 延迟把论文 Table 1 的 18.50 M / 0.034 s 指向 x8；本节按训练超参数，与论文训练描述相同的项 {names[0]} {len(matches_paper[names[0]])} 项"
+                     f"（{', '.join(matches_paper[names[0]]) or '无'}）、{names[1]} {len(matches_paper[names[1]])} 项（{', '.join(matches_paper[names[1]]) or '无'}），"
+                     + ("两者的 iterations 都不是论文的" if all(not _same(facts[n]["iterations_hparam"], PAPER_TRAINING["iterations"]) for n in names) else "iterations 与论文的关系见上表：")
+                     + f" {PAPER_TRAINING['iterations']:,}——两条线索各指一处，都不是结论。")
+        lines.append(f"- 对论文 1M 迭代：{names[0]} 步数 = {a['global_step'] / PAPER_TRAINING['iterations']:.2f}×，{names[1]} = {b['global_step'] / PAPER_TRAINING['iterations']:.2f}×；"
+                     f"论文按 0.25M 减半的调度在 1M 步末 lr = 1e-4 / 16 = {1e-4 / 16:.2e}，两份 ckpt 末 lr 都是 {a['scheduler_last_lr']}（衰减形式不同，不能按论文调度对应到某一步）。")
+        lines.append("- 参数量：model.* numel 与 §2 的 numel 一致（x8 19,772,007 / x4 20,140,775）；ckpt 另带 loss_func.*（VGG-19 到 relu5_1 的固定权重）"
+                     f"{a['numel_loss_func']:,} 个，不属于模型。")
+    table = {"facts": facts, "hyper_parameters": hparam_table, "differs_from_code": differs_from_code, "matches_paper": matches_paper,
+             "differs_from_paper": differs_from_paper, "repo_test_pairs": repo_pairs, "paper_training": PAPER_TRAINING,
+             "upstream_commit": meta.get("upstream_commits", {}).get("SaMam"), "environment": meta.get("environment"), "elapsed_s": meta.get("elapsed_s")}
+    return lines, table
+
+
 def figure_video(table: dict, path: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
@@ -419,7 +622,12 @@ def main() -> int:
         lines, table = cross_check(video, speed)
         report += lines + [""]
         summary["cross_check"] = table
-    summary["sources"] = {key: data.get("_slug") for key, data in (("video", video), ("speed", speed), ("demo", demo)) if data}
+    meta = load("lab-lynx-02", cpu_job=True)
+    if meta:
+        lines, table = checkpoint_section(meta)
+        report += lines + [""]
+        summary["checkpoint_metadata"] = table
+    summary["sources"] = {key: data.get("_slug") for key, data in (("video", video), ("speed", speed), ("demo", demo), ("checkpoint_metadata", meta)) if data}
     (OUT / "REPORT_LAB.md").write_text("\n".join(report) + "\n")
     (OUT / "lab_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     print("wrote", OUT / "REPORT_LAB.md")

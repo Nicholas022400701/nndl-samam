@@ -111,3 +111,74 @@ warping error 按序列（3 种风格平均）与按风格（5 条序列平均�
 
 - 线性外推对 SaMam 与 AdaIN 应当接近 1（卷积/选择性扫描都随像素线性）；StyTR² 的注意力随 token 数平方增长，实测/预测 > 1 是预期内的。
 
+## 5. 官方 checkpoint 的训练元数据（lab-lynx-02，CPU，第二账号）
+
+- 来源：两份发布 ckpt 各 `torch.load(map_location="cpu", weights_only=False)` 一次，只读元数据；代码默认取自 b0911ac `TRAIN/train_SaMam.py` 的 argparse（行号见表）；"论文"列取自 D 的 `paper/paper_facts.md` §4 / §9（CVF PDF p.5–6）。表里只并排数字，判断在本节末尾的"读数"里，并标明哪些是算术、哪些是推断。
+
+| 字段 | samam_x8 | samam_x4 |
+|---|---|---|
+| 文件 / bytes / sha256[:12] | lab-weights/SaMam_patchsize_x8.ckpt / 289,298,344 / 8873fa5f815e | lab-weights/SaMam_patchsize_x4.ckpt / 293,723,688 / 94ac844bdc57 |
+| pytorch-lightning_version / epoch | 2.3.0 / 0 | 2.3.0 / 0 |
+| global_step | 200000 | 400000 |
+| loops: fit_loop batch_progress.total.completed | 200000 | 400000 |
+| loops: optimizer.step.total.completed / scheduler_progress.total.completed | 200000 / 200000 | 400000 / 400000 |
+| loops: epoch_progress.total.completed | 0 | 0 |
+| loops: val_loop batch_progress.total.completed | 5000 | 5200 |
+| Adam state: step min / max（条目数） | 200000 / 200000（186） | 400000 / 400000（186） |
+| Adam param_group: lr（末） / initial_lr / betas / weight_decay | 2e-05 / 0.0001 / [0.9, 0.999] / 0 | 2e-05 / 0.0001 / [0.9, 0.999] / 0 |
+| LambdaLR: last_epoch / _last_lr | 200000 / 2e-05 | 400000 / 2e-05 |
+| state_dict: 键数 / numel 总 / model.* / loss_func.* | 214 / 32,716,979 / 19,772,007 / 12,944,972 | 214 / 33,085,747 / 20,140,775 / 12,944,972 |
+| ModelCheckpoint.best_model_path（作者路径，照录） | `./logs/version_0/checkpoints/epoch=0-step=200000.ckpt` | `./logs/version_16/checkpoints/epoch=0-step=400000.ckpt` |
+| hyper_parameters 键数 / gpus | 26 / None | 27 / ['0', '1'] |
+
+| hyper_parameter | samam_x8 | samam_x4 | 代码默认（train_SaMam.py 行） | 论文 |
+|---|---|---|---|---|
+| iterations | 200000 | 400000 **≠代码** | 200_000（52） | 1000000 |
+| batch_size | 8 | 4 **≠代码** | 8（74） | 8 |
+| gpus | （无此键） | ["0", "1"] **≠代码** | 0（50） | — |
+| lr | 0.0001 | 0.0001 | 0.0001（98） | 0.0001 |
+| style_weight | 7.0 | 10.0 **≠代码** | 7.0（92） | 10.0 |
+| content_weight | 7.0 | 7.0 | 7.0（93） | 1.0 |
+| lambda1 | 70.0 | 70.0 | 70.0（95） | 1.0 |
+| lambda2 | 1.0 | 1.0 | 1.0（96） | 50.0 |
+| if_identity_loss | 1 | 1 | 1（94） | — |
+| val_interval | 1000 | 1000 | 1000（59） | — |
+| patch_size | 8 | 4 **≠代码** | 8（82） | 4（记号 4H×4W → H×W） |
+| nVSSMs | 2 | 2 | 2（78） | — |
+| nSAVSSMs | 2 | 2 | 2（79） | — |
+| nSAVSSGs | 2 | 2 | 2（80） | — |
+| embed_dim | 256 | 256 | 256（81） | — |
+| representation_dim | 64 | 64 | 64（83） | — |
+| d_state | 16 | 16 | 16（84） | — |
+| expand | 2.0 | 2.0 | 2.0（85） | — |
+| compress_ratio | 8 | 8 | 8（86） | — |
+| squeeze_factor | 8 | 8 | 8（87） | — |
+| mamba_from_trion | 1 | 1 | 1（88） | — |
+| content | /home/lwh/Desktop/lhd/dataset/train2017 **≠代码** | /home/lwh/Desktop/lhd/dataset/train2017 **≠代码** | /home/liuhd/dataset_ST/train2017（65） | — |
+| style | /home/lwh/Desktop/lhd/dataset/train **≠代码** | /home/lwh/Desktop/lhd/dataset/train **≠代码** | /home/liuhd/dataset_ST/train（67） | — |
+| test_content | ./test_images/content | ./test_images/content | ./test_images/content（70） | — |
+| test_style | ./test_images/style | ./test_images/style | ./test_images/style（72） | — |
+| log_dir | ./ | ./ | ./（54） | — |
+| checkpoint | None | None | None（56） | — |
+
+- 论文的 lr 调度：lr 每 0.25M 迭代减半（p.6）；代码：`lr0 / (1 + 2e-05 · iter)`，按 step 更新（lightningmodel.py:149,157）。
+
+**读数（算术直接来自上表；标"推断"的是解释）**
+
+- samam_x8：global_step = batch_progress.completed = optimizer.step.completed = scheduler.completed = Adam step(min=max) = LambdaLR.last_epoch = 200000：七个计数器全部相等；hyper_parameters.iterations = 200000，等于实际步数；epoch = 0、epoch_progress.completed = 0（EndlessDataset 无穷 epoch，由 max_steps 终止）。
+  - lr：末值 2e-05 = initial_lr × 0.2000；代码公式在 iter = 200000 处给 0.2000 → 一致；由末值反推的衰减常数 (1/比值 − 1)/iter = 2.00e-05（代码 2e-05）。
+  - 验证：val_interval 1000 → 200 次验证，每次 25 个 batch（batch 1，val_loop 计数 5000 ÷ 200）。
+  - hyper_parameters 无 `gpus` 键（26 键）→ 进程数无法从 ckpt 读出；若单进程，每步样本 = batch_size 8，共 200000 × 8 = 1,600,000 对样本（推断，见下一条验证计数）。
+  - 与代码默认不同的 hyper_parameter：content, style；与论文训练描述相同的项：batch_size, lr；不同的项：iterations, style_weight, content_weight, lambda1, lambda2, patch_size。
+- samam_x4：global_step = batch_progress.completed = optimizer.step.completed = scheduler.completed = Adam step(min=max) = LambdaLR.last_epoch = 400000：七个计数器全部相等；hyper_parameters.iterations = 400000，等于实际步数；epoch = 0、epoch_progress.completed = 0（EndlessDataset 无穷 epoch，由 max_steps 终止）。
+  - lr：末值 2e-05 = initial_lr × 0.2000；代码公式在 iter = 400000 处给 0.1111 → 不一致；由末值反推的衰减常数 (1/比值 − 1)/iter = 1.00e-05（代码 2e-05）。
+  - 验证：val_interval 1000 → 400 次验证，每次 13 个 batch（batch 1，val_loop 计数 5200 ÷ 400）。
+  - gpus = ['0', '1'] → 2 个进程（推断：Lightning 多卡默认 DDP，每进程各自计数）；每步样本 = batch_size 4 × 2 = 8；共 400000 × 8 = 3,200,000 对样本。
+  - batch_size 4 按进程数折算后每步 8 对 = 代码默认 / 论文的 8（推断，依赖 DDP 假设）。
+  - 与代码默认不同的 hyper_parameter：iterations, batch_size, gpus, style_weight, patch_size, content, style；与论文训练描述相同的项：lr, style_weight, patch_size；不同的项：iterations, batch_size, content_weight, lambda1, lambda2。
+- 两份 ckpt 的每次验证 batch 数 25 vs 13：ceil(25 / 2) = 13 = 13 → 与「samam_x8 单进程跑完整验证集、samam_x4 用 2 个进程平分同一 25 对验证集」一致（推断；若 samam_x8 也是双进程，完整集为 50 对，samam_x4 每次应为 25 而非 13）。 仓库 b0911ac 的 `TRAIN/test_images` 为 5 content × 4 style = 20 对，不等于 ckpt 里的 25（作者训练时的验证目录与仓库快照不同）。
+- 样本量：samam_x4 3,200,000 / samam_x8 1,600,000 = 2.00×（步数 2.0×，每步样本 1.0×；samam_x8 按单进程计）。
+- 与 §2 的对照：§2 按参数量 / 延迟把论文 Table 1 的 18.50 M / 0.034 s 指向 x8；本节按训练超参数，与论文训练描述相同的项 samam_x8 2 项（batch_size, lr）、samam_x4 3 项（lr, style_weight, patch_size），两者的 iterations 都不是论文的 1,000,000——两条线索各指一处，都不是结论。
+- 对论文 1M 迭代：samam_x8 步数 = 0.20×，samam_x4 = 0.40×；论文按 0.25M 减半的调度在 1M 步末 lr = 1e-4 / 16 = 6.25e-06，两份 ckpt 末 lr 都是 2e-05（衰减形式不同，不能按论文调度对应到某一步）。
+- 参数量：model.* numel 与 §2 的 numel 一致（x8 19,772,007 / x4 20,140,775）；ckpt 另带 loss_func.*（VGG-19 到 relu5_1 的固定权重）12,944,972 个，不属于模型。
+
