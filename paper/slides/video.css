@@ -1,0 +1,73 @@
+/* video.css — styling of the video slides (linked in <head>; video.js is loaded at the end of <body>).
+ *
+ * The deck provides the mount point  <div class="video-frame"></div>  inside every  section.slide.slide-video  and
+ * positions it (index.html: left 96px, top 36px, 1728×972, 8px ink border). video.js appends a <video> to it.
+ *
+ * Overrides of the deck's frame, with the reason:
+ *   - box-sizing: content-box  — with the deck's global border-box the 8px border eats into the 1728×972 box and the
+ *     content area becomes 1712×956 (ratio 1.791, not 16:9), so object-fit: contain would letter-box the 1920×1080
+ *     video by 6px on each side. Content-box keeps the video area exactly 1728×972; the outer box grows to 1744×988,
+ *     so it is re-centred horizontally (left 88px) and lifted to top 24px to stay above the .video-line (top 1014px).
+ * Custom properties (may be set by the deck):
+ *   --video-inset : inset of the auto-created frame when the deck has no .video-frame (default 0)
+ *   --poster      : set by video.js from data-poster; shown by the print view instead of the paused video
+ */
+.slide-video .video-frame {
+  box-sizing: content-box;
+  left: 88px;
+  top: 24px;
+}
+
+/* A frame created by video.js (deck without a mount point): fill the safe area given by --video-inset. */
+.slide-video .video-frame.video-frame--auto {
+  position: absolute;
+  inset: var(--video-inset, 0);
+  box-sizing: border-box;
+  background: #000;
+  overflow: hidden;
+}
+
+/* The video itself: fills the frame, keeps 16:9 (object-fit: contain), never reacts to the pointer (no hover bar). */
+.slide-video .video-frame video,
+.slide-video .video-frame img.video-poster-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  border: 0;
+  pointer-events: none;
+  user-select: none;
+  outline: none;
+}
+
+/* No browser controls, ever: the element has no controls attribute; these rules cover overlays some builds paint. */
+.slide-video video::-webkit-media-controls,
+.slide-video video::-webkit-media-controls-enclosure,
+.slide-video video::-webkit-media-controls-panel,
+.slide-video video::-webkit-media-controls-overlay-play-button,
+.slide-video video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
+
+/* Autoplay blocked by the browser: the poster stays visible; a small hint tells the presenter to press a key. */
+.slide-video.video-blocked .video-frame::after {
+  content: "press any key to play";
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font: 700 18px/1 "Courier New", "Liberation Mono", monospace;
+  color: #ffe600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+/* Print view of the deck (body.print, key P / browser print): paused videos are hidden, the poster is drawn instead. */
+body.print .slide-video .video-frame video { display: none; }
+body.print .slide-video .video-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--poster) center / contain no-repeat #000;
+}
