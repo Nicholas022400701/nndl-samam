@@ -112,17 +112,17 @@ json.dump(out, open(os.path.join(O, 'seed_pair.json'), 'w'), indent=1, ensure_as
 # 曲线
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    matplotlib.rcParams['font.family'] = ['Noto Sans SC', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
+    matplotlib.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
     fig, axs = plt.subplots(1, 2, figsize=(11, 3.8))
-    sty = {('base', 0): ('tab:blue', '-', '基线 s0'), ('c', 0): ('tab:red', '-', '(c) SAIN→IN s0'), ('base', 1): ('tab:blue', '--', '基线 s1'), ('c', 1): ('tab:red', '--', '(c) SAIN→IN s1')}
+    sty = {('base', 0): ('tab:blue', '-', 'baseline s0'), ('c', 0): ('tab:red', '-', '(c) SAIN→IN s0'), ('base', 1): ('tab:blue', '--', 'baseline s1'), ('c', 1): ('tab:red', '--', '(c) SAIN→IN s1')}
     for ax, (key, name) in zip(axs, LOSS[:2]):
         for k, rows in LS.items():
             if not rows: continue
             rows = [r for r in rows if r['step'] < 2000]
             xs = [r['step'] for r in rows]; ys = [r[key] for r in rows]
             W = 100; ma = [st.mean(ys[max(0, i - W + 1):i + 1]) for i in range(len(ys))]
-            c, ls, lab = sty[k]; ax.plot(xs, ma, color=c, ls=ls, lw=1.4, label=lab)
-        ax.set_title(f'{name}（100 步滑动均值）'); ax.set_xlabel('step'); ax.grid(alpha=.3); ax.legend(fontsize=8)
+            c, ls, lab = sty[k]; ax.plot(xs[::4], ma[::4], color=c, ls=ls, lw=1.4, label=lab)
+        ax.set_title(f'{name} (100-step running mean)'); ax.set_xlabel('training step'); ax.grid(alpha=.3); ax.legend(fontsize=8)
     plt.tight_layout(); plt.savefig(os.path.join(O, 'seed_pair_curves.svg')); print('curves saved')
 except Exception as e:
     print('curves skipped:', repr(e)[:200])

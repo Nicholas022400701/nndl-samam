@@ -61,7 +61,7 @@ for r in rowsT:
 open(os.path.join(a.out, 'abl_e2_table.md'), 'w').write('\n'.join(L) + '\n')
 # 图
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-matplotlib.rcParams['font.family'] = ['Noto Sans SC', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
+matplotlib.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
 def smooth(rows, k, w=100, N=None):
     v = [r[k] for r in rows if k in r][:N]; out = []
     for i in range(len(v)):
@@ -69,15 +69,15 @@ def smooth(rows, k, w=100, N=None):
     return out
 fig, axs = plt.subplots(1, 3, figsize=(15, 4.2))
 for ax, k, name in ((axs[0], 'loss_content', 'content×7'), (axs[1], 'loss_style', 'style×7')):
-    for rows, lab, c, ls in ((B, f'基线 seed 0（identity 全程开）', 'C0', '-'), (E, '(e) identity 全程关', 'C3', '-'), (X, f"(e′) identity 前 {off} 步开、之后关", 'C2', '-')) + (((S1, '基线 seed 1（seed 噪声参照）', 'C0', '--'),) if S1 else ()):
+    for rows, lab, c, ls in ((B, 'baseline seed 0 (identity on throughout)', 'C0', '-'), (E, '(e) identity off throughout', 'C3', '-'), (X, f"(e′) identity on for the first {off} steps, then off", 'C2', '-')) + (((S1, 'baseline seed 1 (seed-noise reference)', 'C0', '--'),) if S1 else ()):
         y = smooth(rows, k, N=n); ax.plot(range(0, len(y), 2), y[::2], label=lab, color=c, lw=1.4 if ls == '-' else 0.9, ls=ls)
-    ax.axvline(off, color='k', ls='--', lw=.8); ax.set_title(f'{name}（100 步滑动均值，同步数 0–{n - 1}）'); ax.set_xlabel('step'); ax.grid(alpha=.3); ax.legend(fontsize=8)
+    ax.axvline(off, color='k', ls='--', lw=.8); ax.set_title(f'{name} (100-step running mean, steps 0–{n - 1})'); ax.set_xlabel('training step'); ax.grid(alpha=.3); ax.legend(fontsize=8)
     if k == 'loss_content': ax.axhline(plateau, color='C3', ls=':', lw=.8)
 ax = axs[2]; v = [r['out_std'] for r in X if 'out_std' in r]
-ax.plot(v, color='C2', lw=.8, label="(e′) 输出像素 std（每步，批均值）"); ax.set_yscale('log'); ax.axvline(off, color='k', ls='--', lw=.8); ax.axhline(1e-4, color='C3', ls=':', lw=.8, label='(e) 塌缩量级 1e-4')
-ax.set_title('(e′) 输出像素 std'); ax.set_xlabel('step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=8)
-fig.suptitle(f"(e′) identity 前 {off} 步开→关 vs 基线 seed 0 / (e)：判定 {verdict}", fontsize=11); fig.tight_layout()
-fig.savefig(os.path.join(a.out, 'abl_e2_curves.svg')); fig.savefig(os.path.join(a.out, 'abl_e2_curves.png'), dpi=110)
+ax.plot(v, color='C2', lw=.8, label="(e′) output pixel std (per step, batch mean)"); ax.set_yscale('log'); ax.axvline(off, color='k', ls='--', lw=.8); ax.axhline(1e-4, color='C3', ls=':', lw=.8, label='(e) collapse level 1e-4')
+ax.set_title('(e′) output pixel std'); ax.set_xlabel('training step'); ax.grid(alpha=.3, which='both'); ax.legend(fontsize=8)
+fig.suptitle(f"(e′) identity on→off at step {off} vs baseline seed 0 / (e)", fontsize=11); fig.tight_layout()
+fig.savefig(os.path.join(a.out, 'abl_e2_curves.svg'))
 # §6.8 正文
 vtext = {'collapsed': f"**塔回去了**：关掉 identity 后 content×7 回到 (e) 的常数平台（末 100 步 {f(xC)} vs 平台 {plateau:.2f}），输出像素 std 掉到 {f(lastStd)}（(e) 量级 1e-4）→ 在这套代码/超参下 identity 项是**持续必需**的，不只是破对称。",
          'on_baseline_track': f"**没有塔回去**：关掉 identity 后 content×7 / style×7 末 100 步 {f(xC)} / {f(xS)}，基线 seed 0 同步数 {f(bC)} / {f(bS)}（基线窗逐步 std {f(bCsd)} / {f(bSsd)}），输出像素 std {f(lastStd)} 远离 1e-4 → identity 项在这里的角色是**破对称 / 把输出拉出常数平台**，脱离平台后不再必需（{n - off} 步尺度）。",
