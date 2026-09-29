@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SaMam 复现 · 归因 · 消融 · 视频/效率 — AI3003 NNDL 答辩</title>
+<title>SaMam — Reproduction · Attribution · Ablation · Video / Efficiency (AI3003 NNDL final presentation)</title>
 <!--
-  AI3003 NNDL Course Project — 答辩 deck（粗野派 / brutalist HTML）
-  纯 HTML/CSS/JS，零外部依赖；file:// 直接打开。
-  每个数字旁有 <!- src: 仓库路径 @commit -> 注释；口径以作战室 §7 00:1xZ「口径（定）」与 §8 为准。
-  键位：→ / Space / PageDown / 点击 = 下一步；← / PageUp / Shift+点击 = 上一步；Home / End；
-        N = 讲者备注；P = 打印视图；A = 自动播放；F = 全屏；? = 帮助。URL #n / 输入数字 = 定位第 n 页。
-  结论页之后为附录（Q&A 用，不在演讲流内；→ 在结论页停住，输入页码进入）。
-  源码：src/00-head.html + src/m??.html（主流）+ src/a??.html（附录）+ src/99-tail.html，由 tools/build.py 拼成本文件；请改 src/，不要直接改 index.html。
+  AI3003 NNDL Course Project — final-presentation deck (brutalist HTML).
+  Plain HTML/CSS/JS, no external dependency; open index.html directly (file://).
+  Every number carries a <!- src: repo path @commit -> comment next to it; wording follows the war-room §7 settled wording and §8.
+  Keys: → / Space / PageDown / click = next step; ← / PageUp / Shift+click = previous; Home / End;
+        N = speaker cues; P = print view; A = autoplay; F = fullscreen; ? = help. URL #n or typed digits = go to page n.
+  Pages after the conclusion are the appendix (Q&A only, not in the talk flow; → stops on the conclusion, type a page number to enter).
+  Source: src/00-head.html + src/m??.html (main flow) + src/a??.html (appendix) + src/99-tail.html, assembled by tools/build.py; edit src/, not index.html.
+  Full speaker script: script/SCRIPT.md (EN + ZH side by side).
 -->
 <style>
 :root{
@@ -36,11 +37,11 @@ sup{font-size:.6em;vertical-align:super}
   background-size:120px 120px;background-position:72px 64px}
 .slide.active,.slide.leaving{display:block}
 .slide.leaving{z-index:1}.slide.active.entering{z-index:2}.slide.active.under{z-index:0}
-/* 视频页（接口归 C 的 video.js/video.css）：安全区 1728×972（16:9）居中，页内只有边框 + 一行句子 */
+/* video slides (interface owned by video.js/video.css): 1728×972 safe area, frame + one caption line */
 .slide-video{padding:0}
-.slide-video .video-frame{position:absolute;left:112px;top:28px;width:1696px;height:954px;border:var(--bw) solid var(--ink);background:#000;overflow:hidden}
+.slide-video .video-frame{position:absolute;left:104px;top:20px;width:1712px;height:970px;box-sizing:border-box;border:var(--bw) solid var(--ink);background:#000;overflow:hidden}
 .slide-video .video-frame video,.slide-video .video-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.slide-video .video-line{position:absolute;left:190px;right:210px;top:994px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slide-video .video-line{position:absolute;left:104px;right:104px;top:996px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slide::after{content:"";position:absolute;inset:0;border:14px solid var(--ink);pointer-events:none}
 
 /* ---- header / body / qualifier ---- */
@@ -50,7 +51,7 @@ sup{font-size:.6em;vertical-align:super}
 .tag{display:inline-block;background:var(--ink);color:var(--paper);font-family:var(--fh);font-size:30px;line-height:1;padding:12px 16px 10px;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-90deg) translate(-100%,0);transform-origin:left top;position:absolute;left:16px;top:400px;white-space:nowrap}
 .body{position:relative}
 .qual{position:absolute;left:72px;right:72px;bottom:40px;border-top:6px solid var(--ink);padding:10px 0 0 96px;font-size:23px;line-height:1.3;background:var(--paper)}
-.qual::before{content:"限定";display:inline-block;background:var(--acc);border:4px solid var(--ink);padding:2px 10px;margin-right:16px;font-family:var(--fh);font-size:24px;vertical-align:2px}
+.qual::before{content:"NOTE";display:inline-block;background:var(--acc);border:4px solid var(--ink);padding:2px 10px;margin-right:16px;font-family:var(--fh);font-size:24px;vertical-align:2px}
 .notes{display:none}
 
 /* ---- brutalist parts ---- */
@@ -189,7 +190,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
   .frag{transform:none}
 }
 
-/* ---- v2 主流页：大字、少字（03:3xZ：字数压迫感是大忌；每页 ≤120 字、≤3 要点、正文 ≥40px、来源行 28px 一行）---- */
+/* ---- v2 main-flow pages: big type, few words (≤60 words/page, ≤3 bullets, body ≥40px, one 28px source line) ---- */
 .v2{padding:60px 72px 120px 72px}
 .v2 .sh{margin-bottom:40px}
 .v2 .sh h2{font-size:84px;line-height:1.06}
@@ -201,7 +202,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 .v2 .src{position:absolute;left:168px;right:200px;bottom:44px;font-size:28px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#333;font-weight:400}
 .v2 .src code{font-size:26px;padding:0 8px}
 .v2 .lim{position:absolute;left:72px;bottom:118px;display:inline-block;font-size:40px;line-height:1.2;border:6px solid var(--ink);padding:10px 24px;background:var(--paper);max-width:1776px;white-space:nowrap}
-.v2 .lim::before{content:"限定";background:var(--acc);padding:2px 12px;margin-right:18px;font-family:var(--fh);letter-spacing:.06em}
+.v2 .lim::before{content:"NOTE";background:var(--acc);padding:2px 12px;margin-right:18px;font-family:var(--fh);letter-spacing:.06em}
 .v2 .kpi{display:grid;gap:40px}
 .v2 .kpi .k{border:var(--bw) solid var(--ink);padding:30px 36px;background:var(--paper)}
 .v2 .kpi .k.acc{background:var(--acc)}.v2 .kpi .k.ink{background:var(--ink);color:var(--paper)}
@@ -214,7 +215,7 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 .v2 .bars .h{font-family:var(--fh);font-size:40px;letter-spacing:.06em;margin:14px 0 4px}
 .v2 table.t{font-size:36px}
 .v2 table.t th{font-size:32px;padding:16px 22px}
-.v2 table.t td{padding:16px 22px}
+.v2 table.t td{padding:16px 22px;white-space:nowrap}
 .v2 table.t td.n{font-size:36px}
 .v2 .sticker{font-size:40px;padding:8px 24px 6px;border-width:6px}
 .v2 .fig{border:var(--bw) solid var(--ink);background:#fff;display:block;overflow:hidden}
@@ -226,12 +227,13 @@ body.print .vid video{display:none}body.print .vid .fb{visibility:visible}
 .v2 .cards .card .a{font-size:40px;line-height:1.3}
 .v2 .kpi.three{grid-template-columns:1fr 1fr 1fr}.v2 .kpi.three .k{min-height:340px;display:flex;flex-direction:column;justify-content:center}.v2 .kpi.three .v{font-size:118px}
 .v2 .kpi.tall .k{min-height:560px;display:flex;flex-direction:column;justify-content:center}.v2 .kpi.tall .v{font-size:220px}
+.slide-video .tag{font-size:40px;padding:14px 20px 12px}
 .v2 .chainfb{padding:34px 40px}.v2 .chainfb .cf span{font-size:64px;line-height:1.72}
-/* 附录页：Q&A 用，允许密；分步全开 */
+/* appendix pages: Q&A only, may be dense; all fragments shown */
 .appx .frag{opacity:1;transform:none}
 .appx .abadge{position:absolute;right:72px;top:22px;background:var(--ink);color:var(--acc);font-family:var(--fh);font-size:26px;padding:6px 14px;letter-spacing:.08em;z-index:3}
 </style>
-<link rel="stylesheet" href="video.css"><!-- 归 C：视频页样式（media/ 同属 C） -->
+<link rel="stylesheet" href="video.css"><!-- owned by C: video-slide styles (media/ is C's too) -->
 </head>
 <body>
 <div id="stage">

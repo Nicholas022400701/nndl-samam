@@ -1,27 +1,16 @@
-<!-- ============ 12 · 消融 (e) identity ============ -->
-<section class="slide" id="s12" data-t="blinds" data-time="0:45" data-speaker="Speaker 3">
-  <span class="tag">R2 · 消融 (e)</span>
-  <header class="sh"><h2>(e) 去 identity：从头训前 ≈200 步<span class="hl">塌成常数图</span>；先训 500 步再去掉——<span class="hl">不塌回</span>，content 停止下降</h2></header><!-- src: results/r2 abl-e-01；results/r2/abl_e3_table.md @905ca8f -->
-  <div class="body cols" style="grid-template-columns:600px 1fr;margin-top:6px">
-    <div>
-      <div class="box ink" style="padding:18px 24px"><div class="xs" style="color:var(--acc);font-family:var(--fh);letter-spacing:.06em;font-size:24px">(e) st-r2-abl-e-01 · identity = 0 · 从头</div>
-        <div class="big n" style="font-size:76px;margin-top:6px">std <span class="cu" data-v="0.0001" data-d="4">0.0001</span></div><div class="small">输出标准差（常数图）；content×7 恒 <span class="n">13.87</span>，4048 步 <span class="n">1.316</span> s/step</div><!-- src: results/r2 abl-e-01 报告 -->
-        <div class="frag" style="margin-top:14px;font-size:27px">评测 @512²：LPIPS <span class="n">0.9638</span> · FID <span class="n">44.59</span> · ArtFID <span class="n">89.53</span> · 风格 <span class="n">13.44</span></div><!-- src: results/r2 st-r2-abl-e-ev-01 --></div>
-      <div class="box frag" style="margin-top:20px;font-size:26px;line-height:1.35"><span class="sticker">(e″) lab-cedar-01</span><p style="margin-top:10px">从官方 x8 出发、identity = 0、<span class="n">5000</span> 步、<span class="n">1.298</span> s/step、峰值 <span class="n">12.303 GB</span>；末步输出 std <span class="n">0.163</span> → <b>未塌回</b></p><p class="small" style="margin-top:6px">raw <code>summary.json</code> 直读；<b>B 正式判定待出</b>。</p></div><!-- src: results/r2/raw/lab-cedar-01/summary.json last_losses 第 6 列 -->
-    </div>
-    <div>
-      <table class="t" style="font-size:23px">
-        <thead><tr><th>(e′) 中途关 identity</th><th>步数</th><th>s/step</th><th>末窗 content ×7<br>vs 同 seed 基线</th><th>关后 Δcontent<br>vs 基线</th><th>style ×7</th><th>输出 std</th><th>判定</th></tr></thead>
-        <tbody>
-          <tr class="frag"><td>s0 · 500 步关</td><td class="n">1599</td><td class="n">2.087</td><td class="n">18.61 vs 16.70</td><td class="n">−0.27 vs −2.50</td><td class="n">30.29</td><td class="n">0.20</td><td>intermediate</td></tr><!-- src: results/r2/abl_e3_table.md s0 off@500 -->
-          <tr class="frag"><td>s1 · 500 步关</td><td class="n">1700</td><td class="n">1.905</td><td class="n">18.57 vs 15.08</td><td class="n">−0.34 vs −3.06</td><td class="n">31.71</td><td class="n">0.19</td><td>intermediate</td></tr><!-- src: results/r2/abl_e3_table.md s1 off@500 -->
-          <tr class="frag"><td>s0 · 1000 步关</td><td class="n">1700</td><td class="n">2.608</td><td class="n">17.83 vs 16.46</td><td class="n">+0.10 vs −1.22</td><td class="n">30.69</td><td class="n">0.19</td><td>on_baseline_track</td></tr><!-- src: results/r2/abl_e3_table.md s0 off@1000（视野效应） -->
-        </tbody>
-      </table>
-      <div class="frag" style="margin-top:12px;font-size:23px">差距张开速度 <span class="n">+0.22 / +0.25 / +0.22</span> 每 100 步（三运行一致）；(e) 塌缩时 std <span class="n">1e-4</span>，(e′) 全程 <span class="n">0.19–0.20</span>。<!-- src: results/r2/abl_e3_table.md；作战室 §7 13:30Z --></div>
-      <div class="img frag" style="margin-top:12px;background:var(--paper);height:170px;overflow:hidden"><img src="assets/abl_e3_curves.svg" alt="(e′) 三运行训练曲线 results/r2/abl_e3_curves.svg" style="height:100%;width:100%;object-fit:contain"></div>
-    </div>
+<!-- ============ 12 · R2 · ablation (c) SAIN→IN ============ -->
+<section class="slide v2" data-t="blinds" data-time="0:40" data-speaker="Speaker 3">
+  <span class="tag">R2</span>
+  <header class="sh"><h2>(c) SAIN→IN: better on <span class="hl">some metrics</span> only</h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1（"如实降级"） -->
+  <div class="body cols" style="grid-template-columns:1fr 640px;gap:56px">
+    <ul class="l mid" style="margin-top:14px">
+      <li class="frag">LPIPS / SSIM / VGG: better on all 3 seeds</li><!-- src: seed_pair3.md (c) s0/s1/s2 vs 基线 s0/s1/s2 -->
+      <li class="frag">FID / ArtFID: no conclusion</li><!-- src: seed_pair3.md Inception 族判据 × -->
+      <li class="frag">Criterion 7/8 → actual 5/8 @512², 6/8 @256²</li><!-- src: seed_pair3.md 判据行 -->
+    </ul>
+    <div class="kpi"><div class="k acc frag"><div class="v">5/8</div><div class="l">pre-registered criteria met @512²</div></div></div><!-- src: seed_pair3.md：两档分辨率各 ≥7/8 同向且 min|效应| > 基线 seed 极差 → 实际 5/8、6/8 -->
   </div>
-  <p class="qual">措辞：identity 首先是<b>破对称 / 防止停在常数平台</b>；脱离平台后去掉不塌回、content 停止下降——"可能持续贡献 content 保真"为<b>假设级</b>；不写"不可或缺"。</p>
-  <aside class="notes"><ul><li>从头去 identity：输出直接塌成常数图，std 1e-4。</li><li>先训 500/1000 步再关：不塌回，style 沿基线走，content 停止下降——差距每 100 步张开 0.22 左右。</li><li>(e″) 从官方权重出发关 identity 5000 步也没塌（B 正式判定待出）。</li></ul></aside>
+  <div class="lim">n = 3 seeds · 2000 steps = 1% of official training</div><!-- src: seed_pair3.md 限定 -->
+  <p class="src">src: results/r2/seed_pair3.md · Appendix A7</p>
+  <aside class="notes"><ul><li>Cue: at 2000 steps, three seeds, SAIN→IN is better on LPIPS, SSIM and the three VGG losses every seed, by more than the baseline seed range.</li><li>Inception-family metrics stay open (40 reference images); criterion needed 7/8 at both resolutions → downgraded, never "SAIN is harmful".</li></ul></aside>
 </section>

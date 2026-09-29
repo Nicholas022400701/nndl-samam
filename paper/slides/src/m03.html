@@ -1,8 +1,8 @@
-<!-- ============ 3 · SaMam 方法总览（图） ============ -->
+<!-- ============ 3 · Method overview (figure) ============ -->
 <section class="slide v2" data-t="blinds" data-time="0:40" data-speaker="Speaker 1">
-  <span class="tag">方法</span>
-  <header class="sh"><h2>SaMam：Mamba 风格迁移</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
-  <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam 方法总览（A：mech/figs/method_overview.svg，1600×770，四个风格注入点、消融标签 a–e、zigzag/光栅小图、损失框）" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a（论文原文 + 上游 b0911ac file:line 注于 SVG 注释） -->
-  <p class="src">图：mech/figs/method_overview.svg（A 绘，论文原文 + 官方代码 b0911ac 逐项核对）· 红字 = 消融点 a–e</p>
-  <aside class="notes"><ul><li>一句话：图像切 patch → Mamba 编码器（VSSM×2 + LoE）→ 风格通过 S7（预测 A、D）/ SAIN / SConv / SCM 注入 Mamba 解码器（SAVSSG×2，各 SAVSSM×2）→ 上采样解码。</li><li>图上红字 a–e 就是我们的五个消融点：(a) zigzag→光栅、(b) 去 LoE、(c) SAIN→IN、(d) patch 8→4、(e)(e′) identity 损失。</li><li>结构默认：patch 8（x4 权重 4）、C=256、N=16；损失 VGG-19：L = L_c + λ_s L_s + λ_id1 L_id1 + λ_id2 L_id2。</li><li>"Highlight" 未核到出处，不写。</li></ul></aside>
+  <span class="tag">Method</span>
+  <header class="sh"><h2>SaMam: Mamba for style transfer</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
+  <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam method overview: patch embedding, Mamba encoder (VSSM x2 + LoE), style injection via S7 / SAIN / SConv / SCM into the Mamba decoder, upsampling decoder; red labels a–e mark the ablation points" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a（A 绘：论文原文 + 官方代码 b0911ac file:line 注于 SVG 注释） -->
+  <p class="src">Method overview, redrawn from the paper and the official code; red = ablation points a–e</p>
+  <aside class="notes"><ul><li>Cue: patches → Mamba encoder (VSSM×2 + LoE) → style injected by S7 / SAIN / SConv / SCM in the decoder → upsample.</li><li>Red a–e = our five ablation points: raster scan, no LoE, SAIN→IN, patch 4, identity loss.</li></ul></aside>
 </section>

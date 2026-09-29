@@ -1,8 +1,21 @@
-<!-- ============ 16 · 演示 · 典型格（视频页，播放逻辑归 C 的 video.js） ============ -->
-<section class="slide slide-video" id="s16" data-t="slide-in" data-time="0:25" data-speaker="Speaker 4"
-         data-video="media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="media/typical_dog_naive_art_primitivism_grid.svg">
-  <span class="tag">演示 · 典型格</span>
-  <div class="video-frame"><!-- C 的 video.js 在此挂 <video>（无控件、静音、自动播放、循环）；缺文件时挂 data-poster --></div>
-  <p class="video-line"><b>DAVIS dog × Naive Art Primitivism</b> · E_warp：输入 <span class="n">0.00080</span> · SaMam <span class="n">0.00758</span> · +blend <span class="n">0.00170</span> · StyTR² <span class="n">0.01250</span> · AdaIN <span class="n">0.02052</span> → SaMam &lt; StyTR² &lt; AdaIN（15 格中 14 格）</p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[]；REPORT_LAB.md §1 -->
-  <aside class="notes"><ul><li>视频内已有标题、每瓦片 E_warp 与 Legend；讲排序：SaMam 最稳，+blend 逼近输入帧。</li><li>3×2 网格：Input / SaMam / SaMam+flow blend；StyTR² / AdaIN / Legend。</li></ul></aside>
+<!-- ============ 16 · R3 · video warping error ============ -->
+<section class="slide v2" data-t="slide-in" data-time="0:50" data-speaker="Speaker 4">
+  <span class="tag">R3</span>
+  <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
+  <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
+    <div class="bars">
+      <div class="h">Warping error ↓ (DAVIS)</div><!-- src: REPORT_LAB.md §1：DAVIS val 5 段 × 30 帧 × 3 风格 · 856×480 · T4 -->
+      <div class="row frag"><span class="lab">Input frames</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 输入帧 -->
+      <div class="row frag acc"><span class="lab">SaMam</span><span class="bar"><i style="--w:53.1%"></i></span><span class="val n">0.00451</span></div>
+      <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
+      <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
+    </div>
+    <div class="kpi">
+      <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 逐格：SaMam 最低 15/15；StyTR² < AdaIN 14/15 -->
+      <div class="k frag"><div class="v">≥4×</div><div class="l">lower again with flow blend</div></div><!-- src: REPORT_LAB.md §1 +blend：0.00105 / 0.00143 / 0.00180（逐帧 +0.7–1.0 ms） -->
+    </div>
+  </div>
+  <div class="lim">Styles differ 7× in absolute value → claim ranking and ratios only</div><!-- src: REPORT_LAB.md §1：Naive Art 0.00805 vs Rococo 0.00116 -->
+  <p class="src">src: results/r3/REPORT_LAB.md · Appendix A10</p><!-- lab-tern-03：5 段 × 30 帧 × 3 风格 · 856×480 · T4 -->
+  <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three ≥4× for +1 ms per frame.</li><li>Consistent with stills: SaMam keeps content best (LPIPS(O,C) 0.400 vs 0.505 / 0.567), StyTR² matches style best. Two demo clips follow.</li></ul></aside>
 </section>

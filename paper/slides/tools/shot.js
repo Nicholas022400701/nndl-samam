@@ -1,3 +1,4 @@
+// Screenshot every page and run the word-count self-check (DECK.stats): node tools/shot.js [outDir] [query]  (env PAGES=1,2 NOSHOT=1 TEXT=1 CHROME=/path/to/chromium); exit 2 when a page fails
 const { chromium } = require('playwright');
 (async () => {
   const outDir = process.argv[2] || 'shots';
@@ -13,7 +14,7 @@ const { chromium } = require('playwright');
   await page.waitForTimeout(800);
   const n = await page.evaluate(() => window.DECK.count);
   const main = await page.evaluate(() => window.DECK.main || window.DECK.count);
-  const window_stats = true, stats = [];
+  const stats = [];
   const only = process.env.PAGES ? new Set(process.env.PAGES.split(',').map(Number)) : null;
   for (let i = 0; i < n; i++) {
     if (only && !only.has(i + 1)) continue;
@@ -21,29 +22,15 @@ const { chromium } = require('playwright');
     await page.waitForTimeout(1300);
     await page.evaluate(() => { document.querySelectorAll('.slide.active .frag').forEach(f => f.classList.add('on')); document.querySelectorAll('.slide.active .cu').forEach(c => { c.textContent = (parseFloat(c.dataset.v) >= 10000 ? String(Math.round(c.dataset.v)) : parseFloat(c.dataset.v).toFixed(+c.dataset.d || 0)); c.dataset.done = 1; }); });
     await page.waitForTimeout(1500);
-    await page.screenshot({ path: `${outDir}/s${String(i + 1).padStart(2, '0')}.png` });
-    if (window_stats) { const st = await page.evaluate(i => window.DECK.stats ? window.DECK.stats(i) : null, i); if (st) stats.push(st); }
+    if (!process.env.NOSHOT) await page.screenshot({ path: `${outDir}/s${String(i + 1).padStart(2, '0')}.png` });
+    const st = await page.evaluate(i => window.DECK.stats(i), i); stats.push(st);
   }
-  if (stats.length) {
-    const lim = (st) => (st.appendix ? 9e9 : (st.page === 1 || st.page === main) ? 60 : 120);
-    const rows = stats.map(st => {
-      const flags = [];
-      if (!st.appendix) {
-        if (st.chars > lim(st)) flags.push('字数>' + lim(st));
-        if (st.title > 18) flags.push('标题>18');
-        if (st.bullets.length > 3) flags.push('要点>3');
-        if (st.bullets.some(b => b > 16)) flags.push('要点>16字');
-        if (st.minFont !== null && st.minFont < 40) flags.push('正文<40px');
-        if (st.minTable !== null && st.minTable > 36) flags.push('表>36px');
-        if (st.tableCols > 4 || st.tableRows > 5) flags.push('表>4×5');
-        if (st.minSrc !== null && st.minSrc < 28) flags.push('来源行<28px');
-      }
-      return [st.appendix ? 'A' + (st.page - main) : String(st.page), st.chars.toFixed(1), st.cjk + '+' + st.other, st.title, st.bullets.length ? st.bullets.map(b => b.toFixed(0)).join('/') : '-', st.minFont ?? '-', st.minTable ?? '-', st.minSrc ?? '-', st.tableCols ? st.tableCols + '×' + st.tableRows : '-', flags.join(' ') || 'ok'].join('\t');
-    });
-    const head = ['页', '字数(全角1/ASCII .5)', '中文+其他', '标题', '要点字数', '正文最小px', '表最小px', '来源行px', '表', '判定'].join('\t');
-    console.log(head); rows.forEach(r => console.log(r));
-    require('fs').writeFileSync(`${outDir}/stats.tsv`, head + '\n' + rows.join('\n') + '\n');
-  }
-  console.log('slides', n, 'errors', errs.length); errs.forEach(e => console.log(e));
+  const head = ['page', 'words', 'limit', 'title words', 'bullet words', 'cjk', 'min body px', 'min table px', 'min src px', 'table', 'verdict'].join('\t');
+  const rows = stats.map(st => [st.appendix ? 'A' + (st.page - main) : String(st.page), st.words, st.appendix ? '-' : st.limit, st.titleWords, st.bullets.length ? st.bullets.join('/') : '-', st.cjk, st.minFont ?? '-', st.minTable ?? '-', st.minSrc ?? '-', st.tableCols ? st.tableCols + 'x' + st.tableRows : '-', st.bad.length ? 'FAIL ' + st.bad.join('; ') : 'ok'].join('\t'));
+  console.log(head); rows.forEach(r => console.log(r));
+  require('fs').writeFileSync(`${outDir}/stats.tsv`, head + '\n' + rows.join('\n') + '\n');
+  if (process.env.TEXT) stats.forEach(st => console.log(st.page, '|', st.text));
+  console.log('slides', n, 'main', main, 'errors', errs.length); errs.forEach(e => console.log(e));
   await browser.close();
+  process.exit(stats.some(st => st.bad.length) ? 2 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

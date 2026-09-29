@@ -1,25 +1,9 @@
-<!-- ============ 11 · 消融 (c) SAIN→IN ============ -->
-<section class="slide" id="s11" data-t="box-iris" data-time="0:50" data-speaker="Speaker 3">
-  <span class="tag">R2 · 消融 (c)</span>
-  <header class="sh"><h2>(c) SAIN→IN：2000 步、三 seed 上 LPIPS / SSIM / VGG 三项<span class="hl">都更好</span>——但预注册判据 <span class="n">5/8</span>，<span class="hl">如实降级</span></h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1 -->
-  <div class="body" style="margin-top:6px">
-    <table class="t" style="font-size:26px">
-      <thead><tr><th>@512² · step 2000</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>内容 ↓</th><th>风格 ↓</th><th>style14 ↓</th><th>SSIM ↑</th></tr></thead>
-      <tbody>
-        <tr class="frag dim"><td>基线 s0</td><td class="n">0.4977</td><td class="n">22.92</td><td class="n">35.82</td><td class="n">0.1237</td><td class="n">2.145</td><td class="n">3.637</td><td class="n">2.530</td><td class="n">0.517</td></tr><!-- src: results/r2/seed_pair3.md 基线 s0（st-r2-base step2000） -->
-        <tr class="frag acc"><td><b>(c) IN · s0</b></td><td class="n">0.4399</td><td class="n">23.10</td><td class="n">34.70</td><td class="n">0.1136</td><td class="n">1.687</td><td class="n">2.917</td><td class="n">1.832</td><td class="n">0.575</td></tr><!-- src: results/r2/seed_pair3.md (c) s0 -->
-        <tr class="frag dim"><td>基线 s1</td><td class="n">0.4723</td><td class="n">24.36</td><td class="n">37.33</td><td class="n">0.1164</td><td class="n">1.994</td><td class="n">3.728</td><td class="n">2.566</td><td class="n">0.536</td></tr><!-- src: results/r2/seed_pair3.md 基线 s1 -->
-        <tr class="frag acc"><td><b>(c) IN · s1</b></td><td class="n">0.4456</td><td class="n">23.13</td><td class="n">34.88</td><td class="n">0.1113</td><td class="n">1.671</td><td class="n">3.031</td><td class="n">1.926</td><td class="n">0.587</td></tr><!-- src: results/r2/seed_pair3.md (c) s1 -->
-        <tr class="frag dim"><td>基线 s2</td><td class="n">0.4972</td><td class="n">24.10</td><td class="n">37.58</td><td class="n">0.1221</td><td class="n">2.137</td><td class="n">4.072</td><td class="n">2.910</td><td class="n">0.517</td></tr><!-- src: results/r2/seed_pair3.md 基线 s2 -->
-        <tr class="frag acc"><td><b>(c) IN · s2</b></td><td class="n">0.4448</td><td class="n">22.94</td><td class="n">34.59</td><td class="n">0.1229</td><td class="n">1.720</td><td class="n">2.945</td><td class="n">1.792</td><td class="n">0.568</td></tr><!-- src: results/r2/seed_pair3.md (c) s2 -->
-        <tr class="frag"><td><b>三 seed 同向且 &gt; 基线极差？</b></td><td class="n">✓</td><td class="n">×</td><td class="n">×</td><td class="n">×（256² ✓）</td><td class="n">✓</td><td class="n">✓</td><td class="n">✓</td><td class="n">✓</td></tr><!-- src: results/r2/seed_pair3.md 判据 512² 5/8、256² 6/8 -->
-      </tbody>
-    </table>
-    <div class="cols c32" style="margin-top:22px">
-      <div class="box frag" style="font-size:26px;line-height:1.4"><span class="sticker inv" style="font-size:22px">措辞（照抄报告）</span><p style="margin-top:10px">2000 步同步数上，SAIN→IN 在 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）上于三个 seed 都更好，且差值大于三个基线 seed 的极差；Inception 族（FID/ArtFID，800 vs 40 张）三 seed 不同向或在 seed 极差之内，不作结论；CFSD 512² 三 seed 不同向、256² 通过。</p></div><!-- src: results/r2/seed_pair3.md 措辞 -->
-      <div class="box frag" style="font-size:26px;line-height:1.4"><b>判据</b>（预注册）：两档分辨率各 ≥ <span class="n">7/8</span> 指标同向且 min|效应| &gt; 基线 seed 极差 → 实际 512² <span class="n">5/8</span>、256² <span class="n">6/8</span> → <b>降级</b>为"部分指标"。<br><span class="small">(c) 参数 <span class="n">19.379 M</span>；<span class="n">3.50–3.60</span> s/step；短程 s/step 基线 <span class="n">3.873</span>。</span></div><!-- src: results/r2/seed_pair3.md；results/r2 短程 st-r2-train-01 -->
-    </div>
-  </div>
-  <p class="qual">n = 3 seed；2000 步 = 官方 200k 的 1%；不推断收敛后。FID/ArtFID 的参考只有 40 张，噪声与效应同量级。</p>
-  <aside class="notes"><ul><li>黄行是 (c)，灰行是同 seed 基线；LPIPS/SSIM/VGG 三项每个 seed 都更好。</li><li>但预注册要 7/8 同向，实际 5/8——所以只说"部分指标"，不说"SAIN 有害"。</li><li>强调：2000 步只是官方训练量的 1%。</li></ul></aside>
+<!-- ============ 11 · R2 · effective receptive field ============ -->
+<section class="slide v2" data-t="box-iris" data-time="0:30" data-speaker="Speaker 3">
+  <span class="tag">R2</span>
+  <header class="sh"><h2>Effective receptive field: three shapes</h2></header><!-- src: mech/results.md @18a2bf2 -->
+  <div class="body"><div class="fig frag" style="background:var(--paper)"><img src="assets/erf_cdf.svg" alt="ERF energy cumulative distribution: VGG-19, SaMam x8 / x4, StyTR², inputs 256² and 512²" style="width:1760px;height:650px;object-fit:contain"></div></div><!-- src: mech/figs/erf_cdf.svg @18a2bf2 -->
+  <div class="lim">99% energy side @512²: VGG 57 · SaMam 491–505 · StyTR² 507–509 px</div><!-- src: mech/results.md ERF 表（VGG 23/57；x8 enc 23/491、full 117/505；StyTR² 内容编码器 301/509、full 47/507） -->
+  <p class="src">src: mech/results.md · mech/figs/erf_cdf.svg · Appendix A6</p><!-- 热图 mech/figs/erf_r512.svg / erf_r256.svg -->
+  <aside class="notes"><ul><li>Cue: VGG = compact blob (57 px, input-independent); SaMam = peak + cross-shaped streaks along scan directions; StyTR² = peak + uniform floor.</li><li>99% side doubles from 256² to 512² for both — global but sparse; shape only, no "shape → quality" claim.</li></ul></aside>
 </section>

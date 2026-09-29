@@ -1,0 +1,23 @@
+<!-- ============ 22 · Limitations + what "1%" looks like ============ -->
+<section class="slide v2" data-t="stripes" data-time="0:35" data-speaker="Speaker 5">
+  <span class="tag">Limits</span>
+  <header class="sh"><h2>Limitations</h2></header>
+  <div class="body cols" style="grid-template-columns:1fr 760px;gap:56px">
+    <ul class="l mid" style="margin-top:14px">
+      <li class="frag">Ablations: 2000 steps (1% of official), 3 seeds</li><!-- src: results/r2/seed_pair3.md 限定 -->
+      <li class="frag">256² variant found post hoc; candidate (1) undecided</li><!-- src: 作战室 §7 00:1xZ 口径②③ -->
+      <li class="frag">FID reference = 40 images; efficiency on one T4 only</li><!-- src: 作战室 §7 20:3xZ ②（bootstrap 半宽 ≈2）；REPORT_LAB.md §2 -->
+    </ul>
+    <div>
+      <div class="fig frames" id="f22" style="height:520px;background:#000">
+        <img src="assets/tern02_overview_512.svg" alt="4 content × 3 styles × {official x8, our step 6675, our step 2000} at 512²" class="cur" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+        <img src="assets/tern02_overview_256.svg" alt="the same grid at 256²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+        <img src="assets/tern02_overview_1024.svg" alt="the same grid at 1024²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+      </div><!-- src: results/r3/REPORT_LAB.md §3 lab-tern-02：C 内嵌 overview_512/256/1024 -->
+      <span class="frag" data-frames="#f22" data-frame="1"> </span><span class="frag" data-frames="#f22" data-frame="2"> </span>
+      <div style="margin-top:22px"><span class="sticker">What 1% looks like</span>&nbsp;&nbsp;<span style="font-size:40px">official x8 vs our 6675 / 2000 steps</span></div><!-- src: REPORT_LAB.md §3：@512² content/style_upstream step 6675 = 官方 ×1.58 / ×1.80，step 2000 ×2.11 / ×2.85 -->
+    </div>
+  </div>
+  <p class="src">src: results/r2/seed_pair3.md · results/r3/REPORT_LAB.md · Appendix A14</p>
+  <aside class="notes"><ul><li>Cue: honest limits — training budget, seeds, one GPU, the nature of the 256² variant, 40 reference images. Not done: author contact, 1M-step retraining.</li><li>Right: our 6675-step and 2000-step checkpoints beside the official one (losses ×1.6–1.8 and ×2.1–2.9); press → to flip 512² → 256² → 1024².</li></ul></aside>
+</section>

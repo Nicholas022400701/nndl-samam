@@ -1,8 +1,35 @@
-<!-- ============ 17 · 演示 · 例外格（视频页） ============ -->
-<section class="slide slide-video" id="s17" data-t="wipe-up" data-time="0:20" data-speaker="Speaker 4"
-         data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
-  <span class="tag">演示 · 例外格</span>
-  <div class="video-frame"></div>
-  <p class="video-line"><b>cows × Rococo</b>（唯一 StyTR² &gt; AdaIN 的格）· 输入 <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span> → SaMam 低于输入帧，输入不是下界</p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[] -->
-  <aside class="notes"><ul><li>唯一例外格：StyTR² 比 AdaIN 差；SaMam 甚至低于输入帧（"unstylised reference" 不是下界）。</li><li>flicker 版（相邻帧差热图）不是指标，不放。</li></ul></aside>
+<!-- ============ 17 · R3 · efficiency vs resolution (line chart) ============ -->
+<section class="slide v2" data-t="tiles" data-time="0:35" data-speaker="Speaker 4">
+  <span class="tag">R3</span>
+  <header class="sh"><h2>Efficiency: near-linear in pixels</h2></header><!-- src: results/r3/REPORT.md（st-r3-bench-01）；REPORT_LAB.md §2（lab-lynx-01） -->
+  <div class="body cols" style="grid-template-columns:1136px 1fr;gap:56px">
+    <div class="fig frag" style="background:var(--paper)">
+      <svg viewBox="0 0 1120 600" width="1120" height="600" font-family="Courier New,Liberation Mono,monospace" font-size="36" font-weight="700" class="draw">
+        <!-- y = 500 − (log10(ms) − 1) × 137.5 ; x: 256² 180 · 512² 450 · 1024² 720 · 2048² 990 -->
+        <g stroke="#0a0a0a" stroke-width="2" stroke-opacity=".25" stroke-dasharray="1 0"><path d="M150 500H1080M150 362.5H1080M150 225H1080M150 87.5H1080"/></g>
+        <g fill="#0a0a0a"><text x="60" y="512">10¹</text><text x="60" y="374">10²</text><text x="60" y="237">10³</text><text x="60" y="100">10⁴</text>
+          <text x="180" y="560" text-anchor="middle">256²</text><text x="450" y="560" text-anchor="middle">512²</text><text x="720" y="560" text-anchor="middle">1024²</text><text x="990" y="560" text-anchor="middle">2048²</text>
+          <text x="60" y="44" font-size="32">ms · content branch · T4</text></g>
+        <!-- torch-only path: 678.3 / 2786.4 / 11127.6 / OOM -->
+        <polyline points="180,248.2 450,163.8 720,81.1" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-dasharray="16 12"/><!-- src: results/r3/REPORT.md 纯 torch 路径 -->
+        <text x="1080" y="60" text-anchor="end" fill="#0a0a0a" font-size="32">torch only → OOM @2048²</text>
+        <!-- StyTR²: 71.8 / 363.5 / OOM -->
+        <polyline points="180,382.3 450,285.4" fill="none" stroke="#0a0a0a" stroke-width="8"/><!-- src: results/r3/REPORT.md StyTR² -->
+        <text x="470" y="228" fill="#0a0a0a" font-size="32">StyTR² → OOM @1024²</text>
+        <!-- AdaIN: 17.0 / 69.2 / 280.5 / 1075.2 -->
+        <polyline points="180,468.3 450,384.5 720,300.9 990,220.7" fill="none" stroke="#0a0a0a" stroke-width="6"/><!-- src: results/r3/REPORT.md AdaIN -->
+        <!-- SaMam (mamba-ssm kernel): 35.4 / 84.7 / 322.8 / 1370.5 -->
+        <polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#ffe600" stroke-width="14"/><polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#0a0a0a" stroke-width="4"/><!-- src: results/r3/REPORT.md SaMam-mamba 内容分支 -->
+        <g font-size="30"><line x1="720" y1="440" x2="780" y2="440" stroke="#ffe600" stroke-width="14"/><line x1="720" y1="440" x2="780" y2="440" stroke="#0a0a0a" stroke-width="4"/><text x="796" y="451">SaMam 0.89 / 0.73</text>
+          <line x1="720" y1="488" x2="780" y2="488" stroke="#0a0a0a" stroke-width="6"/><text x="796" y="499">AdaIN 1.00</text></g>
+      </svg>
+    </div>
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">SaMam log–log slope 0.89 / 0.73 (&lt; 1)</li><!-- src: results/r3/REPORT.md：ms 对像素数的 log–log 斜率；AdaIN 1.00、StyTR² 1.17（2 点） -->
+      <li class="frag">StyTR² out of memory at 1024²</li><!-- src: results/r3/REPORT.md StyTR² 1024² OOM -->
+      <li class="frag">Without the Mamba CUDA kernel: 34× slower</li><!-- src: REPORT_LAB.md §2 512² 全程 3791 vs 110.8 ms -->
+    </ul>
+  </div>
+  <p class="src">src: results/r3/REPORT.md · results/r3/REPORT_LAB.md · Appendix A11</p>
+  <aside class="notes"><ul><li>Cue: content-branch latency on T4, log–log: SaMam slope 0.89 then 0.73 (sub-linear), AdaIN 1.00, StyTR² 1.17 over two points then OOM at 1024²; the torch-only path is 34× slower.</li><li>The efficiency claim depends on the CUDA kernel — say so.</li></ul></aside>
 </section>

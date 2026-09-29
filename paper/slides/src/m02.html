@@ -1,12 +1,12 @@
-<!-- ============ 2 · 课程三问 ============ -->
+<!-- ============ 2 · Three questions ============ -->
 <section class="slide v2" data-t="wipe-left" data-time="0:30" data-speaker="Speaker 1">
-  <span class="tag">三问</span>
-  <header class="sh"><h2>三个问题</h2></header>
+  <span class="tag">Questions</span>
+  <header class="sh"><h2>Three questions</h2></header>
   <div class="body cards">
-    <div class="card frag"><span class="sticker">①</span><div class="q">能复现吗？</div><div class="a">R1 · 官方权重 × 3 图源 × 2 分辨率</div></div>
-    <div class="card frag"><span class="sticker">②</span><div class="q">能搬走吗？</div><div class="a">R3 · 视频时序 + 效率基准</div></div>
-    <div class="card frag"><span class="sticker">③</span><div class="q">谁在起作用？</div><div class="a">R2 · 消融 + 有效感受野</div></div>
+    <div class="card frag"><span class="sticker">①</span><div class="q">Reproducible?</div><div class="a">R1 · official weights × 3 image sets × 2 resolutions</div></div>
+    <div class="card frag"><span class="sticker">②</span><div class="q">Transferable?</div><div class="a">R3 · video temporal consistency + efficiency</div></div>
+    <div class="card frag"><span class="sticker">③</span><div class="q">What matters?</div><div class="a">R2 · ablations + effective receptive field</div></div>
   </div>
-  <p class="src">src: 作战室 §7 口径（定）①②④ · R1 → 第 6–10 页 · R2 → 第 11–15 页 · R3 → 第 16–20 页</p>
-  <aside class="notes"><ul><li>先给三问，再给答案的预告：512² 下官方 x8 权重不复现论文行；降到 256² 三列落入容差但 CFSD 不符；同协议下它赢 LPIPS、不赢 FID / ArtFID（口径①②④）。</li><li>R1 = 复现 + 归因（第 6–10 页）；R2 = 消融 (a)(b)(c)(d)(e)(e′)(e″) + 有效感受野（第 11–15 页）；R3 = 视频时序一致性 + 分辨率效率基准 + 演示（第 16–20 页）。</li><li>方法学与局限在第 21–22 页；所有数字可追溯到仓库 results/、mech/、paper/paper_facts.md 与作战室。</li></ul></aside>
+  <p class="src">R1 → slides 6–10 · R2 → slides 11–15 · R3 → slides 16–20 · Appendix A1–A15</p><!-- src: 作战室 §7 口径（定）①②④ -->
+  <aside class="notes"><ul><li>Cue: preview the answers — not at 512²; 256² variant fits but CFSD does not; wins LPIPS, not FID / ArtFID.</li><li>R1 = reproduce + attribute; R2 = ablations + ERF; R3 = video + efficiency.</li></ul></aside>
 </section>

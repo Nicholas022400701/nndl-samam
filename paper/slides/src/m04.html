@@ -1,7 +1,7 @@
-<!-- ============ 4 · 方法要点 + 扫描动画 ============ -->
+<!-- ============ 4 · Method points + scan animation ============ -->
 <section class="slide v2" data-t="slide-in" data-time="0:35" data-speaker="Speaker 1">
-  <span class="tag">方法</span>
-  <header class="sh"><h2>线性复杂度 · 全局感受野</h2></header><!-- src: paper/paper_facts.md 结构段 -->
+  <span class="tag">Method</span>
+  <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md 结构段 -->
   <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
     <div class="vid" data-video="03_scan.mp4" style="height:540px">
       <div class="fb scanfb">
@@ -17,12 +17,12 @@
       <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">线性 O(L) vs 注意力 O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
-      <li class="frag">四方向 zigzag 扫描</li>
-      <li class="frag">S7 · SAIN · SConv 注入风格</li>
+      <li class="frag">Linear O(L) vs attention O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
+      <li class="frag">Four-direction zigzag scan</li>
+      <li class="frag">Style via S7, SAIN, SConv</li>
     </ul>
   </div>
-  <div class="lim">论文超参 ≠ 官方代码默认 → 第 10 页</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
-  <p class="src">src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退）</p>
-  <aside class="notes"><ul><li>token 序列长度 L 上状态空间递推是 O(L)，注意力是 O(L²)——这是高分辨率的卖点，第 17 页效率折线会验证斜率。</li><li>全局依赖靠四方向 zigzag 扫描（左图：蛇形走完整个 patch 网格）；局部靠 LoE / SConv / SCM。</li><li>论文写 4× patch、λ 10/1/50、1M 迭代；官方代码默认 patch 8、7/7/70/1、200k——第 10 页用 ckpt 字段核对。</li></ul></aside>
+  <div class="lim">Paper hyper-parameters ≠ official code defaults → slide 10</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
+  <p class="src">src: paper/paper_facts.md</p><!-- src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退） -->
+  <aside class="notes"><ul><li>Cue: state-space recurrence is O(L) in tokens vs O(L²) for attention — slide 17 checks the slope.</li><li>Paper says patch 4×, λ 10/1/1/50, 1M iterations; code defaults patch 8, 7/7/70/1, 200k — slide 10.</li></ul></aside>
 </section>

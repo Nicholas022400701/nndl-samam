@@ -1,38 +1,16 @@
-<!-- ============ 14 · R3 视频 ============ -->
-<section class="slide" id="s14" data-t="wipe-left" data-time="0:50" data-speaker="Speaker 4">
-  <span class="tag">R3 · 视频</span>
-  <header class="sh"><h2>搬到视频：逐帧 warping error <span class="hl">15/15 段最低</span>——SaMam <span class="n">0.00451</span> &lt; StyTR² <span class="n">0.00671</span> &lt; AdaIN <span class="n">0.00849</span></h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
-  <div class="body cols" style="grid-template-columns:860px 1fr;margin-top:6px">
-    <div>
-      <div class="bars">
-        <div class="xs" style="font-family:var(--fh);letter-spacing:.06em">warping error ↓ · DAVIS val 5 段 × 30 帧 × 3 风格 · 856×480 · T4</div><!-- src: results/r3/REPORT_LAB.md §1 设置 -->
-        <div class="row frag"><span class="lab">输入帧</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 输入帧 -->
-        <div class="row frag acc"><span class="lab">SaMam</span><span class="bar"><i style="--w:53.1%"></i></span><span class="val n">0.00451</span></div>
-        <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
-        <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
-        <div class="xs" style="font-family:var(--fh);letter-spacing:.06em;margin-top:8px">+ 光流 blend（逐帧 +0.7–1.0 ms）</div><!-- src: REPORT_LAB.md §1 +blend 开销 -->
-        <div class="row frag acc"><span class="lab">SaMam+blend</span><span class="bar"><i style="--w:12.4%"></i></span><span class="val n">0.00105</span></div>
-        <div class="row frag"><span class="lab">StyTR²+blend</span><span class="bar"><i style="--w:16.8%"></i></span><span class="val n">0.00143</span></div>
-        <div class="row frag"><span class="lab">AdaIN+blend</span><span class="bar"><i style="--w:21.2%"></i></span><span class="val n">0.00180</span></div>
-        <div class="row frag acc"><span class="lab">SaMam+feat</span><span class="bar"><i style="--w:27.0%"></i></span><span class="val n">0.00229</span></div><!-- src: REPORT_LAB.md §1 SaMam+feat（+15.0 ms/帧） -->
-      </div>
-      <div class="frag" style="margin-top:14px;font-size:26px">逐段：SaMam 最低 <span class="n">15/15</span>；StyTR² &lt; AdaIN <span class="n">14/15</span>；+blend &lt; 平面 <span class="n">15/15</span>。<!-- src: REPORT_LAB.md §1 逐格 --></div>
-    </div>
-    <div>
-      <div class="img"><img src="assets/tern03_blackswan_cubism_f015.svg" alt="blackswan 第 15 帧四网对比（lab-tern-03）"></div>
-      <div class="xs" style="margin-top:6px">blackswan · Cubism · 第 15 帧（lab-tern-03 previews）</div>
-      <table class="t frag" style="margin-top:14px;font-size:24px">
-        <thead><tr><th>视频 · 每帧</th><th>ms/帧</th><th>LPIPS(O,C) ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>style_up ↓</th></tr></thead>
-        <tbody>
-          <tr class="acc"><td>SaMam</td><td class="n">134.3</td><td class="n">0.400</td><td class="n">20.22</td><td class="n">29.71</td><td class="n">1.115</td></tr><!-- src: REPORT_LAB.md §1 -->
-          <tr><td>StyTR²</td><td class="n">641.6</td><td class="n">0.505</td><td class="n">21.67</td><td class="n">34.12</td><td class="n">0.825</td></tr>
-          <tr><td>AdaIN</td><td class="n">105.9</td><td class="n">0.567</td><td class="n">23.07</td><td class="n">37.72</td><td class="n">0.931</td></tr>
-          <tr class="dim"><td>输入帧</td><td class="n">—</td><td class="n">—</td><td class="n">24.94</td><td class="n">25.94</td><td class="n">—</td></tr>
-        </tbody>
-      </table>
-      <div class="frag small" style="margin-top:12px">与静态图一致：SaMam 内容最保真（LPIPS、CFSD <span class="n">0.0590</span> vs <span class="n">0.1131 / 0.1399</span>），风格贴合 StyTR² <span class="n">0.825</span> 最好。<!-- src: REPORT_LAB.md §1 CFSD/style_upstream --></div>
-    </div>
+<!-- ============ 14 · R2 · ablations (a)(b), evaluation side ============ -->
+<section class="slide v2" data-t="wipe-left" data-time="0:35" data-speaker="Speaker 3">
+  <span class="tag">R2</span>
+  <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg（B）；results/r2/abl_ab_eval.md；协调者首读 lab-maple-03/04 -->
+  <div class="body cols" style="grid-template-columns:620px 1fr;gap:56px">
+    <div class="fig frag" style="background:#fff"><img src="assets/abl_eval_bars.svg" alt="Each ablation's Δ% against the same-seed baseline: training end window, evaluation at 512², evaluation at 256²; grey band = baseline three-seed range, red box = beyond the range" style="width:604px;height:670px;object-fit:contain"></div><!-- src: results/r2/abl_eval_bars.svg @fa891c6（B 英文版） -->
+    <ul class="l" style="margin-top:20px">
+      <li class="frag">(a) raster scan · (b) LoE removed</li>
+      <li class="frag">512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
+      <li class="frag">Grey band = seed range · red box = beyond it</li>
+    </ul>
   </div>
-  <p class="qual">风格本身使绝对值差达 <span class="n">7×</span>（Naive Art <span class="n">0.00805</span> vs Rococo <span class="n">0.00116</span>）→ 只主张<b>排序与倍率</b>；论文无视频实验、无 AdaIN 数字。</p>
-  <aside class="notes"><ul><li>论文没做视频；我们把三网逐帧跑在 DAVIS 上，SaMam 的时序抖动最小、15/15 段。</li><li>加光流 blend 全部降 4× 以上，SaMam+blend 逼近输入帧本身。</li><li>限定：风格差异带来 7× 的绝对值差，只说排序。</li></ul></aside>
+  <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: 协调者 03:1xZ 措辞 -->
+  <p class="src">src: results/r2/abl_eval_bars.svg · results/r2/abl_ab_eval.md · Appendix A9</p>
+  <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76.</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
 </section>

@@ -1,32 +1,8 @@
-<!-- ============ 20 · 结论 + 分段 ============ -->
-<section class="slide" id="s20" data-t="zoom" data-time="0:40" data-speaker="Speaker 5">
-  <span class="tag">结论</span>
-  <header class="sh"><h2>结论：能复现的复现了、不能的<span class="hl">说清了为什么</span>；组件贡献<span class="hl">如实降级</span>；视频 / 效率扩展<span class="hl">成立于排序、不成立于比值</span></h2></header>
-  <div class="body cols" style="grid-template-columns:1fr 720px;margin-top:6px">
-    <div>
-      <ul class="l" style="font-size:28px;line-height:1.35">
-        <li class="frag acc"><b>R1</b>：512² 下任何协议发布 x8 不复现论文行；256² 三列落入容差、CFSD 不符（事后变体，需作者确认）；三图源 512² 上 x8 <b>LPIPS 优于 StyTR² / AdaIN，FID / ArtFID 不占优</b>。</li><!-- src: 作战室 §7 00:1xZ 口径（定）①②④ -->
-        <li class="frag acc"><b>R2</b>：SAIN→IN 在 LPIPS / SSIM / VGG 三项三 seed 更好，Inception 族不作结论（判据 5/8）；identity 首先是破对称，去掉后不塌回；去 LoE / 光栅扫描：训练侧有别、512² 评测三列在三 seed 极差内；ERF 三种形状。</li><!-- src: results/r2/seed_pair3.md；abl_e3_table.md；abl_b_train.md；mech/results.md -->
-        <li class="frag acc"><b>R3</b>：视频 warping error 15/15 段最低、+blend 再降 4×；效率斜率 &lt; 1 成立，比值 0.23 vs 论文 0.088 不成立；参数量 +0.4% 对上、MACs 口径对不上。</li><!-- src: results/r3/REPORT_LAB.md §1 §2；REPORT.md -->
-        <li class="frag"><b>方法学</b>：预注册判据 + raw 落仓 + 时间戳口径 → 每个数字可追溯。</li>
-      </ul>
-      <div class="frag" style="margin-top:20px"><span class="sticker">Q&amp;A</span> <span class="sticker inv r">仓库 results/ · mech/ · paper/ 可核</span></div>
-    </div>
-    <div>
-      <table class="t" style="font-size:26px">
-        <thead><tr><th>讲者（占位）</th><th>页</th><th>时长</th><th>累计</th></tr></thead>
-        <tbody>
-          <tr class="frag"><td>Speaker 1</td><td class="n">1–4</td><td class="n">2:40</td><td class="n">2:40</td></tr>
-          <tr class="frag"><td>Speaker 2</td><td class="n">5–8</td><td class="n">3:00</td><td class="n">5:40</td></tr>
-          <tr class="frag"><td>Speaker 3</td><td class="n">9–12</td><td class="n">3:00</td><td class="n">8:40</td></tr>
-          <tr class="frag"><td>Speaker 4</td><td class="n">13–17</td><td class="n">3:00</td><td class="n">11:40</td></tr>
-          <tr class="frag"><td>Speaker 5</td><td class="n">18–20</td><td class="n">2:00</td><td class="n">13:40</td></tr>
-          <tr class="frag acc"><td><b>合计</b></td><td class="n">20 页</td><td class="n">13:40</td><td class="n">≤ 15:00</td></tr>
-        </tbody>
-      </table>
-      <div class="frag small" style="margin-top:14px">每人 ≥ 2 分钟；分配未定，替换 Speaker 1–5 即可。按 <span class="kbd">N</span> 显示每页讲稿要点与计时。</div>
-    </div>
-  </div>
-  <p class="qual">口径以作战室 §7「口径（定）」为准；"待填"块（(a)(b) 长文明细、方法图 A、演示视频）由协调者发数后替换。</p>
-  <aside class="notes"><ul><li>三句结论各 15 秒，然后交 Q&amp;A。</li><li>准备被问：为什么 256² 不叫"首要来源"——因为 CFSD 不符、且是事后找到。</li></ul></aside>
+<!-- ============ 20 · Demo · the exception clip (video slide) ============ -->
+<section class="slide slide-video" data-t="wipe-up" data-time="0:20" data-speaker="Speaker 4" data-title="Demo · exception clip"
+         data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
+  <span class="tag">Demo</span>
+  <div class="video-frame"></div>
+  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[]（SaMam 低于输入帧：输入不是下界） -->
+  <aside class="notes"><ul><li>Cue: the only clip where StyTR² is worse than AdaIN; SaMam even goes below the input frames — the unstylised input is not a lower bound.</li><li>Flicker heat-maps are not a metric; not shown.</li></ul></aside>
 </section>

@@ -5,10 +5,10 @@
 <div id="spk">Speaker 1</div>
 </div>
 <aside id="notes"></aside>
-<div id="help"><h2>键位</h2>
-<p><span class="kbd">→</span> <span class="kbd">Space</span> <span class="kbd">PageDown</span> 点击 = 下一步 · <span class="kbd">←</span> <span class="kbd">PageUp</span> <span class="kbd">Backspace</span> Shift+点击 = 上一步 · <span class="kbd">Home</span> / <span class="kbd">End</span></p>
-<p><span class="kbd">N</span> 讲者备注 · <span class="kbd">P</span> 打印视图（每页一屏、无动效）· <span class="kbd">A</span> 自动播放 · <span class="kbd">F</span> 全屏 · <span class="kbd">?</span> 本帮助 · URL <span class="kbd">#n</span> 定位第 n 页 · <span class="kbd">?novideo</span> 禁用视频</p>
-<p>输入<span class="kbd">数字</span>（可接 <span class="kbd">Enter</span>）= 跳到第 n 页；结论页之后是<b>附录</b>（Q&amp;A 用，不在演讲流内：<span class="kbd">→</span> 在结论页停住，输入 24… 进入附录，<span class="kbd">Home</span> 回首页）</p></div>
+<div id="help"><h2>Keys</h2>
+<p><span class="kbd">→</span> <span class="kbd">Space</span> <span class="kbd">PageDown</span> click = next step · <span class="kbd">←</span> <span class="kbd">PageUp</span> <span class="kbd">Backspace</span> Shift+click = previous · <span class="kbd">Home</span> / <span class="kbd">End</span></p>
+<p><span class="kbd">N</span> speaker cues · <span class="kbd">P</span> print view (one screen per page, no motion) · <span class="kbd">A</span> autoplay · <span class="kbd">F</span> fullscreen · <span class="kbd">?</span> this help · URL <span class="kbd">#n</span> = page n · <span class="kbd">?novideo</span> disables videos</p>
+<p>Type <span class="kbd">digits</span> (then <span class="kbd">Enter</span>) = jump to page n. Pages after the conclusion are the <b>appendix</b> (Q&amp;A only, not in the talk flow: <span class="kbd">→</span> stops on the conclusion, type 24… to enter, <span class="kbd">Home</span> returns to the title)</p></div>
 <style>
 /* ---- fallback animations for video slots ---- */
 .t1{background:#0a0a0a;color:#f3f0e7;overflow:hidden}
@@ -16,7 +16,7 @@
 .t1w span{display:inline-block;animation:slam .55s cubic-bezier(.2,.9,.2,1) both}
 .t1w span:nth-child(1){animation-delay:.05s}.t1w span:nth-child(2){animation-delay:.2s}.t1w span:nth-child(3){animation-delay:.35s;color:#ffe600}.t1w span:nth-child(4){animation-delay:.5s}.t1w span:nth-child(5){animation-delay:.65s}
 @keyframes slam{from{transform:translateY(-130%) skewX(-10deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
-.t1sub{position:absolute;left:44px;top:420px;font-family:Impact,"Arial Black","Noto Sans SC",sans-serif;font-size:64px;letter-spacing:.06em;animation:wipeL .6s 1s both}
+.t1sub{position:absolute;left:44px;top:430px;font-family:Impact,"Arial Black",sans-serif;font-size:50px;letter-spacing:.06em;animation:wipeL .6s 1s both}
 .t1blk{position:absolute;right:-40px;bottom:60px;width:360px;height:120px;background:#ffe600;animation:slideIn .6s 1.2s both}
 .t1cur{position:absolute;left:44px;top:520px;width:48px;height:64px;background:#f3f0e7;animation:blink 1s steps(1) 1.8s infinite}
 @keyframes blink{50%{opacity:0}}
@@ -27,7 +27,7 @@
 .scanfb .dirs text:nth-child(1){animation-delay:0s}.scanfb .dirs text:nth-child(2){animation-delay:1.25s}.scanfb .dirs text:nth-child(3){animation-delay:2.5s}.scanfb .dirs text:nth-child(4){animation-delay:3.75s}
 @keyframes dirblink{0%{opacity:1}25%{opacity:.25}}
 .chainfb{background:#0a0a0a;color:#f3f0e7;padding:26px 30px}
-.chainfb .cf span{display:block;font-family:Impact,"Arial Black","Noto Sans SC",sans-serif;font-size:44px;line-height:1.5;position:relative;width:max-content}
+.chainfb .cf span{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:44px;line-height:1.5;position:relative;width:max-content}
 .chainfb .cf span::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:10px;background:#ffe600;transform:scaleX(0);transform-origin:left;animation:strike 8s cubic-bezier(.7,0,.2,1) infinite}
 .chainfb .cf span:nth-child(1)::after{animation-delay:1s}.chainfb .cf span:nth-child(2)::after{animation-delay:2.5s}.chainfb .cf span:nth-child(3)::after{animation-delay:4s}
 .chainfb .cf span:nth-child(4)::after{background:transparent;border:5px dashed #ffe600;height:0;top:50%;animation:strike 8s cubic-bezier(.7,0,.2,1) infinite;animation-delay:5.5s}
@@ -40,7 +40,7 @@
 var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
 var N = slides.length, idx = -1, busy = false, autoT = null, t0 = null;
-var MAIN = slides.filter(function(s){ return !s.classList.contains('appx'); }).length; /* 主流页数；其后为附录（Q&A） */
+var MAIN = slides.filter(function(s){ return !s.classList.contains('appx'); }).length; /* main-flow pages; the rest is the appendix (Q&A) */
 var stage = document.getElementById('stage'), wipe = document.getElementById('wipe');
 var bar = document.getElementById('bar'), pager = document.getElementById('pager'), spk = document.getElementById('spk');
 var notes = document.getElementById('notes'), help = document.getElementById('help');
@@ -118,14 +118,14 @@ function clock(){ return t0 ? mmss((performance.now() - t0) / 1000) : '0:00'; }
 function renderNotes(){
   if (!notes.classList.contains('on')) return;
   var s = slides[idx], a = s.querySelector('.notes'), nx = slides[idx + 1];
-  var h2 = nx && nx.querySelector('h2');
   notes.innerHTML = '<h3>' + label(idx) + ' · ' + (s.dataset.speaker || '') + '</h3>' +
-    '<div class="meta">本页计划 ' + (s.dataset.time || '—') + ' · 累计计划 ' + cum(idx) + ' · 已用 <span id="clk">' + clock() + '</span></div>' +
-    (a ? a.innerHTML : '<p>（无备注）</p>') +
-    (nx ? '<div class="next">下一页 → ' + (h2 ? h2.textContent : '标题页') + '</div>' : '<div class="next">最后一页</div>');
+    '<div class="meta">planned ' + (s.dataset.time || '—') + ' · cumulative ' + cum(idx) + ' · elapsed <span id="clk">' + clock() + '</span> · full script: script/SCRIPT.md</div>' +
+    (a ? a.innerHTML : '<p>(no cues)</p>') +
+    (nx ? '<div class="next">next → ' + titleOf(nx) + '</div>' : '<div class="next">last page</div>');
 }
 setInterval(function(){ var c = document.getElementById('clk'); if (c) c.textContent = clock(); }, 1000);
-function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : 'A' + (i - MAIN + 1) + ' / ' + (N - MAIN) + ' · 第 ' + (i + 1) + ' 页'; }
+function titleOf(s){ var h2 = s.querySelector('h2'); return h2 ? h2.textContent : (s.dataset.title || '(untitled)'); }
+function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : 'A' + (i - MAIN + 1) + ' / ' + (N - MAIN) + ' · page ' + (i + 1); }
 function hud(){
   bar.style.width = (Math.min(1, (idx + 1) / MAIN) * 100) + '%';
   pager.textContent = label(idx);
@@ -149,7 +149,7 @@ function buildOverlay(type){
   return last * d + 290;
 }
 function cleanClasses(el){ el.className = el.className.replace(/\b(in|out)-[\w-]+/g, '').replace(/\s+/g, ' ').trim(); }
-/* 对外接口（C 的 video.js 依赖）：每次当前页变化时派发 slidechange，当前页在切页动效开始时即带 class active */
+/* public interface (C's video.js depends on it): dispatch slidechange on every page change; the new page carries class active from the start of the transition */
 function emit(n, el, prevEl){ document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: n, el: el, prevEl: prevEl || null } })); }
 function go(n){
   n = Math.max(0, Math.min(N - 1, n));
@@ -191,7 +191,7 @@ function next(){
   var fs = frags(slides[idx]), k = -1;
   for (var i = 0; i < fs.length; i++) if (!fs[i].classList.contains('on')) { k = i; break; }
   if (k >= 0) { fs[k].classList.add('on'); reveal(fs[k]); applyFrames(slides[idx]); return true; }
-  if (idx === MAIN - 1) return false;            /* 结论页停住：附录不在演讲流内，数字键进入 */
+  if (idx === MAIN - 1) return false;            /* stop on the conclusion: the appendix is outside the talk flow, enter it by typing a page number */
   if (idx < N - 1) { go(idx + 1); return true; }
   return false;
 }
@@ -201,27 +201,47 @@ function prev(){
   if (idx > 0) go(idx - 1);
 }
 
-/* ---- 数字键跳页 ---- */
+/* ---- digit keys: jump to page ---- */
 var digits = '', digT = null;
 function jumpDigits(){ clearTimeout(digT); var n = parseInt(digits, 10); digits = ''; if (n >= 1 && n <= N) go(n - 1); else hud(); }
 
-/* ---- 字数 / 字号统计（自检用；口径：中文与全角计 1、其余字符计 0.5，去空白，不含页码 / 讲者标）---- */
+/* ---- self-check: visible word count / font sizes (words = whitespace tokens containing a letter or digit; numbers count 1; excludes .notes, HUD, hidden fragments are included) ---- */
+var CJK = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/;
+function wc(t){ var n = 0; String(t).split(/\s+/).forEach(function(x){ if (/[\p{L}\p{N}]/u.test(x)) n++; }); return n; }
 function stats(i){
-  var s = slides[i], w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), n, cjk = 0, oth = 0, minF = 1e9, minT = 1e9, minS = 1e9;
+  var s = slides[i], w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), n, words = 0, cjk = 0, minF = 1e9, minT = 1e9, minS = 1e9, text = [];
   while ((n = w.nextNode())) {
-    var el = n.parentElement, t = n.textContent.replace(/\s+/g, '');
-    if (!t || !el || el.closest('.notes,script,style')) continue;
+    var el = n.parentElement, t = n.textContent;
+    if (!t.trim() || !el || el.closest('.notes,script,style')) continue;
     var cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden' || !el.getClientRects().length) continue;
-    for (var c = 0; c < t.length; c++) { if (/[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(t[c])) cjk++; else oth++; }
+    words += wc(t); text.push(t.trim());
+    for (var c = 0; c < t.length; c++) if (CJK.test(t[c])) cjk++;
     var f = parseFloat(cs.fontSize);
-    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
+    if (el.closest('table')) minT = Math.min(minT, f); else if (el.closest('.src,.video-line,.abadge,svg')) minS = Math.min(minS, f); else minF = Math.min(minF, f);
   }
-  var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.replace(/\s+/g, '') : '';
-  var tl = 0; for (var k = 0; k < title.length; k++) tl += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(title[k]) ? 1 : .5;
-  var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ var x = li.textContent.replace(/\s+/g, ''), c = 0; for (var k = 0; k < x.length; k++) c += /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF\u3000-\u303F]/.test(x[k]) ? 1 : .5; return c; });
+  /* pseudo-element labels (e.g. .lim::before "NOTE") are visible too */
+  Array.prototype.forEach.call(s.querySelectorAll('*'), function(el){
+    if (el.closest('.notes,script,style') || !el.getClientRects().length) return;
+    ['::before', '::after'].forEach(function(ps){ var c = getComputedStyle(el, ps).content; if (c && c !== 'none' && c !== 'normal' && /^"/.test(c)) { var v = c.slice(1, -1); words += wc(v); for (var k = 0; k < v.length; k++) if (CJK.test(v[k])) cjk++; } });
+  });
+  var h2 = s.querySelector('h2'), title = h2 ? h2.textContent.trim() : '';
+  var bullets = Array.prototype.map.call(s.querySelectorAll('ul.l > li'), function(li){ return wc(li.textContent); });
   var tbl = s.querySelector('table.t'), cols = tbl ? tbl.querySelectorAll('thead th').length : 0, rows = tbl ? tbl.querySelectorAll('tbody tr').length : 0;
-  return { page: i + 1, appendix: s.classList.contains('appx'), cjk: cjk, other: oth, chars: cjk + oth / 2, title: tl, bullets: bullets, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows };
+  var appx = s.classList.contains('appx'), lim = appx ? Infinity : (i === 0 || i === MAIN - 1) ? 30 : 60, bad = [];
+  if (words > lim) bad.push('words ' + words + ' > ' + lim);
+  if (cjk) bad.push('cjk ' + cjk);
+  if (!appx) {
+    if (wc(title) > 8) bad.push('title ' + wc(title) + ' > 8 words');
+    bullets.forEach(function(b, k){ if (b > 10) bad.push('bullet ' + (k + 1) + ' ' + b + ' > 10 words'); });
+    if (bullets.length > 3) bad.push('bullets ' + bullets.length + ' > 3');
+    if (minF < 1e9 && minF < 40) bad.push('body font ' + minF + ' < 40');
+    if (minS < 1e9 && minS < 28) bad.push('source font ' + minS + ' < 28');
+    if (minT < 1e9 && minT < 32) bad.push('table font ' + minT + ' < 32');
+    if (cols > 4 || rows > 5) bad.push('table ' + cols + 'x' + rows + ' > 4x5');
+    if (s.querySelectorAll('.src').length > 1) bad.push('more than one source line');
+  }
+  return { page: i + 1, appendix: appx, words: words, limit: lim, title: title, titleWords: wc(title), bullets: bullets, cjk: cjk, minFont: minF === 1e9 ? null : minF, minTable: minT === 1e9 ? null : minT, minSrc: minS === 1e9 ? null : minS, tableCols: cols, tableRows: rows, bad: bad, text: text.join(' | ') };
 }
 
 /* ---- modes ---- */
@@ -288,6 +308,6 @@ if (q.has('all')) frags(slides[idx]).forEach(function(f){ f.classList.add('on');
 window.DECK = { go: go, next: next, prev: prev, setPrint: setPrint, count: N, main: MAIN, current: function(){ return idx; }, stats: stats };
 })();
 </script>
-<script src="video.js"></script><!-- 归 C：视频页播放逻辑（监听 document 上的 slidechange，读 .slide-video 的 data-video / data-poster，挂到 .video-frame） -->
+<script src="video.js"></script><!-- owned by C: video-slide playback (listens to slidechange on document, reads data-video / data-poster of .slide-video, mounts into .video-frame) -->
 </body>
 </html>

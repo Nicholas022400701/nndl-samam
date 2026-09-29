@@ -1,27 +1,19 @@
-<!-- ============ 18 · 事故与方法学 ============ -->
-<section class="slide" id="s18" data-t="wipe-diag" data-time="0:50" data-speaker="Speaker 5">
-  <span class="tag">方法学</span>
-  <header class="sh"><h2>方法学：判据先写死、双账号、隐藏会话、<span class="hl mono">CUDA_VISIBLE_DEVICES</span>——把事故变成<span class="hl">可审计记录</span></h2></header><!-- src: 作战室 §7 全部时间戳条目 -->
-  <div class="body cols" style="grid-template-columns:1fr 760px;margin-top:6px">
-    <div>
-      <ul class="l" style="font-size:27px;line-height:1.3">
-        <li class="frag acc"><b>预注册判据</b>：<code>seed_pair.py</code>、quartz-04/05 <code>CRITERIA</code>、<code>abl_e2_plot.py</code>——判据在出数前进 git；(c) 因此"如实降级"而非改口径。</li><!-- src: 作战室 §7 预注册条目 -->
-        <li class="frag"><b>双账号</b>：账号 A <span class="n">29.506 / 30 h</span> 用尽 → 账号 B；<b>隐藏 GPU 会话双推烧配额 2×</b>（07:46Z、02:04Z 两次）→ 推前查会话。</li><!-- src: 作战室 §7 双账号 / 隐藏会话条目 -->
-        <li class="frag"><b>调度链</b>：cron 顶掉后继（17:45Z）、写回冲突丢轮 GPU 空转 <span class="n">45 min</span>、<code>state.json</code> 涨到 <span class="n">1.27 MB</span> → 单写者 + 幂等写回；raw 一律落仓，git 是唯一真源。</li><!-- src: 作战室 §7 调度链条目 -->
-      </ul>
+<!-- ============ 18 · R3 · latency ratio ============ -->
+<section class="slide v2" data-t="zoom" data-time="0:25" data-speaker="Speaker 4">
+  <span class="tag">R3</span>
+  <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²；paper_facts.md §7 Table 1 -->
+  <div class="body cols" style="grid-template-columns:1fr 1fr;gap:56px">
+    <div class="kpi">
+      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²：108.4 / 472.9 ms -->
+      <div class="k frag"><div class="v">0.088</div><div class="l">paper Table 1 (0.034 / 0.385 s)</div></div><!-- src: paper/paper_facts.md §7 Table 1 -->
     </div>
-    <div>
-      <div class="box ink frag" style="padding:18px 24px">
-        <div class="xs" style="color:var(--acc);font-family:var(--fh);letter-spacing:.06em;font-size:24px">lab-tern-01 ERROR 根因（C fe203fd）</div>
-        <pre class="code" style="margin-top:10px;font-size:24px;border-left-color:var(--acc)"># 上游 StyTR-2 models/transformer.py 第 11 行，导入时执行：
-os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
-# torch 2.10：device_count() 若首次调用发生在此导入之后
-# → NVML 路径重解析得 [2, 3] → 0 张可见 GPU</pre><!-- src: 作战室 §7 21:2x–21:4xZ tern-01 根因 -->
-        <p style="margin-top:12px;font-size:25px;line-height:1.35"><b>修法</b>：导入前后保存 / 恢复该变量 · GPU 硬断言 · <code>torch.load(map_location="cpu")</code></p>
-      </div>
-      <div class="box frag" style="margin-top:20px;font-size:26px;line-height:1.35"><span class="sticker">为什么算加分</span><p style="margin-top:10px">每个数字都能从 slides → <code>results/*.md</code> → <code>raw/&lt;slug&gt;/summary.json</code> → Kaggle kernel 追回去；每个口径都有作战室时间戳。</p></div>
-    </div>
+    <ul class="l mid" style="margin-top:10px">
+      <li class="frag">Full pipeline @512²: 108–111 ms, AdaIN-level</li><!-- src: REPORT.md 108.4 ms；REPORT_LAB.md §2 lab-lynx-01 110.8 ms；AdaIN 101.5 ms -->
+      <li class="frag">Parameters 18.568 M match; MACs do not</li><!-- src: REPORT_LAB.md §2 thop 18.568 M vs 论文 18.50 M（+0.4%）；MACs 30.65 / 34.98 G vs 论文 77.1 G，四种口径无一在 ±5% 内 -->
+      <li class="frag">4032×3024: SaMam 4.66 s; StyTR² OOM</li><!-- src: REPORT.md 高分辨率：SaMam 4.66 s / 7.4 GB、AdaIN 3.15 s / 6.7 GB、StyTR² 2048×1536 OOM -->
+    </ul>
   </div>
-  <p class="qual">所有事故与修复在作战室 §7 留痕（UTC 时间戳）；本页不含账号名与个人信息。</p>
-  <aside class="notes"><ul><li>判据先写死再看数——(c) 的"降级"就是这套流程的产物。</li><li>两次隐藏会话把配额烧了 2×，教训写进流程。</li><li>右侧：上游代码在 import 时改 CUDA_VISIBLE_DEVICES，这个坑值得讲 20 秒。</li></ul></aside>
+  <div class="lim">Same GPU only: absolute latency is not comparable across hardware</div><!-- src: REPORT_LAB.md §2 限定 -->
+  <p class="src">src: results/r3/REPORT.md · results/r3/REPORT_LAB.md · Appendix A11</p>
+  <aside class="notes"><ul><li>Cue: full 512² pipeline 108–111 ms, same level as AdaIN (101.5) and 0.23 of StyTR² (473); the paper's ratio is 0.088 — ordering yes, ratio no.</li><li>Parameters match the paper (+0.4%), MACs match none of four conventions; only same-GPU relative values and slopes are claimed.</li></ul></aside>
 </section>
