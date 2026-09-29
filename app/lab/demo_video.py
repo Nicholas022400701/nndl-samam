@@ -1,0 +1,317 @@
+"""Compose the temporal-consistency demonstration videos from the frames of the video job.
+
+The video job (``video_job.py``) writes every stylised frame as ``frames/<stream>/<sequence>/<style>/<t>.png`` and the
+input frames as ``frames/input/<sequence>/<t>.png`` into its Kaggle output. This script (a) selects two sequence x style
+cells from ``runs[]`` of the job's ``summary.json`` by rule, (b) fetches only the frames of those cells from the kernel
+output, (c) writes a frame manifest, and (d) renders, per cell, a 1920x1080 side-by-side grid video (input, three
+networks and the flow-guided blend of the state-space model, each tile labelled with the stream's warping error) and a
+"flicker" video that shows the absolute difference between consecutive frames of every stream as a heat map.
+Videos are H.264 / yuv420p, 10 frames per second, the thirty frames looped three times (9 s). Nothing in the frames or
+labels names an account or a person.
+
+  python app/lab/demo_video.py select   --summary results/r3/raw/lab-tern-03/artifacts/summary.json
+  python app/lab/demo_video.py fetch    --kernel <owner>/<slug> --dest results/r3/frames_demo
+  python app/lab/demo_video.py render   --frames results/r3/frames_demo/frames --out results/r3/video_demo
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST = Path(__file__).with_name("demo_video_frames.json")
+STREAMS = ["input", "samam", "samam+blend", "stytr2", "adain"]
+LABELS = {"input": "Input frames", "samam": "SaMam", "samam+blend": "SaMam + flow blend", "stytr2": "StyTR²", "adain": "AdaIN"}
+NOTES = {"input": "unstylised · reference E_warp (flow error only)", "samam": "state-space model, frame by frame", "samam+blend": "α = 0.5 · RAFT flow · occlusion mask",
+         "stytr2": "transformer, frame by frame", "adain": "AdaIN, frame by frame"}
+WIDTH, HEIGHT, FPS, LOOPS = 1920, 1080, 10, 3
+MAX_BYTES = 30 * 1024 * 1024  # delivery cap per clip (coordinator spec: <= 30 MB, <= 15 s)
+FONT_DIR = Path("/usr/share/fonts/google-noto-cjk")
+YELLOW, WHITE, GREY, BLACK, RED = (255, 212, 0), (245, 245, 245), (150, 150, 150), (12, 12, 12), (255, 80, 60)
+
+
+def font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(str(FONT_DIR / ("NotoSansSC-Bold.otf" if bold else "NotoSansSC-Regular.otf")), size)
+
+
+def fit_text(draw: ImageDraw.ImageDraw, text: str, max_width: int, size: int, min_size: int) -> tuple[str, ImageFont.FreeTypeFont]:
+    """Shrink the font (down to min_size) and finally truncate with an ellipsis so that `text` fits in max_width pixels."""
+    while True:
+        current = font(size)
+        if draw.textlength(text, font=current) <= max_width or size <= min_size:
+            break
+        size -= 2
+    while draw.textlength(text, font=current) > max_width and len(text) > 8:
+        text = text[:-2].rstrip() + "…"
+    return text, current
+
+
+def short_style(style: str) -> str:
+    """'Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777' -> 'Rococo · jean-baptiste-simeon-chardin, portrait-of-a-young-girl-1777'."""
+    genre, _, rest = style.partition("__")
+    artist, _, title = rest.partition("_")
+    return f"{genre.replace('_', ' ')} · {artist}, {title}" if rest else genre
+
+
+# ----------------------------------------------------------------------------------------------------------------------- select
+def cells_from_summary(summary: dict) -> dict:
+    """Warping error of every stream for every sequence x style cell of the video job."""
+    cells: dict = {}
+    for run in summary["runs"]:
+        cell = cells.setdefault((run["sequence"], run["style"]), {})
+        cell[run["stream"]] = {"warping_error": run["warping_error"], "per_frame": run["warping_error_per_frame"]}
+    for (sequence, _style), cell in cells.items():
+        seq = summary["sequences"][sequence]
+        cell["input"] = {"warping_error": seq["warping_error"], "per_frame": seq["warping_error_per_frame"]}
+    return cells
+
+
+def select_cells(summary: dict) -> list[dict]:
+    """Two cells by rule: the largest AdaIN - SaMam gap among cells with the majority order, and the order exception."""
+    cells = cells_from_summary(summary)
+    typical = max((c for c in cells if cells[c]["samam"]["warping_error"] < cells[c]["stytr2"]["warping_error"] < cells[c]["adain"]["warping_error"]),
+                  key=lambda c: cells[c]["adain"]["warping_error"] - cells[c]["samam"]["warping_error"])
+    exceptions = [c for c in cells if cells[c]["stytr2"]["warping_error"] > cells[c]["adain"]["warping_error"]]
+    chosen = [{"id": "typical", "sequence": typical[0], "style": typical[1],
+               "rule": "largest AdaIN − SaMam warping-error gap among the cells with the majority order SaMam < StyTR² < AdaIN"}]
+    for cell in exceptions:
+        chosen.append({"id": "exception", "sequence": cell[0], "style": cell[1], "rule": "the only cell where StyTR² > AdaIN (order exception)"})
+    for entry in chosen:
+        cell = cells[(entry["sequence"], entry["style"])]
+        entry["warping_error"] = {s: cell[s]["warping_error"] for s in STREAMS}
+        entry["warping_error_per_frame"] = {s: cell[s]["per_frame"] for s in STREAMS}
+        entry["frames"] = [f"frames/input/{entry['sequence']}/{t:05d}.png" for t in range(summary["config"]["frames_per_sequence"])]
+        for stream in STREAMS[1:]:
+            entry["frames"] += [f"frames/{stream}/{entry['sequence']}/{entry['style']}/{t:05d}.png" for t in range(summary["config"]["frames_per_sequence"])]
+    return chosen
+
+
+def write_manifest(summary_path: Path, chosen: list[dict], extra: dict | None = None) -> None:
+    manifest = {"source_summary": str(summary_path.relative_to(ROOT)) if summary_path.is_relative_to(ROOT) else str(summary_path),
+                "frame_size": summary_frame_size(summary_path), "streams": STREAMS, "fps": FPS, "loops": LOOPS, "cells": chosen}
+    manifest.update(extra or {})
+    MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+
+
+def summary_frame_size(summary_path: Path) -> list[int]:
+    return json.loads(summary_path.read_text()).get("frame_size", [])
+
+
+# ------------------------------------------------------------------------------------------------------------------------ fetch
+def fetch(kernel: str, dest: Path, wanted: set[str], page_size: int = 500, pause: float = 1.5) -> dict:
+    """Download only the wanted files of a kernel output (paging through the listing, like train/kfetch.py)."""
+    import requests
+    from kaggle.api.kaggle_api_extended import KaggleApi
+    from kagglesdk.kernels.types.kernels_api_service import ApiListKernelSessionOutputRequest
+    api = KaggleApi()
+    api.authenticate()
+    owner, slug = kernel.split("/")
+    token, pages, got, skipped, started = None, 0, 0, 0, time.time()
+    while True:
+        with api.build_kaggle_client() as client:
+            request = ApiListKernelSessionOutputRequest()
+            request.user_name, request.kernel_slug, request.page_size, request.page_token = owner, slug, page_size, token or ""
+            response = client.kernels.kernels_api_client.list_kernel_session_output(request)
+        pages += 1
+        for item in response.files or []:
+            name = str(item.file_name or "")
+            if name not in wanted:
+                continue
+            target = dest / name
+            if target.exists() and target.stat().st_size > 0:
+                skipped += 1
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            for attempt in range(3):
+                try:
+                    with requests.get(str(item.url), stream=True, timeout=180) as reply:
+                        reply.raise_for_status()
+                        with open(str(target) + ".part", "wb") as handle:
+                            for chunk in reply.iter_content(1 << 16):
+                                handle.write(chunk)
+                    os.replace(str(target) + ".part", target)
+                    got += 1
+                    break
+                except Exception as error:  # noqa: BLE001
+                    print("retry", name, error)
+                    time.sleep(3)
+        token = response.next_page_token
+        if not token:
+            break
+        time.sleep(pause)
+    return {"pages": pages, "downloaded": got, "already_present": skipped, "seconds": round(time.time() - started, 1)}
+
+
+# ----------------------------------------------------------------------------------------------------------------------- render
+def heat_lut() -> np.ndarray:
+    """256 x 3 colour table, black -> purple -> red -> yellow -> white."""
+    anchors = np.array([[0, 0, 0], [70, 10, 110], [200, 30, 60], [255, 170, 0], [255, 255, 255]], dtype=float)
+    positions = np.linspace(0, 1, len(anchors))
+    x = np.linspace(0, 1, 256)
+    return np.stack([np.interp(x, positions, anchors[:, c]) for c in range(3)], axis=1).astype(np.uint8)
+
+
+LUT = heat_lut()
+
+
+def load_rgb(path: Path) -> np.ndarray:
+    return np.asarray(Image.open(path).convert("RGB"), dtype=np.float32) / 255.0
+
+
+def flicker_map(current: np.ndarray, previous: np.ndarray | None, gain: float) -> tuple[Image.Image, float]:
+    """Heat map of the mean absolute RGB difference to the previous frame and its mean value (no flow compensation)."""
+    if previous is None:
+        return Image.fromarray(np.zeros(current.shape[:2] + (3,), dtype=np.uint8)), float("nan")
+    difference = np.abs(current - previous).mean(axis=2)
+    index = np.clip(difference * gain * 255, 0, 255).astype(np.uint8)
+    return Image.fromarray(LUT[index]), float(difference.mean())
+
+
+def draw_tile(canvas: Image.Image, origin: tuple[int, int], image: Image.Image, title: str, line2: str, line3: str, colour) -> None:
+    """One 640 x 440 tile: an 80 px label bar over a 640 x 360 frame, with a 4 px frame border."""
+    x, y = origin
+    draw = ImageDraw.Draw(canvas)
+    draw.text((x + 12, y + 4), title, font=font(34), fill=colour)
+    draw.text((x + 12, y + 46), line2, font=font(20, bold=False), fill=WHITE)
+    width2 = draw.textlength(line2, font=font(20, bold=False))
+    draw.text((x + 12 + width2 + 18, y + 46), line3, font=font(20, bold=False), fill=GREY)
+    frame = image.resize((632, 352), Image.LANCZOS)
+    draw.rectangle([x, y + 80, x + 639, y + 439], outline=WHITE, width=4)
+    canvas.paste(frame, (x + 4, y + 84))
+
+
+def render_cell(entry: dict, frames_root: Path, out_dir: Path, mode: str, gain: float = 2.0) -> dict:
+    """Write the PNG frames of one video and encode them; ``mode`` is 'grid' or 'flicker'."""
+    sequence, style = entry["sequence"], entry["style"]
+    count = len(entry["warping_error_per_frame"]["samam"]) + 1
+    errors = entry["warping_error"]
+    per_frame = entry["warping_error_per_frame"]
+    paths = {"input": [frames_root / "input" / sequence / f"{t:05d}.png" for t in range(count)]}
+    for stream in STREAMS[1:]:
+        paths[stream] = [frames_root / stream / sequence / style / f"{t:05d}.png" for t in range(count)]
+    arrays = {stream: [load_rgb(p) for p in files] for stream, files in paths.items()}
+    flicker_means = {stream: [] for stream in STREAMS}
+    work = Path(tempfile.mkdtemp(prefix=f"{mode}_{sequence}_"))
+    positions = {"input": (0, 110), "samam": (640, 110), "samam+blend": (1280, 110), "stytr2": (0, 550), "adain": (640, 550)}
+    title_font, sub_font, small = font(40), font(24, bold=False), font(20, bold=False)
+    for t in range(count):
+        canvas = Image.new("RGB", (WIDTH, HEIGHT), BLACK)
+        draw = ImageDraw.Draw(canvas)
+        head = f"Video style transfer · temporal consistency — DAVIS “{sequence}” × {short_style(style)}"
+        head, head_font = fit_text(draw, head, WIDTH - 48, 40, 28)
+        draw.text((24, 14), head, font=head_font, fill=YELLOW)
+        sub = ("E_warp ↓ = flow-compensated mean squared RGB difference between consecutive frames on non-occluded pixels (RAFT flow); "
+               "mean over the 29 frame pairs · current pair in brackets" if mode == "grid" else
+               f"Flicker view: |frame t − frame t−1| averaged over RGB, ×{gain:.0f} gain (raw pixel difference, motion included, no flow compensation); "
+               "E_warp from the same run")
+        sub, sub_font_fit = fit_text(draw, sub, WIDTH - 48, 24, 18)
+        draw.text((24, 68), sub, font=sub_font_fit, fill=WHITE)
+        for stream in STREAMS:
+            image_array = arrays[stream][t]
+            previous = arrays[stream][t - 1] if t > 0 else None
+            if mode == "grid":
+                tile_image = Image.fromarray((image_array * 255).round().astype(np.uint8))
+            else:
+                tile_image, mean_difference = flicker_map(image_array, previous, gain)
+                flicker_means[stream].append(mean_difference)
+            current = per_frame[stream][t - 1] if t > 0 else None
+            ratio = errors[stream] / errors["input"] if errors["input"] else float("nan")
+            line2 = f"E_warp {errors[stream]:.5f}" + (f"  [{current:.5f}]" if current is not None else "  [—]")
+            line3 = "unstylised reference" if stream == "input" else f"×{ratio:.1f} of input"
+            if mode == "flicker" and t > 0:
+                line3 += f"   mean|Δ| {flicker_means[stream][-1]:.4f}"
+            colour = YELLOW if stream == "samam+blend" else (WHITE if stream != "input" else GREY)
+            draw_tile(canvas, positions[stream], tile_image, LABELS[stream], line2, line3, colour)
+        # info card (bottom right)
+        x, y = 1280, 550
+        draw.rectangle([x, y + 80, x + 639, y + 439], outline=YELLOW, width=4)
+        lines = [f"frame t = {t:02d} / {count - 1}   ·   {FPS} fps, looped ×{LOOPS}", f"{count} frames, {arrays['input'][0].shape[1]}×{arrays['input'][0].shape[0]} px",
+                 "", "Order of E_warp in this cell:"]
+        order = sorted(STREAMS[1:], key=lambda s: errors[s])
+        lines.append("   " + "  <  ".join(LABELS[s] for s in order))
+        lines += ["", "Flow blend: Õ_t = O_t + α·M_t·(W_t(Õ_t−1) − O_t)", "   α = 0.5, W_t = backward-flow warp, M_t = occlusion mask",
+                  "", "Same frames, same style image, same run for all streams." if mode == "grid" else
+                  "Heat map = raw |Δ| between consecutive frames; bright = change.",
+                  "[…] = E_warp of the current pair (t−1 → t); mean over 29 pairs." if mode == "grid" else "E_warp values are flow-compensated (see grid video)."]
+        for index, line in enumerate(lines):
+            draw.text((x + 18, y + 92 + index * 28), line, font=small, fill=WHITE if index else YELLOW)
+        draw.text((x + 12, y + 4), "Legend", font=font(34), fill=YELLOW)
+        draw.text((24, HEIGHT - 42), "Frames: DAVIS 2017 (val) · style image: WikiArt subset · flow: RAFT (torchvision) · numbers: runs[] of the same job",
+                  font=small, fill=GREY)
+        canvas.save(work / f"{t:05d}.png", compress_level=1)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    output = out_dir / f"{entry['id']}_{sequence}_{style.split('__')[0].lower()}_{mode}.mp4"
+    crf = 18
+    while True:  # size cap: the heat-map view is noisy and compresses badly, so raise CRF in steps of 4 until the file fits
+        command = ["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", str(LOOPS - 1), "-framerate", str(FPS), "-i", str(work / "%05d.png"),
+                   "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(output)]
+        subprocess.run(command, check=True)
+        if output.stat().st_size <= MAX_BYTES or crf >= 34:
+            break
+        crf += 4
+    shutil.rmtree(work)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size:stream=width,height,r_frame_rate,codec_name", "-of", "json", str(output)],
+                           capture_output=True, text=True)
+    info = json.loads(probe.stdout)
+    report = {"file": str(output.relative_to(ROOT)) if output.is_relative_to(ROOT) else str(output), "mode": mode, "sequence": sequence, "style": style,
+              "frames": count, "duration_s": float(info["format"]["duration"]), "bytes": int(info["format"]["size"]),
+              "resolution": f"{info['streams'][0]['width']}x{info['streams'][0]['height']}", "codec": info["streams"][0]["codec_name"], "crf": crf}
+    if mode == "flicker":
+        report["mean_abs_difference"] = {s: float(np.nanmean(v)) for s, v in flicker_means.items()}
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_select = sub.add_parser("select")
+    p_select.add_argument("--summary", type=Path, default=ROOT / "results/r3/raw/lab-tern-03/artifacts/summary.json")
+    p_fetch = sub.add_parser("fetch")
+    p_fetch.add_argument("--kernel", required=True, help="<owner>/<slug> of the video job (the account name never enters this file)")
+    p_fetch.add_argument("--dest", type=Path, default=ROOT / "results/r3/frames_demo")
+    p_render = sub.add_parser("render")
+    p_render.add_argument("--frames", type=Path, default=ROOT / "results/r3/frames_demo/frames")
+    p_render.add_argument("--out", type=Path, default=ROOT / "results/r3/video_demo")
+    p_render.add_argument("--modes", default="grid,flicker")
+    args = parser.parse_args()
+    if args.command == "select":
+        summary = json.loads(args.summary.read_text())
+        chosen = select_cells(summary)
+        write_manifest(args.summary, chosen)
+        for entry in chosen:
+            print(entry["id"], entry["sequence"], entry["style"], {s: round(v, 5) for s, v in entry["warping_error"].items()}, len(entry["frames"]), "frames")
+        print("manifest", MANIFEST)
+    elif args.command == "fetch":
+        manifest = json.loads(MANIFEST.read_text())
+        wanted = {f for cell in manifest["cells"] for f in cell["frames"]}
+        report = fetch(args.kernel, args.dest, wanted)
+        manifest["fetch"] = report
+        MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+        print(report)
+    else:
+        manifest = json.loads(MANIFEST.read_text())
+        reports = []
+        for entry in manifest["cells"]:
+            for mode in args.modes.split(","):
+                started = time.time()
+                report = render_cell(entry, args.frames, args.out, mode)
+                report["render_seconds"] = round(time.time() - started, 1)
+                reports.append(report)
+                print(report)
+        manifest["videos"] = reports
+        MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
