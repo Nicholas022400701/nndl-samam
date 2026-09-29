@@ -1014,17 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [
-    "blocked st-r2-train-01-r1"
-   ],
-   "at": "2026-09-28T02:34:50Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 13.485,
-   "unknown": false
-  },
-  {
    "actions": [],
    "at": "2026-09-28T02:49:55Z",
    "cpuBusy": 0,
@@ -2139,6 +2128,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T08:10:22Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2183,5 +2182,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T07:50:17Z"
+ "updatedAt": "2026-09-29T08:10:22Z"
 }
