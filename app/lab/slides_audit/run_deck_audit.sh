@@ -9,8 +9,9 @@ DECK=paper/slides/index.html
 OUT=results/r3/slides_audit
 AVOID="${AVOID:-.tag,.video-frame,.video-line,#hud,#pager,#spk}"
 export NODE_PATH="${NODE_PATH:-/vercel/sandbox/node_modules}"
-COUNT=$(grep -o 'class="slide slide-video' "$DECK" | wc -l)
+COUNT=$(grep -cE '<section[^>]*class="[^"]*(^|[[:space:]])slide-video([[:space:]]|")' "$DECK" || true)
 echo "video slides in $DECK: $COUNT"
+[ "$COUNT" -gt 0 ] || { echo "no .slide-video section found"; exit 2; }
 for size in 1920x1080 1280x720; do
   W=${size%x*}; H=${size#*x}
   for n in $(seq 1 "$COUNT"); do
