@@ -24,6 +24,8 @@ declare -A MAP=(
   [r2_abl_eval_bars.pdf]=results/r2/abl_eval_bars.svg
   [r2_loss_curves.pdf]=results/r2/abl_overview.svg
   [method_overview.pdf]=mech/figs/method_overview.svg
+  [r1_attribution_chain.pdf]=mech/figs/r1_attribution_chain.svg
+  [r3_video_frames.pdf]=results/r3/video_demo/poster_typical_dog_grid.svg
   [r2_abl_c_curves.pdf]=results/r2/abl_c_curves.svg
   [r2_abl_d_curves.pdf]=results/r2/abl_d_curves.svg
   [r2_abl_e_curves.pdf]=results/r2/abl_e_curves.svg
@@ -50,8 +52,10 @@ GRID=results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg
 if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/r3_demo_grid.jpg"; else echo "missing $GRID (skipped)"; fi
 # Landed 2026-09-29 (A, 25d759a): mech/figs/method_overview.svg (method figure, 1600x770 px, English, vector; convert with
 # the Chromium step -- the ImageMagick fallback breaks its dashed strokes and markers). All figure sources have now landed.
+# Landed 2026-09-29 (A, a02614a): mech/figs/r1_attribution_chain.svg (final appendix figure, 1600x1566 px). Landed 2026-09-29
+# (C, 70dbb58): results/r3/video_demo/poster_typical_dog_grid.svg (final fig:videoframes; a 1920x1080 SVG with the frame embedded
+# as JPEG -- use the Chromium step). r3_video_frames.pdf is therefore back in the MAP (it now has a repository source).
 # Landed 2026-09-29 (B): results/r2/abl_overview.svg + abl_eval_bars.svg (19c029f) and the English
 # re-exports *_en.svg of seed_pair3_curves / abl_b_train_curves / abl_a_train_curves (42b86b4; same data,
 # labels converted to outlines so the PDF conversion needs no fonts). Dropped: r1_qualitative.pdf,
-# r3_video_frames.pdf, r3_highres.pdf (bitmaps that exist only in Kaggle outputs; final/main.tex now uses
-# r3_video_quality.pdf and r3_speed.pdf instead).
+# r3_highres.pdf (bitmaps that exist only in Kaggle outputs; final/main.tex uses r3_speed.pdf instead).
