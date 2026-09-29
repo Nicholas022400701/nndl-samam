@@ -31,3 +31,9 @@ python3 common/gh_push.py --message "A: ..." && # 然后 mcp_run_tool(Github, pu
 - 真二进制在哪：调度器用 git 取回的 results/r1/raw/st-r1-eval-01/samples/（grid_x4_r256 / grid_x4_r512 / grid_x8_r256 与对应逐对目录，字节数与 Kaggle 输出一致）。**grid_x8_r512_mamba.jpg 与 x8_r512_mamba/ 逐对图未被取回**（撞上每 kernel ≤20 MB 上限，按字母序排在最后），需要时请调度器补取，或用 kaggle CLI 从 oppenheimersith 账号的 st-r1-eval-01 输出直接下载（本机 /data/samam/results/r1/raw/st-r1-eval-01/samples/ 有完整一份，随沙箱重启丢失）。
 - 规矩：以后图只推 SVG（matplotlib savefig .svg，rcParams svg.fonttype=none；imshow 以内嵌 PNG 存在，SVG 体积要控制 <900 KB/文件，超了分批）；位图只能靠调度器从 Kaggle 取回；推完用 get_file_contents 看 size/开头验一次。common/fix_b64_images.py 留档，不再依赖。
 - 另一处事故：56340e0（09-28 08:31Z）沙箱重启后本机没有 RECOVERY.md，"追加"变成了整文件覆盖，表头恢复手册丢了半天；12:1xZ 从 f9f2cb3 取回并合并成本文件。教训：push 前先 get_file_contents 取当前版本再改。
+
+## 09-29 02:xxZ lab-quartz-06 落地 + 方法图（机器重启后本机全部从 GitHub 重建）
+- 真源 GitHub main；本机 /data/samam 重启后丢文件，重建法：GitHub MCP `get_file_contents` 目录 + fields [name,size,download_url] → `curl -sfL` 逐个取（token 数分钟过期），不要对单文件 get_file_contents（整文件进上下文）。
+- quartz-06：raw `results/r1/raw/lab-quartz-06/artifacts/{summary.json,table.md,report.md,pairs_*.json,comparison_grid.jpg}` → `python3 common/post_quartz06.py` → `results/r1/variant_set_256.md/.json` + 幂等追加 `results/r1/protocol_set_512.md` §6（重跑 post_quartz05.py 后要再跑一次 post_quartz06.py）。三问读数 kept_both / x8_middle / not_close；措辞见 gap_attribution §1F / §3 (3b) / §6（协调者 02:4xZ 口径）。提交 cca2148。
+- 方法图：`python3 common/figs/make_method_overview.py mech/figs/method_overview.svg`（0 告警才算过）；预览 `chromium --headless --no-sandbox --screenshot=tmp/fig1.png --window-size=1600,770 file:///data/samam/mech/figs/method_overview.svg`；PDF `python3 paper/figs/svg2pdf_chromium.py mech/figs/method_overview.svg tmp/method_overview.pdf`（convert_svgs.sh 已在 ImageMagick 前调它）。提交 25d759a。D 的图清单（02:3xZ）只此一张；协调者原令的归因链图未画。
+- GPU：新号 A 2.919 / 4 h（quartz-06 wallH 0.254）；不再登记新作业除非先问协调者。
