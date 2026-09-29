@@ -1,0 +1,1468 @@
+{
+ "job": "checkpoint_metadata",
+ "environment": {
+  "torch": "2.10.0+cpu",
+  "cuda": null,
+  "gpu": null,
+  "python": "3.12.13",
+  "device_count": 0,
+  "runtime_device_count": 0,
+  "visible_devices": null
+ },
+ "upstream_commits": {
+  "SaMam": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577"
+ },
+ "checkpoints": {
+  "samam_x8": {
+   "file": "lab-weights/SaMam_patchsize_x8.ckpt",
+   "bytes": 289298344,
+   "sha256": "8873fa5f815eb545598b88f0c0cc4f799878f05bac40840d629cb1f4d5d56d24",
+   "load_note": "",
+   "stubbed_classes": [],
+   "top_level_keys": {
+    "epoch": "int",
+    "global_step": "int",
+    "pytorch-lightning_version": "str",
+    "state_dict": "OrderedDict",
+    "loops": "dict",
+    "callbacks": "dict",
+    "optimizer_states": "list",
+    "lr_schedulers": "list",
+    "hparams_name": "str",
+    "hyper_parameters": "dict"
+   },
+   "pytorch-lightning_version": "2.3.0",
+   "epoch": 0,
+   "global_step": 200000,
+   "hparams_name": "kwargs",
+   "hyper_parameters": {
+    "nVSSMs": 2,
+    "nSAVSSMs": 2,
+    "nSAVSSGs": 2,
+    "embed_dim": 256,
+    "patch_size": 8,
+    "representation_dim": 64,
+    "d_state": 16,
+    "expand": 2.0,
+    "compress_ratio": 8,
+    "squeeze_factor": 8,
+    "mamba_from_trion": 1,
+    "style_weight": 7.0,
+    "content_weight": 7.0,
+    "lambda1": 70.0,
+    "lambda2": 1.0,
+    "lr": 0.0001,
+    "iterations": 200000,
+    "log_dir": "./",
+    "checkpoint": null,
+    "val_interval": 1000,
+    "content": "/home/lwh/Desktop/lhd/dataset/train2017",
+    "style": "/home/lwh/Desktop/lhd/dataset/train",
+    "test_content": "./test_images/content",
+    "test_style": "./test_images/style",
+    "batch_size": 8,
+    "if_identity_loss": 1
+   },
+   "callbacks": {
+    "keys": [
+     "ModelCheckpoint{'monitor': None, 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}"
+    ],
+    "content": {
+     "ModelCheckpoint{'monitor': None, 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}": {
+      "monitor": null,
+      "best_model_score": null,
+      "best_model_path": "./logs/version_0/checkpoints/epoch=0-step=200000.ckpt",
+      "current_score": null,
+      "dirpath": "./logs/version_0/checkpoints",
+      "best_k_models": {},
+      "kth_best_model_path": "",
+      "kth_value": Infinity,
+      "last_model_path": ""
+     }
+    }
+   },
+   "loops": {
+    "n_leaves": 71,
+    "leaves": {
+     "fit_loop.epoch_loop.state_dict._batches_that_stepped": 199999,
+     "fit_loop.epoch_loop.batch_progress.total.ready": 200000,
+     "fit_loop.epoch_loop.batch_progress.total.completed": 200000,
+     "fit_loop.epoch_loop.batch_progress.total.started": 200000,
+     "fit_loop.epoch_loop.batch_progress.total.processed": 200000,
+     "fit_loop.epoch_loop.batch_progress.current.ready": 200000,
+     "fit_loop.epoch_loop.batch_progress.current.completed": 200000,
+     "fit_loop.epoch_loop.batch_progress.current.started": 200000,
+     "fit_loop.epoch_loop.batch_progress.current.processed": 200000,
+     "fit_loop.epoch_loop.batch_progress.is_last_batch": false,
+     "fit_loop.epoch_loop.scheduler_progress.total.ready": 200000,
+     "fit_loop.epoch_loop.scheduler_progress.total.completed": 200000,
+     "fit_loop.epoch_loop.scheduler_progress.current.ready": 200000,
+     "fit_loop.epoch_loop.scheduler_progress.current.completed": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.ready": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.completed": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.current.ready": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.current.completed": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.ready": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.completed": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.started": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.ready": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.completed": 200000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.started": 200000,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.ready": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.completed": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.current.ready": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.current.completed": 0,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.ready": 5000,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.completed": 5000,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.started": 5000,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.processed": 5000,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.ready": 25,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.completed": 25,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.started": 25,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.processed": 25,
+     "fit_loop.epoch_loop.val_loop.batch_progress.is_last_batch": true,
+     "fit_loop.epoch_progress.total.ready": 1,
+     "fit_loop.epoch_progress.total.completed": 0,
+     "fit_loop.epoch_progress.total.started": 1,
+     "fit_loop.epoch_progress.total.processed": 0,
+     "fit_loop.epoch_progress.current.ready": 1,
+     "fit_loop.epoch_progress.current.completed": 0,
+     "fit_loop.epoch_progress.current.started": 1,
+     "fit_loop.epoch_progress.current.processed": 0,
+     "validate_loop.batch_progress.total.ready": 0,
+     "validate_loop.batch_progress.total.completed": 0,
+     "validate_loop.batch_progress.total.started": 0,
+     "validate_loop.batch_progress.total.processed": 0,
+     "validate_loop.batch_progress.current.ready": 0,
+     "validate_loop.batch_progress.current.completed": 0,
+     "validate_loop.batch_progress.current.started": 0,
+     "validate_loop.batch_progress.current.processed": 0,
+     "validate_loop.batch_progress.is_last_batch": false,
+     "test_loop.batch_progress.total.ready": 0,
+     "test_loop.batch_progress.total.completed": 0,
+     "test_loop.batch_progress.total.started": 0,
+     "test_loop.batch_progress.total.processed": 0,
+     "test_loop.batch_progress.current.ready": 0,
+     "test_loop.batch_progress.current.completed": 0,
+     "test_loop.batch_progress.current.started": 0,
+     "test_loop.batch_progress.current.processed": 0,
+     "test_loop.batch_progress.is_last_batch": false,
+     "predict_loop.batch_progress.total.ready": 0,
+     "predict_loop.batch_progress.total.completed": 0,
+     "predict_loop.batch_progress.total.started": 0,
+     "predict_loop.batch_progress.total.processed": 0,
+     "predict_loop.batch_progress.current.ready": 0,
+     "predict_loop.batch_progress.current.completed": 0,
+     "predict_loop.batch_progress.current.started": 0,
+     "predict_loop.batch_progress.current.processed": 0
+    }
+   },
+   "loop_counters": {
+    "fit_loop.epoch_loop.batch_progress.total.ready": 200000,
+    "fit_loop.epoch_loop.batch_progress.total.completed": 200000,
+    "fit_loop.epoch_loop.scheduler_progress.total.ready": 200000,
+    "fit_loop.epoch_loop.scheduler_progress.total.completed": 200000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.ready": 200000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.completed": 200000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.ready": 200000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.completed": 200000,
+    "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.ready": 0,
+    "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.completed": 0,
+    "fit_loop.epoch_loop.val_loop.batch_progress.total.ready": 5000,
+    "fit_loop.epoch_loop.val_loop.batch_progress.total.completed": 5000,
+    "fit_loop.epoch_progress.total.ready": 1,
+    "fit_loop.epoch_progress.total.completed": 0,
+    "validate_loop.batch_progress.total.ready": 0,
+    "validate_loop.batch_progress.total.completed": 0,
+    "test_loop.batch_progress.total.ready": 0,
+    "test_loop.batch_progress.total.completed": 0,
+    "predict_loop.batch_progress.total.ready": 0,
+    "predict_loop.batch_progress.total.completed": 0
+   },
+   "lr_schedulers": [
+    {
+     "base_lrs": [
+      0.0001
+     ],
+     "last_epoch": 200000,
+     "verbose": false,
+     "_step_count": 200001,
+     "_get_lr_called_within_step": false,
+     "_last_lr": [
+      2e-05
+     ],
+     "lr_lambdas": [
+      null
+     ]
+    }
+   ],
+   "optimizer_states": [
+    {
+     "n_state_entries": 186,
+     "state_entry_keys": [
+      "exp_avg",
+      "exp_avg_sq",
+      "step"
+     ],
+     "step_min": 200000.0,
+     "step_max": 200000.0,
+     "n_step_values": 186,
+     "param_groups": [
+      {
+       "lr": 2e-05,
+       "betas": [
+        0.9,
+        0.999
+       ],
+       "eps": 1e-08,
+       "weight_decay": 0,
+       "amsgrad": false,
+       "maximize": false,
+       "foreach": null,
+       "capturable": false,
+       "differentiable": false,
+       "fused": null,
+       "initial_lr": 0.0001,
+       "n_params": 214
+      }
+     ],
+     "other_keys": []
+    }
+   ],
+   "state_dict": {
+    "keys": 214,
+    "numel_total": 32716979,
+    "numel_model_prefix": 19772007,
+    "dtypes": {
+     "float32": 214
+    },
+    "by_prefix": {
+     "loss_func": {
+      "keys": 28,
+      "numel": 12944972
+     },
+     "model.SAVSSGs": {
+      "keys": 104,
+      "numel": 12596356
+     },
+     "model.content_encoder": {
+      "keys": 28,
+      "numel": 1084224
+     },
+     "model.decoder": {
+      "keys": 18,
+      "numel": 877091
+     },
+     "model.global_embedder": {
+      "keys": 8,
+      "numel": 4130112
+     },
+     "model.style_encoder": {
+      "keys": 28,
+      "numel": 1084224
+     }
+    },
+    "first_keys": [
+     "loss_func.enc_1.0.weight",
+     "loss_func.enc_1.0.bias",
+     "loss_func.enc_1.2.weight",
+     "loss_func.enc_1.2.bias",
+     "loss_func.enc_2.1.weight"
+    ],
+    "last_keys": [
+     "model.decoder.decoder.21.bias",
+     "model.decoder.decoder.25.weight",
+     "model.decoder.decoder.25.bias",
+     "model.decoder.decoder.28.weight",
+     "model.decoder.decoder.28.bias"
+    ]
+   },
+   "other_top_level": {
+    "epoch": 0,
+    "global_step": 200000,
+    "pytorch-lightning_version": "2.3.0",
+    "hparams_name": "kwargs"
+   },
+   "comparison_with_code_defaults": [
+    {
+     "key": "batch_size",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:74",
+     "same_text": true
+    },
+    {
+     "key": "checkpoint",
+     "checkpoint": null,
+     "code_default": "None",
+     "code_line": "TRAIN/train_SaMam.py:56",
+     "same_text": true
+    },
+    {
+     "key": "compress_ratio",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:86",
+     "same_text": true
+    },
+    {
+     "key": "content",
+     "checkpoint": "/home/lwh/Desktop/lhd/dataset/train2017",
+     "code_default": "/home/liuhd/dataset_ST/train2017",
+     "code_line": "TRAIN/train_SaMam.py:65",
+     "same_text": false
+    },
+    {
+     "key": "content_weight",
+     "checkpoint": 7.0,
+     "code_default": "7.0",
+     "code_line": "TRAIN/train_SaMam.py:93",
+     "same_text": true
+    },
+    {
+     "key": "d_state",
+     "checkpoint": 16,
+     "code_default": "16",
+     "code_line": "TRAIN/train_SaMam.py:84",
+     "same_text": true
+    },
+    {
+     "key": "embed_dim",
+     "checkpoint": 256,
+     "code_default": "256",
+     "code_line": "TRAIN/train_SaMam.py:81",
+     "same_text": true
+    },
+    {
+     "key": "expand",
+     "checkpoint": 2.0,
+     "code_default": "2.0",
+     "code_line": "TRAIN/train_SaMam.py:85",
+     "same_text": true
+    },
+    {
+     "key": "if_identity_loss",
+     "checkpoint": 1,
+     "code_default": "1",
+     "code_line": "TRAIN/train_SaMam.py:94",
+     "same_text": true
+    },
+    {
+     "key": "iterations",
+     "checkpoint": 200000,
+     "code_default": "200_000",
+     "code_line": "TRAIN/train_SaMam.py:52",
+     "same_text": true
+    },
+    {
+     "key": "lambda1",
+     "checkpoint": 70.0,
+     "code_default": "70.0",
+     "code_line": "TRAIN/train_SaMam.py:95",
+     "same_text": true
+    },
+    {
+     "key": "lambda2",
+     "checkpoint": 1.0,
+     "code_default": "1.0",
+     "code_line": "TRAIN/train_SaMam.py:96",
+     "same_text": true
+    },
+    {
+     "key": "log_dir",
+     "checkpoint": "./",
+     "code_default": "./",
+     "code_line": "TRAIN/train_SaMam.py:54",
+     "same_text": true
+    },
+    {
+     "key": "lr",
+     "checkpoint": 0.0001,
+     "code_default": "0.0001",
+     "code_line": "TRAIN/train_SaMam.py:98",
+     "same_text": true
+    },
+    {
+     "key": "mamba_from_trion",
+     "checkpoint": 1,
+     "code_default": "1",
+     "code_line": "TRAIN/train_SaMam.py:88",
+     "same_text": true
+    },
+    {
+     "key": "nSAVSSGs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:80",
+     "same_text": true
+    },
+    {
+     "key": "nSAVSSMs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:79",
+     "same_text": true
+    },
+    {
+     "key": "nVSSMs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:78",
+     "same_text": true
+    },
+    {
+     "key": "patch_size",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:82",
+     "same_text": true
+    },
+    {
+     "key": "representation_dim",
+     "checkpoint": 64,
+     "code_default": "64",
+     "code_line": "TRAIN/train_SaMam.py:83",
+     "same_text": true
+    },
+    {
+     "key": "squeeze_factor",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:87",
+     "same_text": true
+    },
+    {
+     "key": "style",
+     "checkpoint": "/home/lwh/Desktop/lhd/dataset/train",
+     "code_default": "/home/liuhd/dataset_ST/train",
+     "code_line": "TRAIN/train_SaMam.py:67",
+     "same_text": false
+    },
+    {
+     "key": "style_weight",
+     "checkpoint": 7.0,
+     "code_default": "7.0",
+     "code_line": "TRAIN/train_SaMam.py:92",
+     "same_text": true
+    },
+    {
+     "key": "test_content",
+     "checkpoint": "./test_images/content",
+     "code_default": "./test_images/content",
+     "code_line": "TRAIN/train_SaMam.py:70",
+     "same_text": true
+    },
+    {
+     "key": "test_style",
+     "checkpoint": "./test_images/style",
+     "code_default": "./test_images/style",
+     "code_line": "TRAIN/train_SaMam.py:72",
+     "same_text": true
+    },
+    {
+     "key": "val_interval",
+     "checkpoint": 1000,
+     "code_default": "1000",
+     "code_line": "TRAIN/train_SaMam.py:59",
+     "same_text": true
+    }
+   ]
+  },
+  "samam_x4": {
+   "file": "lab-weights/SaMam_patchsize_x4.ckpt",
+   "bytes": 293723688,
+   "sha256": "94ac844bdc573b7ec58e9b7d46521377a1992db591765fa45e2b44b4dcac3164",
+   "load_note": "",
+   "stubbed_classes": [],
+   "top_level_keys": {
+    "epoch": "int",
+    "global_step": "int",
+    "pytorch-lightning_version": "str",
+    "state_dict": "OrderedDict",
+    "loops": "dict",
+    "callbacks": "dict",
+    "optimizer_states": "list",
+    "lr_schedulers": "list",
+    "hparams_name": "str",
+    "hyper_parameters": "dict"
+   },
+   "pytorch-lightning_version": "2.3.0",
+   "epoch": 0,
+   "global_step": 400000,
+   "hparams_name": "kwargs",
+   "hyper_parameters": {
+    "nVSSMs": 2,
+    "nSAVSSMs": 2,
+    "nSAVSSGs": 2,
+    "embed_dim": 256,
+    "patch_size": 4,
+    "representation_dim": 64,
+    "d_state": 16,
+    "expand": 2.0,
+    "compress_ratio": 8,
+    "squeeze_factor": 8,
+    "mamba_from_trion": 1,
+    "style_weight": 10.0,
+    "content_weight": 7.0,
+    "lambda1": 70.0,
+    "lambda2": 1.0,
+    "lr": 0.0001,
+    "gpus": [
+     "0",
+     "1"
+    ],
+    "iterations": 400000,
+    "log_dir": "./",
+    "checkpoint": null,
+    "val_interval": 1000,
+    "content": "/home/lwh/Desktop/lhd/dataset/train2017",
+    "style": "/home/lwh/Desktop/lhd/dataset/train",
+    "test_content": "./test_images/content",
+    "test_style": "./test_images/style",
+    "batch_size": 4,
+    "if_identity_loss": 1
+   },
+   "callbacks": {
+    "keys": [
+     "ModelCheckpoint{'monitor': None, 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}"
+    ],
+    "content": {
+     "ModelCheckpoint{'monitor': None, 'mode': 'min', 'every_n_train_steps': 0, 'every_n_epochs': 1, 'train_time_interval': None}": {
+      "monitor": null,
+      "best_model_score": null,
+      "best_model_path": "./logs/version_16/checkpoints/epoch=0-step=400000.ckpt",
+      "current_score": null,
+      "dirpath": "./logs/version_16/checkpoints",
+      "best_k_models": {},
+      "kth_best_model_path": "",
+      "kth_value": Infinity,
+      "last_model_path": ""
+     }
+    }
+   },
+   "loops": {
+    "n_leaves": 71,
+    "leaves": {
+     "fit_loop.epoch_loop.state_dict._batches_that_stepped": 399999,
+     "fit_loop.epoch_loop.batch_progress.total.ready": 400000,
+     "fit_loop.epoch_loop.batch_progress.total.completed": 400000,
+     "fit_loop.epoch_loop.batch_progress.total.started": 400000,
+     "fit_loop.epoch_loop.batch_progress.total.processed": 400000,
+     "fit_loop.epoch_loop.batch_progress.current.ready": 400000,
+     "fit_loop.epoch_loop.batch_progress.current.completed": 400000,
+     "fit_loop.epoch_loop.batch_progress.current.started": 400000,
+     "fit_loop.epoch_loop.batch_progress.current.processed": 400000,
+     "fit_loop.epoch_loop.batch_progress.is_last_batch": false,
+     "fit_loop.epoch_loop.scheduler_progress.total.ready": 400000,
+     "fit_loop.epoch_loop.scheduler_progress.total.completed": 400000,
+     "fit_loop.epoch_loop.scheduler_progress.current.ready": 400000,
+     "fit_loop.epoch_loop.scheduler_progress.current.completed": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.ready": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.completed": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.current.ready": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.current.completed": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.ready": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.completed": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.started": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.ready": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.completed": 400000,
+     "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.current.started": 400000,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.ready": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.completed": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.current.ready": 0,
+     "fit_loop.epoch_loop.manual_optimization.optim_step_progress.current.completed": 0,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.ready": 5200,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.completed": 5200,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.started": 5200,
+     "fit_loop.epoch_loop.val_loop.batch_progress.total.processed": 5200,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.ready": 13,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.completed": 13,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.started": 13,
+     "fit_loop.epoch_loop.val_loop.batch_progress.current.processed": 13,
+     "fit_loop.epoch_loop.val_loop.batch_progress.is_last_batch": true,
+     "fit_loop.epoch_progress.total.ready": 1,
+     "fit_loop.epoch_progress.total.completed": 0,
+     "fit_loop.epoch_progress.total.started": 1,
+     "fit_loop.epoch_progress.total.processed": 0,
+     "fit_loop.epoch_progress.current.ready": 1,
+     "fit_loop.epoch_progress.current.completed": 0,
+     "fit_loop.epoch_progress.current.started": 1,
+     "fit_loop.epoch_progress.current.processed": 0,
+     "validate_loop.batch_progress.total.ready": 0,
+     "validate_loop.batch_progress.total.completed": 0,
+     "validate_loop.batch_progress.total.started": 0,
+     "validate_loop.batch_progress.total.processed": 0,
+     "validate_loop.batch_progress.current.ready": 0,
+     "validate_loop.batch_progress.current.completed": 0,
+     "validate_loop.batch_progress.current.started": 0,
+     "validate_loop.batch_progress.current.processed": 0,
+     "validate_loop.batch_progress.is_last_batch": false,
+     "test_loop.batch_progress.total.ready": 0,
+     "test_loop.batch_progress.total.completed": 0,
+     "test_loop.batch_progress.total.started": 0,
+     "test_loop.batch_progress.total.processed": 0,
+     "test_loop.batch_progress.current.ready": 0,
+     "test_loop.batch_progress.current.completed": 0,
+     "test_loop.batch_progress.current.started": 0,
+     "test_loop.batch_progress.current.processed": 0,
+     "test_loop.batch_progress.is_last_batch": false,
+     "predict_loop.batch_progress.total.ready": 0,
+     "predict_loop.batch_progress.total.completed": 0,
+     "predict_loop.batch_progress.total.started": 0,
+     "predict_loop.batch_progress.total.processed": 0,
+     "predict_loop.batch_progress.current.ready": 0,
+     "predict_loop.batch_progress.current.completed": 0,
+     "predict_loop.batch_progress.current.started": 0,
+     "predict_loop.batch_progress.current.processed": 0
+    }
+   },
+   "loop_counters": {
+    "fit_loop.epoch_loop.batch_progress.total.ready": 400000,
+    "fit_loop.epoch_loop.batch_progress.total.completed": 400000,
+    "fit_loop.epoch_loop.scheduler_progress.total.ready": 400000,
+    "fit_loop.epoch_loop.scheduler_progress.total.completed": 400000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.ready": 400000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.step.total.completed": 400000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.ready": 400000,
+    "fit_loop.epoch_loop.automatic_optimization.optim_progress.optimizer.zero_grad.total.completed": 400000,
+    "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.ready": 0,
+    "fit_loop.epoch_loop.manual_optimization.optim_step_progress.total.completed": 0,
+    "fit_loop.epoch_loop.val_loop.batch_progress.total.ready": 5200,
+    "fit_loop.epoch_loop.val_loop.batch_progress.total.completed": 5200,
+    "fit_loop.epoch_progress.total.ready": 1,
+    "fit_loop.epoch_progress.total.completed": 0,
+    "validate_loop.batch_progress.total.ready": 0,
+    "validate_loop.batch_progress.total.completed": 0,
+    "test_loop.batch_progress.total.ready": 0,
+    "test_loop.batch_progress.total.completed": 0,
+    "predict_loop.batch_progress.total.ready": 0,
+    "predict_loop.batch_progress.total.completed": 0
+   },
+   "lr_schedulers": [
+    {
+     "base_lrs": [
+      0.0001
+     ],
+     "last_epoch": 400000,
+     "verbose": false,
+     "_step_count": 400001,
+     "_get_lr_called_within_step": false,
+     "_last_lr": [
+      2e-05
+     ],
+     "lr_lambdas": [
+      null
+     ]
+    }
+   ],
+   "optimizer_states": [
+    {
+     "n_state_entries": 186,
+     "state_entry_keys": [
+      "exp_avg",
+      "exp_avg_sq",
+      "step"
+     ],
+     "step_min": 400000.0,
+     "step_max": 400000.0,
+     "n_step_values": 186,
+     "param_groups": [
+      {
+       "lr": 2e-05,
+       "betas": [
+        0.9,
+        0.999
+       ],
+       "eps": 1e-08,
+       "weight_decay": 0,
+       "amsgrad": false,
+       "maximize": false,
+       "foreach": null,
+       "capturable": false,
+       "differentiable": false,
+       "fused": null,
+       "initial_lr": 0.0001,
+       "n_params": 214
+      }
+     ],
+     "other_keys": []
+    }
+   ],
+   "state_dict": {
+    "keys": 214,
+    "numel_total": 33085747,
+    "numel_model_prefix": 20140775,
+    "dtypes": {
+     "float32": 214
+    },
+    "by_prefix": {
+     "loss_func": {
+      "keys": 28,
+      "numel": 12944972
+     },
+     "model.SAVSSGs": {
+      "keys": 104,
+      "numel": 12596356
+     },
+     "model.content_encoder": {
+      "keys": 28,
+      "numel": 1047360
+     },
+     "model.decoder": {
+      "keys": 16,
+      "numel": 729507
+     },
+     "model.global_embedder": {
+      "keys": 10,
+      "numel": 4720192
+     },
+     "model.style_encoder": {
+      "keys": 28,
+      "numel": 1047360
+     }
+    },
+    "first_keys": [
+     "loss_func.enc_1.0.weight",
+     "loss_func.enc_1.0.bias",
+     "loss_func.enc_1.2.weight",
+     "loss_func.enc_1.2.bias",
+     "loss_func.enc_2.1.weight"
+    ],
+    "last_keys": [
+     "model.decoder.decoder.18.bias",
+     "model.decoder.decoder.21.weight",
+     "model.decoder.decoder.21.bias",
+     "model.decoder.decoder.24.weight",
+     "model.decoder.decoder.24.bias"
+    ]
+   },
+   "other_top_level": {
+    "epoch": 0,
+    "global_step": 400000,
+    "pytorch-lightning_version": "2.3.0",
+    "hparams_name": "kwargs"
+   },
+   "comparison_with_code_defaults": [
+    {
+     "key": "batch_size",
+     "checkpoint": 4,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:74",
+     "same_text": false
+    },
+    {
+     "key": "checkpoint",
+     "checkpoint": null,
+     "code_default": "None",
+     "code_line": "TRAIN/train_SaMam.py:56",
+     "same_text": true
+    },
+    {
+     "key": "compress_ratio",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:86",
+     "same_text": true
+    },
+    {
+     "key": "content",
+     "checkpoint": "/home/lwh/Desktop/lhd/dataset/train2017",
+     "code_default": "/home/liuhd/dataset_ST/train2017",
+     "code_line": "TRAIN/train_SaMam.py:65",
+     "same_text": false
+    },
+    {
+     "key": "content_weight",
+     "checkpoint": 7.0,
+     "code_default": "7.0",
+     "code_line": "TRAIN/train_SaMam.py:93",
+     "same_text": true
+    },
+    {
+     "key": "d_state",
+     "checkpoint": 16,
+     "code_default": "16",
+     "code_line": "TRAIN/train_SaMam.py:84",
+     "same_text": true
+    },
+    {
+     "key": "embed_dim",
+     "checkpoint": 256,
+     "code_default": "256",
+     "code_line": "TRAIN/train_SaMam.py:81",
+     "same_text": true
+    },
+    {
+     "key": "expand",
+     "checkpoint": 2.0,
+     "code_default": "2.0",
+     "code_line": "TRAIN/train_SaMam.py:85",
+     "same_text": true
+    },
+    {
+     "key": "gpus",
+     "checkpoint": [
+      "0",
+      "1"
+     ],
+     "code_default": "0",
+     "code_line": "TRAIN/train_SaMam.py:50",
+     "same_text": false
+    },
+    {
+     "key": "if_identity_loss",
+     "checkpoint": 1,
+     "code_default": "1",
+     "code_line": "TRAIN/train_SaMam.py:94",
+     "same_text": true
+    },
+    {
+     "key": "iterations",
+     "checkpoint": 400000,
+     "code_default": "200_000",
+     "code_line": "TRAIN/train_SaMam.py:52",
+     "same_text": false
+    },
+    {
+     "key": "lambda1",
+     "checkpoint": 70.0,
+     "code_default": "70.0",
+     "code_line": "TRAIN/train_SaMam.py:95",
+     "same_text": true
+    },
+    {
+     "key": "lambda2",
+     "checkpoint": 1.0,
+     "code_default": "1.0",
+     "code_line": "TRAIN/train_SaMam.py:96",
+     "same_text": true
+    },
+    {
+     "key": "log_dir",
+     "checkpoint": "./",
+     "code_default": "./",
+     "code_line": "TRAIN/train_SaMam.py:54",
+     "same_text": true
+    },
+    {
+     "key": "lr",
+     "checkpoint": 0.0001,
+     "code_default": "0.0001",
+     "code_line": "TRAIN/train_SaMam.py:98",
+     "same_text": true
+    },
+    {
+     "key": "mamba_from_trion",
+     "checkpoint": 1,
+     "code_default": "1",
+     "code_line": "TRAIN/train_SaMam.py:88",
+     "same_text": true
+    },
+    {
+     "key": "nSAVSSGs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:80",
+     "same_text": true
+    },
+    {
+     "key": "nSAVSSMs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:79",
+     "same_text": true
+    },
+    {
+     "key": "nVSSMs",
+     "checkpoint": 2,
+     "code_default": "2",
+     "code_line": "TRAIN/train_SaMam.py:78",
+     "same_text": true
+    },
+    {
+     "key": "patch_size",
+     "checkpoint": 4,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:82",
+     "same_text": false
+    },
+    {
+     "key": "representation_dim",
+     "checkpoint": 64,
+     "code_default": "64",
+     "code_line": "TRAIN/train_SaMam.py:83",
+     "same_text": true
+    },
+    {
+     "key": "squeeze_factor",
+     "checkpoint": 8,
+     "code_default": "8",
+     "code_line": "TRAIN/train_SaMam.py:87",
+     "same_text": true
+    },
+    {
+     "key": "style",
+     "checkpoint": "/home/lwh/Desktop/lhd/dataset/train",
+     "code_default": "/home/liuhd/dataset_ST/train",
+     "code_line": "TRAIN/train_SaMam.py:67",
+     "same_text": false
+    },
+    {
+     "key": "style_weight",
+     "checkpoint": 10.0,
+     "code_default": "7.0",
+     "code_line": "TRAIN/train_SaMam.py:92",
+     "same_text": false
+    },
+    {
+     "key": "test_content",
+     "checkpoint": "./test_images/content",
+     "code_default": "./test_images/content",
+     "code_line": "TRAIN/train_SaMam.py:70",
+     "same_text": true
+    },
+    {
+     "key": "test_style",
+     "checkpoint": "./test_images/style",
+     "code_default": "./test_images/style",
+     "code_line": "TRAIN/train_SaMam.py:72",
+     "same_text": true
+    },
+    {
+     "key": "val_interval",
+     "checkpoint": 1000,
+     "code_default": "1000",
+     "code_line": "TRAIN/train_SaMam.py:59",
+     "same_text": true
+    }
+   ]
+  }
+ },
+ "upstream_defaults": {
+  "commit": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "files": {
+   "TRAIN/train_SaMam.py": {
+    "n_lines": 134,
+    "hits": [
+     {
+      "line": 50,
+      "text": "parser.add_argument('--gpus', nargs='+', default='0',"
+     },
+     {
+      "line": 52,
+      "text": "parser.add_argument('--iterations', type=int, default=200_000,"
+     },
+     {
+      "line": 54,
+      "text": "parser.add_argument('--log-dir', type=str, default='./',"
+     },
+     {
+      "line": 56,
+      "text": "parser.add_argument('--checkpoint', type=str,"
+     },
+     {
+      "line": 59,
+      "text": "parser.add_argument('--val-interval', type=int, default=1000,"
+     },
+     {
+      "line": 65,
+      "text": "parser.add_argument('--content', type=str, default='/home/liuhd/dataset_ST/train2017',"
+     },
+     {
+      "line": 67,
+      "text": "parser.add_argument('--style', type=str, default='/home/liuhd/dataset_ST/train',"
+     },
+     {
+      "line": 70,
+      "text": "parser.add_argument('--test-content', type=str, default='./test_images/content',"
+     },
+     {
+      "line": 72,
+      "text": "parser.add_argument('--test-style', type=str, default='./test_images/style',"
+     },
+     {
+      "line": 74,
+      "text": "parser.add_argument('--batch-size', type=int, default=8,"
+     },
+     {
+      "line": 78,
+      "text": "parser.add_argument('--nVSSMs', type=int, default=2)"
+     },
+     {
+      "line": 79,
+      "text": "parser.add_argument('--nSAVSSMs', type=int, default=2)"
+     },
+     {
+      "line": 80,
+      "text": "parser.add_argument('--nSAVSSGs', type=int, default=2)"
+     },
+     {
+      "line": 81,
+      "text": "parser.add_argument('--embed-dim', type=int, default=256)"
+     },
+     {
+      "line": 82,
+      "text": "parser.add_argument('--patch-size', type=int, default=8)"
+     },
+     {
+      "line": 83,
+      "text": "parser.add_argument('--representation-dim', type=int, default=64)"
+     },
+     {
+      "line": 84,
+      "text": "parser.add_argument('--d-state', type=int, default=16)"
+     },
+     {
+      "line": 85,
+      "text": "parser.add_argument('--expand', type=float, default=2.0)"
+     },
+     {
+      "line": 86,
+      "text": "parser.add_argument('--compress-ratio', type=int, default=8)"
+     },
+     {
+      "line": 87,
+      "text": "parser.add_argument('--squeeze-factor', type=int, default=8)"
+     },
+     {
+      "line": 88,
+      "text": "parser.add_argument('--mamba-from-trion', type=int, default=1)"
+     },
+     {
+      "line": 92,
+      "text": "parser.add_argument('--style-weight', type=float, default=7.0)"
+     },
+     {
+      "line": 93,
+      "text": "parser.add_argument('--content-weight', type=float, default=7.0)"
+     },
+     {
+      "line": 94,
+      "text": "parser.add_argument('--if-identity-loss', type=int, default=1)"
+     },
+     {
+      "line": 95,
+      "text": "parser.add_argument('--lambda1', type=float, default=70.0)"
+     },
+     {
+      "line": 96,
+      "text": "parser.add_argument('--lambda2', type=float, default=1.0)"
+     },
+     {
+      "line": 98,
+      "text": "parser.add_argument('--lr', type=float, default=0.0001)"
+     },
+     {
+      "line": 111,
+      "text": "max_epochs = 1"
+     },
+     {
+      "line": 112,
+      "text": "model = LightningModel(**args)"
+     },
+     {
+      "line": 116,
+      "text": "max_epochs = torch.load(args['checkpoint'])['epoch'] + 1"
+     },
+     {
+      "line": 119,
+      "text": "datamodule = DataModule(**args)"
+     },
+     {
+      "line": 122,
+      "text": "lr_monitor = LearningRateMonitor(logging_interval='step')"
+     },
+     {
+      "line": 123,
+      "text": "trainer = Trainer("
+     },
+     {
+      "line": 124,
+      "text": "accelerator=\"gpu\","
+     },
+     {
+      "line": 125,
+      "text": "devices=gpus,"
+     },
+     {
+      "line": 126,
+      "text": "max_epochs=max_epochs,"
+     },
+     {
+      "line": 127,
+      "text": "max_steps=args['iterations'],"
+     },
+     {
+      "line": 128,
+      "text": "val_check_interval=args['val_interval'],"
+     },
+     {
+      "line": 130,
+      "text": "callbacks=[lr_monitor]"
+     },
+     {
+      "line": 133,
+      "text": "trainer.fit(model, datamodule=datamodule)"
+     },
+     {
+      "line": 134,
+      "text": "trainer.save_checkpoint(\"./final_model.ckpt\")"
+     }
+    ]
+   },
+   "TRAIN/lightning_module/lightningmodel.py": {
+    "n_lines": 160,
+    "hits": [
+     {
+      "line": 8,
+      "text": "from torch.optim.lr_scheduler import LambdaLR"
+     },
+     {
+      "line": 17,
+      "text": "def __init__(self,"
+     },
+     {
+      "line": 24,
+      "text": "style_weight=7.0,"
+     },
+     {
+      "line": 25,
+      "text": "content_weight=7.0,"
+     },
+     {
+      "line": 26,
+      "text": "lambda1=70.0, lambda2=1.0,"
+     },
+     {
+      "line": 28,
+      "text": "lr=0.0001,"
+     },
+     {
+      "line": 29,
+      "text": "**_):"
+     },
+     {
+      "line": 32,
+      "text": "self.save_hyperparameters()"
+     },
+     {
+      "line": 41,
+      "text": "self.loss_func = Integration_loss()"
+     },
+     {
+      "line": 62,
+      "text": "def training_step(self, batch, batch_idx):"
+     },
+     {
+      "line": 102,
+      "text": "self.log(rf'id_loss1', identity_loss1.item(), prog_bar=step == 'train_model')"
+     },
+     {
+      "line": 103,
+      "text": "self.log(rf'id_loss2', identity_loss2.item(), prog_bar=step == 'train_model')"
+     },
+     {
+      "line": 106,
+      "text": "self.log(rf'loss_style', style_loss.item(), prog_bar=step == 'train_model')"
+     },
+     {
+      "line": 107,
+      "text": "self.log(rf'loss_content', content_loss.item(), prog_bar=step == 'train_model')"
+     },
+     {
+      "line": 143,
+      "text": "return self.content_weight * content_loss, self.style_weight * style_loss, self.lambda1 * id1_loss, self.lambda2 * id2_loss"
+     },
+     {
+      "line": 145,
+      "text": "def configure_optimizers(self):"
+     },
+     {
+      "line": 146,
+      "text": "optimizer = Adam(self.parameters(), lr=self.lr)"
+     },
+     {
+      "line": 148,
+      "text": "def lr_lambda(iter):"
+     },
+     {
+      "line": 149,
+      "text": "return 1 / (1 + 0.00002 * iter)"
+     },
+     {
+      "line": 151,
+      "text": "lr_scheduler = LambdaLR(optimizer, lr_lambda=lr_lambda)"
+     },
+     {
+      "line": 157,
+      "text": "\"interval\": \"step\","
+     },
+     {
+      "line": 158,
+      "text": "\"frequency\": 1,"
+     }
+    ]
+   },
+   "TRAIN/lightning_module/datamodule.py": {
+    "n_lines": 91,
+    "hits": [
+     {
+      "line": 15,
+      "text": "def __init__(self, content, style, batch_size, test_content=None, test_style=None, **_):"
+     },
+     {
+      "line": 26,
+      "text": "self.train_dataset = EndlessDataset(content_files, style_files,"
+     },
+     {
+      "line": 39,
+      "text": "transforms.Resize(size=(512, 512)),"
+     },
+     {
+      "line": 40,
+      "text": "transforms.RandomCrop(256),"
+     },
+     {
+      "line": 44,
+      "text": "transforms.Resize(size=(512, 512)),"
+     },
+     {
+      "line": 45,
+      "text": "transforms.RandomCrop(256),"
+     },
+     {
+      "line": 53,
+      "text": "transforms.CenterCrop(256),"
+     },
+     {
+      "line": 60,
+      "text": "return DataLoader(self.train_dataset, batch_size=self.batch_size)"
+     },
+     {
+      "line": 63,
+      "text": "return DataLoader(self.test_dataset, batch_size=1)"
+     },
+     {
+      "line": 66,
+      "text": "return DataLoader(self.test_dataset, batch_size=1)"
+     },
+     {
+      "line": 81,
+      "text": "def get_files(train_path, test_path, test_size=5):"
+     },
+     {
+      "line": 82,
+      "text": "train_files = files_in(train_path)"
+     },
+     {
+      "line": 85,
+      "text": "train_files, test_files = train_test_split(train_files, test_size=test_size)"
+     },
+     {
+      "line": 88,
+      "text": "test_files = files_in(test_path)"
+     }
+    ]
+   },
+   "TRAIN/lightning_module/dataset.py": {
+    "n_lines": 101,
+    "hits": [
+     {
+      "line": 49,
+      "text": "class StylizationDataset(Dataset):"
+     },
+     {
+      "line": 72,
+      "text": "def __len__(self):"
+     },
+     {
+      "line": 73,
+      "text": "return len(self.content_files) * len(self.style_files)"
+     },
+     {
+      "line": 84,
+      "text": "class EndlessDataset(IterableDataset):"
+     },
+     {
+      "line": 93,
+      "text": "def __iter__(self):"
+     },
+     {
+      "line": 94,
+      "text": "while True:"
+     },
+     {
+      "line": 95,
+      "text": "idx = random.randrange(len(self.dataset))"
+     }
+    ]
+   }
+  },
+  "arguments": {
+   "gpus": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 50,
+    "default": "0",
+    "type": null
+   },
+   "iterations": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 52,
+    "default": "200_000",
+    "type": "int"
+   },
+   "log_dir": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 54,
+    "default": "./",
+    "type": "str"
+   },
+   "checkpoint": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 56,
+    "default": "None",
+    "type": "str"
+   },
+   "val_interval": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 59,
+    "default": "1000",
+    "type": "int"
+   },
+   "content": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 65,
+    "default": "/home/liuhd/dataset_ST/train2017",
+    "type": "str"
+   },
+   "style": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 67,
+    "default": "/home/liuhd/dataset_ST/train",
+    "type": "str"
+   },
+   "test_content": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 70,
+    "default": "./test_images/content",
+    "type": "str"
+   },
+   "test_style": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 72,
+    "default": "./test_images/style",
+    "type": "str"
+   },
+   "batch_size": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 74,
+    "default": "8",
+    "type": "int"
+   },
+   "nVSSMs": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 78,
+    "default": "2",
+    "type": "int"
+   },
+   "nSAVSSMs": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 79,
+    "default": "2",
+    "type": "int"
+   },
+   "nSAVSSGs": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 80,
+    "default": "2",
+    "type": "int"
+   },
+   "embed_dim": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 81,
+    "default": "256",
+    "type": "int"
+   },
+   "patch_size": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 82,
+    "default": "8",
+    "type": "int"
+   },
+   "representation_dim": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 83,
+    "default": "64",
+    "type": "int"
+   },
+   "d_state": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 84,
+    "default": "16",
+    "type": "int"
+   },
+   "expand": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 85,
+    "default": "2.0",
+    "type": "float"
+   },
+   "compress_ratio": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 86,
+    "default": "8",
+    "type": "int"
+   },
+   "squeeze_factor": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 87,
+    "default": "8",
+    "type": "int"
+   },
+   "mamba_from_trion": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 88,
+    "default": "1",
+    "type": "int"
+   },
+   "style_weight": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 92,
+    "default": "7.0",
+    "type": "float"
+   },
+   "content_weight": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 93,
+    "default": "7.0",
+    "type": "float"
+   },
+   "if_identity_loss": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 94,
+    "default": "1",
+    "type": "int"
+   },
+   "lambda1": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 95,
+    "default": "70.0",
+    "type": "float"
+   },
+   "lambda2": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 96,
+    "default": "1.0",
+    "type": "float"
+   },
+   "lr": {
+    "file": "TRAIN/train_SaMam.py",
+    "line": 98,
+    "default": "0.0001",
+    "type": "float"
+   }
+  }
+ },
+ "elapsed_s": 12.0,
+ "note": "metadata only; tensor contents are never stored; strings in hyper_parameters are recorded verbatim"
+}

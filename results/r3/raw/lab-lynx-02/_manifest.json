@@ -1,0 +1,39 @@
+{
+ "fetchedAt": "2026-09-29T00:27:21Z",
+ "got": [
+  [
+   "artifacts/summary.json",
+   42040
+  ]
+ ],
+ "kernelSec": 37.360290629,
+ "listed": 7,
+ "sessionLog": true,
+ "skipped": [
+  [
+   "lab/__init__.py",
+   "type"
+  ],
+  [
+   "lab/__pycache__/__init__.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/checkpoint_job.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/__pycache__/environment.cpython-312.pyc",
+   "type"
+  ],
+  [
+   "lab/checkpoint_job.py",
+   "type"
+  ],
+  [
+   "lab/environment.py",
+   "type"
+  ]
+ ],
+ "totalBytes": 52925
+}

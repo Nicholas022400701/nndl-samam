@@ -9,7 +9,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T23:47:06Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-29T00:07:13Z",
+   "statusAt": "2026-09-29T00:27:19Z",
    "timeoutSec": 9400,
    "version": 1
   },
@@ -98,14 +98,25 @@
    "wallSource": "kernel log"
   },
   "lab-lynx-02": {
+   "endedAt": "2026-09-29T00:27:19Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-29T00:27:21Z",
+   "fetchedBytes": 52925,
+   "fetchedN": 1,
    "gpu": false,
    "kernelHash": "a84e55490840",
+   "lastRunTime": "2026-09-29T00:07:17Z",
    "needH": 0.05,
    "owner": "C",
    "pushedAt": "2026-09-29T00:07:16Z",
-   "status": "PUSHED",
+   "skippedN": 6,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-29T00:27:19Z",
    "timeoutSec": 900,
-   "version": 1
+   "version": 1,
+   "wallH": 0.01,
+   "wallSource": "kernel log"
   },
   "lab-maple-01": {
    "failureMessage": "",
@@ -116,7 +127,7 @@
    "owner": "B",
    "pushedAt": "2026-09-28T23:26:57Z",
    "status": "RUNNING",
-   "statusAt": "2026-09-29T00:07:13Z",
+   "statusAt": "2026-09-29T00:27:19Z",
    "timeoutSec": 9900,
    "version": 1
   },
@@ -340,6 +351,12 @@
    "version": 1,
    "wallH": 0.501,
    "wallSource": "kernel log"
+  },
+  "lab-quartz-06": {
+   "gpu": true,
+   "needH": 0.5,
+   "owner": "A",
+   "timeoutSec": 3600
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -934,15 +951,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [],
-   "at": "2026-09-27T16:57:27Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 18.488,
-   "unknown": false
-  },
   {
    "actions": [],
    "at": "2026-09-27T17:12:31Z",
@@ -2026,6 +2034,19 @@
    "hiddenGpu": false,
    "quotaRemainH": 16.126,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-lynx-02 COMPLETE",
+    "fetched lab-lynx-02 1 files"
+   ],
+   "at": "2026-09-29T00:27:19Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 2,
+   "hiddenGpu": false,
+   "quotaRemainH": 15.456,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2070,5 +2091,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T00:07:13Z"
+ "updatedAt": "2026-09-29T00:27:19Z"
 }
