@@ -1,16 +1,16 @@
 <!-- ============ 6 · R1 · 512² not reproduced ============ -->
 <section class="slide v2" data-t="tiles" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>512²: official x8 does <span class="hl">not reproduce</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；作战室 §7 00:1xZ 口径① -->
+  <header class="sh"><h2>512²: official x8 does <span class="hl">not reproduce</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2; war room §7 00:1xZ settled wording (1) -->
   <div class="body">
     <div style="margin-bottom:36px"><span class="sticker">Δ = ours x8 @512² − paper Table 1</span></div>
     <div class="kpi three">
-      <div class="k acc frag"><div class="v">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: results/r1/gap_attribution.md §1C；0.4695 − 0.3884 -->
-      <div class="k acc frag"><div class="v">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="l">FID · tolerance ±2.0</div></div><!-- src: 24.11 − 17.946（paper_facts.md §7 Table 1） -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: results/r1/gap_attribution.md §1C; 0.4695 − 0.3884 -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="l">FID · tolerance ±2.0</div></div><!-- src: 24.11 − 17.946 (paper_facts.md §7 Table 1) -->
       <div class="k acc frag"><div class="v">+<span class="cu" data-v="10.38" data-d="2">10.38</span></div><div class="l">ArtFID · tolerance ±3.0</div></div><!-- src: 36.89 − 26.305 -->
     </div>
   </div>
-  <div class="lim">Parameter count 18.568 M matches the paper's 18.50 M</div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 thop（+0.4%） -->
+  <div class="lim">Parameter count 18.568 M matches the paper's 18.50 M</div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 thop (+0.4%) -->
   <p class="src">src: results/r1/metrics_table.md · paper/paper_facts.md · Appendix A1</p>
   <aside class="notes"><ul><li>Cue: 0.4695 / 24.11 / 36.89 vs paper 0.3884 / 17.946 / 26.305 — all three Δ outside the pre-registered tolerance.</li><li>Parameters match (+0.4%), so the weights are structurally right; the gap is training or protocol.</li></ul></aside>
 </section>

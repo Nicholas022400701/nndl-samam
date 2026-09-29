@@ -1,16 +1,16 @@
 <!-- ============ A9 · ablations (a)(b)(d) ============ -->
 <section class="slide" data-t="wipe-left">
   <span class="tag">A9 · R2</span>
-  <header class="sh"><h2>(a) raster scan · (b) no LoE · (d) patch 4: training end window and evaluation</h2></header><!-- src: results/r2/abl_b_train.md（lab-maple-02）· abl_ab_eval.md（lab-maple-03/04）· abl_d_table.md（st-r2-abl-d-01）· seed_pair3.md 基线 -->
+  <header class="sh"><h2>(a) raster scan · (b) no LoE · (d) patch 4: training end window and evaluation</h2></header><!-- src: results/r2/abl_b_train.md (lab-maple-02) · abl_ab_eval.md (lab-maple-03/04) · abl_d_table.md (st-r2-abl-d-01) · seed_pair3.md baseline -->
   <div class="body">
     <table class="t" style="font-size:25px">
       <thead><tr><th>Run (2000 steps unless noted)</th><th>content×7</th><th>style×7</th><th>id1 ×70</th><th>id2 ×1</th><th>LPIPS @512²</th><th>FID</th><th>ArtFID</th></tr></thead>
       <tbody>
-        <tr class="dim"><td>baseline s0 / s1 / s2</td><td class="n">15.96 / 14.81 / 16.01</td><td class="n">25.50 / 33.28 / 30.81</td><td class="n">1.23 / 1.37 / 2.06</td><td class="n">21.98 / 21.70 / 23.85</td><td class="n">0.4977 (s0)</td><td class="n">22.92</td><td class="n">35.82</td></tr><!-- src: abl_b_train.md 基线三 seed；seed_pair3.md -->
+        <tr class="dim"><td>baseline s0 / s1 / s2</td><td class="n">15.96 / 14.81 / 16.01</td><td class="n">25.50 / 33.28 / 30.81</td><td class="n">1.23 / 1.37 / 2.06</td><td class="n">21.98 / 21.70 / 23.85</td><td class="n">0.4977 (s0)</td><td class="n">22.92</td><td class="n">35.82</td></tr><!-- src: abl_b_train.md baseline, three seeds; seed_pair3.md -->
         <tr class="dim"><td>baseline three-seed range</td><td class="n">1.20</td><td class="n">7.78</td><td class="n">0.83</td><td class="n">2.15</td><td class="n">0.0255</td><td class="n">1.44</td><td class="n">1.76</td></tr>
-        <tr class="acc"><td>(b) no LoE</td><td class="n">13.91 (−13%)</td><td class="n">28.02</td><td class="n">1.20</td><td class="n">20.00</td><td class="n">0.4740</td><td class="n">23.18</td><td class="n">35.65</td></tr><!-- src: abl_b_train.md；abl_ab_eval.md -->
-        <tr><td>(a) zigzag → raster scan</td><td class="n">see abl_a_train.md</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.4925</td><td class="n">24.08</td><td class="n">37.43</td></tr><!-- src: abl_ab_eval.md（lab-maple-04）；训练侧见 results/r2/abl_a_train.md -->
-        <tr><td>(d) patch 8 → 4 (batch 2, 2696 steps)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.2427</td><td class="n">30.62</td><td class="n">39.29</td></tr><!-- src: abl_d_table.md：CFSD 0.0689 · 内容 0.618 · 风格 4.849 · style14 3.352 · SSIM 0.797 -->
+        <tr class="acc"><td>(b) no LoE</td><td class="n">13.91 (−13%)</td><td class="n">28.02</td><td class="n">1.20</td><td class="n">20.00</td><td class="n">0.4740</td><td class="n">23.18</td><td class="n">35.65</td></tr><!-- src: abl_b_train.md; abl_ab_eval.md -->
+        <tr><td>(a) zigzag → raster scan</td><td class="n">see abl_a_train.md</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.4925</td><td class="n">24.08</td><td class="n">37.43</td></tr><!-- src: abl_ab_eval.md (lab-maple-04); training side in results/r2/abl_a_train.md -->
+        <tr><td>(d) patch 8 → 4 (batch 2, 2696 steps)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.2427</td><td class="n">30.62</td><td class="n">39.29</td></tr><!-- src: abl_d_table.md: CFSD 0.0689 · content 0.618 · style 4.849 · style14 3.352 · SSIM 0.797 -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:18px;font-size:24px;line-height:1.35">

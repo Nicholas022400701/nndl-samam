@@ -8,7 +8,7 @@ import {CHAIN_FRAMES, FPS, H, SCAN_FRAMES, TITLE_FRAMES, W} from './theme';
 
 ensureFonts();
 
-// Deck = 三段顺序拼接（供公开仓库 Actions 分片渲染；本地再按帧区间切成三支 mp4）
+// Deck = the three clips in sequence (rendered in shards by the public render repository, cut into three mp4 files locally by frame range)
 export const Deck: React.FC = () => (
   <Series>
     <Series.Sequence durationInFrames={TITLE_FRAMES}><Title /></Series.Sequence>

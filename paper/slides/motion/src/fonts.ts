@@ -1,8 +1,8 @@
 import {loadFont} from '@remotion/fonts';
 import {staticFile} from 'remotion';
 
-// 字体随源码包一起走（Actions 机器上没有中文字体）：
-//  DeckSans = Noto Sans SC Black 子集（OFL）· DeckMono = Liberation Mono Bold（OFL）
+// Fonts travel with the source bundle (the render machines have no guaranteed fonts):
+//  DeckSans = Noto Sans SC Black, Latin + symbol subset, weight 900 (OFL) · DeckMono = Liberation Mono Bold (OFL)
 let started = false;
 export const ensureFonts = () => {
   if (started) return;

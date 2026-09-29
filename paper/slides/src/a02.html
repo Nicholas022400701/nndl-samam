@@ -1,20 +1,20 @@
 <!-- ============ A2 · attribution chain, evidence per candidate ============ -->
 <section class="slide" data-t="wipe-up">
   <span class="tag">A2 · R1</span>
-  <header class="sh"><h2>Attribution chain: evidence behind each candidate</h2></header><!-- src: results/r1/gap_attribution.md；paper_facts.md §11；作战室 §7 20:3xZ ③、00:1xZ 口径③ -->
+  <header class="sh"><h2>Attribution chain: evidence behind each candidate</h2></header><!-- src: results/r1/gap_attribution.md; paper_facts.md §11; war room §7 20:3xZ (3), 00:1xZ settled wording (3) -->
   <div class="body">
     <table class="t" style="font-size:26px">
       <thead><tr><th>Candidate</th><th style="text-align:left">Test</th><th style="text-align:left">Result</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td>(2) FID reference pool</td><td style="text-align:left">N_r 40 → 200 → 1000 for all four networks, same pool</td><td style="text-align:left">x8 FID 28.40 / 19.78 / 15.64 — always the highest; LPIPS 0.442–0.449 unchanged; P(x8 &lt; StyTR²) = 0.0</td><td class="n">ruled out</td></tr><!-- src: gap_attribution.md quartz-01 / quartz-03 -->
-        <tr><td>(4) Table copied from StyleID</td><td style="text-align:left">Digit-by-digit check of the paper's StyleID / StyTR² rows vs StyleID's own table</td><td style="text-align:left">0 / 8 cells identical; 6 shared baselines 0 / 24 cells identical</td><td class="n">ruled out</td></tr><!-- src: paper_facts.md §11（D 逐位核） -->
-        <tr><td>(3) Image set / protocol</td><td style="text-align:left">Public StyleID set (20 + 40, all 512²); then the 256² variant</td><td style="text-align:left">512²: x8 0.4845 / 21.33 / 33.15, StyTR² 0.5445 / 19.15 / 31.12 — set only shifts all four nets by ΔFID −1.2…−2.7; 256²: three columns fit, CFSD does not</td><td class="n">512² out · 256² variant</td></tr><!-- src: gap_attribution.md quartz-04；protocol_set_512.md quartz-05 -->
-        <tr><td>(1) Released weights ≠ paper model</td><td style="text-align:left">Checkpoint hyper-parameters vs paper (Appendix A4)</td><td style="text-align:left">Configuration differs (fact); whether it explains the gap cannot be decided; not needed under the 256² variant</td><td class="n">undecided</td></tr><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+        <tr><td>(4) Table copied from StyleID</td><td style="text-align:left">Digit-by-digit check of the paper's StyleID / StyTR² rows vs StyleID's own table</td><td style="text-align:left">0 / 8 cells identical; 6 shared baselines 0 / 24 cells identical</td><td class="n">ruled out</td></tr><!-- src: paper_facts.md §11 (digit-by-digit check by D) -->
+        <tr><td>(3) Image set / protocol</td><td style="text-align:left">Public StyleID set (20 + 40, all 512²); then the 256² variant</td><td style="text-align:left">512²: x8 0.4845 / 21.33 / 33.15, StyTR² 0.5445 / 19.15 / 31.12 — set only shifts all four nets by ΔFID −1.2…−2.7; 256²: three columns fit, CFSD does not</td><td class="n">512² out · 256² variant</td></tr><!-- src: gap_attribution.md quartz-04; protocol_set_512.md quartz-05 -->
+        <tr><td>(1) Released weights ≠ paper model</td><td style="text-align:left">Checkpoint hyper-parameters vs paper (Appendix A4)</td><td style="text-align:left">Configuration differs (fact); whether it explains the gap cannot be decided; not needed under the 256² variant</td><td class="n">undecided</td></tr><!-- src: war room §7 00:1xZ settled wording (final) (3) -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:20px;font-size:26px;line-height:1.3">
       <div class="box acc"><b>Why one offset cannot explain it</b>: ours − paper, SaMam +0.0797 / +6.04 / +10.38 but StyTR² +0.0352 / −4.08 / −5.34 — opposite signs.<!-- src: gap_attribution.md §1C --></div>
-      <div class="box"><b>Pipeline anchor</b>: our StyTR² run vs StyleID's own table — LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40. The ruler is right.<!-- src: gap_attribution.md 管线锚 --></div>
+      <div class="box"><b>Pipeline anchor</b>: our StyTR² run vs StyleID's own table — LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40. The ruler is right.<!-- src: gap_attribution.md pipeline anchor --></div>
     </div>
   </div>
   <p class="qual">Wording rule: candidate (1) is "undecided · not required" — never "the released weights cannot reproduce the paper".</p>

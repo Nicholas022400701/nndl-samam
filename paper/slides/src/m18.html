@@ -1,19 +1,19 @@
 <!-- ============ 18 · R3 · latency ratio ============ -->
 <section class="slide v2" data-t="zoom" data-time="0:30" data-speaker="Speaker 4">
   <span class="tag">R3</span>
-  <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²；paper_facts.md §7 Table 1 -->
+  <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²; paper_facts.md §7 Table 1 -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:56px">
     <div class="kpi">
-      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²：108.4 / 472.9 ms -->
+      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²: 108.4 / 472.9 ms -->
       <div class="k frag"><div class="v">0.088</div><div class="l">paper Table 1 (0.034 / 0.385 s)</div></div><!-- src: paper/paper_facts.md §7 Table 1 -->
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">Full pipeline @512²: 108–111 ms, AdaIN-level</li><!-- src: REPORT.md 108.4 ms；REPORT_LAB.md §2 lab-lynx-01 110.8 ms；AdaIN 101.5 ms -->
-      <li class="frag">Parameters 18.568 M match; MACs do not</li><!-- src: REPORT_LAB.md §2 thop 18.568 M vs 论文 18.50 M（+0.4%）；MACs 30.65 / 34.98 G vs 论文 77.1 G，四种口径无一在 ±5% 内 -->
-      <li class="frag">4032×3024: SaMam 4.66 s; StyTR² OOM</li><!-- src: REPORT.md 高分辨率：SaMam 4.66 s / 7.4 GB、AdaIN 3.15 s / 6.7 GB、StyTR² 2048×1536 OOM -->
+      <li class="frag">Full pipeline @512²: 108–111 ms, AdaIN-level</li><!-- src: REPORT.md 108.4 ms; REPORT_LAB.md §2 lab-lynx-01 110.8 ms; AdaIN 101.5 ms -->
+      <li class="frag">Parameters 18.568 M match; MACs do not</li><!-- src: REPORT_LAB.md §2 thop 18.568 M vs paper 18.50 M (+0.4%); MACs 30.65 / 34.98 G vs paper 77.1 G, none of the four counting conventions within ±5% -->
+      <li class="frag">4032×3024: SaMam 4.66 s; StyTR² OOM</li><!-- src: REPORT.md high resolution: SaMam 4.66 s / 7.4 GB, AdaIN 3.15 s / 6.7 GB, StyTR² 2048×1536 OOM -->
     </ul>
   </div>
-  <div class="lim">Same GPU only: absolute latency is not comparable across hardware</div><!-- src: REPORT_LAB.md §2 限定 -->
+  <div class="lim">Same GPU only: absolute latency is not comparable across hardware</div><!-- src: REPORT_LAB.md §2 caveats -->
   <p class="src">src: results/r3/REPORT.md · results/r3/REPORT_LAB.md · Appendix A11</p>
   <aside class="notes"><ul><li>Cue: full 512² pipeline 108–111 ms, same level as AdaIN (101.5) and 0.23 of StyTR² (473); the paper's ratio is 0.088 — ordering yes, ratio no.</li><li>Parameters match the paper (+0.4%), MACs match none of four conventions; only same-GPU relative values and slopes are claimed.</li></ul></aside>
 </section>

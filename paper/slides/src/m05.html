@@ -1,15 +1,15 @@
 <!-- ============ 5 · Protocol ============ -->
 <section class="slide v2" data-t="wipe-up" data-time="0:35" data-speaker="Speaker 1">
   <span class="tag">Protocol</span>
-  <header class="sh"><h2>Protocol: criteria fixed before results</h2></header><!-- src: 作战室 §7 预注册判据条目 -->
+  <header class="sh"><h2>Protocol: criteria fixed before results</h2></header><!-- src: war room §7 pre-registered criteria entries -->
   <div class="body cols" style="grid-template-columns:720px 1fr;gap:56px">
-    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">training + evaluation jobs</div><div class="s">one T4 GPU · ≈40 GPU-hours</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：gpu:true 全部状态 44 个作业，wallH 合计 40.147 h（40 完成 / 2 时间盒 / 2 失败）；不提平台 / 账号 / 配额 -->
+    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">training + evaluation jobs</div><div class="s">one T4 GPU · ≈40 GPU-hours</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py: gpu:true, all states, 44 jobs, wallH total 40.147 h (40 completed / 2 time-boxed / 2 failed); no platform, account or quota names -->
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">20 content × 40 style = 800 images, 512²</li><!-- src: results/r1/gap_attribution.md（StyleID 协议 20+40）；作战室 §7 20:5xZ -->
+      <li class="frag">20 content × 40 style = 800 images, 512²</li><!-- src: results/r1/gap_attribution.md (StyleID protocol 20+40); war room §7 20:5xZ -->
       <li class="frag">LPIPS · FID · ArtFID · CFSD</li>
       <li class="frag">Tolerance 0.02 / 2.0 / 3.0, fixed in advance</li><!-- src: results/r1/raw/lab-quartz-04 styleid_eval.py CRITERIA -->
     </ul>
   </div>
-  <p class="src">src: orch/state.json · tools/gpu_hours.py · results/r1/gap_attribution.md</p><!-- src: 44 GPU 作业 40.147 h；容差 CRITERIA 见 results/r1/raw/lab-quartz-04/styleid_eval.py -->
+  <p class="src">src: orch/state.json · tools/gpu_hours.py · results/r1/gap_attribution.md</p><!-- src: 44 GPU jobs 40.147 h; tolerances = CRITERIA in results/r1/raw/lab-quartz-04/styleid_eval.py -->
   <aside class="notes"><ul><li>Cue: criteria → jobs → scheduler → raw files in git → aggregation (Appendix A12); 44 jobs ≈40 GPU-hours on one T4.</li><li>Three "don'ts": no criteria after the numbers, no re-cutting to match the paper, no "close to the paper" wording.</li></ul></aside>
 </section>

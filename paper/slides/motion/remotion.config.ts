@@ -1,9 +1,9 @@
 import {Config} from '@remotion/cli/config';
-// 1920×1080 · 30 fps · H.264，颜色与 deck 一致；chromium 的 --gl 由命令行给（Actions 上 --gl=swangle）
+// 1920×1080 · 30 fps · H.264, colours identical to the deck; chromium's --gl flag is given on the command line (--gl=swangle on Actions / headless machines)
 Config.setVideoImageFormat('jpeg');
 Config.setJpegQuality(95);
 Config.setOverwriteOutput(true);
-// 把 tsconfig 直接交给 esbuild：避免 bundler 去 require('typescript') 读 tsconfig（本机 TS 7 预览版无 sys API，会崩）
+// Hand the tsconfig straight to esbuild (tsconfigRaw) so the bundler never require()s 'typescript' to read tsconfig.json (the TypeScript 7 preview has no sys API and would crash); no effect under TypeScript 5
 Config.overrideWebpackConfig((cfg) => {
   const tsconfigRaw = {compilerOptions: {jsx: 'react-jsx', target: 'es2020', module: 'esnext', moduleResolution: 'bundler', strict: true, esModuleInterop: true, skipLibCheck: true}};
   const patch = (u: unknown) => {

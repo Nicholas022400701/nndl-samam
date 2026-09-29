@@ -1,7 +1,7 @@
 <!-- ============ A1 · R1 full table (metrics_table.md) ============ -->
 <section class="slide" data-t="wipe-left">
   <span class="tag">A1 · R1</span>
-  <header class="sh"><h2>R1 · official weights on our 800-pair set: all rows</h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；paper/paper_facts.md §7 Table 1 -->
+  <header class="sh"><h2>R1 · official weights on our 800-pair set: all rows</h2></header><!-- src: results/r1/metrics_table.md @18a2bf2; paper/paper_facts.md §7 Table 1 -->
   <div class="body">
     <table class="t">
       <thead><tr><th>Row</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th></tr></thead>
@@ -12,12 +12,12 @@
         <tr><td>x4 @512²</td><td class="n">0.5327</td><td class="n">21.28</td><td class="n">34.15</td><td class="n">0.1826</td><td class="n">0.412</td></tr>
         <tr><td>x4 @256²</td><td class="n">0.4984</td><td class="n">22.45</td><td class="n">35.14</td><td class="n">0.0890</td><td class="n">—</td></tr>
         <tr class="dim"><td>Paper Table 1 · StyTR²</td><td class="n">0.4992</td><td class="n">25.204</td><td class="n">39.285</td><td class="n">0.4226</td><td class="n">0.385</td></tr>
-        <tr><td>Δ x8 @512² − paper (tolerance)</td><td class="n">+0.0797 (±0.02)</td><td class="n">+6.04 (±2.0)</td><td class="n">+10.38 (±3.0)</td><td class="n">−0.136</td><td class="n">—</td></tr><!-- src: results/r1/gap_attribution.md §1C；容差 CRITERIA（lab-quartz-04 styleid_eval.py） -->
+        <tr><td>Δ x8 @512² − paper (tolerance)</td><td class="n">+0.0797 (±0.02)</td><td class="n">+6.04 (±2.0)</td><td class="n">+10.38 (±3.0)</td><td class="n">−0.136</td><td class="n">—</td></tr><!-- src: results/r1/gap_attribution.md §1C; tolerances = CRITERIA in lab-quartz-04 styleid_eval.py -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:26px;line-height:1.3">
       <div class="box"><b>Size checks</b>: thop 18.568 M vs paper 18.50 M (+0.4%); numel 19.772 M (x8) / 20.141 M (x4); MACs @512² 30.65 G (x8) / 103.86 G (x4) vs paper 77.1 G — none of four MAC conventions lands within ±5%.<!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 --></div>
-      <div class="box"><b>Paper gaps</b>: Table 1 states neither the evaluation resolution nor the image set; CFSD is reported as a number only (no "close to the paper" wording anywhere in this deck).<!-- src: paper_facts.md §5 第 58 行；作战室 §7 口径 --></div>
+      <div class="box"><b>Paper gaps</b>: Table 1 states neither the evaluation resolution nor the image set; CFSD is reported as a number only (no "close to the paper" wording anywhere in this deck).<!-- src: paper_facts.md §5 line 58; war room §7 settled wording --></div>
     </div>
   </div>
   <p class="qual">Protocol: 20 content × 40 style = 800 pairs, FID reference = the 40 style images; tolerances 0.02 / 2.0 / 3.0 were committed before any number was produced.</p>

@@ -1,7 +1,7 @@
 <!-- ============ 4 · Method points + scan animation ============ -->
 <section class="slide v2" data-t="slide-in" data-time="0:30" data-speaker="Speaker 1">
   <span class="tag">Method</span>
-  <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md 结构段 -->
+  <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md architecture section -->
   <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
     <div class="vid" data-video="03_scan.mp4" style="height:540px">
       <div class="fb scanfb">
@@ -17,12 +17,12 @@
       <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">Linear O(L) vs attention O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
+      <li class="frag">Linear O(L) vs attention O(L²)</li><!-- src: paper/paper_facts.md architecture section (token sequence length L) -->
       <li class="frag">Four-direction zigzag scan</li>
       <li class="frag">Style via S7, SAIN, SConv</li>
     </ul>
   </div>
-  <div class="lim">Paper hyper-parameters ≠ official code defaults → slide 10</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
-  <p class="src">src: paper/paper_facts.md</p><!-- src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退） -->
+  <div class="lim">Paper hyper-parameters ≠ official code defaults → slide 10</div><!-- src: paper/paper_facts.md §9 paper vs code -->
+  <p class="src">src: paper/paper_facts.md</p><!-- src: paper/paper_facts.md architecture section @18a2bf2 · video motion/03_scan.mp4 (falls back to the SVG drawing when missing) -->
   <aside class="notes"><ul><li>Cue: state-space recurrence is O(L) in tokens vs O(L²) for attention — slide 17 checks the slope.</li><li>Paper says patch 4×, λ 10/1/1/50, 1M iterations; code defaults patch 8, 7/7/70/1, 200k — slide 10.</li></ul></aside>
 </section>

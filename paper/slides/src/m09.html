@@ -1,21 +1,21 @@
 <!-- ============ 9 · R1 · three networks, same protocol ============ -->
 <section class="slide v2" data-t="stripes" data-time="0:40" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>Same protocol: <span class="hl">wins LPIPS</span>, not FID</h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；作战室 §7 20:3xZ ② 口径④ -->
+  <header class="sh"><h2>Same protocol: <span class="hl">wins LPIPS</span>, not FID</h2></header><!-- src: results/r1/baselines_512.md (lab-quartz-02); war room §7 20:3xZ (2), settled wording (4) -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
     <div class="bars">
       <div class="h">LPIPS ↓ @512² · 800 images</div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.6148</span></div><!-- src: results/r1/baselines_512.md AdaIN -->
-      <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:76.1%"></i></span><span class="val n">0.4681</span></div><!-- src: results/r1/baselines_512.md SaMam x8 锚 -->
+      <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:76.1%"></i></span><span class="val n">0.4681</span></div><!-- src: results/r1/baselines_512.md SaMam x8 anchor -->
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:86.9%"></i></span><span class="val n">0.5344</span></div><!-- src: results/r1/baselines_512.md StyTR² -->
       <div class="h">FID ↓</div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:82.3%"></i></span><span class="val n">19.74</span></div>
       <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">23.99</span></div>
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:88.1%"></i></span><span class="val n">21.13</span></div>
     </div>
-    <div class="fig frag" style="margin-top:70px;align-self:start"><img src="assets/q04_comparison_grid.svg" alt="Comparison grid on the public StyleID set at 512²: columns = content, style, SaMam x8, StyTR², AdaIN, x4" style="width:644px;height:322px;object-fit:cover;object-position:top"></div><!-- src: results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg（C 内嵌为 SVG） -->
+    <div class="fig frag" style="margin-top:70px;align-self:start"><img src="assets/q04_comparison_grid.svg" alt="Comparison grid on the public StyleID set at 512²: columns = content, style, SaMam x8, StyTR², AdaIN, x4" style="width:644px;height:322px;object-fit:cover;object-position:top"></div><!-- src: results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg (embedded as SVG by C) -->
   </div>
-  <div class="lim">Paired LPIPS −0.0663 · FID / ArtFID: not better</div><!-- src: results/r1/gap_attribution.md §1C 成对差 800 对（−0.0663 ± 0.0015）；口径④"不占优" -->
+  <div class="lim">Paired LPIPS −0.0663 · FID / ArtFID: not better</div><!-- src: results/r1/gap_attribution.md §1C paired differences, 800 pairs (−0.0663 ± 0.0015); settled wording (4) "not ahead" -->
   <p class="src">src: results/r1/baselines_512.md · results/r1/gap_attribution.md · Appendix A5</p>
   <aside class="notes"><ul><li>Cue: same protocol, same GPU, 800 images: best LPIPS (0.4681), highest FID (23.99) and ArtFID (36.69 vs 33.95 / 33.50) — say "not better", not "worse".</li><li>Paired SaMam − StyTR² LPIPS −0.0663 ± 0.0015 over 800 pairs; details in Appendix A5.</li></ul></aside>
 </section>

@@ -1,11 +1,11 @@
 <!-- ============ A8 · identity-loss ablations (e)(e′)(e″) — curves ============ -->
 <section class="slide" data-t="rotate-in">
   <span class="tag">A8 · R2</span>
-  <header class="sh"><h2>Identity loss: (e) off from scratch · (e′) off mid-training · (e″) off from official weights</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md（lab-cedar-01） -->
+  <header class="sh"><h2>Identity loss: (e) off from scratch · (e′) off mid-training · (e″) off from official weights</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md (lab-cedar-01) -->
   <div class="body">
-    <div class="img" style="background:#fff"><img src="assets/abl_e3_curves.svg" alt="content×7 and style×7 running means for baseline seeds 0/1, (e) identity off throughout, and (e′) identity switched off at step 500 or 1000; right panel: output pixel std of the (e′) runs" style="width:1776px;height:auto"></div><!-- src: results/r2/abl_e3_curves.svg（B 英文版 fa891c6；图例含 run id） -->
-    <div class="box" style="margin-top:18px;font-size:26px;line-height:1.3">Left / centre: content×7 and style×7 losses, 100-step running mean, baseline seeds 0 / 1 vs (e) identity off throughout vs (e′) identity switched off at step 500 or 1000 (dotted verticals). Right: output pixel std of the (e′) runs per step; the red dotted line is the (e) collapse level 1e-4. Numbers: next page.</div><!-- src: 图内图例与坐标轴（abl_e3_curves.svg）；abl_e_table.md 1e-4 -->
+    <div class="img" style="background:#fff"><img src="assets/abl_e3_curves.svg" alt="content×7 and style×7 running means for baseline seeds 0/1, (e) identity off throughout, and (e′) identity switched off at step 500 or 1000; right panel: output pixel std of the (e′) runs" style="width:1776px;height:auto"></div><!-- src: results/r2/abl_e3_curves.svg (English version by B, fa891c6; the legend carries the run ids) -->
+    <div class="box" style="margin-top:18px;font-size:26px;line-height:1.3">Left / centre: content×7 and style×7 losses, 100-step running mean, baseline seeds 0 / 1 vs (e) identity off throughout vs (e′) identity switched off at step 500 or 1000 (dotted verticals). Right: output pixel std of the (e′) runs per step; the red dotted line is the (e) collapse level 1e-4. Numbers: next page.</div><!-- src: legend and axes inside abl_e3_curves.svg; abl_e_table.md 1e-4 -->
   </div>
-  <p class="qual">Wording: identity first breaks the symmetry / keeps training off the constant plateau; after leaving the plateau, removing it does not collapse the model but content loss stops falling — "continued content contribution" is a hypothesis, not a finding.</p><!-- src: 作战室 §8 identity 口径；协调者 05:0xZ (7) -->
+  <p class="qual">Wording: identity first breaks the symmetry / keeps training off the constant plateau; after leaving the plateau, removing it does not collapse the model but content loss stops falling — "continued content contribution" is a hypothesis, not a finding.</p><!-- src: war room §8 identity wording; coordinator 05:0xZ (7) -->
   <aside class="notes"><ul><li>Q&A backup for slide 13 (curves).</li></ul></aside>
 </section>

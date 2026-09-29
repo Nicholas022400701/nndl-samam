@@ -3,7 +3,7 @@
   <span class="tag">R2</span>
   <header class="sh"><h2>Effective receptive field: three shapes</h2></header><!-- src: mech/results.md @18a2bf2 -->
   <div class="body"><div class="fig frag" style="background:var(--paper)"><img src="assets/erf_cdf.svg" alt="ERF energy cumulative distribution: VGG-19, SaMam x8 / x4, StyTR², inputs 256² and 512²" style="width:1760px;height:650px;object-fit:contain"></div></div><!-- src: mech/figs/erf_cdf.svg @18a2bf2 -->
-  <div class="lim">99% energy side @512²: VGG 57 · SaMam 491–505 · StyTR² 507–509 px</div><!-- src: mech/results.md ERF 表（VGG 23/57；x8 enc 23/491、full 117/505；StyTR² 内容编码器 301/509、full 47/507） -->
-  <p class="src">src: mech/results.md · mech/figs/erf_cdf.svg · Appendix A6</p><!-- 热图 mech/figs/erf_r512.svg / erf_r256.svg -->
+  <div class="lim">99% energy side @512²: VGG 57 · SaMam 491–505 · StyTR² 507–509 px</div><!-- src: mech/results.md ERF table (VGG 23/57; x8 encoder 23/491, full 117/505; StyTR² content encoder 301/509, full 47/507) -->
+  <p class="src">src: mech/results.md · mech/figs/erf_cdf.svg · Appendix A6</p><!-- heat maps mech/figs/erf_r512.svg / erf_r256.svg -->
   <aside class="notes"><ul><li>Cue: VGG = compact blob (57 px, input-independent); SaMam = peak + cross-shaped streaks along scan directions; StyTR² = peak + uniform floor.</li><li>99% side doubles from 256² to 512² for both — global but sparse; shape only, no "shape → quality" claim.</li></ul></aside>
 </section>

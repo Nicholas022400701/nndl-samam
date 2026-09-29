@@ -248,12 +248,12 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     <div class="vid" data-video="01_title.mp4" style="position:absolute;left:0;top:0;width:1776px;height:600px">
       <div class="fb t1">
         <div class="t1w"><span>S</span><span>a</span><span>M</span><span>a</span><span>m</span></div>
-        <div class="t1sub">Reproduction · Attribution · Ablation · Video / Efficiency</div><!-- src: 作战室 §0 项目卡 -->
+        <div class="t1sub">Reproduction · Attribution · Ablation · Video / Efficiency</div><!-- src: war room §0 project card -->
         <i class="t1blk"></i><i class="t1cur"></i>
       </div>
       <video muted loop playsinline preload="none" poster="assets/poster_01.svg"></video>
     </div>
-    <div style="position:absolute;left:0;top:664px;right:0;font-family:var(--fh);font-size:70px;line-height:1.1;white-space:nowrap">Ou Zihao · Pang Yinuo · Yao Yanshui · Chen Zihan · Wang Sihao</div><!-- src: 作战室 §0 成员（拼音姓前名后，拼写待区梓灏确认）；学号 / 邮箱不上 slides -->
+    <div style="position:absolute;left:0;top:664px;right:0;font-family:var(--fh);font-size:70px;line-height:1.1;white-space:nowrap">Ou Zihao · Pang Yinuo · Yao Yanshui · Chen Zihan · Wang Sihao</div><!-- src: war room §0 members (pinyin, family name first; spelling to be confirmed by the team lead); student ids / e-mails never appear on slides -->
     <div style="position:absolute;left:0;top:806px"><span class="sticker">AI3003 NNDL</span>&nbsp;&nbsp;&nbsp;<span class="sticker inv r">Final presentation · Week 14</span></div>
   </div>
   <aside class="notes"><ul><li>Cue: we reproduce SaMam (CVPR 2025, Mamba for arbitrary style transfer) and answer three course questions.</li><li>Names only here; other pages use Speaker 1–5 placeholders (plan in Appendix A15).</li></ul></aside>
@@ -268,15 +268,15 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     <div class="card frag"><span class="sticker">②</span><div class="q">Transferable?</div><div class="a">R3 · video temporal consistency + efficiency</div></div>
     <div class="card frag"><span class="sticker">③</span><div class="q">What matters?</div><div class="a">R2 · ablations + effective receptive field</div></div>
   </div>
-  <p class="src">R1 → slides 6–10 · R2 → slides 11–15 · R3 → slides 16–20 · Appendix A1–A15</p><!-- src: 作战室 §7 口径（定）①②④ -->
+  <p class="src">R1 → slides 6–10 · R2 → slides 11–15 · R3 → slides 16–20 · Appendix A1–A15</p><!-- src: war room §7 settled wording (final) (1)(2)(4) -->
   <aside class="notes"><ul><li>Cue: preview the answers — not at 512²; 256² variant fits but CFSD does not; wins LPIPS, not FID / ArtFID.</li><li>R1 = reproduce + attribute; R2 = ablations + ERF; R3 = video + efficiency.</li></ul></aside>
 </section>
 
 <!-- ============ 3 · Method overview (figure) ============ -->
 <section class="slide  v2" id="s3" data-t="blinds" data-time="0:35" data-speaker="Speaker 1">
   <span class="tag">Method</span>
-  <header class="sh"><h2>SaMam: Mamba for style transfer</h2></header><!-- src: paper/paper_facts.md 结构段 @18a2bf2 -->
-  <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam method overview: patch embedding, Mamba encoder (VSSM x2 + LoE), style injection via S7 / SAIN / SConv / SCM into the Mamba decoder, upsampling decoder; red labels a–e mark the ablation points" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a（A 绘：论文原文 + 官方代码 b0911ac file:line 注于 SVG 注释） -->
+  <header class="sh"><h2>SaMam: Mamba for style transfer</h2></header><!-- src: paper/paper_facts.md architecture section @18a2bf2 -->
+  <div class="body"><div class="fig frag" style="width:1576px;margin:0 auto"><img src="assets/method_overview.svg" alt="SaMam method overview: patch embedding, Mamba encoder (VSSM x2 + LoE), style injection via S7 / SAIN / SConv / SCM into the Mamba decoder, upsampling decoder; red labels a–e mark the ablation points" style="width:1560px;height:751px"></div></div><!-- src: mech/figs/method_overview.svg @25d759a (drawn by A from the paper text + official code b0911ac; file:line references in the SVG comments) -->
   <p class="src">Method overview, redrawn from the paper and the official code; red = ablation points a–e</p>
   <aside class="notes"><ul><li>Cue: patches → Mamba encoder (VSSM×2 + LoE) → style injected by S7 / SAIN / SConv / SCM in the decoder → upsample.</li><li>Red a–e = our five ablation points: raster scan, no LoE, SAIN→IN, patch 4, identity loss.</li></ul></aside>
 </section>
@@ -284,7 +284,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 4 · Method points + scan animation ============ -->
 <section class="slide  v2" id="s4" data-t="slide-in" data-time="0:30" data-speaker="Speaker 1">
   <span class="tag">Method</span>
-  <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md 结构段 -->
+  <header class="sh"><h2>Linear cost, global receptive field</h2></header><!-- src: paper/paper_facts.md architecture section -->
   <div class="body cols" style="grid-template-columns:960px 1fr;gap:56px">
     <div class="vid" data-video="03_scan.mp4" style="height:540px">
       <div class="fb scanfb">
@@ -300,45 +300,45 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
       <video muted loop playsinline preload="none" poster="assets/poster_03.svg"></video>
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">Linear O(L) vs attention O(L²)</li><!-- src: paper/paper_facts.md 结构段（token 序列长度 L） -->
+      <li class="frag">Linear O(L) vs attention O(L²)</li><!-- src: paper/paper_facts.md architecture section (token sequence length L) -->
       <li class="frag">Four-direction zigzag scan</li>
       <li class="frag">Style via S7, SAIN, SConv</li>
     </ul>
   </div>
-  <div class="lim">Paper hyper-parameters ≠ official code defaults → slide 10</div><!-- src: paper/paper_facts.md §9 论文 vs 代码 -->
-  <p class="src">src: paper/paper_facts.md</p><!-- src: paper/paper_facts.md 结构段 @18a2bf2 · 视频 motion/03_scan.mp4（缺失时 SVG 描画回退） -->
+  <div class="lim">Paper hyper-parameters ≠ official code defaults → slide 10</div><!-- src: paper/paper_facts.md §9 paper vs code -->
+  <p class="src">src: paper/paper_facts.md</p><!-- src: paper/paper_facts.md architecture section @18a2bf2 · video motion/03_scan.mp4 (falls back to the SVG drawing when missing) -->
   <aside class="notes"><ul><li>Cue: state-space recurrence is O(L) in tokens vs O(L²) for attention — slide 17 checks the slope.</li><li>Paper says patch 4×, λ 10/1/1/50, 1M iterations; code defaults patch 8, 7/7/70/1, 200k — slide 10.</li></ul></aside>
 </section>
 
 <!-- ============ 5 · Protocol ============ -->
 <section class="slide  v2" id="s5" data-t="wipe-up" data-time="0:35" data-speaker="Speaker 1">
   <span class="tag">Protocol</span>
-  <header class="sh"><h2>Protocol: criteria fixed before results</h2></header><!-- src: 作战室 §7 预注册判据条目 -->
+  <header class="sh"><h2>Protocol: criteria fixed before results</h2></header><!-- src: war room §7 pre-registered criteria entries -->
   <div class="body cols" style="grid-template-columns:720px 1fr;gap:56px">
-    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">training + evaluation jobs</div><div class="s">one T4 GPU · ≈40 GPU-hours</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：gpu:true 全部状态 44 个作业，wallH 合计 40.147 h（40 完成 / 2 时间盒 / 2 失败）；不提平台 / 账号 / 配额 -->
+    <div class="kpi tall"><div class="k ink"><div class="v"><span class="cu" data-v="44" data-d="0">44</span></div><div class="l">training + evaluation jobs</div><div class="s">one T4 GPU · ≈40 GPU-hours</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py: gpu:true, all states, 44 jobs, wallH total 40.147 h (40 completed / 2 time-boxed / 2 failed); no platform, account or quota names -->
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">20 content × 40 style = 800 images, 512²</li><!-- src: results/r1/gap_attribution.md（StyleID 协议 20+40）；作战室 §7 20:5xZ -->
+      <li class="frag">20 content × 40 style = 800 images, 512²</li><!-- src: results/r1/gap_attribution.md (StyleID protocol 20+40); war room §7 20:5xZ -->
       <li class="frag">LPIPS · FID · ArtFID · CFSD</li>
       <li class="frag">Tolerance 0.02 / 2.0 / 3.0, fixed in advance</li><!-- src: results/r1/raw/lab-quartz-04 styleid_eval.py CRITERIA -->
     </ul>
   </div>
-  <p class="src">src: orch/state.json · tools/gpu_hours.py · results/r1/gap_attribution.md</p><!-- src: 44 GPU 作业 40.147 h；容差 CRITERIA 见 results/r1/raw/lab-quartz-04/styleid_eval.py -->
+  <p class="src">src: orch/state.json · tools/gpu_hours.py · results/r1/gap_attribution.md</p><!-- src: 44 GPU jobs 40.147 h; tolerances = CRITERIA in results/r1/raw/lab-quartz-04/styleid_eval.py -->
   <aside class="notes"><ul><li>Cue: criteria → jobs → scheduler → raw files in git → aggregation (Appendix A12); 44 jobs ≈40 GPU-hours on one T4.</li><li>Three "don'ts": no criteria after the numbers, no re-cutting to match the paper, no "close to the paper" wording.</li></ul></aside>
 </section>
 
 <!-- ============ 6 · R1 · 512² not reproduced ============ -->
 <section class="slide  v2" id="s6" data-t="tiles" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>512²: official x8 does <span class="hl">not reproduce</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；作战室 §7 00:1xZ 口径① -->
+  <header class="sh"><h2>512²: official x8 does <span class="hl">not reproduce</span></h2></header><!-- src: results/r1/metrics_table.md @18a2bf2; war room §7 00:1xZ settled wording (1) -->
   <div class="body">
     <div style="margin-bottom:36px"><span class="sticker">Δ = ours x8 @512² − paper Table 1</span></div>
     <div class="kpi three">
-      <div class="k acc frag"><div class="v">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: results/r1/gap_attribution.md §1C；0.4695 − 0.3884 -->
-      <div class="k acc frag"><div class="v">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="l">FID · tolerance ±2.0</div></div><!-- src: 24.11 − 17.946（paper_facts.md §7 Table 1） -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="0.0797" data-d="4">0.0797</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: results/r1/gap_attribution.md §1C; 0.4695 − 0.3884 -->
+      <div class="k acc frag"><div class="v">+<span class="cu" data-v="6.04" data-d="2">6.04</span></div><div class="l">FID · tolerance ±2.0</div></div><!-- src: 24.11 − 17.946 (paper_facts.md §7 Table 1) -->
       <div class="k acc frag"><div class="v">+<span class="cu" data-v="10.38" data-d="2">10.38</span></div><div class="l">ArtFID · tolerance ±3.0</div></div><!-- src: 36.89 − 26.305 -->
     </div>
   </div>
-  <div class="lim">Parameter count 18.568 M matches the paper's 18.50 M</div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 thop（+0.4%） -->
+  <div class="lim">Parameter count 18.568 M matches the paper's 18.50 M</div><!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 thop (+0.4%) -->
   <p class="src">src: results/r1/metrics_table.md · paper/paper_facts.md · Appendix A1</p>
   <aside class="notes"><ul><li>Cue: 0.4695 / 24.11 / 36.89 vs paper 0.3884 / 17.946 / 26.305 — all three Δ outside the pre-registered tolerance.</li><li>Parameters match (+0.4%), so the weights are structurally right; the gap is training or protocol.</li></ul></aside>
 </section>
@@ -346,16 +346,16 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 7 · R1 · 256² variant ============ -->
 <section class="slide  v2" id="s7" data-t="push-up" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>At 256², all three <span class="hl">within tolerance</span></h2></header><!-- src: results/r1/protocol_set_512.md（lab-quartz-05）；作战室 §7 00:1xZ 口径② -->
+  <header class="sh"><h2>At 256², all three <span class="hl">within tolerance</span></h2></header><!-- src: results/r1/protocol_set_512.md (lab-quartz-05); war room §7 00:1xZ settled wording (2) -->
   <div class="body">
     <div style="margin-bottom:36px"><span class="sticker">Δ = x8, content / output / evaluation at 256² − paper</span></div>
     <div class="kpi three">
-      <div class="k frag"><div class="v">+<span class="cu" data-v="0.0010" data-d="4">0.0010</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: 0.3894 − 0.3884（protocol_set_512.md x8·B） -->
+      <div class="k frag"><div class="v">+<span class="cu" data-v="0.0010" data-d="4">0.0010</span></div><div class="l">LPIPS · tolerance ±0.02</div></div><!-- src: 0.3894 − 0.3884 (protocol_set_512.md x8·B) -->
       <div class="k frag"><div class="v">+<span class="cu" data-v="1.25" data-d="2">1.25</span></div><div class="l">FID · tolerance ±2.0</div></div><!-- src: 19.20 − 17.946 -->
       <div class="k frag"><div class="v">+<span class="cu" data-v="1.76" data-d="2">1.76</span></div><div class="l">ArtFID · tolerance ±3.0</div></div><!-- src: 28.06 − 26.305 -->
     </div>
   </div>
-  <div class="lim">CFSD does not match · found post hoc · needs author confirmation</div><!-- src: CFSD 0.0895 vs 论文 0.2703；口径②（不写"首要来源"） -->
+  <div class="lim">CFSD does not match · found post hoc · needs author confirmation</div><!-- src: CFSD 0.0895 vs paper 0.2703; settled wording (2) (never "primary source") -->
   <p class="src">src: results/r1/protocol_set_512.md · results/r1/variant_set_256.md · Appendix A3</p><!-- src: lab-quartz-05 / quartz-06 @cca2148 -->
   <aside class="notes"><ul><li>Cue: only with content, output and evaluation all at 256² do three columns fit (0.3894 / 19.20 / 28.06); CFSD 0.0895 vs 0.2703 does not.</li><li>Call it a post-hoc protocol variant needing author confirmation — not "the primary cause".</li></ul></aside>
 </section>
@@ -363,41 +363,41 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 8 · R1 · attribution chain (video slot 06_chain) ============ -->
 <section class="slide  v2" id="s8" data-t="wipe-diag" data-time="0:55" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>Four candidates, ruled out one by one</h2></header><!-- src: results/r1/gap_attribution.md；作战室 §7 20:3xZ ③ -->
+  <header class="sh"><h2>Four candidates, ruled out one by one</h2></header><!-- src: results/r1/gap_attribution.md; war room §7 20:3xZ (3) -->
   <div class="body">
-    <div style="margin-bottom:30px"><span class="sticker">ours − paper: SaMam +10.38, StyTR² −5.34 → opposite signs</span></div><!-- src: ArtFID Δ，results/r1/gap_attribution.md §1C（StyTR² +0.0352 / −4.08 / −5.34） -->
+    <div style="margin-bottom:30px"><span class="sticker">ours − paper: SaMam +10.38, StyTR² −5.34 → opposite signs</span></div><!-- src: ArtFID Δ, results/r1/gap_attribution.md §1C (StyTR² +0.0352 / −4.08 / −5.34) -->
     <div class="vid" data-video="06_chain.mp4" style="height:520px">
       <div class="fb chainfb"><div class="cf">
         <span>(2) FID reference pool → ruled out</span><!-- src: gap_attribution.md quartz-01 / quartz-03 -->
-        <span>(4) Copied from StyleID → ruled out</span><!-- src: paper_facts.md §11 D 逐位核 0/8、0/24 -->
-        <span>(3) Image set / protocol → 512² out · 256² variant</span><!-- src: gap_attribution.md quartz-04；protocol_set_512.md -->
-        <span>(1) Released weights ≠ paper → undecided · not required</span><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+        <span>(4) Copied from StyleID → ruled out</span><!-- src: paper_facts.md §11 digit-by-digit check by D, 0/8 and 0/24 -->
+        <span>(3) Image set / protocol → 512² out · 256² variant</span><!-- src: gap_attribution.md quartz-04; protocol_set_512.md -->
+        <span>(1) Released weights ≠ paper → undecided · not required</span><!-- src: war room §7 00:1xZ settled wording (final) (3) -->
       </div></div>
       <video muted loop playsinline preload="none" poster="assets/poster_06.svg"></video>
     </div>
   </div>
-  <p class="src">src: results/r1/gap_attribution.md · paper/paper_facts.md · Appendix A2</p><!-- src: 口径③；视频 motion/06_chain.mp4（缺失时 CSS 划掉回退） -->
+  <p class="src">src: results/r1/gap_attribution.md · paper/paper_facts.md · Appendix A2</p><!-- src: settled wording (3); video motion/06_chain.mp4 (falls back to the CSS strike-through when missing) -->
   <aside class="notes"><ul><li>Cue: opposite signs for SaMam and StyTR² — no single protocol offset shifts both rows. Walk (2) → (4) → (3) → (1) with the strike-through.</li><li>(1) is a fact (slide 10) but undecided as an explanation, and not required under the 256² variant.</li></ul></aside>
 </section>
 
 <!-- ============ 9 · R1 · three networks, same protocol ============ -->
 <section class="slide  v2" id="s9" data-t="stripes" data-time="0:40" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>Same protocol: <span class="hl">wins LPIPS</span>, not FID</h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；作战室 §7 20:3xZ ② 口径④ -->
+  <header class="sh"><h2>Same protocol: <span class="hl">wins LPIPS</span>, not FID</h2></header><!-- src: results/r1/baselines_512.md (lab-quartz-02); war room §7 20:3xZ (2), settled wording (4) -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
     <div class="bars">
       <div class="h">LPIPS ↓ @512² · 800 images</div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.6148</span></div><!-- src: results/r1/baselines_512.md AdaIN -->
-      <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:76.1%"></i></span><span class="val n">0.4681</span></div><!-- src: results/r1/baselines_512.md SaMam x8 锚 -->
+      <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:76.1%"></i></span><span class="val n">0.4681</span></div><!-- src: results/r1/baselines_512.md SaMam x8 anchor -->
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:86.9%"></i></span><span class="val n">0.5344</span></div><!-- src: results/r1/baselines_512.md StyTR² -->
       <div class="h">FID ↓</div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:82.3%"></i></span><span class="val n">19.74</span></div>
       <div class="row frag acc"><span class="lab">SaMam x8</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">23.99</span></div>
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:88.1%"></i></span><span class="val n">21.13</span></div>
     </div>
-    <div class="fig frag" style="margin-top:70px;align-self:start"><img src="assets/q04_comparison_grid.svg" alt="Comparison grid on the public StyleID set at 512²: columns = content, style, SaMam x8, StyTR², AdaIN, x4" style="width:644px;height:322px;object-fit:cover;object-position:top"></div><!-- src: results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg（C 内嵌为 SVG） -->
+    <div class="fig frag" style="margin-top:70px;align-self:start"><img src="assets/q04_comparison_grid.svg" alt="Comparison grid on the public StyleID set at 512²: columns = content, style, SaMam x8, StyTR², AdaIN, x4" style="width:644px;height:322px;object-fit:cover;object-position:top"></div><!-- src: results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg (embedded as SVG by C) -->
   </div>
-  <div class="lim">Paired LPIPS −0.0663 · FID / ArtFID: not better</div><!-- src: results/r1/gap_attribution.md §1C 成对差 800 对（−0.0663 ± 0.0015）；口径④"不占优" -->
+  <div class="lim">Paired LPIPS −0.0663 · FID / ArtFID: not better</div><!-- src: results/r1/gap_attribution.md §1C paired differences, 800 pairs (−0.0663 ± 0.0015); settled wording (4) "not ahead" -->
   <p class="src">src: results/r1/baselines_512.md · results/r1/gap_attribution.md · Appendix A5</p>
   <aside class="notes"><ul><li>Cue: same protocol, same GPU, 800 images: best LPIPS (0.4681), highest FID (23.99) and ArtFID (36.69 vs 33.95 / 33.50) — say "not better", not "worse".</li><li>Paired SaMam − StyTR² LPIPS −0.0663 ± 0.0015 over 800 pairs; details in Appendix A5.</li></ul></aside>
 </section>
@@ -405,20 +405,20 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 10 · R1 · checkpoint metadata ============ -->
 <section class="slide  v2" id="s10" data-t="zoom" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>Released weights ≠ paper hyper-parameters</h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02）checkpoint_metadata；paper/paper_facts.md §9 -->
+  <header class="sh"><h2>Released weights ≠ paper hyper-parameters</h2></header><!-- src: results/r3/REPORT_LAB.md §5 (lab-lynx-02) checkpoint_metadata; paper/paper_facts.md §9 -->
   <div class="body cols" style="grid-template-columns:1160px 1fr;gap:56px">
     <table class="t">
       <thead><tr><th>Field</th><th>Paper</th><th>x8 ckpt</th><th>x4 ckpt</th></tr></thead>
       <tbody>
-        <tr class="frag"><td>Iterations</td><td class="n">1,000,000</td><td class="n"><span class="cu" data-v="200000" data-d="0">200000</span></td><td class="n"><span class="cu" data-v="400000" data-d="0">400000</span></td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step（七个计数器全等）；论文 1M paper_facts.md §9 -->
+        <tr class="frag"><td>Iterations</td><td class="n">1,000,000</td><td class="n"><span class="cu" data-v="200000" data-d="0">200000</span></td><td class="n"><span class="cu" data-v="400000" data-d="0">400000</span></td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step (all seven counters equal); paper 1M in paper_facts.md §9 -->
         <tr class="frag"><td>Batch</td><td class="n">8</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5 -->
-        <tr class="frag"><td>Loss weights</td><td class="n">10/1/1/50</td><td class="n">7/7/70/1</td><td class="n">style 10</td></tr><!-- src: λ s / c / id1 / id2：paper_facts.md §9；REPORT_LAB.md §5（x4 其余项见报告） -->
-        <tr class="frag"><td>Patch</td><td class="n">4×</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5；论文 4×（记号） -->
+        <tr class="frag"><td>Loss weights</td><td class="n">10/1/1/50</td><td class="n">7/7/70/1</td><td class="n">style 10</td></tr><!-- src: λ s / c / id1 / id2: paper_facts.md §9; REPORT_LAB.md §5 (remaining x4 fields in the report) -->
+        <tr class="frag"><td>Patch</td><td class="n">4×</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5; paper 4× (notation) -->
       </tbody>
     </table>
-    <div class="kpi"><div class="k ink frag"><div class="v" style="font-size:96px;line-height:1.05;white-space:normal">2 same<br>6 differ</div><div class="l">of 8 fields, x8 vs paper</div></div></div><!-- src: REPORT_LAB.md §5 与论文 8 项对照：x8 同 2 异 6，x4 同 3 异 5 -->
+    <div class="kpi"><div class="k ink frag"><div class="v" style="font-size:96px;line-height:1.05;white-space:normal">2 same<br>6 differ</div><div class="l">of 8 fields, x8 vs paper</div></div></div><!-- src: REPORT_LAB.md §5 vs the paper, 8 fields: x8 2 same · 6 differ, x4 3 same · 5 differ -->
   </div>
-  <div class="lim">Config differs; whether it explains the gap: undecided</div><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+  <div class="lim">Config differs; whether it explains the gap: undecided</div><!-- src: war room §7 00:1xZ settled wording (final) (3) -->
   <p class="src">src: results/r3/REPORT_LAB.md · paper/paper_facts.md · Appendix A4</p>
   <aside class="notes"><ul><li>Cue: Lightning checkpoints store every argparse value — x8 200k steps, x4 400k, paper says 1M; loss weights 7/7/70/1 vs 10/1/1/50.</li><li>Two layers: the config gap is a fact; whether it explains the metric gap is undecided (and unnecessary under the 256² variant). No judgement of the authors.</li></ul></aside>
 </section>
@@ -428,24 +428,24 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <span class="tag">R2</span>
   <header class="sh"><h2>Effective receptive field: three shapes</h2></header><!-- src: mech/results.md @18a2bf2 -->
   <div class="body"><div class="fig frag" style="background:var(--paper)"><img src="assets/erf_cdf.svg" alt="ERF energy cumulative distribution: VGG-19, SaMam x8 / x4, StyTR², inputs 256² and 512²" style="width:1760px;height:650px;object-fit:contain"></div></div><!-- src: mech/figs/erf_cdf.svg @18a2bf2 -->
-  <div class="lim">99% energy side @512²: VGG 57 · SaMam 491–505 · StyTR² 507–509 px</div><!-- src: mech/results.md ERF 表（VGG 23/57；x8 enc 23/491、full 117/505；StyTR² 内容编码器 301/509、full 47/507） -->
-  <p class="src">src: mech/results.md · mech/figs/erf_cdf.svg · Appendix A6</p><!-- 热图 mech/figs/erf_r512.svg / erf_r256.svg -->
+  <div class="lim">99% energy side @512²: VGG 57 · SaMam 491–505 · StyTR² 507–509 px</div><!-- src: mech/results.md ERF table (VGG 23/57; x8 encoder 23/491, full 117/505; StyTR² content encoder 301/509, full 47/507) -->
+  <p class="src">src: mech/results.md · mech/figs/erf_cdf.svg · Appendix A6</p><!-- heat maps mech/figs/erf_r512.svg / erf_r256.svg -->
   <aside class="notes"><ul><li>Cue: VGG = compact blob (57 px, input-independent); SaMam = peak + cross-shaped streaks along scan directions; StyTR² = peak + uniform floor.</li><li>99% side doubles from 256² to 512² for both — global but sparse; shape only, no "shape → quality" claim.</li></ul></aside>
 </section>
 
 <!-- ============ 12 · R2 · ablation (c) SAIN→IN ============ -->
 <section class="slide  v2" id="s12" data-t="blinds" data-time="0:40" data-speaker="Speaker 3">
   <span class="tag">R2</span>
-  <header class="sh"><h2>(c) SAIN→IN: plain IN better on <span class="hl">some metrics</span></h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1（"如实降级"） -->
+  <header class="sh"><h2>(c) SAIN→IN: plain IN better on <span class="hl">some metrics</span></h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1 ("downgraded as measured") -->
   <div class="body cols" style="grid-template-columns:1fr 640px;gap:56px">
     <ul class="l mid ml" style="margin-top:14px">
-      <li class="frag">Plain IN better on LPIPS / SSIM / VGG, 3/3 seeds</li><!-- src: seed_pair3.md (c) s0/s1/s2 vs 基线 s0/s1/s2 -->
-      <li class="frag">FID / ArtFID: no conclusion</li><!-- src: seed_pair3.md Inception 族判据 × -->
-      <li class="frag">Criterion 7/8 → actual 5/8 @512², 6/8 @256²</li><!-- src: seed_pair3.md 判据行 -->
+      <li class="frag">Plain IN better on LPIPS / SSIM / VGG, 3/3 seeds</li><!-- src: seed_pair3.md (c) s0/s1/s2 vs baseline s0/s1/s2 -->
+      <li class="frag">FID / ArtFID: no conclusion</li><!-- src: seed_pair3.md Inception-family criterion × -->
+      <li class="frag">Criterion 7/8 → actual 5/8 @512², 6/8 @256²</li><!-- src: seed_pair3.md criterion row -->
     </ul>
-    <div class="kpi"><div class="k acc frag"><div class="v">5/8</div><div class="l">pre-registered criteria met @512²</div></div></div><!-- src: seed_pair3.md：两档分辨率各 ≥7/8 同向且 min|效应| > 基线 seed 极差 → 实际 5/8、6/8 -->
+    <div class="kpi"><div class="k acc frag"><div class="v">5/8</div><div class="l">pre-registered criteria met @512²</div></div></div><!-- src: seed_pair3.md: at both resolutions ≥7/8 metrics in the same direction and min|effect| > baseline seed range → actual 5/8, 6/8 -->
   </div>
-  <div class="lim">n = 3 seeds · 2000 steps = 1% of official training</div><!-- src: seed_pair3.md 限定 -->
+  <div class="lim">n = 3 seeds · 2000 steps = 1% of official training</div><!-- src: seed_pair3.md caveats -->
   <p class="src">src: results/r2/seed_pair3.md · Appendix A7</p>
   <aside class="notes"><ul><li>Cue: at 2000 steps, three seeds, plain IN (SAIN removed) is better than the SAIN baseline on LPIPS, SSIM and the three VGG losses on every seed, by more than the baseline seed range.</li><li>Inception-family metrics stay open (40 reference images); criterion needed 7/8 at both resolutions → downgraded, never "SAIN is harmful".</li></ul></aside>
 </section>
@@ -453,16 +453,16 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 13 · R2 · ablation (e) identity loss ============ -->
 <section class="slide  v2" id="s13" data-t="rotate-in" data-time="0:40" data-speaker="Speaker 3">
   <span class="tag">R2</span>
-  <header class="sh"><h2>(e) No identity loss: <span class="hl">training collapses</span></h2></header><!-- src: results/r2/abl_e_table.md（st-r2-abl-e-01）；results/r2/abl_e3_table.md @905ca8f -->
+  <header class="sh"><h2>(e) No identity loss: <span class="hl">training collapses</span></h2></header><!-- src: results/r2/abl_e_table.md (st-r2-abl-e-01); results/r2/abl_e3_table.md @905ca8f -->
   <div class="body cols" style="grid-template-columns:640px 1fr;gap:56px">
-    <div class="kpi"><div class="k ink frag"><div class="v">1e-4</div><div class="l">output std · constant image</div></div></div><!-- src: st-r2-abl-e-01 输出标准差 0.0001；content×7 恒 13.87；评测 LPIPS 0.9638 / FID 44.59 / ArtFID 89.53 -->
+    <div class="kpi"><div class="k ink frag"><div class="v">1e-4</div><div class="l">output std · constant image</div></div></div><!-- src: st-r2-abl-e-01 output std 0.0001; content×7 constant 13.87; evaluation LPIPS 0.9638 / FID 44.59 / ArtFID 89.53 -->
     <ul class="l mid" style="margin-top:14px">
-      <li class="frag">(e) off from scratch → constant image</li><!-- src: abl-e-01 前 ≈200 步塌缩 -->
-      <li class="frag">(e′) off after 500 / 1000 steps → no collapse</li><!-- src: abl_e3_table.md s0@500 / s1@500 / s0@1000，输出 std 0.19–0.20 -->
-      <li class="frag">(e″) from official weights: 5000 steps, no collapse</li><!-- src: results/r2/abl_e4_warm.md（lab-cedar-01）5000 步 std 0.163，no collapse at any step，flat curves（一 seed 一 run，不外推） -->
+      <li class="frag">(e) off from scratch → constant image</li><!-- src: abl-e-01 collapses within the first ≈200 steps -->
+      <li class="frag">(e′) off after 500 / 1000 steps → no collapse</li><!-- src: abl_e3_table.md s0@500 / s1@500 / s0@1000, output std 0.19–0.20 -->
+      <li class="frag">(e″) from official weights: 5000 steps, no collapse</li><!-- src: results/r2/abl_e4_warm.md (lab-cedar-01) 5000 steps, std 0.163, no collapse at any step, flat curves (one seed, one run, no extrapolation) -->
     </ul>
   </div>
-  <div class="lim">Why it collapses: untested hypothesis, not a result</div><!-- src: 协调者 05:0xZ 措辞（作战室 §7 13:30Z：identity 首先是破对称，其余假设级） -->
+  <div class="lim">Why it collapses: untested hypothesis, not a result</div><!-- src: coordinator 05:0xZ wording (war room §7 13:30Z: identity first breaks the symmetry; everything else is hypothesis-level) -->
   <p class="src">src: results/r2/abl_e_table.md · results/r2/abl_e3_table.md · results/r2/abl_e4_warm.md · Appendix A8</p>
   <aside class="notes"><ul><li>Cue: from scratch without identity the net collapses within ≈200 steps (std 1e-4, LPIPS 0.9638); switched off after 500 / 1000 steps it does not collapse back, but content loss stops falling (+0.22–0.25 per 100 steps).</li><li>Wording: identity first breaks the symmetry / keeps training off the constant plateau; "continued content contribution" stays a hypothesis.</li></ul></aside>
 </section>
@@ -470,15 +470,15 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 14 · R2 · ablations (a)(b), evaluation side ============ -->
 <section class="slide  v2" id="s14" data-t="wipe-left" data-time="0:35" data-speaker="Speaker 3">
   <span class="tag">R2</span>
-  <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg（B）；results/r2/abl_ab_eval.md；协调者首读 lab-maple-03/04 -->
+  <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg (B); results/r2/abl_ab_eval.md; coordinator's first read of lab-maple-03/04 -->
   <div class="body">
-    <div class="fig frag" style="background:#fff;width:1776px"><img src="assets/abl_eval_bars_512.svg" alt="Evaluation at 512² (registered protocol, 800 pairs): each ablation's Δ% against the same-seed baseline for LPIPS, FID, ArtFID, CFSD, content loss, style loss, style14, SSIM; grey band = baseline three-seed range, red box = beyond the range" style="width:1760px;height:541px"></div><!-- src: assets/abl_eval_bars_512.svg = results/r2/abl_eval_bars.svg（B 英文版）中间面板裁切（viewBox 0 166 532.8 164） -->
-    <p class="legend"><i class="sw" style="background:#fff"></i>(a) raster scan <i class="sw" style="background:#cccccc"></i>(b) no LoE <i class="sw" style="background:#8c8c8c"></i>(c) SAIN→IN <i class="sw" style="background:repeating-linear-gradient(45deg,#4c4c4c 0 5px,#fff 5px 7px)"></i>(d) patch 4 <i class="sw" style="background:#000"></i>(e) no identity <i class="sw" style="background:#d9d9d9;border-color:#d9d9d9"></i>baseline 3-seed range <i class="sw" style="background:#fff;border:3px solid #d62728"></i>beyond it</p><!-- src: results/r2/abl_eval_bars.svg 图例（B）：柱序 (a)(b)(c)(d)(e)，色 #fff/#ccc/#8c8c8c/#4c4c4c hatched/#000，灰带 #d9d9d9，红框 #d62728 -->
+    <div class="fig frag" style="background:#fff;width:1776px"><img src="assets/abl_eval_bars_512.svg" alt="Evaluation at 512² (registered protocol, 800 pairs): each ablation's Δ% against the same-seed baseline for LPIPS, FID, ArtFID, CFSD, content loss, style loss, style14, SSIM; grey band = baseline three-seed range, red box = beyond the range" style="width:1760px;height:541px"></div><!-- src: assets/abl_eval_bars_512.svg = middle panel of results/r2/abl_eval_bars.svg (English version by B), cropped (viewBox 0 166 532.8 164) -->
+    <p class="legend"><i class="sw" style="background:#fff"></i>(a) raster scan <i class="sw" style="background:#cccccc"></i>(b) no LoE <i class="sw" style="background:#8c8c8c"></i>(c) SAIN→IN <i class="sw" style="background:repeating-linear-gradient(45deg,#4c4c4c 0 5px,#fff 5px 7px)"></i>(d) patch 4 <i class="sw" style="background:#000"></i>(e) no identity <i class="sw" style="background:#d9d9d9;border-color:#d9d9d9"></i>baseline 3-seed range <i class="sw" style="background:#fff;border:3px solid #d62728"></i>beyond it</p><!-- src: results/r2/abl_eval_bars.svg legend (B): bar order (a)(b)(c)(d)(e), fills #fff/#ccc/#8c8c8c/#4c4c4c hatched/#000, grey band #d9d9d9, red frame #d62728 -->
     <ul class="l mid" style="margin-top:18px">
-      <li class="frag">Both at 512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
+      <li class="frag">Both at 512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65; maple-04 (a) 0.4925 / 24.08 / 37.43; baseline s0 0.4977 / 22.92 / 35.82; range 0.0255 / 1.44 / 1.76 -->
     </ul>
   </div>
-  <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: 协调者 03:1xZ 措辞 -->
+  <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: coordinator 03:1xZ wording -->
   <p class="src">Δ% vs same-seed baseline, 800 pairs · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
   <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76; the panel is the 512² evaluation only (full figure in Appendix A9 source).</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
 </section>
@@ -486,13 +486,13 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 15 · R2 · ablations (b)(d), training side ============ -->
 <section class="slide  v2" id="s15" data-t="tiles" data-time="0:35" data-speaker="Speaker 3">
   <span class="tag">R2</span>
-  <header class="sh"><h2>(b) LoE removed: training side <span class="hl">differs</span></h2></header><!-- src: results/r2/abl_b_train.md（lab-maple-02） -->
+  <header class="sh"><h2>(b) LoE removed: training side <span class="hl">differs</span></h2></header><!-- src: results/r2/abl_b_train.md (lab-maple-02) -->
   <div class="body cols" style="grid-template-columns:720px 1fr;gap:56px">
-    <div class="kpi"><div class="k acc frag"><div class="v">−13%</div><div class="l">content×7, end window vs baseline</div><div class="s">beyond the 3-seed range 1.20</div></div></div><!-- src: abl_b_train.md：13.91 vs 15.96 / 14.81 / 16.01，Δ −2.05（−13%），基线极差 1.20 -->
+    <div class="kpi"><div class="k acc frag"><div class="v">−13%</div><div class="l">content×7, end window vs baseline</div><div class="s">beyond the 3-seed range 1.20</div></div></div><!-- src: abl_b_train.md: 13.91 vs 15.96 / 14.81 / 16.01, Δ −2.05 (−13%), baseline range 1.20 -->
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">13.91 vs 15.96 / 14.81 / 16.01</li><!-- src: abl_b_train.md content×7 末窗 -->
-      <li class="frag">Evaluation @512²: still within the seed range</li><!-- src: maple-03 评测 0.4740 / 23.18 / 35.65 -->
-      <li class="frag">(d) patch 4: fidelity ↑, cost 3× (trend only)</li><!-- src: results/r2/abl_d_table.md（st-r2-abl-d-01 2696 步 patch 4 batch 2）：LPIPS 0.2427 / 内容 0.618 / 每张训练 3.25× 推理 2.66× -->
+      <li class="frag">13.91 vs 15.96 / 14.81 / 16.01</li><!-- src: abl_b_train.md content×7 last window -->
+      <li class="frag">Evaluation @512²: still within the seed range</li><!-- src: maple-03 evaluation 0.4740 / 23.18 / 35.65 -->
+      <li class="frag">(d) patch 4: fidelity ↑, cost 3× (trend only)</li><!-- src: results/r2/abl_d_table.md (st-r2-abl-d-01, 2696 steps, patch 4, batch 2): LPIPS 0.2427 / content 0.618 / per image: training 3.25×, inference 2.66× -->
     </ul>
   </div>
   <p class="src">src: results/r2/abl_b_train.md · results/r2/abl_d_table.md · Appendix A9</p>
@@ -502,29 +502,29 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 16 · R3 · video warping error ============ -->
 <section class="slide  v2" id="s16" data-t="slide-in" data-time="0:40" data-speaker="Speaker 4">
   <span class="tag">R3</span>
-  <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
+  <header class="sh"><h2>Video: <span class="hl">lowest</span> warping error</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body cols" style="grid-template-columns:1060px 1fr;gap:56px">
     <div class="bars">
-      <div class="h">Warping error ↓ (DAVIS)</div><!-- src: REPORT_LAB.md §1：DAVIS val 5 段 × 30 帧 × 3 风格 · 856×480 · T4 -->
-      <div class="row frag"><span class="lab">Input frames</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 输入帧 -->
+      <div class="h">Warping error ↓ (DAVIS)</div><!-- src: REPORT_LAB.md §1: DAVIS val, 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
+      <div class="row frag"><span class="lab">Input frames</span><span class="bar"><i style="--w:10.1%"></i></span><span class="val n">0.00086</span></div><!-- src: REPORT_LAB.md §1 input frames -->
       <div class="row frag acc"><span class="lab">SaMam</span><span class="bar"><i style="--w:53.1%"></i></span><span class="val n">0.00451</span></div>
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
     </div>
     <div class="kpi">
-      <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 逐格：SaMam 最低 15/15；StyTR² < AdaIN 14/15 -->
-      <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend：0.00451→0.00105（4.3×）/ 0.00671→0.00143（4.7×）/ 0.00849→0.00180（4.7×），逐帧 +0.7–1.0 ms；单格 3.9–4.5×（演示两格） -->
+      <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
+      <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
     </div>
   </div>
-  <div class="lim">Styles differ 7× in absolute value → claim ranking and ratios only</div><!-- src: REPORT_LAB.md §1：Naive Art 0.00805 vs Rococo 0.00116 -->
-  <p class="src">src: results/r3/REPORT_LAB.md · Appendix A10</p><!-- lab-tern-03：5 段 × 30 帧 × 3 风格 · 856×480 · T4 -->
+  <div class="lim">Styles differ 7× in absolute value → claim ranking and ratios only</div><!-- src: REPORT_LAB.md §1: Naive Art 0.00805 vs Rococo 0.00116 -->
+  <p class="src">src: results/r3/REPORT_LAB.md · Appendix A10</p><!-- lab-tern-03: 5 sequences × 30 frames × 3 styles · 856×480 · T4 -->
   <aside class="notes"><ul><li>Cue: the paper has no video experiment; frame by frame on DAVIS (5 clips × 30 frames × 3 styles) SaMam has the lowest warping error in 15/15 clips; flow blend cuts all three by 4.3–4.7× on the 15-cell means for +1 ms per frame.</li><li>Consistent with stills: SaMam keeps content best (LPIPS(O,C) 0.400 vs 0.505 / 0.567), StyTR² matches style best. Two demo clips follow.</li></ul></aside>
 </section>
 
 <!-- ============ 17 · R3 · efficiency vs resolution (line chart) ============ -->
 <section class="slide  v2" id="s17" data-t="tiles" data-time="0:30" data-speaker="Speaker 4">
   <span class="tag">R3</span>
-  <header class="sh"><h2>Efficiency: near-linear in pixels</h2></header><!-- src: results/r3/REPORT.md（st-r3-bench-01）；REPORT_LAB.md §2（lab-lynx-01） -->
+  <header class="sh"><h2>Efficiency: near-linear in pixels</h2></header><!-- src: results/r3/REPORT.md (st-r3-bench-01); REPORT_LAB.md §2 (lab-lynx-01) -->
   <div class="body cols" style="grid-template-columns:1136px 1fr;gap:56px">
     <div class="fig frag" style="background:var(--paper)">
       <svg viewBox="0 0 1120 600" width="1120" height="600" font-family="Courier New,Liberation Mono,monospace" font-size="36" font-weight="700" class="draw">
@@ -534,7 +534,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <text x="180" y="560" text-anchor="middle">256²</text><text x="450" y="560" text-anchor="middle">512²</text><text x="720" y="560" text-anchor="middle">1024²</text><text x="990" y="560" text-anchor="middle">2048²</text>
           <text x="60" y="44" font-size="32">ms · content branch · T4</text></g>
         <!-- torch-only path: 678.3 / 2786.4 / 11127.6 / OOM -->
-        <polyline points="180,248.2 450,163.8 720,81.1" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-dasharray="16 12"/><!-- src: results/r3/REPORT.md 纯 torch 路径 -->
+        <polyline points="180,248.2 450,163.8 720,81.1" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-dasharray="16 12"/><!-- src: results/r3/REPORT.md pure-torch path -->
         <text x="1080" y="60" text-anchor="end" fill="#0a0a0a" font-size="32">torch only → OOM @2048²</text>
         <!-- StyTR²: 71.8 / 363.5 / OOM -->
         <polyline points="180,382.3 450,285.4" fill="none" stroke="#0a0a0a" stroke-width="8"/><!-- src: results/r3/REPORT.md StyTR² -->
@@ -542,15 +542,15 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
         <!-- AdaIN: 17.0 / 69.2 / 280.5 / 1075.2 -->
         <polyline points="180,468.3 450,384.5 720,300.9 990,220.7" fill="none" stroke="#0a0a0a" stroke-width="6"/><!-- src: results/r3/REPORT.md AdaIN -->
         <!-- SaMam (mamba-ssm kernel): 35.4 / 84.7 / 322.8 / 1370.5 -->
-        <polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#ffe600" stroke-width="14"/><polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#0a0a0a" stroke-width="4"/><!-- src: results/r3/REPORT.md SaMam-mamba 内容分支 -->
+        <polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#ffe600" stroke-width="14"/><polyline points="180,424.5 450,372.4 720,292.5 990,206.2" fill="none" stroke="#0a0a0a" stroke-width="4"/><!-- src: results/r3/REPORT.md SaMam-mamba content branch -->
         <g font-size="30"><line x1="720" y1="440" x2="780" y2="440" stroke="#ffe600" stroke-width="14"/><line x1="720" y1="440" x2="780" y2="440" stroke="#0a0a0a" stroke-width="4"/><text x="796" y="451">SaMam 0.89 / 0.73</text>
           <line x1="720" y1="488" x2="780" y2="488" stroke="#0a0a0a" stroke-width="6"/><text x="796" y="499">AdaIN 1.00</text></g>
       </svg>
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">SaMam log–log slope 0.89 / 0.73 (&lt; 1)</li><!-- src: results/r3/REPORT.md：ms 对像素数的 log–log 斜率；AdaIN 1.00、StyTR² 1.17（2 点） -->
+      <li class="frag">SaMam log–log slope 0.89 / 0.73 (&lt; 1)</li><!-- src: results/r3/REPORT.md: log–log slope of ms vs pixel count; AdaIN 1.00, StyTR² 1.17 (2 points) -->
       <li class="frag">StyTR² out of memory at 1024²</li><!-- src: results/r3/REPORT.md StyTR² 1024² OOM -->
-      <li class="frag">Without the Mamba CUDA kernel: 34× slower</li><!-- src: REPORT_LAB.md §2 512² 全程 3791 vs 110.8 ms -->
+      <li class="frag">Without the Mamba CUDA kernel: 34× slower</li><!-- src: REPORT_LAB.md §2 512² full pass 3791 vs 110.8 ms -->
     </ul>
   </div>
   <p class="src">src: results/r3/REPORT.md · results/r3/REPORT_LAB.md · Appendix A11</p>
@@ -560,19 +560,19 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <!-- ============ 18 · R3 · latency ratio ============ -->
 <section class="slide  v2" id="s18" data-t="zoom" data-time="0:30" data-speaker="Speaker 4">
   <span class="tag">R3</span>
-  <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²；paper_facts.md §7 Table 1 -->
+  <header class="sh"><h2>Latency ratio: ordering holds, ratio does not</h2></header><!-- src: results/r3/REPORT.md full 512²; paper_facts.md §7 Table 1 -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:56px">
     <div class="kpi">
-      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²：108.4 / 472.9 ms -->
+      <div class="k acc frag"><div class="v">0.233</div><div class="l">SaMam / StyTR² latency, ours @512²</div></div><!-- src: results/r3/REPORT.md full 512²: 108.4 / 472.9 ms -->
       <div class="k frag"><div class="v">0.088</div><div class="l">paper Table 1 (0.034 / 0.385 s)</div></div><!-- src: paper/paper_facts.md §7 Table 1 -->
     </div>
     <ul class="l mid" style="margin-top:10px">
-      <li class="frag">Full pipeline @512²: 108–111 ms, AdaIN-level</li><!-- src: REPORT.md 108.4 ms；REPORT_LAB.md §2 lab-lynx-01 110.8 ms；AdaIN 101.5 ms -->
-      <li class="frag">Parameters 18.568 M match; MACs do not</li><!-- src: REPORT_LAB.md §2 thop 18.568 M vs 论文 18.50 M（+0.4%）；MACs 30.65 / 34.98 G vs 论文 77.1 G，四种口径无一在 ±5% 内 -->
-      <li class="frag">4032×3024: SaMam 4.66 s; StyTR² OOM</li><!-- src: REPORT.md 高分辨率：SaMam 4.66 s / 7.4 GB、AdaIN 3.15 s / 6.7 GB、StyTR² 2048×1536 OOM -->
+      <li class="frag">Full pipeline @512²: 108–111 ms, AdaIN-level</li><!-- src: REPORT.md 108.4 ms; REPORT_LAB.md §2 lab-lynx-01 110.8 ms; AdaIN 101.5 ms -->
+      <li class="frag">Parameters 18.568 M match; MACs do not</li><!-- src: REPORT_LAB.md §2 thop 18.568 M vs paper 18.50 M (+0.4%); MACs 30.65 / 34.98 G vs paper 77.1 G, none of the four counting conventions within ±5% -->
+      <li class="frag">4032×3024: SaMam 4.66 s; StyTR² OOM</li><!-- src: REPORT.md high resolution: SaMam 4.66 s / 7.4 GB, AdaIN 3.15 s / 6.7 GB, StyTR² 2048×1536 OOM -->
     </ul>
   </div>
-  <div class="lim">Same GPU only: absolute latency is not comparable across hardware</div><!-- src: REPORT_LAB.md §2 限定 -->
+  <div class="lim">Same GPU only: absolute latency is not comparable across hardware</div><!-- src: REPORT_LAB.md §2 caveats -->
   <p class="src">src: results/r3/REPORT.md · results/r3/REPORT_LAB.md · Appendix A11</p>
   <aside class="notes"><ul><li>Cue: full 512² pipeline 108–111 ms, same level as AdaIN (101.5) and 0.23 of StyTR² (473); the paper's ratio is 0.088 — ordering yes, ratio no.</li><li>Parameters match the paper (+0.4%), MACs match none of four conventions; only same-GPU relative values and slopes are claimed.</li></ul></aside>
 </section>
@@ -582,7 +582,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
          data-video="media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="media/typical_dog_naive_art_primitivism_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"><!-- C's video.js mounts a muted, looping, autoplaying <video> here; falls back to data-poster when the file is missing --></div>
-  <p class="video-line"><b>Naive Art Primitivism</b> · warping error · input <span class="n">0.00080</span> · SaMam <span class="n">0.00758</span> · +blend <span class="n">0.00170</span> · StyTR² <span class="n">0.01250</span> · AdaIN <span class="n">0.02052</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[]；REPORT_LAB.md §1（SaMam < StyTR² < AdaIN，15 格中 14 格） -->
+  <p class="video-line"><b>Naive Art Primitivism</b> · warping error · input <span class="n">0.00080</span> · SaMam <span class="n">0.00758</span> · +blend <span class="n">0.00170</span> · StyTR² <span class="n">0.01250</span> · AdaIN <span class="n">0.02052</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[]; REPORT_LAB.md §1 (SaMam < StyTR² < AdaIN in 14 of 15 cells) -->
   <aside class="notes"><ul><li>Cue: 3×2 grid — input / SaMam / SaMam + flow blend; StyTR² / AdaIN / legend. SaMam steadiest, blend approaches the input frames.</li><li>Let the loop run once (9 s) before moving on.</li></ul></aside>
 </section>
 
@@ -591,23 +591,23 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
          data-video="media/exception_cows_rococo_grid.mp4" data-poster="media/exception_cows_rococo_grid.svg">
   <span class="tag">Demo</span>
   <div class="video-frame"></div>
-  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a；results/r3/lab_summary.json runs[]（SaMam 低于输入帧：输入不是下界） -->
+  <p class="video-line"><b>Rococo</b> · the exception: StyTR² &gt; AdaIN · input <span class="n">0.00058</span> · SaMam <span class="n">0.00043</span> · +blend <span class="n">0.00011</span> · StyTR² <span class="n">0.00246</span> · AdaIN <span class="n">0.00152</span></p><!-- src: app/lab/demo_video_frames.json @c88c92a; results/r3/lab_summary.json runs[] (SaMam below the input frames: the input is not a lower bound) -->
   <aside class="notes"><ul><li>Cue: the only clip where StyTR² is worse than AdaIN; SaMam even goes below the input frames — the unstylised input is not a lower bound.</li><li>Flicker heat-maps are not a metric; not shown.</li></ul></aside>
 </section>
 
 <!-- ============ 21 · Process / methodology ============ -->
 <section class="slide  v2" id="s21" data-t="wipe-diag" data-time="0:40" data-speaker="Speaker 5">
   <span class="tag">Process</span>
-  <header class="sh"><h2>Pre-registered criteria, audit trail, root causes</h2></header><!-- src: 作战室 §7 预注册 / 调度链 / tern-01 根因条目（去平台化：不提平台 / 账号 / 配额） -->
+  <header class="sh"><h2>Pre-registered criteria, audit trail, root causes</h2></header><!-- src: war room §7 pre-registration / scheduler-chain / tern-01 root-cause entries (platform-neutral: no platform, account or quota names) -->
   <div class="body cols" style="grid-template-columns:640px 1fr;gap:56px">
-    <div class="kpi"><div class="k ink frag"><div class="v">≈40</div><div class="l">GPU-hours on one T4 · 44 jobs</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：44 个 GPU 作业 40.147 h（40 完成 / 2 时间盒 / 2 失败） -->
+    <div class="kpi"><div class="k ink frag"><div class="v">≈40</div><div class="l">GPU-hours on one T4 · 44 jobs</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py: 44 GPU jobs 40.147 h (40 completed / 2 time-boxed / 2 failed) -->
     <ul class="l mid" style="margin-top:14px">
-      <li class="frag">Criteria committed before results; (c) downgraded, not re-cut</li><!-- src: 作战室 §7 预注册条目（seed_pair.py、quartz-04/05 CRITERIA、abl_e2_plot.py 在出数前进 git） -->
-      <li class="frag">Scheduler: single writer, idempotent write-back, raw in git</li><!-- src: 作战室 §7 调度链条目：cron 顶掉后继 17:45Z、45 min 空转、state.json 1.27 MB → 单写者 + 幂等写回 -->
-      <li class="frag">Root cause: upstream import sets CUDA_VISIBLE_DEVICES</li><!-- src: 作战室 §7 21:2x–21:4xZ tern-01 根因（C fe203fd）：models/transformer.py 第 11 行 os.environ["CUDA_VISIBLE_DEVICES"]="2, 3"，torch 2.10 device_count()=0 -->
+      <li class="frag">Criteria committed before results; (c) downgraded, not re-cut</li><!-- src: war room §7 pre-registration entries (seed_pair.py, quartz-04/05 CRITERIA, abl_e2_plot.py committed before the numbers existed) -->
+      <li class="frag">Scheduler: single writer, idempotent write-back, raw in git</li><!-- src: war room §7 scheduler-chain entries: cron pre-empted its successor at 17:45Z, 45 min idle, state.json 1.27 MB → single writer + idempotent write-back -->
+      <li class="frag">Root cause: upstream import sets CUDA_VISIBLE_DEVICES</li><!-- src: war room §7 21:2x–21:4xZ tern-01 root cause (C fe203fd): models/transformer.py line 11 os.environ["CUDA_VISIBLE_DEVICES"]="2, 3", torch 2.10 device_count()=0 -->
     </ul>
   </div>
-  <div class="lim">Every number: slide → results/*.md → raw/…/summary.json → job log</div><!-- src: 仓库结构 results/r1|r2|r3/raw/<slug>/summary.json；作战室 §7 时间戳 -->
+  <div class="lim">Every number: slide → results/*.md → raw/…/summary.json → job log</div><!-- src: repository layout results/r1|r2|r3/raw/<slug>/summary.json; war room §7 timestamps -->
   <p class="src">src: orch/state.json · tools/gpu_hours.py · results/*/raw/</p>
   <aside class="notes"><ul><li>Cue: criteria went into git before the numbers — that is why (c) was downgraded instead of re-cut. Scheduler incidents (a dropped cron follower, 45 min idle GPU, a 1.27 MB state file) became single-writer + idempotent write-back.</li><li>Root cause worth 20 s: upstream StyTR² sets CUDA_VISIBLE_DEVICES="2, 3" at import, so torch saw zero GPUs; fix = save / restore the variable and assert a GPU.</li></ul></aside>
 </section>
@@ -618,18 +618,18 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <header class="sh"><h2>Limitations</h2></header>
   <div class="body cols" style="grid-template-columns:1fr 760px;gap:56px">
     <ul class="l mid ml" style="margin-top:14px">
-      <li class="frag">Ablations: 2000 steps (1% of official), 3 seeds</li><!-- src: results/r2/seed_pair3.md 限定 -->
-      <li class="frag">256² variant found post hoc; candidate (1) undecided</li><!-- src: 作战室 §7 00:1xZ 口径②③ -->
-      <li class="frag">FID reference = 40 images; efficiency on one T4 only</li><!-- src: 作战室 §7 20:3xZ ②（bootstrap 半宽 ≈2）；REPORT_LAB.md §2 -->
+      <li class="frag">Ablations: 2000 steps (1% of official), 3 seeds</li><!-- src: results/r2/seed_pair3.md caveats -->
+      <li class="frag">256² variant found post hoc; candidate (1) undecided</li><!-- src: war room §7 00:1xZ settled wording (2)(3) -->
+      <li class="frag">FID reference = 40 images; efficiency on one T4 only</li><!-- src: war room §7 20:3xZ (2) (bootstrap half-width ≈2); REPORT_LAB.md §2 -->
     </ul>
     <div>
       <div class="fig frames" id="f22" style="height:520px;background:#000">
         <img src="assets/tern02_overview_512.svg" alt="4 content × 3 styles × {official x8, our step 6675, our step 2000} at 512²" class="cur" style="height:100%;width:100%;object-fit:cover;object-position:left top">
         <img src="assets/tern02_overview_256.svg" alt="the same grid at 256²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
         <img src="assets/tern02_overview_1024.svg" alt="the same grid at 1024²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
-      </div><!-- src: results/r3/REPORT_LAB.md §3 lab-tern-02：C 内嵌 overview_512/256/1024 -->
+      </div><!-- src: results/r3/REPORT_LAB.md §3 lab-tern-02: overview_512/256/1024 embedded by C -->
       <span class="frag" data-frames="#f22" data-frame="1"> </span><span class="frag" data-frames="#f22" data-frame="2"> </span>
-      <div style="margin-top:22px"><span class="sticker">What 1% looks like</span>&nbsp;&nbsp;<span style="font-size:40px">official x8 vs our 6675 / 2000 steps</span></div><!-- src: REPORT_LAB.md §3：@512² content/style_upstream step 6675 = 官方 ×1.58 / ×1.80，step 2000 ×2.11 / ×2.85 -->
+      <div style="margin-top:22px"><span class="sticker">What 1% looks like</span>&nbsp;&nbsp;<span style="font-size:40px">official x8 vs our 6675 / 2000 steps</span></div><!-- src: REPORT_LAB.md §3: @512² content/style_upstream step 6675 = official ×1.58 / ×1.80, step 2000 ×2.11 / ×2.85 -->
     </div>
   </div>
   <p class="src">src: results/r2/seed_pair3.md · results/r3/REPORT_LAB.md · Appendix A14</p>
@@ -640,9 +640,9 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide  v2" id="s23" data-t="zoom" data-time="0:45" data-speaker="Speaker 5">
   <header class="sh"><h2>Three answers</h2></header>
   <div class="body cards">
-    <div class="card frag acc"><span class="sticker">R1</span><div class="q">Not at 512²</div><div class="a">256² fits; wins LPIPS only</div></div><!-- src: 作战室 §7 00:1xZ 口径①②④；results/r1/metrics_table.md · protocol_set_512.md · baselines_512.md -->
-    <div class="card frag"><span class="sticker">R2</span><div class="q">Partly</div><div class="a">Plain IN partly better; identity prevents collapse</div></div><!-- src: results/r2/seed_pair3.md（5/8）；abl_e_table.md / abl_e3_table.md -->
-    <div class="card frag"><span class="sticker">R3</span><div class="q">Ranking only</div><div class="a">Lowest warping error; ratio 0.23 vs 0.088</div></div><!-- src: results/r3/REPORT_LAB.md §1；REPORT.md full 512²；paper Table 1 -->
+    <div class="card frag acc"><span class="sticker">R1</span><div class="q">Not at 512²</div><div class="a">256² fits; wins LPIPS only</div></div><!-- src: war room §7 00:1xZ settled wording (1)(2)(4); results/r1/metrics_table.md · protocol_set_512.md · baselines_512.md -->
+    <div class="card frag"><span class="sticker">R2</span><div class="q">Partly</div><div class="a">Plain IN partly better; identity prevents collapse</div></div><!-- src: results/r2/seed_pair3.md (5/8); abl_e_table.md / abl_e3_table.md -->
+    <div class="card frag"><span class="sticker">R3</span><div class="q">Ranking only</div><div class="a">Lowest warping error; ratio 0.23 vs 0.088</div></div><!-- src: results/r3/REPORT_LAB.md §1; REPORT.md full 512²; paper Table 1 -->
   </div>
   <aside class="notes"><ul><li>Cue: three sentences, 15 s each, then Q&A; → stops here — type a page number (24…) for the appendix.</li><li>Expect: why 256² is not "the primary cause" — CFSD does not match and it was found post hoc.</li></ul></aside>
 </section>
@@ -651,7 +651,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A1" data-anum="1" id="s24" data-t="wipe-left" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A1 · page 24</span>
   <span class="tag">A1 · R1</span>
-  <header class="sh"><h2>R1 · official weights on our 800-pair set: all rows</h2></header><!-- src: results/r1/metrics_table.md @18a2bf2；paper/paper_facts.md §7 Table 1 -->
+  <header class="sh"><h2>R1 · official weights on our 800-pair set: all rows</h2></header><!-- src: results/r1/metrics_table.md @18a2bf2; paper/paper_facts.md §7 Table 1 -->
   <div class="body">
     <table class="t">
       <thead><tr><th>Row</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th></tr></thead>
@@ -662,12 +662,12 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
         <tr><td>x4 @512²</td><td class="n">0.5327</td><td class="n">21.28</td><td class="n">34.15</td><td class="n">0.1826</td><td class="n">0.412</td></tr>
         <tr><td>x4 @256²</td><td class="n">0.4984</td><td class="n">22.45</td><td class="n">35.14</td><td class="n">0.0890</td><td class="n">—</td></tr>
         <tr class="dim"><td>Paper Table 1 · StyTR²</td><td class="n">0.4992</td><td class="n">25.204</td><td class="n">39.285</td><td class="n">0.4226</td><td class="n">0.385</td></tr>
-        <tr><td>Δ x8 @512² − paper (tolerance)</td><td class="n">+0.0797 (±0.02)</td><td class="n">+6.04 (±2.0)</td><td class="n">+10.38 (±3.0)</td><td class="n">−0.136</td><td class="n">—</td></tr><!-- src: results/r1/gap_attribution.md §1C；容差 CRITERIA（lab-quartz-04 styleid_eval.py） -->
+        <tr><td>Δ x8 @512² − paper (tolerance)</td><td class="n">+0.0797 (±0.02)</td><td class="n">+6.04 (±2.0)</td><td class="n">+10.38 (±3.0)</td><td class="n">−0.136</td><td class="n">—</td></tr><!-- src: results/r1/gap_attribution.md §1C; tolerances = CRITERIA in lab-quartz-04 styleid_eval.py -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:26px;line-height:1.3">
       <div class="box"><b>Size checks</b>: thop 18.568 M vs paper 18.50 M (+0.4%); numel 19.772 M (x8) / 20.141 M (x4); MACs @512² 30.65 G (x8) / 103.86 G (x4) vs paper 77.1 G — none of four MAC conventions lands within ±5%.<!-- src: results/r3/REPORT_LAB.md §2 lab-lynx-01 --></div>
-      <div class="box"><b>Paper gaps</b>: Table 1 states neither the evaluation resolution nor the image set; CFSD is reported as a number only (no "close to the paper" wording anywhere in this deck).<!-- src: paper_facts.md §5 第 58 行；作战室 §7 口径 --></div>
+      <div class="box"><b>Paper gaps</b>: Table 1 states neither the evaluation resolution nor the image set; CFSD is reported as a number only (no "close to the paper" wording anywhere in this deck).<!-- src: paper_facts.md §5 line 58; war room §7 settled wording --></div>
     </div>
   </div>
   <p class="qual">Protocol: 20 content × 40 style = 800 pairs, FID reference = the 40 style images; tolerances 0.02 / 2.0 / 3.0 were committed before any number was produced.</p>
@@ -678,20 +678,20 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A2" data-anum="2" id="s25" data-t="wipe-up" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A2 · page 25</span>
   <span class="tag">A2 · R1</span>
-  <header class="sh"><h2>Attribution chain: evidence behind each candidate</h2></header><!-- src: results/r1/gap_attribution.md；paper_facts.md §11；作战室 §7 20:3xZ ③、00:1xZ 口径③ -->
+  <header class="sh"><h2>Attribution chain: evidence behind each candidate</h2></header><!-- src: results/r1/gap_attribution.md; paper_facts.md §11; war room §7 20:3xZ (3), 00:1xZ settled wording (3) -->
   <div class="body">
     <table class="t" style="font-size:26px">
       <thead><tr><th>Candidate</th><th style="text-align:left">Test</th><th style="text-align:left">Result</th><th>Verdict</th></tr></thead>
       <tbody>
         <tr><td>(2) FID reference pool</td><td style="text-align:left">N_r 40 → 200 → 1000 for all four networks, same pool</td><td style="text-align:left">x8 FID 28.40 / 19.78 / 15.64 — always the highest; LPIPS 0.442–0.449 unchanged; P(x8 &lt; StyTR²) = 0.0</td><td class="n">ruled out</td></tr><!-- src: gap_attribution.md quartz-01 / quartz-03 -->
-        <tr><td>(4) Table copied from StyleID</td><td style="text-align:left">Digit-by-digit check of the paper's StyleID / StyTR² rows vs StyleID's own table</td><td style="text-align:left">0 / 8 cells identical; 6 shared baselines 0 / 24 cells identical</td><td class="n">ruled out</td></tr><!-- src: paper_facts.md §11（D 逐位核） -->
-        <tr><td>(3) Image set / protocol</td><td style="text-align:left">Public StyleID set (20 + 40, all 512²); then the 256² variant</td><td style="text-align:left">512²: x8 0.4845 / 21.33 / 33.15, StyTR² 0.5445 / 19.15 / 31.12 — set only shifts all four nets by ΔFID −1.2…−2.7; 256²: three columns fit, CFSD does not</td><td class="n">512² out · 256² variant</td></tr><!-- src: gap_attribution.md quartz-04；protocol_set_512.md quartz-05 -->
-        <tr><td>(1) Released weights ≠ paper model</td><td style="text-align:left">Checkpoint hyper-parameters vs paper (Appendix A4)</td><td style="text-align:left">Configuration differs (fact); whether it explains the gap cannot be decided; not needed under the 256² variant</td><td class="n">undecided</td></tr><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+        <tr><td>(4) Table copied from StyleID</td><td style="text-align:left">Digit-by-digit check of the paper's StyleID / StyTR² rows vs StyleID's own table</td><td style="text-align:left">0 / 8 cells identical; 6 shared baselines 0 / 24 cells identical</td><td class="n">ruled out</td></tr><!-- src: paper_facts.md §11 (digit-by-digit check by D) -->
+        <tr><td>(3) Image set / protocol</td><td style="text-align:left">Public StyleID set (20 + 40, all 512²); then the 256² variant</td><td style="text-align:left">512²: x8 0.4845 / 21.33 / 33.15, StyTR² 0.5445 / 19.15 / 31.12 — set only shifts all four nets by ΔFID −1.2…−2.7; 256²: three columns fit, CFSD does not</td><td class="n">512² out · 256² variant</td></tr><!-- src: gap_attribution.md quartz-04; protocol_set_512.md quartz-05 -->
+        <tr><td>(1) Released weights ≠ paper model</td><td style="text-align:left">Checkpoint hyper-parameters vs paper (Appendix A4)</td><td style="text-align:left">Configuration differs (fact); whether it explains the gap cannot be decided; not needed under the 256² variant</td><td class="n">undecided</td></tr><!-- src: war room §7 00:1xZ settled wording (final) (3) -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:20px;font-size:26px;line-height:1.3">
       <div class="box acc"><b>Why one offset cannot explain it</b>: ours − paper, SaMam +0.0797 / +6.04 / +10.38 but StyTR² +0.0352 / −4.08 / −5.34 — opposite signs.<!-- src: gap_attribution.md §1C --></div>
-      <div class="box"><b>Pipeline anchor</b>: our StyTR² run vs StyleID's own table — LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40. The ruler is right.<!-- src: gap_attribution.md 管线锚 --></div>
+      <div class="box"><b>Pipeline anchor</b>: our StyTR² run vs StyleID's own table — LPIPS −0.0000 · CFSD −0.0000 · FID +0.26 · ArtFID +0.40. The ruler is right.<!-- src: gap_attribution.md pipeline anchor --></div>
     </div>
   </div>
   <p class="qual">Wording rule: candidate (1) is "undecided · not required" — never "the released weights cannot reproduce the paper".</p>
@@ -702,7 +702,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A3" data-anum="3" id="s26" data-t="push-up" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A3 · page 26</span>
   <span class="tag">A3 · R1</span>
-  <header class="sh"><h2>The 256² protocol variant, found post hoc</h2></header><!-- src: results/r1/protocol_set_512.md（lab-quartz-05）· variant_set_256.md（lab-quartz-06）@cca2148 -->
+  <header class="sh"><h2>The 256² protocol variant, found post hoc</h2></header><!-- src: results/r1/protocol_set_512.md (lab-quartz-05) · variant_set_256.md (lab-quartz-06) @cca2148 -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
     <div>
       <table class="t" style="font-size:26px">
@@ -715,7 +715,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr><td>x4 · B</td><td class="n">0.4486</td><td class="n">20.58</td><td class="n">31.26</td><td class="n">—</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:14px;font-size:24px;line-height:1.3">Δ B − paper: +0.0010 / +1.25 / +1.76 — inside 0.02 / 2.0 / 3.0. With the alternative FID reading (reference = the 256² inputs) Δ = +2.03, outside by 0.03. CFSD 0.0895 vs 0.2703 does not match.<!-- src: protocol_set_512.md；口径② --></p>
+      <p style="margin-top:14px;font-size:24px;line-height:1.3">Δ B − paper: +0.0010 / +1.25 / +1.76 — inside 0.02 / 2.0 / 3.0. With the alternative FID reading (reference = the 256² inputs) Δ = +2.03, outside by 0.03. CFSD 0.0895 vs 0.2703 does not match.<!-- src: protocol_set_512.md; settled wording (2) --></p>
     </div>
     <div>
       <table class="t" style="font-size:26px">
@@ -727,7 +727,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr><td>SaMam x4</td><td class="n">0.4486</td><td class="n">20.58</td><td class="n">31.26</td></tr>
         </tbody>
       </table>
-      <div class="box" style="margin-top:14px;font-size:24px;line-height:1.3">Paired LPIPS, x8 − StyTR² <b>−0.0788</b> (wins 98.4%), x8 − AdaIN <b>−0.1431</b> (99.6%); at 512²: −0.060 / 91.8% and −0.123 / 96.9% → the LPIPS claim holds at both resolutions. StyTR² @256² (0.4682 / 18.03 / 27.94) does not approach the paper's StyTR² row (0.4992 / 25.204 / 39.285): the variant explains the SaMam row, not the whole table. Paper Table III ArtFID range 26.29–29.72 is in the same band as x8 @256².<!-- src: variant_set_256.md；paper_facts.md Table III --></div>
+      <div class="box" style="margin-top:14px;font-size:24px;line-height:1.3">Paired LPIPS, x8 − StyTR² <b>−0.0788</b> (wins 98.4%), x8 − AdaIN <b>−0.1431</b> (99.6%); at 512²: −0.060 / 91.8% and −0.123 / 96.9% → the LPIPS claim holds at both resolutions. StyTR² @256² (0.4682 / 18.03 / 27.94) does not approach the paper's StyTR² row (0.4992 / 25.204 / 39.285): the variant explains the SaMam row, not the whole table. Paper Table III ArtFID range 26.29–29.72 is in the same band as x8 @256².<!-- src: variant_set_256.md; paper_facts.md Table III --></div>
     </div>
   </div>
   <p class="qual">Status: a post-hoc protocol variant that needs the authors' confirmation — not "the primary cause".</p>
@@ -738,12 +738,12 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A4" data-anum="4" id="s27" data-t="zoom" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A4 · page 27</span>
   <span class="tag">A4 · R1</span>
-  <header class="sh"><h2>Checkpoint metadata vs the paper (8 fields)</h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02 checkpoint_metadata）；paper/paper_facts.md §9 -->
+  <header class="sh"><h2>Checkpoint metadata vs the paper (8 fields)</h2></header><!-- src: results/r3/REPORT_LAB.md §5 (lab-lynx-02 checkpoint_metadata); paper/paper_facts.md §9 -->
   <div class="body cols" style="grid-template-columns:1fr 600px;gap:28px">
     <table class="t" style="font-size:27px">
       <thead><tr><th>Field</th><th>Paper</th><th>x8 checkpoint</th><th>x4 checkpoint</th></tr></thead>
       <tbody>
-        <tr><td>Iterations</td><td class="n">1,000,000</td><td class="n">200,000</td><td class="n">400,000</td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step（七个计数器全等） -->
+        <tr><td>Iterations</td><td class="n">1,000,000</td><td class="n">200,000</td><td class="n">400,000</td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step (all seven counters equal) -->
         <tr><td>Batch size</td><td class="n">8</td><td class="n">8</td><td class="n">4</td></tr>
         <tr><td>Learning rate</td><td class="n">1e-4</td><td class="n">1e-4 (final 2e-5)</td><td class="n">1e-4</td></tr>
         <tr><td>λ style</td><td class="n">10</td><td class="n">7</td><td class="n">10</td></tr>
@@ -755,7 +755,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     </table>
     <div>
       <div class="box ink" style="font-size:26px;line-height:1.35"><div style="font-family:var(--fh);font-size:64px;line-height:1">2 / 6 · 3 / 5</div>x8 vs paper: 2 fields equal, 6 differ · x4 vs paper: 3 equal, 5 differ.<!-- src: REPORT_LAB.md §5 --></div>
-      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Both files are complete Lightning 2.3.0 checkpoints; <code>hyper_parameters</code> holds every argparse value, and seven step counters agree. Read on a CPU job in 37 s. Parameter count / latency point to x8 as the paper's model, one more matching hyper-parameter points to x4 — no conclusion drawn, no judgement of the authors.<!-- src: REPORT_LAB.md §5；作战室 §7 口径③ --></div>
+      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Both files are complete Lightning 2.3.0 checkpoints; <code>hyper_parameters</code> holds every argparse value, and seven step counters agree. Read on a CPU job in 37 s. Parameter count / latency point to x8 as the paper's model, one more matching hyper-parameter points to x4 — no conclusion drawn, no judgement of the authors.<!-- src: REPORT_LAB.md §5; war room §7 settled wording (3) --></div>
     </div>
   </div>
   <p class="qual">Two layers: the configuration difference is a fact; whether it explains the metric gap is undecided — and not required under the 256² variant.</p>
@@ -766,7 +766,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A5" data-anum="5" id="s28" data-t="stripes" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A5 · page 28</span>
   <span class="tag">A5 · R1</span>
-  <header class="sh"><h2>Same protocol, same GPU: three networks @512²</h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；gap_attribution.md §1C -->
+  <header class="sh"><h2>Same protocol, same GPU: three networks @512²</h2></header><!-- src: results/r1/baselines_512.md (lab-quartz-02); gap_attribution.md §1C -->
   <div class="body">
     <table class="t" style="font-size:27px">
       <thead><tr><th>Network</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th><th>Params (numel)</th><th>Peak memory</th></tr></thead>
@@ -778,10 +778,10 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
       <div class="box"><b>Paired differences, SaMam − StyTR² (800 pairs)</b>: LPIPS −0.0663 ± 0.0015 (wins 96% of pairs, 40 / 40 styles) · content loss −0.444 (99.8%) · SSIM +0.0671 (97%) · CFSD −0.0177 (33 / 40 styles) · style loss +0.202 (StyTR² closer to the style, 38 / 40). SaMam − AdaIN: LPIPS −0.1467 (99.8%).<!-- src: gap_attribution.md §1C --></div>
-      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: 作战室 §7 20:3xZ ②；quartz-03 / quartz-04 --></div>
+      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": FID gaps of 2.9–4.3 against a bootstrap half-width of ≈2 with 40 reference images (numbers only, no equivalence claimed). Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: war room §7 20:3xZ (2); quartz-03 / quartz-04 --></div>
     </div>
   </div>
-  <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead". Params = numel; the thop count is 18.568 M (slide 6).</p><!-- src: results/r1/baselines_512.md §1 参数 M 19.772（summary.json parameters_m）；results/r3/REPORT_LAB.md §2 lab-lynx-01：numel 19.772 M / thop params 18.568 M -->
+  <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead". Params = numel; the thop count is 18.568 M (slide 6).</p><!-- src: results/r1/baselines_512.md §1 params column 19.772 M (summary.json parameters_m); results/r3/REPORT_LAB.md §2 lab-lynx-01: numel 19.772 M / thop params 18.568 M -->
   <aside class="notes"><ul><li>Q&A backup for slide 9.</li></ul></aside>
 </section>
 
@@ -789,7 +789,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A6" data-anum="6" id="s29" data-t="box-iris" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A6 · page 29</span>
   <span class="tag">A6 · R2</span>
-  <header class="sh"><h2>Effective receptive field: side of the centred square holding 50% / 99% of gradient mass</h2></header><!-- src: mech/results.md @18a2bf2 ERF 表；mech/figs/erf_cdf.svg、erf_r512.svg、erf_r256.svg -->
+  <header class="sh"><h2>Effective receptive field: side of the centred square holding 50% / 99% of gradient mass</h2></header><!-- src: mech/results.md @18a2bf2 ERF table; mech/figs/erf_cdf.svg, erf_r512.svg, erf_r256.svg -->
   <div class="body cols" style="grid-template-columns:1fr 640px;gap:28px">
     <table class="t" style="font-size:27px">
       <thead><tr><th>Tap</th><th>256² · 50%</th><th>256² · 99%</th><th>512² · 50%</th><th>512² · 99%</th></tr></thead>
@@ -806,7 +806,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
     </table>
     <div>
       <div class="box" style="font-size:25px;line-height:1.35"><b>Three shapes</b>: VGG = compact blob, input-independent (57 px). SaMam = sharp peak + cross-shaped streaks along the four scan directions (anisotropic). StyTR² = sharp peak + near-uniform floor (isotropic attention). The 99% side of both SaMam and StyTR² doubles when the input doubles: global, but sparse — half of the mass sits within a few dozen pixels.</div>
-      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Measured from the input-gradient magnitude at the output centre; values in input pixels. Describes shape and scale only — no "shape → quality" causal claim.<!-- src: mech/results.md 方法段 --></div>
+      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Measured from the input-gradient magnitude at the output centre; values in input pixels. Describes shape and scale only — no "shape → quality" causal claim.<!-- src: mech/results.md method section --></div>
     </div>
   </div>
   <p class="qual">Figures: mech/figs/erf_cdf.svg (slide 11), erf_r512.svg / erf_r256.svg (heat maps).</p>
@@ -832,7 +832,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
         <tr class="acc"><td>SSIM ↑</td><td class="n">0.517</td><td class="n">0.575</td><td class="n">0.536</td><td class="n">0.587</td><td class="n">0.517</td><td class="n">0.568</td><td>yes</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:16px;font-size:25px;line-height:1.35">Pre-registered criterion: at both resolutions ≥ 7 / 8 metrics move the same way on every seed and min |effect| exceeds the baseline seed range. Actual: <b>5 / 8 @512², 6 / 8 @256²</b> → reported as "better on some metrics", not "SAIN is harmful". Inception-family metrics (FID / ArtFID) stay open: 40 reference images, noise ≈ effect. (c) parameters 19.379 M; 3.50–3.60 s / step.<!-- src: seed_pair3.md 判据行 --></p>
+    <p style="margin-top:16px;font-size:25px;line-height:1.35">Pre-registered criterion: at both resolutions ≥ 7 / 8 metrics move the same way on every seed and min |effect| exceeds the baseline seed range. Actual: <b>5 / 8 @512², 6 / 8 @256²</b> → reported as "better on some metrics", not "SAIN is harmful". Inception-family metrics (FID / ArtFID) stay open: 40 reference images, noise ≈ effect. (c) parameters 19.379 M; 3.50–3.60 s / step.<!-- src: seed_pair3.md criterion row --></p>
   </div>
   <p class="qual">n = 3 seeds · 2000 steps = 1% of the official 200k · same steps, same data order per seed.</p>
   <aside class="notes"><ul><li>Q&A backup for slide 12.</li></ul></aside>
@@ -842,12 +842,12 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A8" data-anum="8" id="s31" data-t="rotate-in" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A8 · page 31</span>
   <span class="tag">A8 · R2</span>
-  <header class="sh"><h2>Identity loss: (e) off from scratch · (e′) off mid-training · (e″) off from official weights</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md（lab-cedar-01） -->
+  <header class="sh"><h2>Identity loss: (e) off from scratch · (e′) off mid-training · (e″) off from official weights</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md (lab-cedar-01) -->
   <div class="body">
-    <div class="img" style="background:#fff"><img src="assets/abl_e3_curves.svg" alt="content×7 and style×7 running means for baseline seeds 0/1, (e) identity off throughout, and (e′) identity switched off at step 500 or 1000; right panel: output pixel std of the (e′) runs" style="width:1776px;height:auto"></div><!-- src: results/r2/abl_e3_curves.svg（B 英文版 fa891c6；图例含 run id） -->
-    <div class="box" style="margin-top:18px;font-size:26px;line-height:1.3">Left / centre: content×7 and style×7 losses, 100-step running mean, baseline seeds 0 / 1 vs (e) identity off throughout vs (e′) identity switched off at step 500 or 1000 (dotted verticals). Right: output pixel std of the (e′) runs per step; the red dotted line is the (e) collapse level 1e-4. Numbers: next page.</div><!-- src: 图内图例与坐标轴（abl_e3_curves.svg）；abl_e_table.md 1e-4 -->
+    <div class="img" style="background:#fff"><img src="assets/abl_e3_curves.svg" alt="content×7 and style×7 running means for baseline seeds 0/1, (e) identity off throughout, and (e′) identity switched off at step 500 or 1000; right panel: output pixel std of the (e′) runs" style="width:1776px;height:auto"></div><!-- src: results/r2/abl_e3_curves.svg (English version by B, fa891c6; the legend carries the run ids) -->
+    <div class="box" style="margin-top:18px;font-size:26px;line-height:1.3">Left / centre: content×7 and style×7 losses, 100-step running mean, baseline seeds 0 / 1 vs (e) identity off throughout vs (e′) identity switched off at step 500 or 1000 (dotted verticals). Right: output pixel std of the (e′) runs per step; the red dotted line is the (e) collapse level 1e-4. Numbers: next page.</div><!-- src: legend and axes inside abl_e3_curves.svg; abl_e_table.md 1e-4 -->
   </div>
-  <p class="qual">Wording: identity first breaks the symmetry / keeps training off the constant plateau; after leaving the plateau, removing it does not collapse the model but content loss stops falling — "continued content contribution" is a hypothesis, not a finding.</p><!-- src: 作战室 §8 identity 口径；协调者 05:0xZ (7) -->
+  <p class="qual">Wording: identity first breaks the symmetry / keeps training off the constant plateau; after leaving the plateau, removing it does not collapse the model but content loss stops falling — "continued content contribution" is a hypothesis, not a finding.</p><!-- src: war room §8 identity wording; coordinator 05:0xZ (7) -->
   <aside class="notes"><ul><li>Q&A backup for slide 13 (curves).</li></ul></aside>
 </section>
 
@@ -855,24 +855,24 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A8 (cont.)" data-anum="8" id="s32" data-t="wipe-left" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A8 (cont.) · page 32</span>
   <span class="tag">A8 · R2</span>
-  <header class="sh"><h2>Identity loss: the numbers behind the curves</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md（lab-cedar-01） -->
+  <header class="sh"><h2>Identity loss: the numbers behind the curves</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md (lab-cedar-01) -->
   <div class="body">
     <table class="t" style="font-size:28px">
       <thead><tr><th>Run</th><th>Steps</th><th>s / step</th><th>Output std</th><th>content×7 end vs baseline</th><th>content×7 change after the switch, run vs baseline</th><th>style×7 end · evaluation</th></tr></thead>
       <tbody>
-        <tr class="acc"><td>(e) identity off throughout</td><td class="n">4048</td><td class="n">1.316</td><td class="n">1e-4</td><td class="n">13.87 (constant)</td><td class="n">—</td><td class="n">LPIPS 0.9638 · FID 44.59 · ArtFID 89.53</td></tr><!-- src: abl_e_table.md（st-r2-abl-e-01） -->
+        <tr class="acc"><td>(e) identity off throughout</td><td class="n">4048</td><td class="n">1.316</td><td class="n">1e-4</td><td class="n">13.87 (constant)</td><td class="n">—</td><td class="n">LPIPS 0.9638 · FID 44.59 · ArtFID 89.53</td></tr><!-- src: abl_e_table.md (st-r2-abl-e-01) -->
         <tr><td>(e′) s0, off @500</td><td class="n">1599</td><td class="n">2.087</td><td class="n">0.20</td><td class="n">18.61 vs 16.70</td><td class="n">−0.27 vs −2.50</td><td class="n">style×7 30.29</td></tr><!-- src: abl_e3_table.md -->
         <tr><td>(e′) s1, off @500</td><td class="n">1700</td><td class="n">1.905</td><td class="n">0.19</td><td class="n">18.57 vs 15.08</td><td class="n">−0.34 vs −3.06</td><td class="n">style×7 31.71</td></tr>
         <tr><td>(e′) s0, off @1000</td><td class="n">1700</td><td class="n">2.608</td><td class="n">0.19</td><td class="n">17.83 vs 16.46</td><td class="n">+0.10 vs −1.22</td><td class="n">style×7 30.69</td></tr>
-        <tr><td>(e″) official x8, identity off</td><td class="n">5000</td><td class="n">1.298</td><td class="n">0.163</td><td class="n">—</td><td class="n">—</td><td class="n">no collapse at any step · flat curves</td></tr><!-- src: abl_e4_warm.md（B 正式判定待出） -->
+        <tr><td>(e″) official x8, identity off</td><td class="n">5000</td><td class="n">1.298</td><td class="n">0.163</td><td class="n">—</td><td class="n">—</td><td class="n">no collapse at any step · flat curves</td></tr><!-- src: abl_e4_warm.md (lab-cedar-01): 5000 steps, std 0.163, no collapse at any step, flat curves -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:22px;font-size:26px;line-height:1.3">
-      <div class="box"><b>(e) from scratch</b>: output std 1e-4 → a constant image; content×7 stays at 13.87 for 4048 steps; evaluation LPIPS 0.9638 · FID 44.59 · ArtFID 89.53.</div><!-- src: abl_e_table.md（st-r2-abl-e-01） -->
-      <div class="box"><b>(e′) mid-training</b>: no collapse (std ≈ 0.2), style×7 keeps falling (−6.67 / −8.46 / −3.39 vs baseline −10.30 / −7.45 / −9.43), but content×7 stops improving — gap to the same-seed baseline opens by +0.22 / +0.25 / +0.22 per 100 steps.</div><!-- src: abl_e3_table.md @905ca8f（进度报告 tex 同段：after the switch content×7 −0.27/−0.34/+0.10 vs baseline −2.50/−3.06/−1.22 over the same steps；gap opens +0.22/+0.25/+0.22 per 100 steps；end-window +1.91/+3.49/+1.37；verdicts intermediate/intermediate/on_baseline_track） -->
+      <div class="box"><b>(e) from scratch</b>: output std 1e-4 → a constant image; content×7 stays at 13.87 for 4048 steps; evaluation LPIPS 0.9638 · FID 44.59 · ArtFID 89.53.</div><!-- src: abl_e_table.md (st-r2-abl-e-01) -->
+      <div class="box"><b>(e′) mid-training</b>: no collapse (std ≈ 0.2), style×7 keeps falling (−6.67 / −8.46 / −3.39 vs baseline −10.30 / −7.45 / −9.43), but content×7 stops improving — gap to the same-seed baseline opens by +0.22 / +0.25 / +0.22 per 100 steps.</div><!-- src: abl_e3_table.md @905ca8f (same paragraph as the progress-report tex: after the switch content×7 −0.27/−0.34/+0.10 vs baseline −2.50/−3.06/−1.22 over the same steps; gap opens +0.22/+0.25/+0.22 per 100 steps; end-window +1.91/+3.49/+1.37; verdicts intermediate/intermediate/on_baseline_track) -->
     </div>
   </div>
-  <p class="qual">(e″) official x8, identity off: 5000 steps, no collapse at any step, flat curves, output std 0.163 — one seed, one run, no extrapolation.</p><!-- src: abl_e4_warm.md（lab-cedar-01）；措辞按作战室 §8 / 进度报告同段（协调者 06:xxZ） -->
+  <p class="qual">(e″) official x8, identity off: 5000 steps, no collapse at any step, flat curves, output std 0.163 — one seed, one run, no extrapolation.</p><!-- src: abl_e4_warm.md (lab-cedar-01); wording per war room §8 / the same progress-report paragraph (coordinator 06:xxZ) -->
   <aside class="notes"><ul><li>Q&A backup for slide 13 (numbers).</li></ul></aside>
 </section>
 
@@ -880,16 +880,16 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A9" data-anum="9" id="s33" data-t="wipe-left" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A9 · page 33</span>
   <span class="tag">A9 · R2</span>
-  <header class="sh"><h2>(a) raster scan · (b) no LoE · (d) patch 4: training end window and evaluation</h2></header><!-- src: results/r2/abl_b_train.md（lab-maple-02）· abl_ab_eval.md（lab-maple-03/04）· abl_d_table.md（st-r2-abl-d-01）· seed_pair3.md 基线 -->
+  <header class="sh"><h2>(a) raster scan · (b) no LoE · (d) patch 4: training end window and evaluation</h2></header><!-- src: results/r2/abl_b_train.md (lab-maple-02) · abl_ab_eval.md (lab-maple-03/04) · abl_d_table.md (st-r2-abl-d-01) · seed_pair3.md baseline -->
   <div class="body">
     <table class="t" style="font-size:25px">
       <thead><tr><th>Run (2000 steps unless noted)</th><th>content×7</th><th>style×7</th><th>id1 ×70</th><th>id2 ×1</th><th>LPIPS @512²</th><th>FID</th><th>ArtFID</th></tr></thead>
       <tbody>
-        <tr class="dim"><td>baseline s0 / s1 / s2</td><td class="n">15.96 / 14.81 / 16.01</td><td class="n">25.50 / 33.28 / 30.81</td><td class="n">1.23 / 1.37 / 2.06</td><td class="n">21.98 / 21.70 / 23.85</td><td class="n">0.4977 (s0)</td><td class="n">22.92</td><td class="n">35.82</td></tr><!-- src: abl_b_train.md 基线三 seed；seed_pair3.md -->
+        <tr class="dim"><td>baseline s0 / s1 / s2</td><td class="n">15.96 / 14.81 / 16.01</td><td class="n">25.50 / 33.28 / 30.81</td><td class="n">1.23 / 1.37 / 2.06</td><td class="n">21.98 / 21.70 / 23.85</td><td class="n">0.4977 (s0)</td><td class="n">22.92</td><td class="n">35.82</td></tr><!-- src: abl_b_train.md baseline, three seeds; seed_pair3.md -->
         <tr class="dim"><td>baseline three-seed range</td><td class="n">1.20</td><td class="n">7.78</td><td class="n">0.83</td><td class="n">2.15</td><td class="n">0.0255</td><td class="n">1.44</td><td class="n">1.76</td></tr>
-        <tr class="acc"><td>(b) no LoE</td><td class="n">13.91 (−13%)</td><td class="n">28.02</td><td class="n">1.20</td><td class="n">20.00</td><td class="n">0.4740</td><td class="n">23.18</td><td class="n">35.65</td></tr><!-- src: abl_b_train.md；abl_ab_eval.md -->
-        <tr><td>(a) zigzag → raster scan</td><td class="n">see abl_a_train.md</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.4925</td><td class="n">24.08</td><td class="n">37.43</td></tr><!-- src: abl_ab_eval.md（lab-maple-04）；训练侧见 results/r2/abl_a_train.md -->
-        <tr><td>(d) patch 8 → 4 (batch 2, 2696 steps)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.2427</td><td class="n">30.62</td><td class="n">39.29</td></tr><!-- src: abl_d_table.md：CFSD 0.0689 · 内容 0.618 · 风格 4.849 · style14 3.352 · SSIM 0.797 -->
+        <tr class="acc"><td>(b) no LoE</td><td class="n">13.91 (−13%)</td><td class="n">28.02</td><td class="n">1.20</td><td class="n">20.00</td><td class="n">0.4740</td><td class="n">23.18</td><td class="n">35.65</td></tr><!-- src: abl_b_train.md; abl_ab_eval.md -->
+        <tr><td>(a) zigzag → raster scan</td><td class="n">see abl_a_train.md</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">0.4925</td><td class="n">24.08</td><td class="n">37.43</td></tr><!-- src: abl_ab_eval.md (lab-maple-04); training side in results/r2/abl_a_train.md -->
+        <tr><td>(d) patch 8 → 4 (batch 2, 2696 steps)</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.2427</td><td class="n">30.62</td><td class="n">39.29</td></tr><!-- src: abl_d_table.md: CFSD 0.0689 · content 0.618 · style 4.849 · style14 3.352 · SSIM 0.797 -->
       </tbody>
     </table>
     <div class="cols c2" style="margin-top:18px;font-size:24px;line-height:1.35">
@@ -905,7 +905,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A10" data-anum="10" id="s34" data-t="slide-in" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A10 · page 34</span>
   <span class="tag">A10 · R3</span>
-  <header class="sh"><h2>Video: frame-by-frame stylisation on DAVIS, 5 clips × 30 frames × 3 styles, 856×480, T4</h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
+  <header class="sh"><h2>Video: frame-by-frame stylisation on DAVIS, 5 clips × 30 frames × 3 styles, 856×480, T4</h2></header><!-- src: results/r3/REPORT_LAB.md §1 (lab-tern-03) -->
   <div class="body">
     <table class="t" style="font-size:25px">
       <thead><tr><th>Method</th><th>Warping error ↓</th><th>+ flow blend</th><th>ms / frame</th><th>LPIPS(out, content) ↓</th><th>CFSD ↓</th><th>style_up ↓</th><th>FID / ArtFID</th></tr></thead>
@@ -930,7 +930,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A11" data-anum="11" id="s35" data-t="tiles" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A11 · page 35</span>
   <span class="tag">A11 · R3</span>
-  <header class="sh"><h2>Efficiency @512², T4, batch 1 — and the content branch across resolutions</h2></header><!-- src: results/r3/REPORT_LAB.md §2（lab-lynx-01）；results/r3/REPORT.md（st-r3-bench-01） -->
+  <header class="sh"><h2>Efficiency @512², T4, batch 1 — and the content branch across resolutions</h2></header><!-- src: results/r3/REPORT_LAB.md §2 (lab-lynx-01); results/r3/REPORT.md (st-r3-bench-01) -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
     <div>
       <table class="t" style="font-size:24px">
@@ -940,7 +940,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr><td>SaMam x4</td><td class="n">20.141 / 18.937</td><td class="n">103.86 / 121.20</td><td class="n">400.8</td><td class="n">729</td></tr>
           <tr><td>AdaIN</td><td class="n">7.011 / 7.011</td><td class="n">189.83 / 189.81</td><td class="n">101.5</td><td class="n">271</td></tr>
           <tr><td>StyTR²</td><td class="n">35.394 / 22.787</td><td class="n">141.68 / 399.16</td><td class="n">420.6</td><td class="n">1364</td></tr>
-          <tr class="dim"><td>Paper · SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper_facts.md §7 Table 1（RTX 3090） -->
+          <tr class="dim"><td>Paper · SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper_facts.md §7 Table 1 (RTX 3090) -->
         </tbody>
       </table>
       <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>Ratio</b> SaMam / StyTR² full latency: 0.233 here (108.4 / 472.9 ms, bench run) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div>
@@ -966,13 +966,13 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A12" data-anum="12" id="s36" data-t="wipe-up" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A12 · page 36</span>
   <span class="tag">A12 · Process</span>
-  <header class="sh"><h2>Pipeline: criteria → jobs → scheduler → raw files in git → aggregation</h2></header><!-- src: 作战室 §7 调度链 / 预注册条目；orch/state.json @0b699e3；tools/gpu_hours.py（去平台化：不提平台 / 账号 / 配额） -->
+  <header class="sh"><h2>Pipeline: criteria → jobs → scheduler → raw files in git → aggregation</h2></header><!-- src: war room §7 scheduler-chain / pre-registration entries; orch/state.json @0b699e3; tools/gpu_hours.py (platform-neutral: no platform, account or quota names) -->
   <div class="body cols" style="grid-template-columns:1fr 720px;gap:28px">
     <div>
       <ul class="l ml" style="font-size:27px;line-height:1.3">
-        <li class="acc"><b>Pre-registered criteria</b>: seed-pair script, the 512² / 256² evaluation CRITERIA and the identity-curve plotting script went into git before the numbers existed; (c) was therefore downgraded, not re-cut.</li><!-- src: 作战室 §7 预注册条目 -->
-        <li><b>Job scheduler</b>: cron-polled queue with dependency chains, automatic push / fetch; every job writes <code>raw/&lt;job&gt;/summary.json</code> into the repository; aggregation scripts read only from git.</li><!-- src: 作战室 §7 调度链条目 -->
-        <li><b>Incidents → fixes</b>: a cron round displaced its follower (17:45Z) and a write-back conflict dropped a round → GPU idle for 45 min; the state file grew to 1.27 MB → single writer + idempotent write-back.</li><!-- src: 作战室 §7 17:45Z 条目 -->
+        <li class="acc"><b>Pre-registered criteria</b>: seed-pair script, the 512² / 256² evaluation CRITERIA and the identity-curve plotting script went into git before the numbers existed; (c) was therefore downgraded, not re-cut.</li><!-- src: war room §7 pre-registration entries -->
+        <li><b>Job scheduler</b>: cron-polled queue with dependency chains, automatic push / fetch; every job writes <code>raw/&lt;job&gt;/summary.json</code> into the repository; aggregation scripts read only from git.</li><!-- src: war room §7 scheduler-chain entries -->
+        <li><b>Incidents → fixes</b>: a cron round displaced its follower (17:45Z) and a write-back conflict dropped a round → GPU idle for 45 min; the state file grew to 1.27 MB → single writer + idempotent write-back.</li><!-- src: war room §7 17:45Z entry -->
         <li><b>Reproducibility</b>: every number in this deck carries a repository path in the HTML source; wording decisions are time-stamped in the project log.</li>
       </ul>
     </div>
@@ -980,7 +980,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
       <table class="t" style="font-size:26px">
         <thead><tr><th>Compute (single T4, 16 GB)</th><th>Jobs</th><th>Wall-clock h</th></tr></thead>
         <tbody>
-          <tr class="acc"><td>GPU jobs, all states</td><td class="n">44</td><td class="n">40.147</td></tr><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py（gpu:true 全部状态） -->
+          <tr class="acc"><td>GPU jobs, all states</td><td class="n">44</td><td class="n">40.147</td></tr><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py (gpu:true, all states) -->
           <tr><td>· completed</td><td class="n">40</td><td class="n">31.131</td></tr>
           <tr><td>· time-boxed (6675-step baseline training 8.3 h; speed run 0.5 h)</td><td class="n">2</td><td class="n">8.8</td></tr><!-- src: st-r2-train-01 8.3 h · st-r2-speed-01 0.5 h -->
           <tr><td>· failed (root cause: Appendix A13)</td><td class="n">2</td><td class="n">0.2</td></tr><!-- src: lab-tern-01 0.074 h · st-r2-eval-01 0.142 h -->
@@ -998,7 +998,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
 <section class="slide appx" data-alabel="A13" data-anum="13" id="s37" data-t="wipe-diag" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A13 · page 37</span>
   <span class="tag">A13 · Process</span>
-  <header class="sh"><h2>Root cause of the failed video job, and how a number is traced back</h2></header><!-- src: 作战室 §7 21:2x–21:4xZ tern-01 根因（C fe203fd） -->
+  <header class="sh"><h2>Root cause of the failed video job, and how a number is traced back</h2></header><!-- src: war room §7 21:2x–21:4xZ tern-01 root cause (C fe203fd) -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
     <div class="box ink" style="padding:20px 26px">
       <div style="color:var(--acc);font-family:var(--fh);letter-spacing:.06em;font-size:26px">Why torch saw zero GPUs</div>
@@ -1024,7 +1024,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
 <section class="slide appx" data-alabel="A14" data-anum="14" id="s38" data-t="stripes" data-time="0:00" data-speaker="Appendix · Q&A">
   <span class="abadge">Appendix A14 · page 38</span>
   <span class="tag">A14 · Limits</span>
-  <header class="sh"><h2>Limitations in full, and what "1% of official training" looks like</h2></header><!-- src: results/r2/seed_pair3.md 限定；作战室 §7 口径②③、20:3xZ ②；results/r3/REPORT_LAB.md §2 §3（lab-tern-02） -->
+  <header class="sh"><h2>Limitations in full, and what "1% of official training" looks like</h2></header><!-- src: results/r2/seed_pair3.md caveats; war room §7 settled wording (2)(3), 20:3xZ (2); results/r3/REPORT_LAB.md §2 §3 (lab-tern-02) -->
   <div class="body cols" style="grid-template-columns:1fr 1fr 600px;gap:24px">
     <ul class="l ml" style="font-size:26px;line-height:1.3">
       <li>Ablations at <b>2000 steps</b> (1% of the official 200k), <b>n = 3 seeds</b> for (c), n = 1 for (a)(b)(d); nothing is inferred about convergence.</li>

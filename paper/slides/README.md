@@ -54,10 +54,10 @@ With `prefers-reduced-motion: reduce` every transition, fragment, counter and st
 
 ## 3. Remotion animations (`motion/`)
 
-See `motion/README.md`: three compositions `Title` / `Scan` / `Chain` (1920×1080, 30 fps, H.264, ≤ 20 s each) and one `Deck` composition that concatenates them for the sharded GitHub Actions render (cut locally by time afterwards).
+See `motion/README.md`: three compositions `Title` (8 s, page 1) / `Scan` (10 s, page 4) / `Chain` (12 s, page 8) at 1920×1080, 30 fps, H.264, muted, and one `Deck` composition that plays them in sequence for the sharded GitHub Actions render (cut locally by frame range afterwards: 0–239 / 240–539 / 540–899). All on-screen text is English and mirrors the slide it sits on; the fonts travel with the source (`tools/subset_fonts.sh` → `public/fonts/`, OFL, binaries not committed).
 
 ```bash
-cd paper/slides/motion && npm install
+cd paper/slides/motion && npm install && bash tools/subset_fonts.sh
 npx remotion render src/index.ts Title ../media/01_title.mp4 --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Scan  ../media/03_scan.mp4  --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=18 --muted

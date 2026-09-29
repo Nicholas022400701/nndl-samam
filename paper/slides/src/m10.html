@@ -1,20 +1,20 @@
 <!-- ============ 10 · R1 · checkpoint metadata ============ -->
 <section class="slide v2" data-t="zoom" data-time="0:30" data-speaker="Speaker 2">
   <span class="tag">R1</span>
-  <header class="sh"><h2>Released weights ≠ paper hyper-parameters</h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02）checkpoint_metadata；paper/paper_facts.md §9 -->
+  <header class="sh"><h2>Released weights ≠ paper hyper-parameters</h2></header><!-- src: results/r3/REPORT_LAB.md §5 (lab-lynx-02) checkpoint_metadata; paper/paper_facts.md §9 -->
   <div class="body cols" style="grid-template-columns:1160px 1fr;gap:56px">
     <table class="t">
       <thead><tr><th>Field</th><th>Paper</th><th>x8 ckpt</th><th>x4 ckpt</th></tr></thead>
       <tbody>
-        <tr class="frag"><td>Iterations</td><td class="n">1,000,000</td><td class="n"><span class="cu" data-v="200000" data-d="0">200000</span></td><td class="n"><span class="cu" data-v="400000" data-d="0">400000</span></td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step（七个计数器全等）；论文 1M paper_facts.md §9 -->
+        <tr class="frag"><td>Iterations</td><td class="n">1,000,000</td><td class="n"><span class="cu" data-v="200000" data-d="0">200000</span></td><td class="n"><span class="cu" data-v="400000" data-d="0">400000</span></td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step (all seven counters equal); paper 1M in paper_facts.md §9 -->
         <tr class="frag"><td>Batch</td><td class="n">8</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5 -->
-        <tr class="frag"><td>Loss weights</td><td class="n">10/1/1/50</td><td class="n">7/7/70/1</td><td class="n">style 10</td></tr><!-- src: λ s / c / id1 / id2：paper_facts.md §9；REPORT_LAB.md §5（x4 其余项见报告） -->
-        <tr class="frag"><td>Patch</td><td class="n">4×</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5；论文 4×（记号） -->
+        <tr class="frag"><td>Loss weights</td><td class="n">10/1/1/50</td><td class="n">7/7/70/1</td><td class="n">style 10</td></tr><!-- src: λ s / c / id1 / id2: paper_facts.md §9; REPORT_LAB.md §5 (remaining x4 fields in the report) -->
+        <tr class="frag"><td>Patch</td><td class="n">4×</td><td class="n">8</td><td class="n">4</td></tr><!-- src: REPORT_LAB.md §5; paper 4× (notation) -->
       </tbody>
     </table>
-    <div class="kpi"><div class="k ink frag"><div class="v" style="font-size:96px;line-height:1.05;white-space:normal">2 same<br>6 differ</div><div class="l">of 8 fields, x8 vs paper</div></div></div><!-- src: REPORT_LAB.md §5 与论文 8 项对照：x8 同 2 异 6，x4 同 3 异 5 -->
+    <div class="kpi"><div class="k ink frag"><div class="v" style="font-size:96px;line-height:1.05;white-space:normal">2 same<br>6 differ</div><div class="l">of 8 fields, x8 vs paper</div></div></div><!-- src: REPORT_LAB.md §5 vs the paper, 8 fields: x8 2 same · 6 differ, x4 3 same · 5 differ -->
   </div>
-  <div class="lim">Config differs; whether it explains the gap: undecided</div><!-- src: 作战室 §7 00:1xZ 口径（定）③ -->
+  <div class="lim">Config differs; whether it explains the gap: undecided</div><!-- src: war room §7 00:1xZ settled wording (final) (3) -->
   <p class="src">src: results/r3/REPORT_LAB.md · paper/paper_facts.md · Appendix A4</p>
   <aside class="notes"><ul><li>Cue: Lightning checkpoints store every argparse value — x8 200k steps, x4 400k, paper says 1M; loss weights 7/7/70/1 vs 10/1/1/50.</li><li>Two layers: the config gap is a fact; whether it explains the metric gap is undecided (and unnecessary under the 256² variant). No judgement of the authors.</li></ul></aside>
 </section>

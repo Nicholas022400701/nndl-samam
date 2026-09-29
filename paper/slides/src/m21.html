@@ -1,16 +1,16 @@
 <!-- ============ 21 · Process / methodology ============ -->
 <section class="slide v2" data-t="wipe-diag" data-time="0:40" data-speaker="Speaker 5">
   <span class="tag">Process</span>
-  <header class="sh"><h2>Pre-registered criteria, audit trail, root causes</h2></header><!-- src: 作战室 §7 预注册 / 调度链 / tern-01 根因条目（去平台化：不提平台 / 账号 / 配额） -->
+  <header class="sh"><h2>Pre-registered criteria, audit trail, root causes</h2></header><!-- src: war room §7 pre-registration / scheduler-chain / tern-01 root-cause entries (platform-neutral: no platform, account or quota names) -->
   <div class="body cols" style="grid-template-columns:640px 1fr;gap:56px">
-    <div class="kpi"><div class="k ink frag"><div class="v">≈40</div><div class="l">GPU-hours on one T4 · 44 jobs</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py：44 个 GPU 作业 40.147 h（40 完成 / 2 时间盒 / 2 失败） -->
+    <div class="kpi"><div class="k ink frag"><div class="v">≈40</div><div class="l">GPU-hours on one T4 · 44 jobs</div></div></div><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py: 44 GPU jobs 40.147 h (40 completed / 2 time-boxed / 2 failed) -->
     <ul class="l mid" style="margin-top:14px">
-      <li class="frag">Criteria committed before results; (c) downgraded, not re-cut</li><!-- src: 作战室 §7 预注册条目（seed_pair.py、quartz-04/05 CRITERIA、abl_e2_plot.py 在出数前进 git） -->
-      <li class="frag">Scheduler: single writer, idempotent write-back, raw in git</li><!-- src: 作战室 §7 调度链条目：cron 顶掉后继 17:45Z、45 min 空转、state.json 1.27 MB → 单写者 + 幂等写回 -->
-      <li class="frag">Root cause: upstream import sets CUDA_VISIBLE_DEVICES</li><!-- src: 作战室 §7 21:2x–21:4xZ tern-01 根因（C fe203fd）：models/transformer.py 第 11 行 os.environ["CUDA_VISIBLE_DEVICES"]="2, 3"，torch 2.10 device_count()=0 -->
+      <li class="frag">Criteria committed before results; (c) downgraded, not re-cut</li><!-- src: war room §7 pre-registration entries (seed_pair.py, quartz-04/05 CRITERIA, abl_e2_plot.py committed before the numbers existed) -->
+      <li class="frag">Scheduler: single writer, idempotent write-back, raw in git</li><!-- src: war room §7 scheduler-chain entries: cron pre-empted its successor at 17:45Z, 45 min idle, state.json 1.27 MB → single writer + idempotent write-back -->
+      <li class="frag">Root cause: upstream import sets CUDA_VISIBLE_DEVICES</li><!-- src: war room §7 21:2x–21:4xZ tern-01 root cause (C fe203fd): models/transformer.py line 11 os.environ["CUDA_VISIBLE_DEVICES"]="2, 3", torch 2.10 device_count()=0 -->
     </ul>
   </div>
-  <div class="lim">Every number: slide → results/*.md → raw/…/summary.json → job log</div><!-- src: 仓库结构 results/r1|r2|r3/raw/<slug>/summary.json；作战室 §7 时间戳 -->
+  <div class="lim">Every number: slide → results/*.md → raw/…/summary.json → job log</div><!-- src: repository layout results/r1|r2|r3/raw/<slug>/summary.json; war room §7 timestamps -->
   <p class="src">src: orch/state.json · tools/gpu_hours.py · results/*/raw/</p>
   <aside class="notes"><ul><li>Cue: criteria went into git before the numbers — that is why (c) was downgraded instead of re-cut. Scheduler incidents (a dropped cron follower, 45 min idle GPU, a 1.27 MB state file) became single-writer + idempotent write-back.</li><li>Root cause worth 20 s: upstream StyTR² sets CUDA_VISIBLE_DEVICES="2, 3" at import, so torch saw zero GPUs; fix = save / restore the variable and assert a GPU.</li></ul></aside>
 </section>

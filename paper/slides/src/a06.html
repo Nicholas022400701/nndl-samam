@@ -1,7 +1,7 @@
 <!-- ============ A6 · effective receptive field table ============ -->
 <section class="slide" data-t="box-iris">
   <span class="tag">A6 · R2</span>
-  <header class="sh"><h2>Effective receptive field: side of the centred square holding 50% / 99% of gradient mass</h2></header><!-- src: mech/results.md @18a2bf2 ERF 表；mech/figs/erf_cdf.svg、erf_r512.svg、erf_r256.svg -->
+  <header class="sh"><h2>Effective receptive field: side of the centred square holding 50% / 99% of gradient mass</h2></header><!-- src: mech/results.md @18a2bf2 ERF table; mech/figs/erf_cdf.svg, erf_r512.svg, erf_r256.svg -->
   <div class="body cols" style="grid-template-columns:1fr 640px;gap:28px">
     <table class="t" style="font-size:27px">
       <thead><tr><th>Tap</th><th>256² · 50%</th><th>256² · 99%</th><th>512² · 50%</th><th>512² · 99%</th></tr></thead>
@@ -18,7 +18,7 @@
     </table>
     <div>
       <div class="box" style="font-size:25px;line-height:1.35"><b>Three shapes</b>: VGG = compact blob, input-independent (57 px). SaMam = sharp peak + cross-shaped streaks along the four scan directions (anisotropic). StyTR² = sharp peak + near-uniform floor (isotropic attention). The 99% side of both SaMam and StyTR² doubles when the input doubles: global, but sparse — half of the mass sits within a few dozen pixels.</div>
-      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Measured from the input-gradient magnitude at the output centre; values in input pixels. Describes shape and scale only — no "shape → quality" causal claim.<!-- src: mech/results.md 方法段 --></div>
+      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Measured from the input-gradient magnitude at the output centre; values in input pixels. Describes shape and scale only — no "shape → quality" causal claim.<!-- src: mech/results.md method section --></div>
     </div>
   </div>
   <p class="qual">Figures: mech/figs/erf_cdf.svg (slide 11), erf_r512.svg / erf_r256.svg (heat maps).</p>
