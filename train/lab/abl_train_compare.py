@@ -133,17 +133,17 @@ tag = f'abl_{a.tag}_train'
 open(os.path.join(O, tag + '.md'), 'w').write('\n'.join(L) + '\n'); json.dump(out, open(os.path.join(O, tag + '.json'), 'w'), ensure_ascii=False, indent=1)
 try:
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    matplotlib.rcParams['font.family'] = ['Noto Sans SC', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
+    matplotlib.rcParams['font.family'] = ['Arial', 'Liberation Sans', 'DejaVu Sans']; matplotlib.rcParams['axes.unicode_minus'] = False
     def smooth(rows, k, w=100):
         v = [r[k] for r in rows]; return [st.mean(v[max(0, i - w + 1):i + 1]) for i in range(len(v))]
     fig, axs = plt.subplots(1, 4, figsize=(19, 4.2))
     for ax, (k, name) in zip(axs, LOSS):
         for s in BASE:
-            if f'base_s{s}' in REF: y = smooth(REF[f'base_s{s}']['rows'], k); ax.plot(range(len(y)), y, color='C0', ls=['-', '--', ':'][s], lw=1.0, label=REF[f'base_s{s}']['label'])
-        if 'same_account' in REF: y = smooth(REF['same_account']['rows'], k); ax.plot(range(len(y)), y, color='C4', lw=1.0, label=REF['same_account']['label'])
-        for i, v in enumerate(CTX.values()): y = smooth(v['rows'], k); ax.plot(range(len(y)), y, color='C7', ls=['-', '--', ':'][i % 3], lw=.8, label=v['label'])
-        y = smooth(X, k); ax.plot(range(len(y)), y, color='C1', lw=1.6, label=a.label)
-        ax.set_title(f'{name}（100 步滑动均值）'); ax.set_xlabel('step'); ax.grid(alpha=.3); ax.legend(fontsize=6)
+            if f'base_s{s}' in REF: y = smooth(REF[f'base_s{s}']['rows'], k); ax.plot(range(0, len(y), 4), y[::4], color='C0', ls=['-', '--', ':'][s], lw=1.0, label=f'baseline s{s} (run {BASE[s]})')
+        if 'same_account' in REF: y = smooth(REF['same_account']['rows'], k); ax.plot(range(0, len(y), 4), y[::4], color='C4', lw=1.0, label=f'seed-{a.seed} reference run {SAME_ACCOUNT[a.seed][0]} (identity on until step {SAME_ACCOUNT[a.seed][1]})')
+        for i, v in enumerate(CTX.values()): y = smooth(v['rows'], k); ax.plot(range(0, len(y), 4), y[::4], color='C7', ls=['-', '--', ':'][i % 3], lw=.8, label=v['label'])
+        y = smooth(X, k); ax.plot(range(0, len(y), 4), y[::4], color='C1', lw=1.6, label={'a': '(a) zigzag→raster scan', 'b': '(b) no LoE'}.get(a.tag, a.label))
+        ax.set_title(f'{name} (100-step running mean)'); ax.set_xlabel('training step'); ax.grid(alpha=.3); ax.legend(fontsize=6)
         if k == 'loss_style': ax.set_yscale('log')
     fig.tight_layout(); fig.savefig(os.path.join(O, tag + '_curves.svg')); print('curves saved')
 except Exception as e:
