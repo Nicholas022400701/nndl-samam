@@ -1,0 +1,153 @@
+{
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "kind": "slide-video",
+ "section": "s20",
+ "slide_index": 19,
+ "src": "exception_cows_rococo_grid.mp4",
+ "duration_s": 9,
+ "from_load": false,
+ "1_first_frame_ms": {
+  "log_first_entry": 11,
+  "first_shot_with_currentTime_gt_0_ms": 53,
+  "events": {
+   "loadeddata": -3815,
+   "vid_has": null,
+   "playing": 11,
+   "first_frame_presented": 182,
+   "first_frame_mediaTime": 0.1
+  },
+  "blank": {
+   "baseline_luma": 58.5,
+   "first_nonblank_ms_from_active": null,
+   "first_nonblank_mediaTime": null,
+   "video_visible_from_ms": 11,
+   "blank_visible_ms": null,
+   "blank_over_500ms": false,
+   "samples": 70
+  },
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   23.3,
+   15.66,
+   6.22,
+   4.36,
+   2.7,
+   6.39,
+   6.09,
+   7.61,
+   7.56,
+   7.92,
+   8.04,
+   7.69,
+   7.2,
+   12.72
+  ],
+  "currentTime_monotonic": true,
+  "shots_with_new_frame": 14,
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "none",
+  "muted": true,
+  "loop": true,
+  "playsinline": true,
+  "preload": "auto",
+  "poster": "media/exception_cows_rococo_grid.svg",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 74.66667175292969,
+   "y": 18.666667938232422,
+   "w": 1130.666748046875,
+   "h": 636
+  },
+  "frame": {
+   "x": 69.33333587646484,
+   "y": 13.333333969116211,
+   "w": 1141.3333740234375,
+   "h": 646.6666870117188
+  },
+  "aspect": 1.7778,
+  "inside_frame": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "contain",
+  "crop": null,
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 8534,
+    "currentTime": 8.533,
+    "luma": 58.4,
+    "std": 56.7,
+    "diff_prev": 12.33
+   },
+   {
+    "ms": 8734,
+    "currentTime": 8.733,
+    "luma": 58.5,
+    "std": 56.9,
+    "diff_prev": 7.6
+   },
+   {
+    "ms": 8934,
+    "currentTime": 8.934,
+    "luma": 58.4,
+    "std": 56.8,
+    "diff_prev": 5.09
+   },
+   {
+    "ms": 9133,
+    "currentTime": 0.021,
+    "luma": 58.4,
+    "std": 56.7,
+    "diff_prev": 13.43
+   },
+   {
+    "ms": 9333,
+    "currentTime": 0.221,
+    "luma": 58.5,
+    "std": 56.7,
+    "diff_prev": 7.93
+   },
+   {
+    "ms": 9537,
+    "currentTime": 0.425,
+    "luma": 58.4,
+    "std": 56.8,
+    "diff_prev": 6.47
+   }
+  ],
+  "loop_reached": true,
+  "black_frames": 0,
+  "seek_gap_ms": 1,
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "pause_currentTime": 0.567205,
+  "return_paused": false,
+  "return_currentTime": 0.867,
+  "return_settled_currentTime": 1.638742,
+  "return_from_zero": true,
+  "pass": true
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": true
+}

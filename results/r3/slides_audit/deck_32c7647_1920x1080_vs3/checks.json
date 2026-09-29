@@ -1,0 +1,168 @@
+{
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "kind": "vid",
+ "section": "s8",
+ "slide_index": 7,
+ "src": "06_chain.mp4",
+ "duration_s": 12,
+ "from_load": false,
+ "1_first_frame_ms": {
+  "log_first_entry": null,
+  "first_shot_with_currentTime_gt_0_ms": 65,
+  "events": {
+   "loadeddata": -3908,
+   "vid_has": -3908,
+   "playing": 12,
+   "first_frame_presented": 58,
+   "first_frame_mediaTime": 0.033333
+  },
+  "blank": {
+   "baseline_luma": 216.1,
+   "first_nonblank_ms_from_active": null,
+   "first_nonblank_mediaTime": null,
+   "video_visible_from_ms": 12,
+   "blank_visible_ms": null,
+   "blank_over_500ms": false,
+   "samples": 198
+  },
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   20.67,
+   4.52,
+   0.0,
+   0.0,
+   0.0,
+   3.0,
+   3.42,
+   2.7,
+   0.38,
+   0.29,
+   0.03,
+   0.73,
+   0.59,
+   2.56,
+   2.41
+  ],
+  "currentTime_monotonic": true,
+  "shots_with_new_frame": 7,
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "auto",
+  "muted": true,
+  "loop": true,
+  "playsinline": true,
+  "preload": "auto",
+  "poster": "assets/poster_06.svg",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 80,
+   "y": 297.03125,
+   "w": 1760,
+   "h": 504
+  },
+  "frame": {
+   "x": 72,
+   "y": 289.03125,
+   "w": 1776,
+   "h": 520
+  },
+  "aspect": 3.4921,
+  "inside_frame": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "cover",
+  "crop": {
+   "object_fit": "cover",
+   "object_position": "50% 50%",
+   "box_aspect": 3.492,
+   "visible_source_x": [
+    0,
+    1920
+   ],
+   "visible_source_y": [
+    265,
+    815
+   ],
+   "crop_fraction": 0.491
+  },
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 11540,
+    "currentTime": 11.537,
+    "luma": 206.7,
+    "std": 78.1,
+    "diff_prev": 23.04
+   },
+   {
+    "ms": 11740,
+    "currentTime": 11.737,
+    "luma": 206.7,
+    "std": 78.1,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 11940,
+    "currentTime": 11.937,
+    "luma": 206.7,
+    "std": 78.1,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 12139,
+    "currentTime": 0.101,
+    "luma": 235.7,
+    "std": 29.4,
+    "diff_prev": 29.5
+   },
+   {
+    "ms": 12339,
+    "currentTime": 0.3,
+    "luma": 235.7,
+    "std": 29.4,
+    "diff_prev": 0.0
+   },
+   {
+    "ms": 12539,
+    "currentTime": 0.501,
+    "luma": 235.7,
+    "std": 29.4,
+    "diff_prev": 0.0
+   }
+  ],
+  "loop_reached": true,
+  "black_frames": 0,
+  "seek_gap_ms": 35,
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "pause_currentTime": 0.586334,
+  "return_paused": false,
+  "return_currentTime": 1.598,
+  "return_settled_currentTime": 2.292334,
+  "return_from_zero": false,
+  "pass": false,
+  "note": "deck engine playVideos() resumes at the paused position (no currentTime reset)"
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": false
+}

@@ -1,0 +1,154 @@
+{
+ "viewport": {
+  "width": 1280,
+  "height": 720
+ },
+ "kind": "slide-video",
+ "section": null,
+ "slide_index": 1,
+ "src": "typical_dog_naive_art_primitivism_grid.mp4",
+ "duration_s": 9,
+ "from_load": false,
+ "1_first_frame_ms": {
+  "log_first_entry": 18,
+  "first_shot_with_currentTime_gt_0_ms": 56,
+  "events": {
+   "loadeddata": -1175,
+   "vid_has": null,
+   "playing": 18,
+   "first_frame_presented": 193,
+   "first_frame_mediaTime": 0.1
+  },
+  "blank": {
+   "baseline_luma": 74,
+   "first_nonblank_ms_from_active": null,
+   "first_nonblank_mediaTime": null,
+   "video_visible_from_ms": 18,
+   "blank_visible_ms": null,
+   "blank_over_500ms": false,
+   "samples": 69
+  },
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   43.71,
+   28.96,
+   21.67,
+   14.59,
+   16.66,
+   17.61,
+   17.04,
+   21.27,
+   20.9,
+   18.44,
+   21.42,
+   21.96,
+   25.06,
+   16.34,
+   27.57
+  ],
+  "currentTime_monotonic": true,
+  "shots_with_new_frame": 15,
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "none",
+  "muted": true,
+  "loop": true,
+  "playsinline": true,
+  "preload": "auto",
+  "poster": "../../../paper/slides/media/typical_dog_naive_art_primitivism_grid.svg",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 128,
+   "y": 82.796875,
+   "w": 1024,
+   "h": 576.015625
+  },
+  "frame": {
+   "x": 128,
+   "y": 82.796875,
+   "w": 1024,
+   "h": 576.015625
+  },
+  "aspect": 1.7777,
+  "inside_frame": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "contain",
+  "crop": null,
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 8537,
+    "currentTime": 8.537,
+    "luma": 76.1,
+    "std": 70.7,
+    "diff_prev": 27.26
+   },
+   {
+    "ms": 8737,
+    "currentTime": 8.736,
+    "luma": 76.0,
+    "std": 70.2,
+    "diff_prev": 20.77
+   },
+   {
+    "ms": 8937,
+    "currentTime": 8.936,
+    "luma": 75.8,
+    "std": 69.9,
+    "diff_prev": 18.1
+   },
+   {
+    "ms": 9140,
+    "currentTime": 0.018,
+    "luma": 74.1,
+    "std": 69.7,
+    "diff_prev": 27.67
+   },
+   {
+    "ms": 9345,
+    "currentTime": 0.223,
+    "luma": 74.2,
+    "std": 69.6,
+    "diff_prev": 19.5
+   },
+   {
+    "ms": 9537,
+    "currentTime": 0.415,
+    "luma": 73.9,
+    "std": 70.0,
+    "diff_prev": 23.16
+   }
+  ],
+  "loop_reached": true,
+  "black_frames": 0,
+  "seek_gap_ms": 1,
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "pause_currentTime": 0.525711,
+  "return_paused": false,
+  "return_currentTime": 0.844,
+  "return_settled_currentTime": 1.560685,
+  "return_from_zero": true,
+  "pass": true
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": true
+}
