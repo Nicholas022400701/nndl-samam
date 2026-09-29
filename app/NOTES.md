@@ -236,3 +236,9 @@
   - **slides_bundle_v2.zip 同名重打**（旧包 570544b9… 未交付，备份 `/data/tmp/bak/slides_bundle_v2_0e6feb3.zip`）：`build_bundle.py tree_443883c.json 443883c` → `results/r3/slides_bundle_v2.zip` **35,654,964 B，sha256 fd4b36b5bd26ce4f067bbc1ac50399d74a8d725102184d872c99096d4056e252**，86 条目 = BUNDLE_README.md（6,410 B，记 443883c；Audit 节说明视频页审核来自 0e6feb3、39 页 pass 在 443883c 重跑）+ SHA256SUMS（85 条；解压后 `sha256sum -c` 85 OK）+ slides/ = paper/slides@443883c 79 文件 + 5 支 mp4（sha256 与上轮相同；mp4 与 SHA256SUMS STORED，其余 DEFLATED）；index.html blob b1817e5，CJK 0，Kaggle/账号词 0（check_forbidden 命中的只有 p1 作者名、SCRIPT 讲者表、`<!-- src -->` 里的作业 slug st-r2/st-r3，均与上轮相同）。README 副本入仓 `results/r3/slides_bundle_v2.README.md`。
   - 战情室：§8 R3 效率基准条的 0.233 协调者 08:0xZ 已自己改成 0.229；我只改 §6 C 板 v2 项里剩下那处（加注）并各加一条「口径改正 + v2 收官 / v2 收官（443883c）」。
 
+
+### 08:3x–09:1xZ 左上角人脸碎片核实（协调者转达的发现；只核实不改交付物；全程 CPU，不占 GPU）
+- 现象：cows × Rococo 的 SaMam / SaMam+blend 帧左上角 x 0–50、y 12–140 有一块肤色碎片：眼 (5–38, 18–32)、鼻孔 (12–30, 74–82)、嘴 (10–35, 93–102)、面颊边缘 x≈45；30/30 帧都有且位置不动；input 是草地，StyTR² / AdaIN 30 帧无。
+- 做法（`app/lab/leakage_check.py`）：① 风格图（512 风格池同名 jpg）与帧在 10 px 网格上人工读地标，出并排图 + 按地标比例缩放对齐版 + 水平翻转版；② 用 cows f0 碎片的「眼」高通模板在各帧左上 220×180 做 NCC，看分数与位置；③ 从视频作业输出用本地 CLI 拉另四个 Rococo cell 的 SaMam f0/5/10/15/20/25/29（+blend f15、input f0/15/29、dog/kite-surf 的 StyTR²/AdaIN f0/29）共 66 帧；④ 另两个风格 SaMam f15 × 5 cell 看整帧与左上角。
+- 事实：地标比例 帧/风格 = 横向 0.77–0.82、竖向 1.04–1.10（±0.1），布局与未翻转的观者右半张脸被左帧边切掉一致；眼模板 cows SaMam 30 帧 0.56/0.80/1.00 全在 (4–8, 20–22)，+blend 同；StyTR² ≤0.35、AdaIN ≤0.27、input ≤0.20 且不在该位置；kite-surf 6/7 帧、blackswan 3/7（f20 起）、dog 4/7（f29 0.87 清晰，其余弱）、camel 0/7，凡出现都在同一像素位置；Cubism / Naive 无可辨认物体。风格图整脸/单眼多尺度模板匹配不具区分力（控制帧也 0.45–0.6），弃用，只报人工地标。
+- 产出：`results/r3/video_leakage.md`（事实报告，不下机制结论）、`results/r3/video_leakage/`（总图 `fig_leakage_summary.png` 3162×3544 + 4 张分图 + 30 帧接触表 + `leakage_numbers.json`；仓内文本版 `fig_leakage_summary.svg` / `panel_A_identity.svg` / `panel_B_rococo_cells.svg`）。拉取的 66 帧与 3 张风格图留在共享机 `/data/tmp/leak/`，未入仓。

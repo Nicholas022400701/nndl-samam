@@ -1,0 +1,1652 @@
+{
+ "eye_box_frame_px": [
+  4,
+  22,
+  60,
+  62
+ ],
+ "search_region": [
+  0,
+  0,
+  220,
+  180
+ ],
+ "landmarks": {
+  "eye_centre": {
+   "style": [
+    325,
+    182
+   ],
+   "frame": [
+    22,
+    25
+   ]
+  },
+  "eye_span_x": {
+   "style": [
+    305,
+    345
+   ],
+   "frame": [
+    5,
+    38
+   ]
+  },
+  "nostrils_centre": {
+   "style": [
+    313,
+    230
+   ],
+   "frame": [
+    21,
+    78
+   ]
+  },
+  "mouth_centre": {
+   "style": [
+    300,
+    252
+   ],
+   "frame": [
+    22,
+    98
+   ]
+  },
+  "cheek_edge": {
+   "style": [
+    355,
+    200
+   ],
+   "frame": [
+    45,
+    45
+   ]
+  }
+ },
+ "eye_ncc": {
+  "cows/samam/f0": [
+   1.0,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f1": [
+   0.82,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f2": [
+   0.815,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f3": [
+   0.693,
+   [
+    7,
+    22
+   ]
+  ],
+  "cows/samam/f4": [
+   0.777,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f5": [
+   0.883,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f6": [
+   0.8,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f7": [
+   0.723,
+   [
+    8,
+    22
+   ]
+  ],
+  "cows/samam/f8": [
+   0.562,
+   [
+    9,
+    23
+   ]
+  ],
+  "cows/samam/f9": [
+   0.803,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f10": [
+   0.878,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f11": [
+   0.875,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f12": [
+   0.887,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f13": [
+   0.906,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f14": [
+   0.878,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f15": [
+   0.675,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f16": [
+   0.652,
+   [
+    6,
+    22
+   ]
+  ],
+  "cows/samam/f17": [
+   0.628,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f18": [
+   0.706,
+   [
+    8,
+    22
+   ]
+  ],
+  "cows/samam/f19": [
+   0.891,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f20": [
+   0.805,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f21": [
+   0.624,
+   [
+    8,
+    22
+   ]
+  ],
+  "cows/samam/f22": [
+   0.586,
+   [
+    6,
+    22
+   ]
+  ],
+  "cows/samam/f23": [
+   0.845,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f24": [
+   0.901,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f25": [
+   0.581,
+   [
+    4,
+    21
+   ]
+  ],
+  "cows/samam/f26": [
+   0.663,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam/f27": [
+   0.7,
+   [
+    7,
+    22
+   ]
+  ],
+  "cows/samam/f28": [
+   0.65,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam/f29": [
+   0.933,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f0": [
+   1.0,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f1": [
+   0.758,
+   [
+    3,
+    22
+   ]
+  ],
+  "cows/samam+blend/f2": [
+   0.813,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f3": [
+   0.704,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f4": [
+   0.759,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f5": [
+   0.862,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f6": [
+   0.856,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f7": [
+   0.737,
+   [
+    3,
+    23
+   ]
+  ],
+  "cows/samam+blend/f8": [
+   0.607,
+   [
+    8,
+    23
+   ]
+  ],
+  "cows/samam+blend/f9": [
+   0.748,
+   [
+    4,
+    23
+   ]
+  ],
+  "cows/samam+blend/f10": [
+   0.891,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f11": [
+   0.886,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f12": [
+   0.894,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam+blend/f13": [
+   0.902,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam+blend/f14": [
+   0.887,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f15": [
+   0.78,
+   [
+    4,
+    20
+   ]
+  ],
+  "cows/samam+blend/f16": [
+   0.687,
+   [
+    5,
+    22
+   ]
+  ],
+  "cows/samam+blend/f17": [
+   0.694,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f18": [
+   0.693,
+   [
+    6,
+    22
+   ]
+  ],
+  "cows/samam+blend/f19": [
+   0.887,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f20": [
+   0.838,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f21": [
+   0.539,
+   [
+    3,
+    22
+   ]
+  ],
+  "cows/samam+blend/f22": [
+   0.626,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f23": [
+   0.797,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f24": [
+   0.812,
+   [
+    3,
+    22
+   ]
+  ],
+  "cows/samam+blend/f25": [
+   0.628,
+   [
+    0,
+    22
+   ]
+  ],
+  "cows/samam+blend/f26": [
+   0.664,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f27": [
+   0.66,
+   [
+    4,
+    23
+   ]
+  ],
+  "cows/samam+blend/f28": [
+   0.711,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/samam+blend/f29": [
+   0.855,
+   [
+    4,
+    22
+   ]
+  ],
+  "cows/stytr2/f0": [
+   0.273,
+   [
+    137,
+    74
+   ]
+  ],
+  "cows/stytr2/f1": [
+   0.267,
+   [
+    61,
+    125
+   ]
+  ],
+  "cows/stytr2/f2": [
+   0.251,
+   [
+    129,
+    74
+   ]
+  ],
+  "cows/stytr2/f3": [
+   0.349,
+   [
+    121,
+    75
+   ]
+  ],
+  "cows/stytr2/f4": [
+   0.257,
+   [
+    53,
+    124
+   ]
+  ],
+  "cows/stytr2/f5": [
+   0.274,
+   [
+    109,
+    80
+   ]
+  ],
+  "cows/stytr2/f6": [
+   0.242,
+   [
+    108,
+    80
+   ]
+  ],
+  "cows/stytr2/f7": [
+   0.249,
+   [
+    144,
+    129
+   ]
+  ],
+  "cows/stytr2/f8": [
+   0.311,
+   [
+    101,
+    83
+   ]
+  ],
+  "cows/stytr2/f9": [
+   0.313,
+   [
+    108,
+    82
+   ]
+  ],
+  "cows/stytr2/f10": [
+   0.284,
+   [
+    108,
+    82
+   ]
+  ],
+  "cows/stytr2/f11": [
+   0.281,
+   [
+    125,
+    100
+   ]
+  ],
+  "cows/stytr2/f12": [
+   0.302,
+   [
+    125,
+    100
+   ]
+  ],
+  "cows/stytr2/f13": [
+   0.296,
+   [
+    125,
+    100
+   ]
+  ],
+  "cows/stytr2/f14": [
+   0.271,
+   [
+    109,
+    82
+   ]
+  ],
+  "cows/stytr2/f15": [
+   0.264,
+   [
+    38,
+    128
+   ]
+  ],
+  "cows/stytr2/f16": [
+   0.284,
+   [
+    126,
+    140
+   ]
+  ],
+  "cows/stytr2/f17": [
+   0.262,
+   [
+    144,
+    68
+   ]
+  ],
+  "cows/stytr2/f18": [
+   0.271,
+   [
+    104,
+    74
+   ]
+  ],
+  "cows/stytr2/f19": [
+   0.288,
+   [
+    114,
+    93
+   ]
+  ],
+  "cows/stytr2/f20": [
+   0.297,
+   [
+    112,
+    93
+   ]
+  ],
+  "cows/stytr2/f21": [
+   0.274,
+   [
+    104,
+    93
+   ]
+  ],
+  "cows/stytr2/f22": [
+   0.299,
+   [
+    103,
+    93
+   ]
+  ],
+  "cows/stytr2/f23": [
+   0.286,
+   [
+    99,
+    92
+   ]
+  ],
+  "cows/stytr2/f24": [
+   0.285,
+   [
+    93,
+    92
+   ]
+  ],
+  "cows/stytr2/f25": [
+   0.273,
+   [
+    70,
+    74
+   ]
+  ],
+  "cows/stytr2/f26": [
+   0.314,
+   [
+    84,
+    92
+   ]
+  ],
+  "cows/stytr2/f27": [
+   0.244,
+   [
+    61,
+    74
+   ]
+  ],
+  "cows/stytr2/f28": [
+   0.223,
+   [
+    77,
+    140
+   ]
+  ],
+  "cows/stytr2/f29": [
+   0.248,
+   [
+    45,
+    80
+   ]
+  ],
+  "cows/adain/f0": [
+   0.202,
+   [
+    51,
+    1
+   ]
+  ],
+  "cows/adain/f1": [
+   0.21,
+   [
+    99,
+    140
+   ]
+  ],
+  "cows/adain/f2": [
+   0.214,
+   [
+    92,
+    140
+   ]
+  ],
+  "cows/adain/f3": [
+   0.229,
+   [
+    92,
+    140
+   ]
+  ],
+  "cows/adain/f4": [
+   0.218,
+   [
+    36,
+    0
+   ]
+  ],
+  "cows/adain/f5": [
+   0.206,
+   [
+    137,
+    94
+   ]
+  ],
+  "cows/adain/f6": [
+   0.251,
+   [
+    32,
+    0
+   ]
+  ],
+  "cows/adain/f7": [
+   0.228,
+   [
+    28,
+    2
+   ]
+  ],
+  "cows/adain/f8": [
+   0.22,
+   [
+    24,
+    3
+   ]
+  ],
+  "cows/adain/f9": [
+   0.267,
+   [
+    23,
+    4
+   ]
+  ],
+  "cows/adain/f10": [
+   0.192,
+   [
+    57,
+    131
+   ]
+  ],
+  "cows/adain/f11": [
+   0.201,
+   [
+    134,
+    94
+   ]
+  ],
+  "cows/adain/f12": [
+   0.218,
+   [
+    162,
+    130
+   ]
+  ],
+  "cows/adain/f13": [
+   0.23,
+   [
+    22,
+    7
+   ]
+  ],
+  "cows/adain/f14": [
+   0.237,
+   [
+    153,
+    140
+   ]
+  ],
+  "cows/adain/f15": [
+   0.197,
+   [
+    86,
+    121
+   ]
+  ],
+  "cows/adain/f16": [
+   0.203,
+   [
+    164,
+    124
+   ]
+  ],
+  "cows/adain/f17": [
+   0.196,
+   [
+    20,
+    0
+   ]
+  ],
+  "cows/adain/f18": [
+   0.237,
+   [
+    159,
+    122
+   ]
+  ],
+  "cows/adain/f19": [
+   0.228,
+   [
+    69,
+    140
+   ]
+  ],
+  "cows/adain/f20": [
+   0.23,
+   [
+    150,
+    122
+   ]
+  ],
+  "cows/adain/f21": [
+   0.256,
+   [
+    60,
+    140
+   ]
+  ],
+  "cows/adain/f22": [
+   0.213,
+   [
+    141,
+    122
+   ]
+  ],
+  "cows/adain/f23": [
+   0.255,
+   [
+    136,
+    122
+   ]
+  ],
+  "cows/adain/f24": [
+   0.234,
+   [
+    48,
+    140
+   ]
+  ],
+  "cows/adain/f25": [
+   0.254,
+   [
+    126,
+    122
+   ]
+  ],
+  "cows/adain/f26": [
+   0.235,
+   [
+    38,
+    140
+   ]
+  ],
+  "cows/adain/f27": [
+   0.206,
+   [
+    110,
+    40
+   ]
+  ],
+  "cows/adain/f28": [
+   0.198,
+   [
+    10,
+    48
+   ]
+  ],
+  "cows/adain/f29": [
+   0.218,
+   [
+    113,
+    123
+   ]
+  ],
+  "cows/input/f0": [
+   0.161,
+   [
+    116,
+    139
+   ]
+  ],
+  "cows/input/f1": [
+   0.158,
+   [
+    110,
+    138
+   ]
+  ],
+  "cows/input/f2": [
+   0.157,
+   [
+    106,
+    138
+   ]
+  ],
+  "cows/input/f3": [
+   0.162,
+   [
+    103,
+    139
+   ]
+  ],
+  "cows/input/f4": [
+   0.173,
+   [
+    34,
+    0
+   ]
+  ],
+  "cows/input/f5": [
+   0.201,
+   [
+    31,
+    0
+   ]
+  ],
+  "cows/input/f6": [
+   0.193,
+   [
+    29,
+    1
+   ]
+  ],
+  "cows/input/f7": [
+   0.186,
+   [
+    27,
+    1
+   ]
+  ],
+  "cows/input/f8": [
+   0.185,
+   [
+    24,
+    2
+   ]
+  ],
+  "cows/input/f9": [
+   0.189,
+   [
+    22,
+    3
+   ]
+  ],
+  "cows/input/f10": [
+   0.188,
+   [
+    20,
+    3
+   ]
+  ],
+  "cows/input/f11": [
+   0.19,
+   [
+    20,
+    4
+   ]
+  ],
+  "cows/input/f12": [
+   0.187,
+   [
+    21,
+    4
+   ]
+  ],
+  "cows/input/f13": [
+   0.191,
+   [
+    21,
+    4
+   ]
+  ],
+  "cows/input/f14": [
+   0.189,
+   [
+    21,
+    3
+   ]
+  ],
+  "cows/input/f15": [
+   0.192,
+   [
+    20,
+    1
+   ]
+  ],
+  "cows/input/f16": [
+   0.195,
+   [
+    20,
+    0
+   ]
+  ],
+  "cows/input/f17": [
+   0.161,
+   [
+    85,
+    139
+   ]
+  ],
+  "cows/input/f18": [
+   0.169,
+   [
+    82,
+    138
+   ]
+  ],
+  "cows/input/f19": [
+   0.161,
+   [
+    77,
+    138
+   ]
+  ],
+  "cows/input/f20": [
+   0.162,
+   [
+    73,
+    137
+   ]
+  ],
+  "cows/input/f21": [
+   0.167,
+   [
+    69,
+    137
+   ]
+  ],
+  "cows/input/f22": [
+   0.158,
+   [
+    95,
+    23
+   ]
+  ],
+  "cows/input/f23": [
+   0.161,
+   [
+    60,
+    137
+   ]
+  ],
+  "cows/input/f24": [
+   0.182,
+   [
+    164,
+    52
+   ]
+  ],
+  "cows/input/f25": [
+   0.179,
+   [
+    159,
+    52
+   ]
+  ],
+  "cows/input/f26": [
+   0.181,
+   [
+    155,
+    53
+   ]
+  ],
+  "cows/input/f27": [
+   0.185,
+   [
+    151,
+    54
+   ]
+  ],
+  "cows/input/f28": [
+   0.185,
+   [
+    147,
+    55
+   ]
+  ],
+  "cows/input/f29": [
+   0.18,
+   [
+    144,
+    57
+   ]
+  ],
+  "blackswan/samam/f0": [
+   0.282,
+   [
+    160,
+    117
+   ]
+  ],
+  "blackswan/samam/f5": [
+   0.3,
+   [
+    127,
+    115
+   ]
+  ],
+  "blackswan/samam/f10": [
+   0.307,
+   [
+    155,
+    43
+   ]
+  ],
+  "blackswan/samam/f15": [
+   0.378,
+   [
+    147,
+    107
+   ]
+  ],
+  "blackswan/samam/f20": [
+   0.705,
+   [
+    4,
+    21
+   ]
+  ],
+  "blackswan/samam/f25": [
+   0.681,
+   [
+    4,
+    21
+   ]
+  ],
+  "blackswan/samam/f29": [
+   0.593,
+   [
+    3,
+    20
+   ]
+  ],
+  "blackswan/input/f0": [
+   0.267,
+   [
+    160,
+    117
+   ]
+  ],
+  "blackswan/input/f15": [
+   0.374,
+   [
+    147,
+    107
+   ]
+  ],
+  "blackswan/input/f29": [
+   0.268,
+   [
+    49,
+    73
+   ]
+  ],
+  "blackswan/samam+blend/f15": [
+   0.392,
+   [
+    147,
+    107
+   ]
+  ],
+  "camel/samam/f0": [
+   0.296,
+   [
+    125,
+    136
+   ]
+  ],
+  "camel/samam/f5": [
+   0.263,
+   [
+    88,
+    140
+   ]
+  ],
+  "camel/samam/f10": [
+   0.224,
+   [
+    141,
+    22
+   ]
+  ],
+  "camel/samam/f15": [
+   0.221,
+   [
+    117,
+    27
+   ]
+  ],
+  "camel/samam/f20": [
+   0.216,
+   [
+    64,
+    20
+   ]
+  ],
+  "camel/samam/f25": [
+   0.241,
+   [
+    145,
+    104
+   ]
+  ],
+  "camel/samam/f29": [
+   0.257,
+   [
+    127,
+    103
+   ]
+  ],
+  "camel/input/f0": [
+   0.251,
+   [
+    125,
+    136
+   ]
+  ],
+  "camel/input/f15": [
+   0.217,
+   [
+    116,
+    27
+   ]
+  ],
+  "camel/input/f29": [
+   0.216,
+   [
+    126,
+    104
+   ]
+  ],
+  "camel/samam+blend/f15": [
+   0.24,
+   [
+    116,
+    27
+   ]
+  ],
+  "dog/samam/f0": [
+   0.277,
+   [
+    4,
+    21
+   ]
+  ],
+  "dog/samam/f5": [
+   0.466,
+   [
+    4,
+    21
+   ]
+  ],
+  "dog/samam/f10": [
+   0.305,
+   [
+    20,
+    17
+   ]
+  ],
+  "dog/samam/f15": [
+   0.335,
+   [
+    63,
+    11
+   ]
+  ],
+  "dog/samam/f20": [
+   0.337,
+   [
+    140,
+    133
+   ]
+  ],
+  "dog/samam/f25": [
+   0.404,
+   [
+    3,
+    22
+   ]
+  ],
+  "dog/samam/f29": [
+   0.865,
+   [
+    4,
+    22
+   ]
+  ],
+  "dog/input/f0": [
+   0.272,
+   [
+    95,
+    129
+   ]
+  ],
+  "dog/input/f15": [
+   0.341,
+   [
+    128,
+    9
+   ]
+  ],
+  "dog/input/f29": [
+   0.348,
+   [
+    84,
+    62
+   ]
+  ],
+  "dog/samam+blend/f15": [
+   0.341,
+   [
+    127,
+    9
+   ]
+  ],
+  "kite-surf/samam/f0": [
+   0.358,
+   [
+    13,
+    132
+   ]
+  ],
+  "kite-surf/samam/f5": [
+   0.704,
+   [
+    5,
+    21
+   ]
+  ],
+  "kite-surf/samam/f10": [
+   0.771,
+   [
+    8,
+    22
+   ]
+  ],
+  "kite-surf/samam/f15": [
+   0.738,
+   [
+    8,
+    21
+   ]
+  ],
+  "kite-surf/samam/f20": [
+   0.78,
+   [
+    6,
+    21
+   ]
+  ],
+  "kite-surf/samam/f25": [
+   0.497,
+   [
+    4,
+    21
+   ]
+  ],
+  "kite-surf/samam/f29": [
+   0.514,
+   [
+    4,
+    18
+   ]
+  ],
+  "kite-surf/input/f0": [
+   0.29,
+   [
+    13,
+    132
+   ]
+  ],
+  "kite-surf/input/f15": [
+   0.264,
+   [
+    44,
+    128
+   ]
+  ],
+  "kite-surf/input/f29": [
+   0.268,
+   [
+    5,
+    70
+   ]
+  ],
+  "kite-surf/samam+blend/f15": [
+   0.716,
+   [
+    7,
+    21
+   ]
+  ],
+  "dog/stytr2/f0": [
+   0.296,
+   [
+    5,
+    66
+   ]
+  ],
+  "dog/stytr2/f29": [
+   0.342,
+   [
+    116,
+    48
+   ]
+  ],
+  "dog/adain/f0": [
+   0.346,
+   [
+    41,
+    125
+   ]
+  ],
+  "dog/adain/f29": [
+   0.417,
+   [
+    16,
+    10
+   ]
+  ],
+  "kite-surf/stytr2/f0": [
+   0.362,
+   [
+    117,
+    140
+   ]
+  ],
+  "kite-surf/stytr2/f29": [
+   0.282,
+   [
+    4,
+    68
+   ]
+  ],
+  "kite-surf/adain/f0": [
+   0.395,
+   [
+    151,
+    26
+   ]
+  ],
+  "kite-surf/adain/f29": [
+   0.314,
+   [
+    152,
+    63
+   ]
+  ],
+  "blackswan/samam/Cubism/f15": [
+   0.397,
+   [
+    147,
+    107
+   ]
+  ],
+  "blackswan/samam/Naive Art/f15": [
+   0.361,
+   [
+    147,
+    107
+   ]
+  ],
+  "camel/samam/Cubism/f15": [
+   0.196,
+   [
+    88,
+    109
+   ]
+  ],
+  "camel/samam/Naive Art/f15": [
+   0.283,
+   [
+    74,
+    53
+   ]
+  ],
+  "cows/samam/Cubism/f15": [
+   0.195,
+   [
+    152,
+    44
+   ]
+  ],
+  "cows/samam/Naive Art/f15": [
+   0.249,
+   [
+    8,
+    85
+   ]
+  ],
+  "dog/samam/Cubism/f15": [
+   0.334,
+   [
+    125,
+    8
+   ]
+  ],
+  "dog/samam/Naive Art/f15": [
+   0.332,
+   [
+    63,
+    11
+   ]
+  ],
+  "kite-surf/samam/Cubism/f15": [
+   0.336,
+   [
+    30,
+    132
+   ]
+  ],
+  "kite-surf/samam/Naive Art/f15": [
+   0.318,
+   [
+    40,
+    128
+   ]
+  ]
+ },
+ "eye_ncc_summary_cows": {
+  "samam": {
+   "n": 30,
+   "min": 0.562,
+   "median": 0.803,
+   "max": 1.0,
+   "n_at_fragment_position": 30
+  },
+  "samam+blend": {
+   "n": 30,
+   "min": 0.539,
+   "median": 0.78,
+   "max": 1.0,
+   "n_at_fragment_position": 30
+  },
+  "stytr2": {
+   "n": 30,
+   "min": 0.223,
+   "median": 0.274,
+   "max": 0.349,
+   "n_at_fragment_position": 0
+  },
+  "adain": {
+   "n": 30,
+   "min": 0.192,
+   "median": 0.22,
+   "max": 0.267,
+   "n_at_fragment_position": 0
+  },
+  "input": {
+   "n": 30,
+   "min": 0.157,
+   "median": 0.182,
+   "max": 0.201,
+   "n_at_fragment_position": 0
+  }
+ },
+ "eye_ncc_summary_other_seqs_samam": {
+  "blackswan": {
+   "n": 7,
+   "min": 0.282,
+   "median": 0.378,
+   "max": 0.705,
+   "n_at_fragment_position": 3
+  },
+  "camel": {
+   "n": 7,
+   "min": 0.216,
+   "median": 0.241,
+   "max": 0.296,
+   "n_at_fragment_position": 0
+  },
+  "dog": {
+   "n": 7,
+   "min": 0.277,
+   "median": 0.337,
+   "max": 0.865,
+   "n_at_fragment_position": 4
+  },
+  "kite-surf": {
+   "n": 7,
+   "min": 0.358,
+   "median": 0.704,
+   "max": 0.78,
+   "n_at_fragment_position": 6
+  }
+ },
+ "temporal_luminance_std_cows_30f": {
+  "samam": {
+   "std_in_eye_box": 6.73,
+   "std_whole_frame": 14.0,
+   "std_control_box_400_200": 23.62
+  },
+  "samam+blend": {
+   "std_in_eye_box": 5.11,
+   "std_whole_frame": 13.34,
+   "std_control_box_400_200": 23.12
+  },
+  "stytr2": {
+   "std_in_eye_box": 1.84,
+   "std_whole_frame": 18.53,
+   "std_control_box_400_200": 26.46
+  },
+  "adain": {
+   "std_in_eye_box": 3.21,
+   "std_whole_frame": 13.79,
+   "std_control_box_400_200": 26.65
+  },
+  "input": {
+   "std_in_eye_box": 10.42,
+   "std_whole_frame": 25.97,
+   "std_control_box_400_200": 29.95
+  }
+ },
+ "scale_ratios_frame_over_style": {
+  "eye_width_frame_over_style": 0.82,
+  "eye_to_nostrils_vertical": 1.1,
+  "eye_to_mouth_vertical": 1.04,
+  "eye_to_cheek_edge_horizontal": 0.77
+ }
+}
