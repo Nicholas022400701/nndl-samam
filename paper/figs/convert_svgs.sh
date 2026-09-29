@@ -3,8 +3,10 @@
 # paper/progress/main.tex and paper/final/main.tex \includegraphics (via \figfile).
 # The repository holds SVG only (GitHub MCP pushes text); PDFs are git-ignored.
 # Usage: bash paper/figs/convert_svgs.sh      (run from the repository root)
-# Converter preference: rsvg-convert (vector) > inkscape (vector) > ImageMagick (raster, 300 dpi).
-# Tested 2026-09-28 on the shared machine with ImageMagick only (no rsvg/inkscape there).
+# Converter preference: rsvg-convert (vector) > inkscape (vector) > headless Chromium via paper/figs/svg2pdf_chromium.py
+# (vector, fonts embedded; chromium exists on the shared machine) > ImageMagick (raster, 300 dpi).
+# Tested 2026-09-28 on the shared machine with ImageMagick only (no rsvg/inkscape there); 2026-09-29 (A): ImageMagick's
+# built-in MSVG renderer drops dashed strokes, arrow markers and tspans, so the Chromium step was added before it.
 set -euo pipefail
 cd "$(dirname "$0")/../.."          # repository root
 OUT=paper/figs
@@ -16,8 +18,10 @@ declare -A MAP=(
   [r2_seed_pair_curves.pdf]=results/r2/seed_pair_curves.svg
   [r2_abl_e2_curves.pdf]=results/r2/abl_e2_curves.svg
   [r2_abl_e3_curves.pdf]=results/r2/abl_e3_curves.svg
-  [r2_seed_pair3_curves.pdf]=results/r2/seed_pair3_curves.svg
-  [r2_abl_b_curves.pdf]=results/r2/abl_b_train_curves.svg
+  [r2_seed_pair3_curves.pdf]=results/r2/seed_pair3_curves_en.svg
+  [r2_abl_b_curves.pdf]=results/r2/abl_b_train_curves_en.svg
+  [r2_abl_a_curves.pdf]=results/r2/abl_a_train_curves_en.svg
+  [r2_abl_eval_bars.pdf]=results/r2/abl_eval_bars.svg
   [r2_loss_curves.pdf]=results/r2/abl_overview.svg
   [method_overview.pdf]=mech/figs/method_overview.svg
   [r2_abl_c_curves.pdf]=results/r2/abl_c_curves.svg
@@ -31,6 +35,7 @@ declare -A MAP=(
 convert_one() {  # $1 = svg, $2 = pdf
   if command -v rsvg-convert >/dev/null 2>&1; then rsvg-convert -f pdf -o "$2" "$1"
   elif command -v inkscape >/dev/null 2>&1; then inkscape "$1" --export-type=pdf --export-filename="$2" >/dev/null 2>&1
+  elif command -v chromium >/dev/null 2>&1; then python3 paper/figs/svg2pdf_chromium.py "$1" "$2"
   elif command -v magick >/dev/null 2>&1; then magick -density 300 "$1" "$2"
   elif command -v convert >/dev/null 2>&1; then convert -density 300 "$1" "$2"
   else echo "no SVG converter found (install librsvg2-bin, inkscape or ImageMagick)" >&2; exit 1; fi
@@ -43,7 +48,9 @@ done
 # Raster demo grid used by final/main.tex (fig:qual): copied as is.
 GRID=results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg
 if [ -f "$GRID" ]; then cp "$GRID" "$OUT/r3_demo_grid.jpg"; echo "$GRID -> $OUT/r3_demo_grid.jpg"; else echo "missing $GRID (skipped)"; fi
-# Pending sources (figure list sent 2026-09-29): mech/figs/method_overview.svg (A, method figure),
-# results/r2/abl_overview.svg (B, ablation overview after lab-maple-03/04). Dropped: r1_qualitative.pdf,
+# Pending source (figure list sent 2026-09-29): mech/figs/method_overview.svg (A, method figure).
+# Landed 2026-09-29 (B): results/r2/abl_overview.svg + abl_eval_bars.svg (19c029f) and the English
+# re-exports *_en.svg of seed_pair3_curves / abl_b_train_curves / abl_a_train_curves (42b86b4; same data,
+# labels converted to outlines so the PDF conversion needs no fonts). Dropped: r1_qualitative.pdf,
 # r3_video_frames.pdf, r3_highres.pdf (bitmaps that exist only in Kaggle outputs; final/main.tex now uses
 # r3_video_quality.pdf and r3_speed.pdf instead).
