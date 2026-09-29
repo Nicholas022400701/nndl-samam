@@ -14,6 +14,7 @@ ap.add_argument('--cjk-log', default='')
 ap.add_argument('--cjk-ok', type=int, default=1)
 ap.add_argument('--statics-log', default='')
 ap.add_argument('--statics-ok', type=int, default=1)
+ap.add_argument('--engine', default='XeLaTeX')
 a = ap.parse_args()
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -50,7 +51,7 @@ hdr = '| document | pages | limit | Overfull | Underfull | LaTeX errors | \\todo
 tab = hdr + ''.join(f'| {d} | {p if p >= 0 else "none"} | {a.limit} | {o} | {u} | {e} | {t} | {b if b >= 0 else "-"} |\n'
                     for d, p, o, u, e, t, b, _ in rows)
 md = [f'# Paper build report\n', f'Built {now} from source commit `{sha}`' + (f' (run {runid})' if runid else '') +
-      ' with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.\n', tab,
+      f' with {a.engine}; PDFs in this directory are overwritten by every build and are not hand-edited.\n', tab,
       f'Status: {"OK" if not fail else "FAILED - " + "; ".join(fail)}\n']
 for d, *_, errs in rows:
     if errs: md.append(f'\nFirst LaTeX errors in {d}/main.log:\n```\n' + '\n'.join(errs) + '\n```\n')

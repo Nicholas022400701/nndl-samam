@@ -34,8 +34,8 @@
 % Build: cd paper/progress && latexmk -xelatex -bibtex main.tex   (XeLaTeX for xeCJK)
 % =====================================================================
 % 2026-09-29 (agent D, condensed per the coordinator 03:5xZ / 04:0xZ): target <= 9 pages incl. tables and figures. tab:pool / tab:styleid / tab:protocol / tab:e3 and the paragraphs behind them are out (their numbers stay in one paragraph each, pointing to the results files); four ablation figures replaced by Bs overview (fig:ablall); no platform wording (jobs / job scheduler / T4 only); every qualifier is kept, every removed paragraphs % src / % caveat verbatim comments stay in the file after the paragraph that absorbed it.
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
 \usepackage{xeCJK}
 \setCJKmainfont{Noto Serif CJK SC}
 \usepackage{amsmath,amssymb}
@@ -43,12 +43,20 @@
 \usepackage{multirow}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\usepackage{caption}
+\usepackage[font=small,skip=4pt]{caption}
 \usepackage{enumitem}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \setlist{nosep}
+% compact layout (2026-09-29, coordinator): the course prescribes only 9--12 pages, no font size or margins.
+\providecommand{\bibfont}{}\renewcommand{\bibfont}{\footnotesize}\setlength{\bibsep}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex minus 0.2ex}{1.1ex plus 0.2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.5ex minus 0.2ex}{0.7ex plus 0.2ex}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus 0.4ex minus 0.2ex}{1em}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{6pt plus 1pt minus 1pt}\setlength{\intextsep}{6pt plus 1pt minus 1pt}
 \newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 \newcommand{\pv}[1]{\textcolor{gray}{#1}}
 \newcommand{\caveat}[1]{\textcolor{orange!70!black}{\small\textsf{#1}}}
@@ -58,11 +66,9 @@
 
 \title{\todo{working title, edit freely:} Reproducing \samam{}: Component Contributions, Video Application and Linear-time Claims of a Mamba Style Transfer Model\\[4pt]
 \normalsize Progress Report --- AI3003 Neural Networks and Deep Learning}
-\author{Ou Zihao (区梓灏)\thanks{Corresponding author; team leader. E-mail: \texttt{u430034051@mail.bnbu.edu.cn}.} \and Pang Yinuo (庞一诺) \and Yao Yanshui (姚堰水) \and Chen Zihan (陈梓涵) \and Wang Sihao (王思皓)\\[4pt]
-\normalsize \todo{student IDs and affiliation --- not supplied yet, 区梓灏 to fill (do not guess)}\\
-\normalsize \todo{Latin spelling and name order of all five authors (Ou Zihao / Zihao Ou; Pang Yinuo, Yao Yanshui, Chen Zihan, Wang Sihao) --- proposed by the coordinator, 区梓灏 to confirm}}
+\author{Ou Zihao (区梓灏)\thanks{Corresponding author; team leader. E-mail: \texttt{u430034051@mail.bnbu.edu.cn}.} \and Pang Yinuo (庞一诺) \and Yao Yanshui (姚堰水) \and Chen Zihan (陈梓涵) \and Wang Sihao (王思皓)}
 % TODO 区梓灏确认：(i) 拼音拼写与姓名顺序格式（Ou Zihao / Zihao Ou，是否保留括号中文）；(ii) 王思皓 = Wang Sihao（区梓灏截图；皓 = U+7693，白+告，hào。协调者先前清单误为 U+768A，已按协调者更正在两份 tex / README 全部替换并用 python ord() 核对；区梓灏 的 灏 = U+704F）；(iii) 通讯作者 = 区梓灏（协调者 00:5xZ 转达），脚注写法可改星号；邮箱由区梓灏经协调者给出（01:0xZ），只进 paper/，不进任何公开平台（含禁词 bnbu）；不要从邮箱推学号。名单来源：协调者 2026-09-29 00:4xZ（区梓灏定），顺序 = 组长第一，其余按名单。学号 / 单位与贡献表分工：区梓灏说“再说”——维持占位 todo，不再问、不代填。姓名只进 paper/ 与 Notion，不进任何公开平台。
-\date{\todo{submission date, Week 9}}
+\date{\todo{submission date, Week 9}\\[3pt]\normalsize\parbox{0.9\textwidth}{\centering\todo{student IDs and affiliation --- not supplied yet, 区梓灏 to fill (do not guess); Latin spelling and name order of the five authors (Ou Zihao / Zihao Ou; Pang Yinuo, Yao Yanshui, Chen Zihan, Wang Sihao) proposed by the coordinator, 区梓灏 to confirm}}}
 
 \begin{document}
 \maketitle
@@ -101,7 +107,7 @@ Fig.~\ref{fig:method} summarises the architecture as we read it from the paper a
 
 \begin{figure}[t]
 \centering
-\figfile{../figs/method_overview.pdf}{0.85\textwidth}
+\figfile{../figs/method_overview.pdf}{0.7\textwidth}
 \caption{\samam{} as we read it from the paper and the released code. Top: content and style Mamba encoders (patch embedding, two VSSM blocks, LoE), the style-aware Mamba decoder (two SAVSSG groups of two SAVSSM each, closed by LoE) and the convolutional decoder. Bottom: one SAVSSM expanded, with the four style-injection points (SAIN, SConv, S7, SCM) fed by the style code $z$; the inset contrasts the four-direction zigzag scan with a two-direction raster scan; the dashed box lists the loss terms. Circled letters (a)--(e) mark the components removed or replaced in the ablations of Table~\ref{tab:abl}. Drawn by the team from the paper's text and the upstream code (\texttt{mech/figs/method\_overview.svg}; block names, counts and connections carry \texttt{file:line} references to commit \texttt{b0911ac}), not copied from the paper's figures.} % src: mech/figs/method_overview.svg @25d759a (blob 58d2432); A's message 2026-09-29 03:0xZ (1600x770 px, text >= 25 px = 7.0 pt at 0.95\textwidth)
 \label{fig:method}
 \end{figure}
@@ -141,6 +147,7 @@ Fig.~\ref{fig:method} summarises the architecture as we read it from the paper a
 \centering\footnotesize
 \caption{Reproduction with official weights (RQ1). Grey: \samam{} Table~1 (p.~6; 800 images, $512^2$, RTX~3090; patch size of the reported model not stated). Ours: 800 pairs (20 COCO val2017 $\times$ 40 WikiArt), T4, \texttt{mamba-ssm} scan; MACs = \texttt{thop} on content + style $512^2$ (upstream protocol); Time = median full-model latency at $512^2$, 10 runs, $\dagger$ = per-pair time of the evaluation loop (st-r1-eval-01), not a benchmark; Params = \texttt{numel} of the loaded checkpoint. The \stytr{}, AdaIN and ``anchor'' rows come from one separate run (lab-quartz-02: same 800 pairs, same 40 reference paintings, same metric code; short-side resize + centre crop to $512^2$) in which the official x8 was re-run as an anchor (LPIPS $-0.0014$ / FID $-0.12$ / ArtFID $-0.20$ / CFSD $+0.004$ vs.\ the R1 row). Weights: AdaIN naoto0804/pytorch-AdaIN @47950d0 (PyTorch re-implementation), \stytr{} diyiiyiii/StyTR-2 @c11ea32 (\texttt{*\_iter\_160000.pth}), \samam{} official \texttt{SaMam\_patchsize\_x8.ckpt}. Our CFSD reproduces StyleID's published \stytr{} CFSD (0.3011) and LPIPS (0.5445) to four digits on StyleID's own images (lab-quartz-04); the lower CFSD on our set is an image-source shift common to all networks. See the caveats below the table.} % src (caption): results/r1/raw/lab-quartz-02/artifacts/summary.json protocol, inputs.weights, anchor_deltas @1c96089 (file SHA 90cea72; A's lab-quartz-02, 19:25–19:57Z); results/r1/gap_attribution.md §1A, §5.5 @1c96089; CFSD anchor and shift: results/r1/styleid_set_512.md §0 (last bullet), §2 @995445c
 \label{tab:repro}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccc@{}}
 \toprule
 Method & Setting & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & MACs (G)$\downarrow$ & Time (s)$\downarrow$ & Params (M) \\
@@ -157,7 +164,7 @@ Method & Setting & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CF
 \stytr{} & ours, official ckpt, $512^2$ & 0.5344 & 21.13 & 33.95 & 0.1558 & 141.7 & 0.473 & 35.39 \\ % src: results/r1/raw/lab-quartz-02/artifacts/summary.json models.stytr2: lpips_alex.mean 0.534413, set_level.fid 21.125751, art_fid 33.950031, cfsd.mean 0.155794, forward_seconds_mean 0.354 (eval loop, not the Time column), parameters_m 35.394 @1c96089 (file SHA 90cea72; A's lab-quartz-02, 19:25–19:57Z); MACs/Time results/r3/summary.json bench.methods.stytr2.res.512 fullMacsThopG 141.7 / fullMs 472.9 @2deadc3
 AdaIN & ours, official ckpt, $512^2$ & 0.6148 & 19.74 & 33.50 & 0.1819 & 189.8 & 0.106 & 7.01 \\ % src: results/r1/raw/lab-quartz-02/artifacts/summary.json models.adain: lpips_alex.mean 0.614824, set_level.fid 19.744660, art_fid 33.498966, cfsd.mean 0.181888, forward_seconds_mean 0.0545 (eval loop), parameters_m 7.011 @1c96089 (file SHA 90cea72; A's lab-quartz-02, 19:25–19:57Z); MACs/Time results/r3/summary.json bench.methods.adain.res.512 fullMacsThopG 189.8 / fullMs 106.0 @2deadc3
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 \subsection{RQ1: reproduction with the official weights}
 
@@ -211,6 +218,7 @@ An evaluation launched inside the training job failed (the model was left on the
 \centering\scriptsize
 \caption{Ablations at equal step budget (RQ2), 800 pairs, $512^2$ (the registered protocol; the $256^2$ rows of the protocol variant found after the fact are in \texttt{results/r2/abl\_ab\_eval.md} and the seed-pair files). Baseline = full model; s0 / s1 / s2 = seed (initialisation + data order; baseline and variant of the same seed share both); (c) s2 with the ported \texttt{train/lab} code (CPU 6-step parity, \texttt{train/lab/PARITY.md}). (d): batch 2, 2696 steps (batch 8 ran out of memory); trend only. (e): 4048 steps; the output collapsed to a constant image. (e$'$) and (e$''$): training curves only. (a) / (b): seed 0, lab-maple-01 / -02, evaluated by lab-maple-04 / -03; read against the baseline three-seed range, a noise floor and not a confidence interval (text). Losses as in Table~\ref{tab:short}.}
 \label{tab:abl}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
  & Variant (steps) & LPIPS$\downarrow$ & FID$\downarrow$ & ArtFID$\downarrow$ & CFSD$\downarrow$ & Content$\downarrow$ & Style$\downarrow$ & style14$\downarrow$ & SSIM$\uparrow$ \\
@@ -229,7 +237,7 @@ An evaluation launched inside the training job failed (the model was left on the
  & (a) zigzag$\to$raster s0 (2000) & 0.4925 & 24.08 & 37.43 & 0.1210 & 2.024 & 3.688 & 2.574 & 0.522 \\ % src: results/r2/abl_ab_eval.md 512² 表 (a) @594c340 (blob c96dddc); raw results/r2/raw/lab-maple-04/artifacts/metrics_r512.json
  & (e$''$) warm start from official x8, identity off (5000) & \multicolumn{8}{c}{no evaluation (training curves only; text)} \\ % src: results/r2/abl_e4_warm.md @e0ead90
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 \subsection{RQ2: component ablations at 2000 steps}
 Table~\ref{tab:abl} lists the evaluated runs; all variants share the recipe of Sec.~\ref{sec:protocol-diff} and are read against the baseline of the same seed.
@@ -256,7 +264,7 @@ All ablation statements are bounded by the budget: 2000 steps are 1\% of the off
 
 \begin{figure}[t]
 \centering
-\figfile{../figs/r2_loss_curves.pdf}{0.8\textwidth}
+\figfile{../figs/r2_loss_curves.pdf}{0.6\textwidth}
 \caption{Training curves at the common 2000-step budget: baseline seeds 0 / 1 / 2 and the ablations (a) raster scan, (b) no LoE, (c) SAIN$\to$IN (three seeds), (d) patch 4, (e) no identity loss (collapse), (e$'$) identity loss switched off after step 500 / 1000, (e$''$) warm start from the official x8 weights with the identity loss off; weighted content, style, id1 and id2 losses vs.\ step. Source: \texttt{results/r2/abl\_overview.svg} (B), drawn from the runs' \texttt{losses.json}.} % src: results/r2/abl_overview.svg @19c029f (B message 02:5xZ: 2×2, four weighted losses vs step 0–2000, baseline three seeds + (a)(b)(c)(d)(e)(e′)(e″))
 \label{fig:ablall}
 \end{figure}
@@ -323,6 +331,7 @@ Five limits bound the reading. The style itself moves the absolute warping error
 \centering\footnotesize
 \caption{Resolution scaling on the T4 (RQ4, run st-r3-bench-01): content-branch latency in ms (median of 10 after 3 warm-ups) / peak memory in MB; slope = least-squares slope of $\log$ latency vs.\ $\log$ pixels (1 = linear); \stytr{} has two points only. $^\ddagger$: run lab-lynx-01 (median of 30 after 10 warm-ups, peak = \texttt{max\_memory\_allocated} in MiB, $2048^2$ not measured = n/m), the same x8 checkpoint re-timed for comparison. Full-model latency at $512^2$ (content + style branch): \samam{} x8 108.4~ms, \stytr{} 472.9~ms, AdaIN 106.0~ms $\Rightarrow$ \samam{}/\stytr{} ratio 0.233 (paper: \pv{0.034}/\pv{0.385} $=0.088$ on an RTX~3090).}
 \label{tab:eff}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Method & $256^2$ & $512^2$ & $1024^2$ & $2048^2$ & slope (latency / memory) \\
@@ -335,7 +344,7 @@ AdaIN & 17.0 / 160 & 69.2 / 264 & 280.5 / 683 & 1075.2 / 2351 & 1.00 / 0.65 \\ %
 \samam{} x8, \texttt{mamba-ssm} scan$^\ddagger$ & 30.5 / 125 & 85.8 / 243 & 332.7 / 713 & n/m & 0.86 / 0.63 (3 points) \\ % src: models.samam_x8.latency.content_only_{256,512,1024}.{median_ms,peak_memory_mb} in results/r3/raw/lab-lynx-01/artifacts/summary.json @e0a063f (blob d508927); results/r3/REPORT_LAB.md §2 @ea589cd
 \samam{} x4$^\ddagger$ & 81.0 / 239 & 310.6 / 697 & 1310.0 / 2527 & n/m & 1.00 / 0.85 (3 points) \\ % src: models.samam_x4.latency.content_only_{256,512,1024}.{median_ms,peak_memory_mb} in results/r3/raw/lab-lynx-01/artifacts/summary.json @e0a063f (blob d508927); results/r3/REPORT_LAB.md §2 @ea589cd; slope = least squares over the three points, computed by tools/edit_r3lab.py
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 \subsection{RQ4: efficiency and the linear-time claim}
 All numbers in this subsection are for the x8 checkpoint unless a row is labelled x4; the version is stated next to every efficiency number and the two checkpoints are not listed as one model. Table~\ref{tab:eff} gives the resolution scaling on the T4 (figure: \texttt{results/r3/fig\_bench\_scaling.svg}): with the CUDA scan, the latency of \samam{} x8 grows slightly sub-linearly in the number of pixels over $256^2$--$2048^2$ (slope 0.89) and its memory slope is 0.73; AdaIN is linear (1.00); \stytr{} runs out of the 16~GB at $1024^2$; the pure-PyTorch scan is $33\times$ slower at $512^2$ and runs out of memory at $2048^2$ (it materialises $(B,KC,L,N)$ tensors, $\approx8.6$~GB each at $2048^2$). On a $4032\times3024$ photo \samam{} needs 4.66~s / 7.4~GB and AdaIN 3.15~s / 6.7~GB; \stytr{} is out of memory already at $2048\times1536$. % src: results/r3/REPORT.md §1–2 @2deadc3; app/NOTES.md §6 @ba54c85
@@ -357,7 +366,7 @@ The official \texttt{mamba-ssm} wheel (causal-conv1d 1.7.0 + mamba-ssm 2.3.2.pos
 \section{Next steps and plan for completion}
 The experimental programme is complete except for the budget-dependent items; what remains is mostly writing. Table~\ref{tab:plan} lists the work by week: the Week-10 items were queued through the job scheduler and have all landed (job ids in brackets), so the ablation table is now frozen at one seed per variant except (c) and (e$'$); the method figure and the ablation-overview figure (drawn by the team from the paper's text, the upstream code and our own results, not copied from the paper) landed on 09-29; Weeks 11--12 are for freezing the tables and for the report, Weeks 13--14 for the presentation, the similarity check and the submission.
 \begin{table}[h]
-\centering\small
+\centering\footnotesize
 \caption{Plan to Week 14. Owners are team members (decided by the team). Week-10 items ran through the job scheduler (job ids in brackets; all landed 09-29).}
 \label{tab:plan}
 \begin{tabular}{@{}llp{9.2cm}@{}}
