@@ -1,0 +1,23 @@
+<!-- ============ A10 · video temporal consistency ============ -->
+<section class="slide" data-t="slide-in">
+  <span class="tag">A10 · R3</span>
+  <header class="sh"><h2>Video: frame-by-frame stylisation on DAVIS, 5 clips × 30 frames × 3 styles, 856×480, T4</h2></header><!-- src: results/r3/REPORT_LAB.md §1（lab-tern-03） -->
+  <div class="body">
+    <table class="t" style="font-size:25px">
+      <thead><tr><th>Method</th><th>Warping error ↓</th><th>+ flow blend</th><th>ms / frame</th><th>LPIPS(out, content) ↓</th><th>CFSD ↓</th><th>style_up ↓</th><th>FID / ArtFID</th></tr></thead>
+      <tbody>
+        <tr class="dim"><td>Input frames</td><td class="n">0.00086</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">24.94 / 25.94</td></tr>
+        <tr class="acc"><td>SaMam x8</td><td class="n">0.00451</td><td class="n">0.00105</td><td class="n">134.3</td><td class="n">0.400</td><td class="n">0.0590</td><td class="n">1.115</td><td class="n">20.22 / 29.71</td></tr>
+        <tr><td>StyTR²</td><td class="n">0.00671</td><td class="n">0.00143</td><td class="n">641.6</td><td class="n">0.505</td><td class="n">0.1131</td><td class="n">0.825</td><td class="n">21.67 / 34.12</td></tr>
+        <tr><td>AdaIN</td><td class="n">0.00849</td><td class="n">0.00180</td><td class="n">105.9</td><td class="n">0.567</td><td class="n">0.1399</td><td class="n">0.931</td><td class="n">23.07 / 37.72</td></tr>
+        <tr><td>SaMam + feature-level flow</td><td class="n">0.00229</td><td class="n">—</td><td class="n">+15</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:18px;font-size:24px;line-height:1.35">
+      <div class="box"><b>Per clip × style (15 cells)</b>: SaMam lowest 15 / 15 · StyTR² &lt; AdaIN 14 / 15 · + blend &lt; plain 15 / 15. Flow blend costs +0.7–1.0 ms per frame and cuts each method's mean warping error by 4.3–4.7× (single cells 3.9–4.5× in the two demo clips).</div>
+      <div class="box"><b>Limits</b>: the style itself moves the absolute value 7× (Naive Art 0.00805 vs Rococo 0.00116) → ranking and ratios only. The paper has no video experiment and no AdaIN numbers. Demo clips: slides 19–20.</div>
+    </div>
+  </div>
+  <p class="qual">Metric definitions, per-clip table and the flow-blend variants: results/r3/REPORT_LAB.md §1.</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 16.</li></ul></aside>
+</section>

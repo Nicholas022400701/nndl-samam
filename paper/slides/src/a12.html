@@ -1,0 +1,30 @@
+<!-- ============ A12 · pipeline and compute ============ -->
+<section class="slide" data-t="wipe-up">
+  <span class="tag">A12 · Process</span>
+  <header class="sh"><h2>Pipeline: criteria → jobs → scheduler → raw files in git → aggregation</h2></header><!-- src: 作战室 §7 调度链 / 预注册条目；orch/state.json @0b699e3；tools/gpu_hours.py（去平台化：不提平台 / 账号 / 配额） -->
+  <div class="body cols" style="grid-template-columns:1fr 720px;gap:28px">
+    <div>
+      <ul class="l" style="font-size:27px;line-height:1.3">
+        <li class="acc"><b>Pre-registered criteria</b>: seed-pair script, the 512² / 256² evaluation CRITERIA and the identity-curve plotting script went into git before the numbers existed; (c) was therefore downgraded, not re-cut.</li><!-- src: 作战室 §7 预注册条目 -->
+        <li><b>Job scheduler</b>: cron-polled queue with dependency chains, automatic push / fetch; every job writes <code>raw/&lt;job&gt;/summary.json</code> into the repository; aggregation scripts read only from git.</li><!-- src: 作战室 §7 调度链条目 -->
+        <li><b>Incidents → fixes</b>: a cron round displaced its follower (17:45Z) and a write-back conflict dropped a round → GPU idle for 45 min; the state file grew to 1.27 MB → single writer + idempotent write-back.</li><!-- src: 作战室 §7 17:45Z 条目 -->
+        <li><b>Reproducibility</b>: every number in this deck carries a repository path in the HTML source; wording decisions are time-stamped in the project log.</li>
+      </ul>
+    </div>
+    <div>
+      <table class="t" style="font-size:26px">
+        <thead><tr><th>Compute (single T4, 16 GB)</th><th>Jobs</th><th>Wall-clock h</th></tr></thead>
+        <tbody>
+          <tr class="acc"><td>GPU jobs, all states</td><td class="n">44</td><td class="n">40.147</td></tr><!-- src: orch/state.json @0b699e3 + tools/gpu_hours.py（gpu:true 全部状态） -->
+          <tr><td>· completed</td><td class="n">40</td><td class="n">31.131</td></tr>
+          <tr><td>· time-boxed (6675-step baseline training 8.3 h; speed run 0.5 h)</td><td class="n">2</td><td class="n">8.8</td></tr><!-- src: st-r2-train-01 8.3 h · st-r2-speed-01 0.5 h -->
+          <tr><td>· failed (root cause: Appendix A13)</td><td class="n">2</td><td class="n">0.2</td></tr><!-- src: lab-tern-01 0.074 h · st-r2-eval-01 0.142 h -->
+          <tr><td>CPU-only jobs</td><td class="n">4</td><td class="n">0.46</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35">Headline: <b>44 jobs (40 completed, 2 time-boxed, 2 failed), ≈40 GPU-hours on one T4</b> — the same sentence as in the report.</div>
+    </div>
+  </div>
+  <p class="qual">Numbers from orch/state.json via tools/gpu_hours.py; no account or personal information on this page.</p>
+  <aside class="notes"><ul><li>Q&A backup for slides 5 and 21.</li></ul></aside>
+</section>

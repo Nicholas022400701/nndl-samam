@@ -1,0 +1,31 @@
+<!-- ============ A14 · limitations in full + what 1% looks like ============ -->
+<section class="slide" data-t="stripes">
+  <span class="tag">A14 · Limits</span>
+  <header class="sh"><h2>Limitations in full, and what "1% of official training" looks like</h2></header><!-- src: results/r2/seed_pair3.md 限定；作战室 §7 口径②③、20:3xZ ②；results/r3/REPORT_LAB.md §2 §3（lab-tern-02） -->
+  <div class="body cols" style="grid-template-columns:1fr 1fr 600px;gap:24px">
+    <ul class="l" style="font-size:26px;line-height:1.3">
+      <li>Ablations at <b>2000 steps</b> (1% of the official 200k), <b>n = 3 seeds</b> for (c), n = 1 for (a)(b)(d); nothing is inferred about convergence.</li>
+      <li>The 256² protocol variant was <b>found post hoc</b> and needs the authors' confirmation; the paper states neither evaluation resolution nor image set.</li>
+      <li>Candidate (1) is <b>undecided</b>: the checkpoint configuration differs, whether that explains the gap cannot be decided.</li>
+      <li>FID / ArtFID use <b>40 reference images</b>; bootstrap half-width ≈ 2, the size of the between-network gaps.</li>
+    </ul>
+    <ul class="l" style="font-size:26px;line-height:1.3">
+      <li>Efficiency measured on <b>one T4</b>; the paper's MACs convention is unknown; absolute latency not comparable.</li>
+      <li>Video: <b>5 clips × 30 frames × 3 styles</b>; styles move absolute values 7× → ranking only.</li>
+      <li>Pending: the full (a)(b) report (first read only), the (e″) verdict; (a)(b) at 256² have items beyond the seed range not yet analysed.</li>
+      <li class="x">Not done: contacting the authors; retraining for 1M steps (budget).</li>
+    </ul>
+    <div>
+      <div class="img frames" id="fa14" style="height:330px;overflow:hidden;background:#000">
+        <img src="assets/tern02_overview_512.svg" alt="4 content × 3 styles × {official x8, step 6675, step 2000} at 512²" class="cur" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+        <img src="assets/tern02_overview_256.svg" alt="same grid at 256²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+        <img src="assets/tern02_overview_1024.svg" alt="same grid at 1024²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
+      </div>
+      <div class="box" style="margin-top:12px;padding:12px 18px;font-size:22px;line-height:1.3"><span class="sticker" style="font-size:20px">What 1% looks like</span>
+        <p style="margin-top:6px">4 content × 3 styles × {official x8, our step 6675, our step 2000}. @512² content / style_upstream loss: step 6675 = official <span class="n">×1.58 / ×1.80</span>, step 2000 <span class="n">×2.11 / ×2.85</span>; full latency identical for the three checkpoints (512²: <span class="n">113.7–114.9</span> ms).</p><!-- src: results/r3/REPORT_LAB.md §3 -->
+      </div>
+    </div>
+  </div>
+  <p class="qual">The short retraining (6675 steps = 3.3% of official) only shows that the training pipeline runs end to end; it is not a reproduction attempt.</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 22.</li></ul></aside>
+</section>

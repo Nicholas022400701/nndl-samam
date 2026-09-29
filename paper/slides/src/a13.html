@@ -1,0 +1,24 @@
+<!-- ============ A13 · root cause + traceability ============ -->
+<section class="slide" data-t="wipe-diag">
+  <span class="tag">A13 · Process</span>
+  <header class="sh"><h2>Root cause of the failed video job, and how a number is traced back</h2></header><!-- src: 作战室 §7 21:2x–21:4xZ tern-01 根因（C fe203fd） -->
+  <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="box ink" style="padding:20px 26px">
+      <div style="color:var(--acc);font-family:var(--fh);letter-spacing:.06em;font-size:26px">Why torch saw zero GPUs</div>
+      <pre class="code" style="margin-top:12px;font-size:25px;border-left-color:var(--acc)"># upstream StyTR-2, models/transformer.py line 11, runs at import time:
+os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
+# torch 2.10: if device_count() is first called after this import,
+# the NVML path re-parses the variable as [2, 3] -> 0 visible GPUs</pre>
+      <p style="margin-top:14px;font-size:25px;line-height:1.35"><b>Fix</b>: save / restore the variable around the import · hard-assert a GPU before the run · <code>torch.load(map_location="cpu")</code>.</p>
+    </div>
+    <div>
+      <div class="box" style="font-size:25px;line-height:1.4"><span class="sticker">Trace of one number</span>
+        <p style="margin-top:12px">slide (HTML <code>&lt;!-- src --&gt;</code>) → <code>results/r*/…​.md</code> → <code>results/r*/raw/&lt;job&gt;/summary.json</code> → the job's log in the scheduler state → the code at a fixed commit.</p>
+        <p style="margin-top:10px">Wording decisions ("not ahead", "post-hoc variant", "undecided", "hypothesis") are time-stamped in the project log and reused verbatim in the report and this deck.</p>
+      </div>
+      <div class="box" style="margin-top:18px;font-size:25px;line-height:1.4"><b>Three "don'ts"</b>: no criteria after the numbers · no re-cutting a protocol to match the paper · no "close to the paper" wording — CFSD is reported as a number only.</div>
+    </div>
+  </div>
+  <p class="qual">All incidents and fixes are logged with UTC timestamps; this page contains no account names or personal information.</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 21.</li></ul></aside>
+</section>

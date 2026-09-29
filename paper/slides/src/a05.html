@@ -1,0 +1,21 @@
+<!-- ============ A5 · three networks, same protocol, full numbers ============ -->
+<section class="slide" data-t="stripes">
+  <span class="tag">A5 · R1</span>
+  <header class="sh"><h2>Same protocol, same GPU: three networks @512²</h2></header><!-- src: results/r1/baselines_512.md（lab-quartz-02）；gap_attribution.md §1C -->
+  <div class="body">
+    <table class="t" style="font-size:27px">
+      <thead><tr><th>Network</th><th>LPIPS ↓</th><th>FID ↓</th><th>ArtFID ↓</th><th>CFSD ↓</th><th>s / image</th><th>Params</th><th>Peak memory</th></tr></thead>
+      <tbody>
+        <tr><td>AdaIN</td><td class="n">0.6148</td><td class="n">19.74</td><td class="n">33.50</td><td class="n">0.1819</td><td class="n">0.055</td><td class="n">7.011 M</td><td class="n">185 MB</td></tr>
+        <tr class="acc"><td>SaMam x8</td><td class="n">0.4681</td><td class="n">23.99</td><td class="n">36.69</td><td class="n">0.1381</td><td class="n">0.135</td><td class="n">19.772 M</td><td class="n">257 MB</td></tr>
+        <tr><td>StyTR²</td><td class="n">0.5344</td><td class="n">21.13</td><td class="n">33.95</td><td class="n">0.1558</td><td class="n">0.354</td><td class="n">35.394 M</td><td class="n">1290 MB</td></tr>
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
+      <div class="box"><b>Paired differences, SaMam − StyTR² (800 pairs)</b>: LPIPS −0.0663 ± 0.0015 (wins 96% of pairs, 40 / 40 styles) · content loss −0.444 (99.8%) · SSIM +0.0671 (97%) · CFSD −0.0177 (33 / 40 styles) · style loss +0.202 (StyTR² closer to the style, 38 / 40). SaMam − AdaIN: LPIPS −0.1467 (99.8%).<!-- src: gap_attribution.md §1C --></div>
+      <div class="box"><b>Reading</b>: "not ahead" on FID / ArtFID rather than "worse": the 2.9–4.3 FID gaps are the size of the bootstrap half-width (≈2) with 40 reference images. Same ordering on three image sets (ours, public StyleID set, three reference pools). Latency ratio StyTR² / SaMam 2.6× here vs 11.3× in the paper.<!-- src: 作战室 §7 20:3xZ ②；quartz-03 / quartz-04 --></div>
+    </div>
+  </div>
+  <p class="qual">Settled wording: under the same protocol SaMam wins LPIPS; FID / ArtFID "not ahead".</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 9.</li></ul></aside>
+</section>

@@ -1,0 +1,34 @@
+<!-- ============ A11 · efficiency details ============ -->
+<section class="slide" data-t="tiles">
+  <span class="tag">A11 · R3</span>
+  <header class="sh"><h2>Efficiency @512², T4, batch 1 — and the content branch across resolutions</h2></header><!-- src: results/r3/REPORT_LAB.md §2（lab-lynx-01）；results/r3/REPORT.md（st-r3-bench-01） -->
+  <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div>
+      <table class="t" style="font-size:24px">
+        <thead><tr><th>Network</th><th>Params M<br>numel / thop</th><th>MACs G<br>thop / counter</th><th>Full ms</th><th>Peak MiB</th></tr></thead>
+        <tbody>
+          <tr class="acc"><td>SaMam x8</td><td class="n">19.772 / 18.568</td><td class="n">30.65 / 34.98</td><td class="n">110.8</td><td class="n">251</td></tr>
+          <tr><td>SaMam x4</td><td class="n">20.141 / 18.937</td><td class="n">103.86 / 121.20</td><td class="n">400.8</td><td class="n">729</td></tr>
+          <tr><td>AdaIN</td><td class="n">7.011 / 7.011</td><td class="n">189.83 / 189.81</td><td class="n">101.5</td><td class="n">271</td></tr>
+          <tr><td>StyTR²</td><td class="n">35.394 / 22.787</td><td class="n">141.68 / 399.16</td><td class="n">420.6</td><td class="n">1364</td></tr>
+          <tr class="dim"><td>Paper · SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper_facts.md §7 Table 1（RTX 3090） -->
+        </tbody>
+      </table>
+      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>Ratio</b> SaMam / StyTR² full latency: 0.233 here (108.4 / 472.9 ms, bench run) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div>
+    </div>
+    <div>
+      <table class="t" style="font-size:24px">
+        <thead><tr><th>Content branch, ms</th><th>256²</th><th>512²</th><th>1024²</th><th>2048²</th><th>log–log slope</th></tr></thead>
+        <tbody>
+          <tr class="acc"><td>SaMam (Mamba kernel)</td><td class="n">35.4</td><td class="n">84.7</td><td class="n">322.8</td><td class="n">1370.5</td><td class="n">0.89 / 0.73</td></tr>
+          <tr><td>SaMam (pure torch)</td><td class="n">678.3</td><td class="n">2786.4</td><td class="n">11127.6</td><td class="n">OOM</td><td class="n">—</td></tr>
+          <tr><td>AdaIN</td><td class="n">17.0</td><td class="n">69.2</td><td class="n">280.5</td><td class="n">1075.2</td><td class="n">1.00</td></tr>
+          <tr><td>StyTR²</td><td class="n">71.8</td><td class="n">363.5</td><td class="n">OOM</td><td class="n">OOM</td><td class="n">1.17 (2 points)</td></tr>
+        </tbody>
+      </table>
+      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>High resolution</b> 4032×3024: SaMam 4.66 s / 7.4 GB · AdaIN 3.15 s / 6.7 GB · StyTR² out of memory already at 2048×1536. Slopes are ms vs pixel count.</div>
+    </div>
+  </div>
+  <p class="qual">The paper's 77.1 G MACs matches none of our four counting conventions (±5%); the paper measured on an RTX 3090 — absolute latency is not comparable across hardware, only same-GPU ratios and slopes are claimed.</p>
+  <aside class="notes"><ul><li>Q&A backup for slides 17–18.</li></ul></aside>
+</section>

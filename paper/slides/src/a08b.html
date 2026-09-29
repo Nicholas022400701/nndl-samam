@@ -1,0 +1,23 @@
+<!-- ============ A8 (cont.) · identity-loss ablations — numbers ============ -->
+<section class="slide" data-t="wipe-left">
+  <span class="tag">A8 · R2</span>
+  <header class="sh"><h2>Identity loss: the numbers behind the curves</h2></header><!-- src: results/r2/abl_e_table.md · abl_e3_table.md @905ca8f · abl_e4_warm.md（lab-cedar-01） -->
+  <div class="body">
+    <table class="t" style="font-size:28px">
+      <thead><tr><th>Run</th><th>Steps</th><th>s / step</th><th>Output std</th><th>content×7 end vs baseline</th><th>content×7 change after the switch, run vs baseline</th><th>style×7 end · evaluation</th></tr></thead>
+      <tbody>
+        <tr class="acc"><td>(e) identity off throughout</td><td class="n">4048</td><td class="n">1.316</td><td class="n">1e-4</td><td class="n">13.87 (constant)</td><td class="n">—</td><td class="n">LPIPS 0.9638 · FID 44.59 · ArtFID 89.53</td></tr><!-- src: abl_e_table.md（st-r2-abl-e-01） -->
+        <tr><td>(e′) s0, off @500</td><td class="n">1599</td><td class="n">2.087</td><td class="n">0.20</td><td class="n">18.61 vs 16.70</td><td class="n">−0.27 vs −2.50</td><td class="n">style×7 30.29</td></tr><!-- src: abl_e3_table.md -->
+        <tr><td>(e′) s1, off @500</td><td class="n">1700</td><td class="n">1.905</td><td class="n">0.19</td><td class="n">18.57 vs 15.08</td><td class="n">−0.34 vs −3.06</td><td class="n">style×7 31.71</td></tr>
+        <tr><td>(e′) s0, off @1000</td><td class="n">1700</td><td class="n">2.608</td><td class="n">0.19</td><td class="n">17.83 vs 16.46</td><td class="n">+0.10 vs −1.22</td><td class="n">style×7 30.69</td></tr>
+        <tr><td>(e″) official x8, identity off</td><td class="n">5000</td><td class="n">1.298</td><td class="n">0.163</td><td class="n">—</td><td class="n">—</td><td class="n">peak 12.303 GB · verdict pending</td></tr><!-- src: abl_e4_warm.md（B 正式判定待出） -->
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:22px;font-size:26px;line-height:1.3">
+      <div class="box"><b>(e) from scratch</b>: output std 1e-4 → a constant image; content×7 stays at 13.87 for 4048 steps; evaluation LPIPS 0.9638 · FID 44.59 · ArtFID 89.53.</div><!-- src: abl_e_table.md（st-r2-abl-e-01） -->
+      <div class="box"><b>(e′) mid-training</b>: no collapse (std ≈ 0.2), style×7 keeps falling (−6.67 / −8.46 / −3.39 vs baseline −10.30 / −7.45 / −9.43), but content×7 stops improving — gap to the same-seed baseline opens by +0.22 / +0.25 / +0.22 per 100 steps.</div><!-- src: abl_e3_table.md @905ca8f（进度报告 tex 同段：after the switch content×7 −0.27/−0.34/+0.10 vs baseline −2.50/−3.06/−1.22 over the same steps；gap opens +0.22/+0.25/+0.22 per 100 steps；end-window +1.91/+3.49/+1.37；verdicts intermediate/intermediate/on_baseline_track） -->
+    </div>
+  </div>
+  <p class="qual">(e″) = identity switched off while fine-tuning from the official x8 weights: 5000 steps ran, peak memory 12.303 GB, output std 0.163 — the verdict is pending, nothing is claimed from it.</p><!-- src: abl_e4_warm.md（lab-cedar-01；B 正式判定待出） -->
+  <aside class="notes"><ul><li>Q&A backup for slide 13 (numbers).</li></ul></aside>
+</section>

@@ -1,102 +1,100 @@
-# 答辩 deck · SaMam 复现 / 归因 / 消融 / 视频·效率（AI3003 NNDL）
+# Final-presentation deck · SaMam reproduction / attribution / ablation / video · efficiency (AI3003 NNDL)
 
-粗野派（brutalist）HTML 幻灯片，**纯 HTML/CSS/JS，零外部依赖**（无 CDN、无网络字体），`file://` 直接放映。
-20 页，计划 13:40，五位讲者（Speaker 1–5 占位，分配未定）。
+Brutalist HTML slides, **plain HTML/CSS/JS with zero external dependencies** (no CDN, no web fonts); plays from `file://`.
+**23 talk pages (planned 13:40, five speakers = placeholders Speaker 1–5) + 16 appendix pages (A1–A15, Q&A only)**. Everything visible is English.
 
-## 1. 放映
+## 1. Playing
 
-1. `git clone` 本仓库（deck 用相对路径引用 `../../results/…`、`../../mech/…` 的图，**必须在 clone 里打开**）。
-2. 用 Chrome / Edge / Chromium 打开 `paper/slides/index.html`（Safari/Firefox 可放，换页动效略有差异）。
-3. 按 `F` 全屏。舞台固定 1920×1080，按窗口等比缩放；1280×720 不破版。
-4. 讲者机建议：另开一个窗口按 `N` 看讲稿与计时（备注面板显示本页计划时长、累计计划、实际已用）。
+1. `git clone` the repository — the deck references figures with relative paths, so open it **inside the clone**.
+2. Open `paper/slides/index.html` in Chrome / Edge / Chromium (Safari / Firefox work; transitions differ slightly).
+3. Press `F` for full screen. The stage is a fixed 1920×1080 canvas scaled to the window; 1280×720 does not break the layout.
+4. Speaker machine: open a second window and press `N` for the two-line cue plus timing (planned for this page, cumulative, elapsed). The full script lives in `script/SCRIPT.md`.
 
-### 键位
+### Keys
 
-| 键 | 作用 |
+| Key | Action |
 |---|---|
-| `→` `Space` `PageDown` `Enter` / 点击 | 下一步（先走完本页分步动效，再换页） |
-| `←` `PageUp` `Backspace` / Shift+点击 | 上一步 |
-| `Home` / `End` | 首页 / 末页 |
-| `N` | 讲者备注面板（要点 + 计时 + 下一页标题） |
-| `P` / `Esc` | 打印视图（每页一屏、无动效、全部分步展开）；浏览器打印时自动进入，`@page` 已设 1920×1080 |
-| `A` | 自动播放（默认 3.5 s 一步，`?auto=2000` 改间隔）——用于录整套 deck 备份视频 |
-| `F` | 全屏 |
-| `?` / `H` | 键位帮助 |
-| URL `#n` | 定位第 n 页（换页时自动更新） |
-| URL `?novideo` | 禁用全部视频（只用 CSS/SVG 回退） |
-| URL `?all` | 打开时展开首页全部分步 |
+| `→` `Space` `PageDown` `↓` `Enter` / click | next step (finishes the page's fragments first, then changes page); **stops on the conclusion (page 23)** |
+| `←` `PageUp` `Backspace` `↑` / Shift+click | previous step |
+| `Home` / `End` | title page / conclusion |
+| digits (then `Enter`, or wait 0.9 s) | jump to page n — this is how the appendix (pages 24–39) is reached |
+| `N` | speaker cues + timing + next title |
+| `P` / `Esc` | print view (one screen per page, no motion, all fragments shown); entered automatically when the browser prints (`@page` 1920×1080) |
+| `A` | autoplay (3.5 s per step, `?auto=2000` changes the interval) — for recording a backup video of the whole deck |
+| `F` | full screen |
+| `?` / `H` | key help |
+| URL `#n` | start at page n (updated on every page change) |
+| URL `?novideo` | disable all videos (CSS/SVG fallbacks only) |
+| URL `?all` | show every fragment of the first page on load |
+| URL `?print` | start in print view |
 
-系统 `prefers-reduced-motion: reduce` 时，换页/分步/计数/描画全部退化为即时显示，视频不自动播放。
+With `prefers-reduced-motion: reduce` every transition, fragment, counter and stroke animation becomes instant and videos do not autoplay.
 
-## 2. 视频（`media/`，mp4 一律不入仓，**成品 zip 自带**）
+## 2. Videos (`media/`; mp4 files are not committed — the release zip ships them)
 
-| 文件 | 用在 | 来源 / 归属 |
+| File | Used on | Owner / source |
 |---|---|---|
-| `media/typical_dog_naive_art_primitivism_grid.mp4` + 同名 `.svg` 海报 | 第 16 页（视频页，典型格） | C 交付：DAVIS dog × Naive Art Primitivism，1920×1080 / 10 fps / 9.0 s |
-| `media/exception_cows_rococo_grid.mp4` + 同名 `.svg` 海报 | 第 17 页（视频页，例外格） | C 交付：cows × Rococo |
-| `media/01_title.mp4` · `03_scan.mp4` · `06_chain.mp4` | 第 1 / 3 / 6 页的嵌入片段 | Remotion 组合 `Title` / `Scan` / `Chain`（`motion/`，公开仓库 Actions 渲染） |
+| `media/typical_dog_naive_art_primitivism_grid.mp4` + poster `.svg` of the same name | page 19 (video page, typical clip) | delivered by the video pipeline: DAVIS dog × Naive Art Primitivism, 1920×1080 / 10 fps / 9.0 s |
+| `media/exception_cows_rococo_grid.mp4` + poster `.svg` | page 20 (video page, exception clip) | same pipeline: cows × Rococo |
+| `media/01_title.mp4` · `03_scan.mp4` · `06_chain.mp4` | embedded clips on pages 1 / 4 / 8 | Remotion compositions `Title` / `Scan` / `Chain` (`motion/`, rendered by GitHub Actions in a public repository) |
 
-**视频页接口（第 16/17 页，播放逻辑归 C 的 `video.js` / `video.css`，本目录只放容器）**
+**Video-page interface (pages 19 / 20). Playback logic belongs to `video.js` / `video.css`; this directory only provides the container.**
 
 ```html
-<section class="slide slide-video" data-video="media/<文件名>.mp4" data-poster="media/<文件名>.svg">
+<section class="slide slide-video" data-video="media/<name>.mp4" data-poster="media/<name>.svg">
   <span class="tag">…</span>
-  <div class="video-frame"></div>   <!-- 挂载点：1696×954（16:9）居中，left 112 / top 28，粗黑边框；<video> 用 object-fit:contain 不裁切 -->
-  <p class="video-line">一行句子</p> <!-- 视频内已有标题与 Legend，页内不叠字 -->
+  <div class="video-frame"></div>   <!-- mount point: border-box 1712×970 (16:9 + border) at left 104 / top 20, thick black border; the <video> uses object-fit:contain -->
+  <p class="video-line">one line, 28 px</p> <!-- left/right 104 (1712 wide), top 996, single line with ellipsis; the video carries its own title and legend -->
 </section>
 ```
 
-- `index.html` 的 `<head>` 引 `<link rel="stylesheet" href="video.css">`，`<body>` 末引 `<script src="video.js"></script>`；这两个文件与 `media/` 归 C。
-- 翻页脚本在**每次当前页变化时**派发 `document.dispatchEvent(new CustomEvent('slidechange', {detail: {index, el, prevEl}}))`（首屏也派发一次，`prevEl` 为 `null`），当前页在切页动效**开始时**即带 class `active`。`video.js` 靠这两样控制 play / pause（自动播放、隐藏控件、循环、缺文件时挂 `data-poster`）。
-- 第 1/3/6 页的 Remotion 片段由 `assets/video/manifest.js` 管理：文件缺失时自动回退为 CSS/SVG 动画，`?novideo` 可整体禁用。
+- `index.html` links `<link rel="stylesheet" href="video.css">` in `<head>` and `<script src="video.js"></script>` at the end of `<body>`; those two files and `media/` are owned by the video pipeline.
+- The slide engine dispatches `document.dispatchEvent(new CustomEvent('slidechange', {detail: {index, el, prevEl}}))` **on every page change** (once on load too, `prevEl = null`); the incoming page carries class `active` from the start of the transition and the outgoing page `leaving`. `video.js` uses these to play / pause (autoplay, no controls, loop, `data-poster` fallback when the file is missing). Public API: `window.DECK = {go, next, prev, setPrint, count, main, current, stats}`; `body.print` marks the print view. The selectors `.video-line`, `.tag`, `#hud`, `#pager`, `#spk` are stable.
+- The Remotion clips on pages 1 / 4 / 8 are managed by `assets/video/manifest.js`: when a file is missing the page falls back to its CSS/SVG animation; `?novideo` disables all of them.
 
-## 3. Remotion 动画（`motion/`）
+## 3. Remotion animations (`motion/`)
 
-见 `motion/README.md`：三段组合 `Title` / `Scan` / `Chain`（1920×1080、30 fps、H.264、每段 ≤ 20 s）与一段总组合 `Deck`（三段顺序拼接，供 GitHub Actions 公开仓库分片渲染后本地按时间切段）。
-本地渲染示例：
+See `motion/README.md`: three compositions `Title` / `Scan` / `Chain` (1920×1080, 30 fps, H.264, ≤ 20 s each) and one `Deck` composition that concatenates them for the sharded GitHub Actions render (cut locally by time afterwards).
 
 ```bash
 cd paper/slides/motion && npm install
-bash tools/subset_fonts.sh   # 生成 public/fonts/（Noto Sans SC Black 子集 + Liberation Mono Bold，OFL；二进制不入仓）
 npx remotion render src/index.ts Title ../media/01_title.mp4 --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Scan  ../media/03_scan.mp4  --codec=h264 --crf=18 --muted
 npx remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=18 --muted
 ```
 
-## 4. 每页主张 · 讲稿要点 · 计时
+## 4. Sources (`src/`) and the build
 
-| # | 讲者 | 计划 | 主张（一句话标题） | 讲稿要点 |
-|---|---|---|---|---|
-| 1 | Speaker 1 | 0:20 | 标题页（唯一出现姓名的页） | 一句话开场；报分工顺序 |
-| 2 | Speaker 1 | 0:45 | 512² 不复现、256² 落入容差、赢 LPIPS 不赢 FID/ArtFID | 先结论再三问→R1/R2/R3 |
-| 3 | Speaker 1 | 0:55 | SaMam 是什么：线性复杂度的全局感受野，风格经 S7/SAIN/SConv 注入 | 指扫描动画；埋"论文 vs 代码超参不同"伏笔 |
-| 4 | Speaker 1 | 0:40 | 44 个 kernel、两账号、调度器：可审计流水线 | 五步流水线；20×40=800 张、N_r=40 伏笔 |
-| 5 | Speaker 2 | 0:45 | 官方 x8@512² 三列全在论文行外 | Δ 全出预注册容差；参数量对得上→差在别处 |
-| 6 | Speaker 2 | 1:00 | 差幅不同量级：四条候选逐层排除 | (2)(4)(3@512²) 排除；(1) 未判定；管线锚 |
-| 7 | Speaker 2 | 0:45 | 256² 变体三列落入容差、CFSD 不符 | 事后变体需作者确认；quartz-06：解释不了 StyTR² 行 |
-| 8 | Speaker 2 | 0:30 | ckpt 自述 200k/400k 步 vs 论文 1M | 配置差是事实；是否解释差距不判定 |
-| 9 | Speaker 3 | 0:50 | 同协议三图源：赢 LPIPS（40/40），不赢 FID/ArtFID | 成对差 800 对；"不占优"而非"最差" |
-| 10 | Speaker 3 | 0:35 | ERF：VGG 团 / SaMam 十字 / StyTR² 底噪 | 只描述形状与尺度，不推因果 |
-| 11 | Speaker 3 | 0:50 | (c) SAIN→IN 三 seed 部分指标更好，判据 5/8 如实降级 | 照抄报告措辞；2000 步 = 官方 1% |
-| 12 | Speaker 3 | 0:45 | (e) 从头去 identity 塌缩；中途去掉不塌回 | 破对称措辞；(e″) B 正式判定待出 |
-| 13 | Speaker 4 | 0:35 | (a)(b) 512² 评测三列在三 seed 极差内；(b) 训练 content −13% | 不写"无影响"；(d) 只作趋势 |
-| 14 | Speaker 4 | 0:50 | 视频 warping error 15/15 段最低 | +blend 再降 4×；风格差 7×→只主张排序 |
-| 15 | Speaker 4 | 0:50 | 效率：斜率成立、比值不成立 | 参数量对上、MACs 口径对不上；无 mamba-ssm 慢 34× |
-| 16 | Speaker 4 | 0:25 | 演示 · 典型格 dog × Naive Art（视频页） | 视频自带标签与 Legend；讲排序 SaMam < StyTR² < AdaIN |
-| 17 | Speaker 4 | 0:20 | 演示 · 例外格 cows × Rococo（视频页） | 唯一 StyTR² > AdaIN；SaMam 低于输入帧 |
-| 18 | Speaker 5 | 0:50 | 方法学：判据先写死、双账号、隐藏会话、CUDA_VISIBLE_DEVICES | 每个数字可追溯；tern-01 根因讲 20 s |
-| 19 | Speaker 5 | 0:30 | 局限 + 短程重训网格（"1%" 长什么样） | 诚实列出；按键翻分辨率 |
-| 20 | Speaker 5 | 0:40 | 结论 + 分段表 | 三句结论各 15 s → Q&A |
+`index.html` is **generated** — edit `src/`, never `index.html`:
 
-讲者分段建议：Speaker 1 = p1–4（2:40）· Speaker 2 = p5–8（3:00）· Speaker 3 = p9–12（3:00）· Speaker 4 = p13–17（3:00）· Speaker 5 = p18–20（2:00），合计 13:40，每人 ≥ 2 分钟。每页 `data-time` 可改，备注面板自动重算累计。
+| File | Content |
+|---|---|
+| `src/00-head.html` | `<head>`, all CSS, up to `<main id="deck">` |
+| `src/m01.html … m23.html` | the talk, one `<section class="slide">` per file, in file-name order |
+| `src/a01.html … a15.html` (+ `a08b.html`) | appendix pages; the build adds class `appx`, `data-time="0:00"`, `data-speaker="Appendix · Q&A"`, `data-alabel`/`data-anum` and the corner badge `Appendix A{n} · page {k}`; `a08b` is the continuation of A8 (same number, label "A8 (cont.)") |
+| `src/99-tail.html` | HUD, help and cue overlays, fallback-animation CSS, slide engine |
+| `tools/build.py` | assembles `index.html`, renumbers section ids, prints the page table and per-speaker time |
+| `tools/shot.js` | renders every page to PNG with the local Chromium (fragments expanded) and prints the self-check table (see §6) |
+| `tools/check_cjk.py` | fails if any visible text (HTML, SVG assets, media posters, `motion/src`) contains CJK characters; comments are exempt |
 
-## 5. 数字来源规则与"待填"
+```bash
+cd paper/slides
+python3 tools/build.py            # -> index.html + page table
+python3 tools/check_cjk.py        # --no-motion skips motion/src
+node tools/shot.js                # PAGES=1,2 NOSHOT=1 TEXT=1 are optional env switches
+```
 
-- HTML 中**每个数字旁**有 `<!-- src: 仓库路径 @commit -->` 注释；口径以作战室 §7「口径（定）」与 §8 为准，不加码。
-- 姓名只在第 1 页；其余页 Speaker 1–5 占位；不含学号、邮箱、账号名。
-- 图片全部自包含在 `assets/`（`method_overview.svg` / `erf_cdf.svg` / `abl_e3_curves.svg` / `abl_eval_bars.svg` 为 `mech/figs/`、`results/` 同名文件的拷贝；`q04_/q05_comparison_grid.svg`、`tern03_blackswan_cubism_f015.svg`、`tern02_overview_256/512/1024.svg` 为 C 交付的内嵌 JPEG SVG）。放映时零网络请求。
-- 待替换块（页面上以虚线框"待填"标出）：第 13 页 (a)(b) 256² 明细（B 长文推后）；第 12 页 (e″) B 正式判定；第 18 页"双账号"条目措辞待组长定。
+## 5. Content rules (fixed by the team lead)
 
-## 6. 自检
+- **One claim per page**: title ≤ 8 words, ≤ 3 bullets of ≤ 10 words, or one figure / one small table (≤ 4 columns × 5 rows) / one set of big numbers; ≤ 60 visible words per page (≤ 30 on the title and conclusion pages; a number counts as one word). Body text ≥ 40 px, table text ≥ 32 px, caption / source line 28 px and at most one per page. Everything smaller lives in the `N` cues, `script/SCRIPT.md`, or the appendix pages (after the conclusion, outside the talk flow).
+- **Every number** has a `<!-- src: repository path @commit -->` comment next to it in the source; the visible source line names only repository files and the appendix page. Wording follows the settled project vocabulary: at 512² the released x8 weights do not reproduce the paper row under any published protocol; the 256² setting is a *post-hoc protocol variant that needs the authors' confirmation*; under the same protocol SaMam wins LPIPS and is *not better* on FID / ArtFID; ablations at 2000 steps (1 % of the official schedule) are reported as trends within the three-seed range; the identity-loss reading beyond "it first breaks the symmetry" is a hypothesis, not a result; CFSD is reported as a number only.
+- Names appear only on the title page (pinyin, family name first); all other pages use Speaker 1–5; no student ids, e-mail addresses or account names anywhere, including comments.
+- Figures are self-contained in `assets/` (copies of `mech/figs/*` and `results/**/*.svg`, plus the comparison grids and DAVIS overviews as SVG with embedded JPEG). Zero network requests at show time.
 
-`node tools/shot.js [输出目录] [?novideo]` 用本机 Chromium（需 playwright 可解析）对 20 页逐页截图 1920×1080（分步全部展开）并打印控制台报错数；两轮自检截图 `s01.png … s19.png`（PNG 不进仓库）。最近一轮：20 页，控制台 JS 报错 0；`?novideo` 下资源 404 仅 `video.css` / `video.js`（C 推后消失）。
+## 6. Self-check
+
+`node tools/shot.js` opens `index.html` with the local Chromium, expands every fragment, renders each page to `sNN.png` (PNGs are not committed) and prints one row per talk page: visible words vs limit, title words, longest bullet, CJK count, smallest body / table / source font size, table size and a verdict; it exits with code 2 when any talk page fails a rule (appendix pages have no word limit). `window.DECK.stats(i)` returns the same measurements in the browser console. Latest run: 39 pages, 0 JavaScript errors; with `?novideo` the only missing resources are `video.css` / `video.js` when they are not present in the checkout.
+
+## 7. Speakers and timing
+
+Planned: Speaker 1 = pages 1–5 (2:40) · Speaker 2 = 6–10 (3:10) · Speaker 3 = 11–15 (3:00) · Speaker 4 = 16–20 (2:35) · Speaker 5 = 21–23 (2:15) = 13:40 (target 13:00, hard window 12–15 min, ≥ 2 min each). `data-time` per page is editable; the cue overlay recomputes the cumulative time. The script (`script/SCRIPT.md`, English with a Chinese reading version) is written against the final slide text at 140 words per minute.

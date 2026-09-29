@@ -2,7 +2,8 @@
 """Assemble src/ fragments into index.html:
   src/00-head.html   <head> + CSS, up to <main id="deck">
   src/m??.html       main-flow pages (the talk, sorted by file name)
-  src/a??.html       appendix pages (Q&A only, not in the talk flow; class appx, data-speaker, data-time=0:00 and a corner badge are added here)
+  src/a??.html       appendix pages (Q&A only, not in the talk flow; class appx, data-speaker, data-time=0:00, data-alabel/data-anum and a corner badge are added here;
+                     a08b.html = continuation of A8: same number, label 'A8 (cont.)')
   src/99-tail.html   from </main> to the end (HUD, help, fallback-animation CSS, slide engine)
 Section ids are renumbered s1…sN in order; edit src/, never index.html directly.
 Usage: python3 tools/build.py   (run inside paper/slides/; prints the page table and per-speaker time)"""
@@ -10,7 +11,7 @@ import glob, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.dirname(here); os.chdir(root)
 head = open('src/00-head.html', encoding='utf-8').read()
 tail = open('src/99-tail.html', encoding='utf-8').read()
-mains = sorted(glob.glob('src/m[0-9][0-9].html')); apps = sorted(glob.glob('src/a[0-9][0-9].html'))
+mains = sorted(glob.glob('src/m[0-9][0-9].html')); apps = sorted(glob.glob('src/a[0-9][0-9]*.html'))  # a08b.html = continuation page of A8 (label 'A8 (cont.)', same number)
 out, rows, k = [], [], 0
 def secs(t):
     a = t.split(':'); return int(a[0]) * 60 + int(a[1])
@@ -26,8 +27,10 @@ for f in mains + apps:
     new = f'<section class="slide {cls}" id="s{k}"{attrs}>'
     s = s[:m.start()] + new + s[m.end():]
     if appx:
-        n = k - len(mains)
-        s = s.replace(new, new + f'\n  <span class="abadge">Appendix A{n} · page {k}</span>', 1)
+        mm = re.match(r'a(\d+)([a-z]?)\.html', os.path.basename(f)); n = int(mm.group(1)); cont = bool(mm.group(2))
+        lab = f'A{n}' + (' (cont.)' if cont else '')
+        new2 = new.replace(' id=', f' data-alabel="{lab}" data-anum="{n}" id=', 1); s = s.replace(new, new2, 1); new = new2
+        s = s.replace(new, new + f'\n  <span class="abadge">Appendix {lab} · page {k}</span>', 1)
     t = re.search(r'data-time="([^"]*)"', s).group(1); sp = re.search(r'data-speaker="([^"]*)"', s).group(1)
     h2 = re.search(r'<h2>(.*?)</h2>', s, re.S); dt = re.search(r'data-title="([^"]*)"', s)
     title = re.sub(r'<[^>]+>', '', h2.group(1)) if h2 else (dt.group(1) if dt else '(untitled)')

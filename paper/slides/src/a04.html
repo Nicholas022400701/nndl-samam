@@ -1,0 +1,26 @@
+<!-- ============ A4 · checkpoint metadata ============ -->
+<section class="slide" data-t="zoom">
+  <span class="tag">A4 · R1</span>
+  <header class="sh"><h2>Checkpoint metadata vs the paper (8 fields)</h2></header><!-- src: results/r3/REPORT_LAB.md §5（lab-lynx-02 checkpoint_metadata）；paper/paper_facts.md §9 -->
+  <div class="body cols" style="grid-template-columns:1fr 600px;gap:28px">
+    <table class="t" style="font-size:27px">
+      <thead><tr><th>Field</th><th>Paper</th><th>x8 checkpoint</th><th>x4 checkpoint</th></tr></thead>
+      <tbody>
+        <tr><td>Iterations</td><td class="n">1,000,000</td><td class="n">200,000</td><td class="n">400,000</td></tr><!-- src: REPORT_LAB.md §5 iterations = global_step（七个计数器全等） -->
+        <tr><td>Batch size</td><td class="n">8</td><td class="n">8</td><td class="n">4</td></tr>
+        <tr><td>Learning rate</td><td class="n">1e-4</td><td class="n">1e-4 (final 2e-5)</td><td class="n">1e-4</td></tr>
+        <tr><td>λ style</td><td class="n">10</td><td class="n">7</td><td class="n">10</td></tr>
+        <tr><td>λ content</td><td class="n">1</td><td class="n">7</td><td class="n">see report</td></tr>
+        <tr><td>λ identity-1 / identity-2</td><td class="n">1 / 50</td><td class="n">70 / 1</td><td class="n">see report</td></tr>
+        <tr><td>Patch size</td><td class="n">4×</td><td class="n">8</td><td class="n">4</td></tr>
+        <tr><td>GPUs key</td><td class="n">—</td><td class="n">absent</td><td class="n">['0', '1']</td></tr>
+      </tbody>
+    </table>
+    <div>
+      <div class="box ink" style="font-size:26px;line-height:1.35"><div style="font-family:var(--fh);font-size:64px;line-height:1">2 / 6 · 3 / 5</div>x8 vs paper: 2 fields equal, 6 differ · x4 vs paper: 3 equal, 5 differ.<!-- src: REPORT_LAB.md §5 --></div>
+      <div class="box" style="margin-top:18px;font-size:24px;line-height:1.35">Both files are complete Lightning 2.3.0 checkpoints; <code>hyper_parameters</code> holds every argparse value, and seven step counters agree. Read on a CPU job in 37 s. Parameter count / latency point to x8 as the paper's model, one more matching hyper-parameter points to x4 — no conclusion drawn, no judgement of the authors.<!-- src: REPORT_LAB.md §5；作战室 §7 口径③ --></div>
+    </div>
+  </div>
+  <p class="qual">Two layers: the configuration difference is a fact; whether it explains the metric gap is undecided — and not required under the 256² variant.</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 10.</li></ul></aside>
+</section>

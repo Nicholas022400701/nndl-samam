@@ -1,0 +1,23 @@
+<!-- ============ A7 · ablation (c) SAIN→IN, three seeds ============ -->
+<section class="slide" data-t="blinds">
+  <span class="tag">A7 · R2</span>
+  <header class="sh"><h2>(c) SAIN→IN vs baseline, 2000 steps, three seeds, evaluation @512²</h2></header><!-- src: results/r2/seed_pair3.md @9ad0cc1 -->
+  <div class="body">
+    <table class="t" style="font-size:26px">
+      <thead><tr><th>Metric</th><th>base s0</th><th>(c) s0</th><th>base s1</th><th>(c) s1</th><th>base s2</th><th>(c) s2</th><th>Same sign × 3?</th></tr></thead>
+      <tbody>
+        <tr class="acc"><td>LPIPS ↓</td><td class="n">0.4977</td><td class="n">0.4399</td><td class="n">0.4723</td><td class="n">0.4456</td><td class="n">0.4972</td><td class="n">0.4448</td><td>yes, (c) better</td></tr>
+        <tr><td>FID ↓</td><td class="n">22.92</td><td class="n">23.10</td><td class="n">24.36</td><td class="n">23.13</td><td class="n">24.10</td><td class="n">22.94</td><td>no conclusion</td></tr>
+        <tr><td>ArtFID ↓</td><td class="n">35.82</td><td class="n">34.70</td><td class="n">37.33</td><td class="n">34.88</td><td class="n">37.58</td><td class="n">34.59</td><td>no conclusion</td></tr>
+        <tr><td>CFSD ↓</td><td class="n">0.1237</td><td class="n">0.1136</td><td class="n">0.1164</td><td class="n">0.1113</td><td class="n">0.1221</td><td class="n">0.1229</td><td>512² no · 256² yes</td></tr>
+        <tr class="acc"><td>content loss ↓</td><td class="n">2.145</td><td class="n">1.687</td><td class="n">1.994</td><td class="n">1.671</td><td class="n">2.137</td><td class="n">1.720</td><td>yes</td></tr>
+        <tr class="acc"><td>style loss ↓</td><td class="n">3.637</td><td class="n">2.917</td><td class="n">3.728</td><td class="n">3.031</td><td class="n">4.072</td><td class="n">2.945</td><td>yes</td></tr>
+        <tr class="acc"><td>style14 ↓</td><td class="n">2.530</td><td class="n">1.832</td><td class="n">2.566</td><td class="n">1.926</td><td class="n">2.910</td><td class="n">1.792</td><td>yes</td></tr>
+        <tr class="acc"><td>SSIM ↑</td><td class="n">0.517</td><td class="n">0.575</td><td class="n">0.536</td><td class="n">0.587</td><td class="n">0.517</td><td class="n">0.568</td><td>yes</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px;font-size:25px;line-height:1.35">Pre-registered criterion: at both resolutions ≥ 7 / 8 metrics move the same way on every seed and min |effect| exceeds the baseline seed range. Actual: <b>5 / 8 @512², 6 / 8 @256²</b> → reported as "better on some metrics", not "SAIN is harmful". Inception-family metrics (FID / ArtFID) stay open: 40 reference images, noise ≈ effect. (c) parameters 19.379 M; 3.50–3.60 s / step.<!-- src: seed_pair3.md 判据行 --></p>
+  </div>
+  <p class="qual">n = 3 seeds · 2000 steps = 1% of the official 200k · same steps, same data order per seed.</p>
+  <aside class="notes"><ul><li>Q&A backup for slide 12.</li></ul></aside>
+</section>

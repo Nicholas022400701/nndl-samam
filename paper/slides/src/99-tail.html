@@ -125,7 +125,8 @@ function renderNotes(){
 }
 setInterval(function(){ var c = document.getElementById('clk'); if (c) c.textContent = clock(); }, 1000);
 function titleOf(s){ var h2 = s.querySelector('h2'); return h2 ? h2.textContent : (s.dataset.title || '(untitled)'); }
-function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : 'A' + (i - MAIN + 1) + ' / ' + (N - MAIN) + ' · page ' + (i + 1); }
+var AN = slides.reduce(function(m, s){ return Math.max(m, parseInt(s.dataset.anum || '0', 10)); }, 0); /* number of appendix items (continuation pages share a number) */
+function label(i){ return i < MAIN ? String(i + 1).padStart(2, '0') + ' / ' + MAIN : (slides[i].dataset.alabel || 'A' + (i - MAIN + 1)) + ' / ' + AN + ' · page ' + (i + 1); }
 function hud(){
   bar.style.width = (Math.min(1, (idx + 1) / MAIN) * 100) + '%';
   pager.textContent = label(idx);

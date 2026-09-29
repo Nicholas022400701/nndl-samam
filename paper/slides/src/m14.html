@@ -2,15 +2,14 @@
 <section class="slide v2" data-t="wipe-left" data-time="0:35" data-speaker="Speaker 3">
   <span class="tag">R2</span>
   <header class="sh"><h2>(a)(b): evaluation does <span class="hl">not separate</span> them</h2></header><!-- src: results/r2/abl_eval_bars.svg（B）；results/r2/abl_ab_eval.md；协调者首读 lab-maple-03/04 -->
-  <div class="body cols" style="grid-template-columns:620px 1fr;gap:56px">
-    <div class="fig frag" style="background:#fff"><img src="assets/abl_eval_bars.svg" alt="Each ablation's Δ% against the same-seed baseline: training end window, evaluation at 512², evaluation at 256²; grey band = baseline three-seed range, red box = beyond the range" style="width:604px;height:670px;object-fit:contain"></div><!-- src: results/r2/abl_eval_bars.svg @fa891c6（B 英文版） -->
-    <ul class="l" style="margin-top:20px">
+  <div class="body">
+    <div class="fig frag" style="background:#fff;width:1776px"><img src="assets/abl_eval_bars_512.svg" alt="Evaluation at 512² (registered protocol, 800 pairs): each ablation's Δ% against the same-seed baseline for LPIPS, FID, ArtFID, CFSD, content loss, style loss, style14, SSIM; grey band = baseline three-seed range, red box = beyond the range" style="width:1760px;height:541px"></div><!-- src: assets/abl_eval_bars_512.svg = results/r2/abl_eval_bars.svg（B 英文版）中间面板裁切（viewBox 0 166 532.8 164） -->
+    <ul class="l mid" style="margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px">
       <li class="frag">(a) raster scan · (b) LoE removed</li>
       <li class="frag">512²: all three columns within 3-seed range</li><!-- src: maple-03 (b) 0.4740 / 23.18 / 35.65；maple-04 (a) 0.4925 / 24.08 / 37.43；基线 s0 0.4977 / 22.92 / 35.82；极差 0.0255 / 1.44 / 1.76 -->
-      <li class="frag">Grey band = seed range · red box = beyond it</li>
     </ul>
   </div>
   <div class="lim">First read · n = 1 run · 2000 steps = 1% of official · not "no effect"</div><!-- src: 协调者 03:1xZ 措辞 -->
-  <p class="src">src: results/r2/abl_eval_bars.svg · results/r2/abl_ab_eval.md · Appendix A9</p>
-  <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76.</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
+  <p class="src">Δ% vs same-seed baseline · grey band = baseline 3-seed range · red = beyond it · src: results/r2/abl_eval_bars.svg · Appendix A9</p>
+  <aside class="notes"><ul><li>Cue: (a) 0.4925 / 24.08 / 37.43 and (b) 0.4740 / 23.18 / 35.65 vs baseline s0 0.4977 / 22.92 / 35.82 — inside the 3-seed range 0.0255 / 1.44 / 1.76; the panel is the 512² evaluation only (full figure in Appendix A9 source).</li><li>Say "within the seed range", never "no effect": one run, 1% of official training; the 256² panel has items beyond the range.</li></ul></aside>
 </section>
