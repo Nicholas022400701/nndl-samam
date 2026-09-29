@@ -9,7 +9,7 @@
 消融（短程；(c) 两 seed、其余单 seed，§5–§6）：去 identity loss → 前 200 步内塌缩为常数输出（H1 真现象，CPU 核查通过）；(e′) identity 前 500 步开、之后关：1599 步内**没有塌回**（输出 std ≈0.20，content×7 末窗 18.61 远离 (e) 平台 13.87），style×7 沿基线（30.29，两 seed 基线 28.77/35.82），但 content×7 关后基本停止下降（关后 Δ -0.27 vs 基线两 seed -2.50/-2.92）——判定中间态，单 seed 一次切换，作为假设记录（§6.8）；SAIN→IN 在同 2000 步上四项训练损失更低（content −20%、style −12%）、同步数评测 8 项里 7 项更好（FID +1–3% 例外），不能外推到收敛（c 已做 seed-1 成对复制：两 seed 上 LPIPS、SSIM 与 VGG 族三项（内容/风格/style14）都更好且差值大于两个基线 seed 之差；FID/ArtFID 两 seed 不同向、不作结论；CFSD 只在 256² 通过——通过事先判据 512² 5/8、256² 6/8，未达 ≥7/8，结论如实降级为“部分指标两 seed 一致”，§6.7）；patch 4 在 16 GB T4 上放不下 batch 8，每张训练 ≈3.2×、512² 推理 ≈2.7×，batch 2 / 5.4k 张下输出贴内容、几乎无风格（batch 与样本数同时变，只作趋势）。
 
 <!-- lab-s0-begin -->
-- 新号补充（2026-09-29T02:20Z）：(c) 加入新号 seed 2（lab-otter-01/02 + 评测 03/04）后三 seed 合并仍是 512² 5/8、256² 6/8 → **维持降级措辞**：LPIPS、SSIM 与 VGG 族三项于三个 seed 都更好且差值大于基线三 seed 极差；Inception 族不作结论；CFSD 512² 在 seed 2 反号、256² 通过（§6.9）；(e′) 多运行（seed 0 off@500 → intermediate / seed 1 off@500 → intermediate / seed 0 off@1000 → on_baseline_track）：全部未塌回、style 沿基线、content 关后停止下降——同一句假设措辞，现在有 3 个运行支持，仍不是收敛后结论（§6.10）；(b) 去 LoE（noloe）（`lab-maple-02`，seed 0，2000 步）训练末窗 content×7 13.91 vs 同 seed 基线 15.96（Δ -2.05，三 seed 极差 1.20，超出 seed 噪声），4 项中 1 项超出噪声；3.433 s/step、14.393 GB、19.114 M（基线 3.87/14.62/19.77）；评测等 `lab-maple-03`（§6.11）；(a) 光栅扫描序（raster）（`lab-maple-01`，seed 0，2000 步）训练末窗 content×7 15.04 vs 同 seed 基线 15.96（Δ -0.91，三 seed 极差 1.20，未超出 seed 噪声），4 项中 0 项超出噪声；3.649 s/step、14.624 GB、19.772 M（基线 3.87/14.62/19.77）；评测等 `lab-maple-04`（§6.11）；(e″) 官方 x8 权重起点、identity 全程关（`lab-cedar-01`，seed 0，5000 步）：**全程未塌缩**（输出 std 全程最小 0.110，低于 1e-3 的步数 0/5000），content×7 8.43 → 8.62、style×7 11.55 → 11.37（OLS -0.012 / -0.038 每 1000 步）——按登记三态字面为 intermediate（“沿基线”参照的是从零基线，对 warm-start 结构性不成立）；identity 的必需性表现为从零训练早期的塌缩风险，单 seed 不外推（§6.12）。
+- 新号补充（2026-09-29T02:41Z）：(c) 加入新号 seed 2（lab-otter-01/02 + 评测 03/04）后三 seed 合并仍是 512² 5/8、256² 6/8 → **维持降级措辞**：LPIPS、SSIM 与 VGG 族三项于三个 seed 都更好且差值大于基线三 seed 极差；Inception 族不作结论；CFSD 512² 在 seed 2 反号、256² 通过（§6.9）；(e′) 多运行（seed 0 off@500 → intermediate / seed 1 off@500 → intermediate / seed 0 off@1000 → on_baseline_track）：全部未塌回、style 沿基线、content 关后停止下降——同一句假设措辞，现在有 3 个运行支持，仍不是收敛后结论（§6.10）；(b) 去 LoE（noloe）（`lab-maple-02`，seed 0，2000 步）训练末窗 content×7 13.91 vs 同 seed 基线 15.96（Δ -2.05，三 seed 极差 1.20，超出 seed 噪声），4 项中 1 项超出噪声；3.433 s/step、14.393 GB、19.114 M（基线 3.87/14.62/19.77）；评测等 `lab-maple-03`（§6.11）；(a) 光栅扫描序（raster）（`lab-maple-01`，seed 0，2000 步）训练末窗 content×7 15.04 vs 同 seed 基线 15.96（Δ -0.91，三 seed 极差 1.20，未超出 seed 噪声），4 项中 0 项超出噪声；3.649 s/step、14.624 GB、19.772 M（基线 3.87/14.62/19.77）；评测等 `lab-maple-04`（§6.11）；(e″) 官方 x8 权重起点、identity 全程关（`lab-cedar-01`，seed 0，5000 步）：**全程未塌缩**（输出 std 全程最小 0.110，低于 1e-3 的步数 0/5000），content×7 8.43 → 8.62、style×7 11.55 → 11.37（OLS -0.012 / -0.038 每 1000 步）——按登记三态字面为 intermediate（“沿基线”参照的是从零基线，对 warm-start 结构性不成立）；identity 的必需性表现为从零训练早期的塌缩风险，单 seed 不外推（§6.12）；(b) 去 LoE（noloe） 评测（`lab-maple-03`）：512² 三列 LPIPS 0.4740 / FID 23.18 / ArtFID 35.65 vs 基线 s0 0.4977 / 22.92 / 35.82，0/3 超三 seed 极差（均在极差内）；256² 变体下 LPIPS 更好、FID 更差 超极差；成对 LPIPS 胜率（512²，vs 基线 s0）78.9%（噪声参照基线 s2 vs s0 47.8%）——三 seed 极差是噪声下界不是置信区间，不外推（§6.13）；(a) 光栅扫描序（raster） 评测（`lab-maple-04`）：512² 三列 LPIPS 0.4925 / FID 24.08 / ArtFID 37.43 vs 基线 s0 0.4977 / 22.92 / 35.82，0/3 超三 seed 极差（均在极差内）；256² 变体下 FID 更差、ArtFID 更差 超极差；成对 LPIPS 胜率（512²，vs 基线 s0）59.4%（噪声参照基线 s2 vs s0 47.8%）——三 seed 极差是噪声下界不是置信区间，不外推（§6.13）。
 <!-- lab-s0-end -->
 
 ## 1. 协议 vs 实际执行（差异只在训练量与数据规模）
@@ -663,6 +663,55 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 **结论（按数据生成）**
 
 (e″) `lab-cedar-01`（官方 x8 权重起点，identity 全程关，seed 0，5000 步）：**全程未塌缩**——输出像素 std 全程最小 0.1104（step 2811），低于 1e-3 的步数 0 / 5000，末 100 步 std 0.186、content×7 8.62，距 (e) 平台 13.87 有 -5.24；content×7 起点窗 8.43 → 末窗 8.62（+0.19，OLS -0.012/1000 步），style×7 11.55 → 11.37（-0.18，OLS -0.038/1000 步）。按登记的 (e′) 三态字面判定：**intermediate**（塌回 ✗；沿基线 ✗——参照的从零基线 `st-r2-train-01` 同步数窗 content 13.35 / style 21.31，warm-start 起点已在其下，这一档对 (e″) 是结构性不成立，不是塌缩证据）。与 (e′) 对照：(e′) 三运行关后末窗输出 std 0.19–0.20、content 关后不再下降；(e″) 的输出 std 0.186 与之同量级，identity 关掉 5000 步（(e′) 最长 1200 步）仍无塌缩。从零关 identity 的 (e) 前 ≈200 步塌缩、平台 13.87。旁证：官方 x8 权重在本子集上的起点 content×7 8.43 / style×7 11.55，远低于从零基线 `st-r2-train-01` 同步数窗（4900–4999）的 13.35 / 21.31——短程从零训练离官方权重的损失水平还很远，与“如实降级”一致。解读：identity 项的“必需性”在这套代码里表现为**从零训练早期**的塌缩风险；已收敛权重上关掉它、以 lr 0.0001 再训 5000 步没有出现塌缩。单 seed、单运行，不外推到更长步数或其它 lr。速度 1.298 s/step（identity 关，省去 Icc/Iss 两次前向）vs (e) 老号 1.316、identity 开的基线 3.87；峰值 12.303 GB vs 14.62。训练损失只是训练目标的取值，不是评测指标。
+
+### 6.13 新号消融的评测对照（(b) `lab-maple-03`、(a) `lab-maple-04`；`train/lab/abl_eval_compare.py` 生成 `abl_ab_eval.md`/`abl_ab_eval.json`；图 `abl_eval_bars.svg`、`abl_overview.svg`（`train/lab/abl_figs.py`，英文标签，供论文））
+设计：与 §6.11 训练损失对照同一套参照与判据——基线三 seed（s0/s1/s2）极差为噪声尺度（噪声下界，不是置信区间），(c) SAIN→IN 的 seed 0 运行（另一件 ckpt，同一评测集）为已知效应量级参照；|Δ vs 基线 s0| > 极差 且 落在基线区间外 → “超三 seed 极差”，否则 “噪声内”。512² 为登记协议，256² 为事后找到的协议变体，分开陈述；单 seed、2000 步 ckpt，不外推到论文的消融结论是否成立。
+同一评测集（20 内容 × 40 风格 = 800 对，512² 登记协议 + 256² 事后找到的协议变体），`train/lab/eval_job.py` + `metrics_suite.py`（与 A 的 metrics.py 逐指标 maxAbs 0，`train/lab/PARITY.md`）。参照：基线三 seed（s0 `st-r2-train-01`→`st-r2-eval-03`、s1 `st-r2-base-s1-01`→`st-r2-base-s1-ev-01`、s2 `lab-otter-01`→`lab-otter-03`），三 seed 极差 = max−min（**噪声下界，不是置信区间**）；已知效应量级参照 = (c) SAIN→IN 的 seed 0 运行（ckpt `st-r2-abl-c-01`@2000 → `st-r2-abl-c-ev-01`，同一评测集；**是另一件 ckpt，不是基线 s0**）。判据与训练损失对照同结构：|Δ vs 同 seed 基线 s0| > 三 seed 极差 且 落在基线区间之外 → “超三 seed 极差”，否则 “噪声内”。数字只来自各 summary.json / metrics_r*.json。
+
+**运行事实**
+
+| 评测 kernel | 被评 ckpt | variant | global_step | 参数 M | 512² s/对 | 256² s/对 | 评测总秒 | torch / GPU |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| `lab-maple-03` | `lab-maple-02` model_only.pt | noloe | 2000 | 19.114 | 0.256 | 0.0752 | 722.3 | 2.10.0+cu128 / Tesla T4 |
+| `lab-maple-04` | `lab-maple-01` model_only.pt | raster | 2000 | 19.772 | 0.2479 | 0.073 | 690.9 | 2.10.0+cu128 / Tesla T4 |
+
+**512²（登记协议）：全部 8 项（Δ = 运行 − 基线 s0；✓ = 超三 seed 极差）**
+
+| 指标 | (b) 去 LoE（noloe） | (a) 光栅扫描序（raster） | 基线 s0 / s1 / s2 | 三 seed 极差 | Δ b (超?) | Δ a (超?) | (c) s0（量级参照） |
+| --- | ---: | ---: | --- | ---: | --- | --- | ---: |
+| LPIPS | 0.4740 | 0.4925 | 0.4977 / 0.4723 / 0.4972 | 0.0255 | -0.0238 (-4.8%) ✗ | -0.0053 (-1.1%) ✗ | 0.4399 |
+| FID | 23.18 | 24.08 | 22.92 / 24.36 / 24.10 | 1.44 | +0.2667 (+1.2%) ✗ | +1.1639 (+5.1%) ✗ | 23.10 |
+| ArtFID | 35.65 | 37.43 | 35.82 / 37.33 / 37.58 | 1.76 | -0.1751 (-0.5%) ✗ | +1.6109 (+4.5%) ✗ | 34.70 |
+| CFSD | 0.1145 | 0.1210 | 0.1237 / 0.1164 / 0.1221 | 0.0072 | -0.0092 (-7.4%) ✓更好 | -0.0027 (-2.2%) ✗ | 0.1136 |
+| 内容损失(上游) | 1.878 | 2.024 | 2.145 / 1.994 / 2.137 | 0.151 | -0.2679 (-12.5%) ✓更好 | -0.1215 (-5.7%) ✗ | 1.687 |
+| 风格损失(上游) | 3.657 | 3.688 | 3.637 / 3.728 / 4.072 | 0.435 | +0.0197 (+0.5%) ✗ | +0.0514 (+1.4%) ✗ | 2.917 |
+| style14 | 2.529 | 2.574 | 2.530 / 2.566 / 2.910 | 0.381 | -0.0004 (-0.0%) ✗ | +0.0447 (+1.8%) ✗ | 1.832 |
+| SSIM | 0.552 | 0.522 | 0.517 / 0.536 / 0.517 | 0.019 | +0.0350 (+6.8%) ✓更好 | +0.0047 (+0.9%) ✗ | 0.575 |
+
+**256²（事后找到的协议变体）：全部 8 项（Δ = 运行 − 基线 s0；✓ = 超三 seed 极差）**
+
+| 指标 | (b) 去 LoE（noloe） | (a) 光栅扫描序（raster） | 基线 s0 / s1 / s2 | 三 seed 极差 | Δ b (超?) | Δ a (超?) | (c) s0（量级参照） |
+| --- | ---: | ---: | --- | ---: | --- | --- | ---: |
+| LPIPS | 0.4528 | 0.4824 | 0.4871 / 0.4693 / 0.4843 | 0.0178 | -0.0343 (-7.0%) ✓更好 | -0.0047 (-1.0%) ✗ | 0.4272 |
+| FID | 25.12 | 25.70 | 23.75 / 25.02 / 23.87 | 1.27 | +1.3721 (+5.8%) ✓更差 | +1.9487 (+8.2%) ✓更差 | 24.45 |
+| ArtFID | 37.94 | 39.57 | 36.80 / 38.23 / 36.92 | 1.42 | +1.1434 (+3.1%) ✗ | +2.7712 (+7.5%) ✓更差 | 36.33 |
+| CFSD | 0.0615 | 0.0652 | 0.0665 / 0.0625 / 0.0657 | 0.0040 | -0.0049 (-7.4%) ✓更好 | -0.0012 (-1.9%) ✗ | 0.0593 |
+| 内容损失(上游) | 1.996 | 2.165 | 2.295 / 2.115 / 2.260 | 0.179 | -0.2985 (-13.0%) ✓更好 | -0.1295 (-5.6%) ✗ | 1.814 |
+| 风格损失(上游) | 5.024 | 5.092 | 4.875 / 5.418 / 5.427 | 0.552 | +0.1489 (+3.1%) ✗ | +0.2165 (+4.4%) ✗ | 4.287 |
+| style14 | 3.071 | 3.177 | 3.001 / 3.412 / 3.469 | 0.469 | +0.0707 (+2.4%) ✗ | +0.1761 (+5.9%) ✗ | 2.384 |
+| SSIM | 0.517 | 0.481 | 0.468 / 0.500 / 0.472 | 0.032 | +0.0488 (+10.4%) ✓更好 | +0.0128 (+2.7%) ✗ | 0.541 |
+
+**成对 LPIPS 胜率（同 800 对逐对比较，运行 LPIPS 低于基线 s0 的比例；噪声参照 = 基线 s2 vs 基线 s0，量级参照 = (c) s0 vs 基线 s0；基线 s1 无逐对文件）**
+
+| 档 | (b) 去 LoE（noloe） vs 基线 s0 | (a) 光栅扫描序（raster） vs 基线 s0 | 基线 s2 vs 基线 s0（噪声参照） | (c) s0 vs 基线 s0（量级参照） |
+| --- | --- | --- | --- | --- |
+| 512² | 78.9%（n=800，逐对均差 -0.0238） | 59.4%（n=800，逐对均差 -0.0053） | 47.8%（n=800，-0.0005） | 85.4%（n=800，-0.0578） |
+| 256² | 86.9%（n=800，逐对均差 -0.0343） | 60.2%（n=800，逐对均差 -0.0047） | 47.1%（n=800，-0.0028） | 88.6%（n=800，-0.0599） |
+
+**结论（按数据生成；512² 为登记协议，256² 为事后找到的协议变体；三 seed 极差是噪声下界不是置信区间，不外推到论文的消融结论是否成立）**
+
+- (b) 去 LoE（noloe）（`lab-maple-03` 评 `lab-maple-02` 2000 步 ckpt，seed 0）：**512² 三列均在三 seed 极差内**（0/3 超）——LPIPS 0.4740 vs 基线 s0 0.4977（Δ -0.0238，-4.8%；极差 0.0255，噪声内）；FID 23.18 vs 基线 s0 22.92（Δ +0.2667，+1.2%；极差 1.44，噪声内）；ArtFID 35.65 vs 基线 s0 35.82（Δ -0.1751，-0.5%；极差 1.76，噪声内）。512² 其余五项中超极差：CFSD 更好（Δ -0.0092，极差 0.0072）、内容损失(上游) 更好（Δ -0.2679，极差 0.151）、SSIM 更好（Δ +0.0350，极差 0.019）。**256² 变体下**：LPIPS 更好、FID 更差 各超三 seed 极差（2/3）（其余五项超极差：CFSD 更好、内容损失(上游) 更好、SSIM 更好）。成对 LPIPS 胜率（512²，同 800 对 vs 基线 s0）78.9%（逐对均差 -0.0238）；噪声参照基线 s2 vs s0 47.8%（-0.0005），量级参照 (c) s0 vs 基线 s0 85.4%（-0.0578）。三 seed 极差是噪声下界不是置信区间；单 seed、2000 步 ckpt，不外推到论文的消融结论是否成立。
+- (a) 光栅扫描序（raster）（`lab-maple-04` 评 `lab-maple-01` 2000 步 ckpt，seed 0）：**512² 三列均在三 seed 极差内**（0/3 超）——LPIPS 0.4925 vs 基线 s0 0.4977（Δ -0.0053，-1.1%；极差 0.0255，噪声内）；FID 24.08 vs 基线 s0 22.92（Δ +1.1639，+5.1%；极差 1.44，噪声内）；ArtFID 37.43 vs 基线 s0 35.82（Δ +1.6109，+4.5%；极差 1.76，噪声内）。512² 其余五项也全在噪声内。**256² 变体下**：FID 更差、ArtFID 更差 各超三 seed 极差（2/3）。成对 LPIPS 胜率（512²，同 800 对 vs 基线 s0）59.4%（逐对均差 -0.0053）；噪声参照基线 s2 vs s0 47.8%（-0.0005），量级参照 (c) s0 vs 基线 s0 85.4%（-0.0578）。三 seed 极差是噪声下界不是置信区间；单 seed、2000 步 ckpt，不外推到论文的消融结论是否成立。
 <!-- lab-sec6-end -->
 
 ## 7. 成本与事故
@@ -713,6 +762,6 @@ seed 2 单独：(c) 更好的指标数 512² 7/8、256² 7/8（✓ = 更好方�
 - 原始物 `results/r2/raw/<slug>/`（run.json/losses.json/eval_report.json/metrics_*.json/samples/log）：由调度器抓取并提交（08:45Z 起的规则，NOTES §12），本方不再提交 raw/；本地副本用于生成上述顶层文件
 - Kaggle（均私有，账号 oppenheimersith）：st-r2-train-01（v1 CANCEL_ACKNOWLEDGED, 训练完整）、st-r2-eval-02、st-r2-abl-e-01、st-r2-abl-e-ev-01、st-r2-abl-c-01、st-r2-abl-d-01、st-r2-abl-c-ev-01、st-r2-abl-d-ev-01、st-r2-eval-03、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）、st-r2-abl-e2-01（(e′) identity 500 步后关，只训）
 <!-- lab-sec8-begin -->
-- 新号（§6.9–6.12）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/lab/abl_train_compare.py`（消融训练曲线对照）、`train/lab/abl_e4_warm.py`（(e″) warm-start 关 identity）、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_b_train.md/.json/_curves.svg`、`abl_a_train.md/.json/_curves.svg`、`abl_e4_warm.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：lab-cedar-01、lab-heron-01、lab-heron-02、lab-maple-01、lab-maple-02、lab-maple-03、lab-maple-04、lab-otter-01、lab-otter-02、lab-otter-03、lab-otter-04。
+- 新号（§6.9–6.13）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/lab/abl_train_compare.py`（消融训练曲线对照）、`train/lab/abl_e4_warm.py`（(e″) warm-start 关 identity）、`train/lab/abl_eval_compare.py`（(a)/(b) 评测对照）、`train/lab/abl_figs.py`（英文图：`abl_overview.svg`、`abl_eval_bars.svg`、`seed_pair3_curves_en.svg`、`abl_b_train_curves_en.svg`、`abl_a_train_curves_en.svg`）、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_b_train.md/.json/_curves.svg`、`abl_a_train.md/.json/_curves.svg`、`abl_ab_eval.md/.json`、`abl_e4_warm.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：lab-cedar-01、lab-heron-01、lab-heron-02、lab-maple-01、lab-maple-02、lab-maple-03、lab-maple-04、lab-otter-01、lab-otter-02、lab-otter-03、lab-otter-04。
 <!-- lab-sec8-end -->
 

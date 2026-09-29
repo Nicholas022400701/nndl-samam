@@ -29,6 +29,7 @@ def block(R, tag, text, anchor_regex, before=True):
 R = open(os.path.join(O, 'REPORT.md')).read()
 SP3, E3 = J('seed_pair3.json'), J('abl_e3_summary.json'); sp3md, e3md = T('seed_pair3.md'), T('abl_e3.md')
 E4, e4md = J('abl_e4_warm.json'), T('abl_e4_warm.md')
+AB, abmd = J('abl_ab_eval.json'), T('abl_ab_eval.md')
 state = json.load(open(STATE)) if os.path.isfile(STATE) else {'jobs': {}}
 jobs = {k: v for k, v in state.get('jobs', {}).items() if k.startswith('lab-') and any(x in k for x in ('otter', 'heron', 'maple', 'cedar'))}
 # 新号消融（tag, 标签, 训练 slug, 评测 slug）；abl_<tag>_train.json 存在才进 §0/§6.11
@@ -49,6 +50,11 @@ for t, lab, slug, ev in ABL:
 if E4:
     c4, t4, cr = E4['collapse'], E4['trend'], E4['criteria']
     s0 += f"；(e″) 官方 x8 权重起点、identity 全程关（`{E4['run']}`，seed {E4['seed']}，{E4['steps']} 步）：**全程未塌缩**（输出 std 全程最小 {c4['minOutStd']:.3f}，低于 1e-3 的步数 {c4['nStepsBelow1e-3']}/{E4['steps']}），content×7 {E4['windows'][0]['content']['mean']:.2f} → {cr['lastWin']['content']:.2f}、style×7 {E4['windows'][0]['style']['mean']:.2f} → {cr['lastWin']['style']:.2f}（OLS {t4['slopeContentPer1000_from100']:+.3f} / {t4['slopeStylePer1000_from100']:+.3f} 每 1000 步）——按登记三态字面为 {cr['verdict']}（“沿基线”参照的是从零基线，对 warm-start 结构性不成立）；identity 的必需性表现为从零训练早期的塌缩风险，单 seed 不外推（§6.12）"
+if AB:
+    for r in AB['runs']:
+        m5, m2 = r['metrics']['512'], r['metrics']['256']; HEAD = ['lpipsAlex', 'fid', 'artFid']; NM = {'lpipsAlex': 'LPIPS', 'fid': 'FID', 'artFid': 'ArtFID'}
+        n5 = sum(1 for k in HEAD if m5[k]['beyondSeedNoise']); b2 = [f"{NM[k]} {'更好' if m2[k]['better'] else '更差'}" for k in HEAD if m2[k]['beyondSeedNoise']]
+        s0 += f"；{r['label']} 评测（`{r['ev']}`）：512² 三列 LPIPS {m5['lpipsAlex']['value']:.4f} / FID {m5['fid']['value']:.2f} / ArtFID {m5['artFid']['value']:.2f} vs 基线 s0 {m5['lpipsAlex']['base'][0]:.4f} / {m5['fid']['base'][0]:.2f} / {m5['artFid']['base'][0]:.2f}，{n5}/3 超三 seed 极差（{'均在极差内' if n5 == 0 else '见 §6.13'}）；256² 变体下 {'、'.join(b2) + ' 超极差' if b2 else '三列均在极差内'}；成对 LPIPS 胜率（512²，vs 基线 s0）{r['pairwise']['512']['winRate'] * 100:.1f}%（噪声参照基线 s2 vs s0 {AB['pairwise']['512']['base2_vs_base0']['winRate'] * 100:.1f}%）——三 seed 极差是噪声下界不是置信区间，不外推（§6.13）"
 if s0: R = block(R, 's0', f"- 新号补充（{now}）：{s0}。", r'^## 1\. ')
 # ---- §6.9 / §6.10 ----
 sec = ''
@@ -79,6 +85,13 @@ if e4md and E4:
 {body(e4md)}
 
 """
+# ---- §6.13 新号消融的评测对照 ----
+if abmd and AB:
+    sec += f"""### 6.13 新号消融的评测对照（(b) `lab-maple-03`、(a) `lab-maple-04`；`train/lab/abl_eval_compare.py` 生成 `abl_ab_eval.md`/`abl_ab_eval.json`；图 `abl_eval_bars.svg`、`abl_overview.svg`（`train/lab/abl_figs.py`，英文标签，供论文））
+设计：与 §6.11 训练损失对照同一套参照与判据——基线三 seed（s0/s1/s2）极差为噪声尺度（噪声下界，不是置信区间），(c) SAIN→IN 的 seed 0 运行（另一件 ckpt，同一评测集）为已知效应量级参照；|Δ vs 基线 s0| > 极差 且 落在基线区间外 → “超三 seed 极差”，否则 “噪声内”。512² 为登记协议，256² 为事后找到的协议变体，分开陈述；单 seed、2000 步 ckpt，不外推到论文的消融结论是否成立。
+{body(abmd)}
+
+"""
 if sec: R = block(R, 'sec6', sec, r'^## 7\. ')
 # ---- §7 新号成本 ----
 rows = ["### 7.1 新号（peightrilzer，`lab-` 前缀，B 预算 18 h，budgetSince 09-28 14:00Z；墙钟 = 调度器 state 的 wallH，kernel 内秒数来自 artifacts/summary.json）", "", "| kernel | 墙钟 | 内容 |", "| --- | --- | --- |"]
@@ -100,7 +113,7 @@ for k in sorted(jobs, key=lambda k: jobs[k].get('pushedAt') or 'z'):
 rows.append(f"| 合计（新号 B，已完成） | ≈{tot:.2f} h / 18 | 老号累计 ≈23.4 h / 24 见上表 |")
 R = block(R, 'sec7', '\n'.join(rows), r'^## 8\. ')
 # ---- §8 新号产出 ----
-files = "- 新号（§6.9–6.12）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/lab/abl_train_compare.py`（消融训练曲线对照）、`train/lab/abl_e4_warm.py`（(e″) warm-start 关 identity）、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_b_train.md/.json/_curves.svg`、`abl_a_train.md/.json/_curves.svg`、`abl_e4_warm.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：" + '、'.join(sorted(jobs)) + "。"
+files = "- 新号（§6.9–6.13）：代码 `train/lab/`（`ssm_ops`/`variants`/`train_job`/`eval_job`/`metrics_suite`/`inception_artfid`，`PARITY.md`）、`train/mklab.py`（notebook 生成器）、`train/nbsim.py`、`train/seed_pair3.py`、`train/abl_e3.py`、`train/lab/abl_train_compare.py`（消融训练曲线对照）、`train/lab/abl_e4_warm.py`（(e″) warm-start 关 identity）、`train/lab/abl_eval_compare.py`（(a)/(b) 评测对照）、`train/lab/abl_figs.py`（英文图：`abl_overview.svg`、`abl_eval_bars.svg`、`seed_pair3_curves_en.svg`、`abl_b_train_curves_en.svg`、`abl_a_train_curves_en.svg`）、`train/mkreport_lab.py`（本节生成器）；结果 `seed_pair3.md/.json/_curves.svg`、`abl_b_train.md/.json/_curves.svg`、`abl_a_train.md/.json/_curves.svg`、`abl_ab_eval.md/.json`、`abl_e4_warm.md/.json/_curves.svg`、`abl_e3.md`/`abl_e3_table.md`/`abl_e3_summary.json`/`abl_e3_curves.svg`；原始物 `results/r2/raw/lab-*/artifacts/`（summary.json / losses.json / metrics_r*.json，调度器取回）；Kaggle（新号，均私有）：" + '、'.join(sorted(jobs)) + "。"
 R = block(R, 'sec8', files, r'\Z', before=True) if '## 8. ' in R else R
 open(os.path.join(O, 'REPORT.md'), 'w').write(R)
 print('REPORT.md written', len(R), 'chars; jobs', len(jobs), 'total lab wallH', round(tot, 3))
