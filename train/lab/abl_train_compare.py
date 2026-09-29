@@ -126,7 +126,7 @@ mem = f"峰值 {MX['peakGB']} GB vs " + " / ".join(f"{REF[f'base_s{s}']['meta'][
 par = f"参数 {MX['paramsM']} M vs 基线 {REF[f'base_s{a.seed}']['meta']['paramsM']} M" if f'base_s{a.seed}' in REF else ''
 nb = sum(1 for k, _ in LOSS if ew[k]['beyondSeedNoise'])
 concl = (f"{a.label}（`{a.run}`，seed {a.seed}，{N} 步）末窗 {lo}–{hi - 1}：" + '；'.join(parts) + f"。{nb}/4 项超出基线三 seed 噪声。{speed}；{mem}；{par}。"
-         "训练损失只是训练目标的取值，不是评测指标；(b) 的评测结论等评测 kernel 出数。")
+         f"训练损失只是训练目标的取值，不是评测指标；({a.tag}) 的评测结论等评测 kernel 出数。")
 out['conclusion'] = concl
 L += ['\n## 结论（按数据生成）\n', concl]
 tag = f'abl_{a.tag}_train'
