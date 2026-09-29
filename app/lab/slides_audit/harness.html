@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>video slide harness</title>
+<!-- Stand-in for the deck's index.html: same interface (section.slide.slide-video, class "active", slidechange event),
+     brutalist frame + page number, so the video placement can be audited before the real deck exists. -->
+<link rel="stylesheet" href="../../../paper/slides/video.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0c0c; color: #f5f5f5; font-family: "Liberation Sans", Arial, sans-serif; overflow: hidden; }
+  .deck { position: fixed; inset: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transform: translateX(4vw); transition: opacity .3s ease, transform .3s ease; visibility: hidden; }
+  .slide.active { opacity: 1; transform: none; visibility: visible; }
+  .slide.leaving { opacity: 0; transform: translateX(-4vw); }
+  .frame-border { position: fixed; inset: 1.5vh 1.2vw; border: 0.6vh solid #f5f5f5; pointer-events: none; z-index: 5; }
+  .slide h1 { position: absolute; top: 3.2vh; left: 3.6vw; margin: 0; font-size: 5vh; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #ffd400; }
+  .slide p { position: absolute; top: 20vh; left: 3.6vw; width: 60vw; font-size: 3.2vh; line-height: 1.35; }
+  .page-number { position: fixed; right: 3.6vw; bottom: 3vh; font-size: 2.8vh; font-weight: 700; z-index: 6; }
+  /* safe area handed to video.css: below the title bar, above the page number */
+  .slide-video { --video-inset: 11.5vh 10vw 8.5vh 10vw; }   /* 80vh x 80vw = 16:9 on a 16:9 viewport */
+</style>
+</head>
+<body>
+<div class="frame-border"></div>
+<div class="deck">
+  <section class="slide active"><h1>Title slide</h1><p>Harness for the video slides. ArrowRight / Space: next, ArrowLeft: previous.</p></section>
+  <section class="slide slide-video" data-video="../../../paper/slides/media/typical_dog_naive_art_primitivism_grid.mp4" data-poster="../../../paper/slides/media/typical_dog_naive_art_primitivism_grid.svg"><h1>Video · typical cell</h1></section>
+  <section class="slide"><h1>Text between videos</h1><p>Numbers stay in the report; this slide checks pause on leave and reset on re-entry.</p></section>
+  <section class="slide slide-video" data-video="../../../paper/slides/media/exception_cows_rococo_grid.mp4" data-poster="../../../paper/slides/media/exception_cows_rococo_grid.svg"><h1>Video · exception cell</h1></section>
+  <section class="slide"><h1>End</h1></section>
+</div>
+<div class="page-number" id="page-number">1</div>
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var index = 0;
+    var NO_EVENTS = /(^|[?&])noevents(&|$)/.test(location.search);   // ?noevents: exercise video.js's class-only fallback
+    function go(next) {
+      if (next < 0 || next >= slides.length || next === index) { return; }
+      var prevEl = slides[index], el = slides[next];
+      // like the deck: the outgoing slide keeps "active" (plus "leaving") until its transition ends
+      prevEl.classList.add('leaving');
+      setTimeout(function () { prevEl.classList.remove('active', 'leaving'); }, 320);
+      el.classList.add('active');                       // added when the transition starts
+      index = next;
+      document.getElementById('page-number').textContent = String(index + 1);
+      if (!NO_EVENTS) { document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: index, el: el, prevEl: prevEl } })); }
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') { go(index + 1); event.preventDefault(); }
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') { go(index - 1); event.preventDefault(); }
+    });
+    window.__deckGo = go;
+  }());
+</script>
+<script src="../../../paper/slides/video.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "1_first_frame_ms": {
+  "log_first_entry": 24,
+  "first_shot_with_currentTime_gt_0_ms": 52,
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   62.37,
+   28.34,
+   19.35,
+   15.17,
+   22.78,
+   20.9,
+   24.53,
+   25.05,
+   20.46,
+   26.8,
+   23.88,
+   18.93,
+   16.96,
+   23.6,
+   20.89
+  ],
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "none",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 96,
+   "y": 32,
+   "w": 1728,
+   "h": 972
+  },
+  "safe_area": {
+   "x": 88,
+   "y": 24,
+   "w": 1744,
+   "h": 988
+  },
+  "aspect": 1.7778,
+  "inside_safe_area": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "contain",
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 8506,
+    "currentTime": 8.394,
+    "luma": 76.4,
+    "diff_prev": 25.85
+   },
+   {
+    "ms": 8831,
+    "currentTime": 8.719,
+    "luma": 76.0,
+    "diff_prev": 24.04
+   },
+   {
+    "ms": 9187,
+    "currentTime": 0,
+    "luma": 74.1,
+    "diff_prev": 27.58
+   },
+   {
+    "ms": 9599,
+    "currentTime": 0.276,
+    "luma": 74.2,
+    "diff_prev": 20.24
+   },
+   {
+    "ms": 9963,
+    "currentTime": 0.64,
+    "luma": 73.7,
+    "diff_prev": 23.87
+   },
+   {
+    "ms": 10289,
+    "currentTime": 0.967,
+    "luma": 74.1,
+    "diff_prev": 20.62
+   }
+  ],
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "return_paused": false,
+  "return_currentTime": 0.802,
+  "pass": true
+ },
+ "console_errors": [
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND",
+  "Failed to load resource: net::ERR_FILE_NOT_FOUND"
+ ],
+ "failed_requests": [
+  "assets/poster_01.svg (net::ERR_FILE_NOT_FOUND)",
+  "assets/poster_03.svg (net::ERR_FILE_NOT_FOUND)",
+  "assets/poster_06.svg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r1/raw/lab-quartz-05/artifacts/comparison_grid.jpg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r1/raw/lab-quartz-04/artifacts/comparison_grid.jpg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/mech/figs/erf_cdf.svg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r3/raw/lab-tern-03/artifacts/previews/compare_blackswan_Cubism__pyotr-konchalovsky_still-life-with-violin-1916_f015.jpg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_512.jpg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_256.jpg (net::ERR_FILE_NOT_FOUND)",
+  "file:///data/samam/results/r3/raw/lab-tern-02/artifacts/grids/overview_1024.jpg (net::ERR_FILE_NOT_FOUND)",
+  "assets/video/manifest.js (net::ERR_FILE_NOT_FOUND)"
+ ],
+ "all_pass": true
+}

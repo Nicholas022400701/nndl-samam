@@ -1,0 +1,112 @@
+{
+ "viewport": {
+  "width": 1920,
+  "height": 1080
+ },
+ "1_first_frame_ms": {
+  "log_first_entry": 3,
+  "first_shot_with_currentTime_gt_0_ms": 49,
+  "pass": true
+ },
+ "2_frames_advance": {
+  "mean_abs_diff_between_consecutive_enter_shots": [
+   49.96,
+   21.67,
+   18.93,
+   16.97,
+   20.86,
+   22.81,
+   18.44,
+   23.21,
+   25.39,
+   20.77,
+   27.57,
+   20.22,
+   23.9,
+   17.69,
+   19.76
+  ],
+  "pass": true
+ },
+ "3_no_controls": {
+  "controls_attr": false,
+  "controls_prop": false,
+  "autoplay_attr": false,
+  "pointer_events": "none",
+  "pass": true
+ },
+ "4_geometry": {
+  "video_rect": {
+   "x": 192,
+   "y": 124.1875,
+   "w": 1536,
+   "h": 864.015625
+  },
+  "safe_area": {
+   "x": 192,
+   "y": 124.1875,
+   "w": 1536,
+   "h": 864.015625
+  },
+  "aspect": 1.7777,
+  "inside_safe_area": true,
+  "intrinsic": [
+   1920,
+   1080
+  ],
+  "object_fit": "contain",
+  "overlaps": {},
+  "pass": true
+ },
+ "5_loop_boundary": {
+  "shots": [
+   {
+    "ms": 8505,
+    "currentTime": 8.505,
+    "luma": 76.3,
+    "diff_prev": 27.28
+   },
+   {
+    "ms": 8766,
+    "currentTime": 8.767,
+    "luma": 75.9,
+    "diff_prev": 24.05
+   },
+   {
+    "ms": 9016,
+    "currentTime": 0,
+    "luma": 75.8,
+    "diff_prev": 18.09
+   },
+   {
+    "ms": 9307,
+    "currentTime": 0.103,
+    "luma": 74.2,
+    "diff_prev": 26.84
+   },
+   {
+    "ms": 9570,
+    "currentTime": 0.365,
+    "luma": 73.8,
+    "diff_prev": 23.06
+   },
+   {
+    "ms": 9821,
+    "currentTime": 0.616,
+    "luma": 73.6,
+    "diff_prev": 21.67
+   }
+  ],
+  "pass": true
+ },
+ "6_leave_return": {
+  "paused_after_leave": true,
+  "paused_after_leave_settled": true,
+  "return_paused": false,
+  "return_currentTime": 0.797,
+  "pass": true
+ },
+ "console_errors": [],
+ "failed_requests": [],
+ "all_pass": true
+}
