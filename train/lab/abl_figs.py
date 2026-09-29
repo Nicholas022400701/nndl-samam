@@ -82,7 +82,7 @@ for tag, slug, lab in (('b', B, '(b) no LoE'), ('a', A, '(a) zigzag→raster sca
     fig, axs = plt.subplots(1, 4, figsize=(11, 2.9))
     for ax, (k, name) in zip(axs, LOSS):
         for s in (0, 1, 2): plot(ax, L[f'base{s}'], k, color='tab:blue', ls=LS3[s], lw=1.0, label=f'baseline s{s}')
-        plot(ax, H2, k, 1000, color='tab:purple', lw=1.0, label='same-account s0 reference (first 1000 steps)')
+        plot(ax, H2, k, 1000, color='tab:purple', lw=1.0, label='seed-0 reference run lab-heron-02 (identity on until step 1000)')
         for s in (0, 1, 2): plot(ax, L[f'c{s}'], k, color='0.55', ls=LS3[s], lw=0.8, label=f'(c) SAIN→IN s{s}')
         plot(ax, L[tag], k, color='tab:orange', lw=1.6, label=lab)
         ax.set_title(f'{name} (100-step running mean)'); ax.set_xlabel('training step'); ax.grid(alpha=0.3, lw=0.4); ax.set_xlim(0, N)
