@@ -1014,18 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [
-    "pushed st-r2-abl-c-01",
-    "pushed st-r2-abl-d-01"
-   ],
-   "at": "2026-09-28T04:44:47Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "quotaRemainH": 11.373,
-   "unknown": false
-  },
-  {
    "actions": [],
    "at": "2026-09-28T04:59:54Z",
    "cpuBusy": 0,
@@ -2131,6 +2119,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-29T10:31:26Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2175,5 +2173,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T10:11:21Z"
+ "updatedAt": "2026-09-29T10:31:26Z"
 }
