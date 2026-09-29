@@ -169,24 +169,46 @@
    "wallSource": "kernel log"
   },
   "lab-maple-03": {
+   "endedAt": "2026-09-29T02:07:53Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-29T02:08:04Z",
+   "fetchedBytes": 2926145,
+   "fetchedN": 4,
    "gpu": true,
    "kernelHash": "707fc7073813",
+   "lastRunTime": "2026-09-29T01:47:43Z",
    "needH": 0.4,
    "owner": "B",
    "pushedAt": "2026-09-29T01:47:43Z",
-   "status": "PUSHED",
+   "skippedN": 1600,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-29T02:07:53Z",
    "timeoutSec": 3300,
-   "version": 1
+   "version": 1,
+   "wallH": 0.216,
+   "wallSource": "kernel log"
   },
   "lab-maple-04": {
+   "endedAt": "2026-09-29T02:07:53Z",
+   "failureMessage": "",
+   "fetchTries": 1,
+   "fetchedAt": "2026-09-29T02:08:11Z",
+   "fetchedBytes": 2914636,
+   "fetchedN": 4,
    "gpu": true,
    "kernelHash": "bdc3a1f3ab5e",
+   "lastRunTime": "2026-09-29T01:47:46Z",
    "needH": 0.4,
    "owner": "B",
    "pushedAt": "2026-09-29T01:47:44Z",
-   "status": "PUSHED",
+   "skippedN": 1600,
+   "status": "COMPLETE",
+   "statusAt": "2026-09-29T02:07:53Z",
    "timeoutSec": 3300,
-   "version": 1
+   "version": 1,
+   "wallH": 0.21,
+   "wallSource": "kernel log"
   },
   "lab-otter-01": {
    "endedAt": "2026-09-28T18:23:46Z",
@@ -379,9 +401,13 @@
   },
   "lab-quartz-06": {
    "gpu": true,
+   "kernelHash": "95f9a7cdfabd",
    "needH": 0.5,
    "owner": "A",
-   "timeoutSec": 3600
+   "pushedAt": "2026-09-29T02:07:57Z",
+   "status": "PUSHED",
+   "timeoutSec": 3600,
+   "version": 1
   },
   "lab-tern-01": {
    "endedAt": "2026-09-28T20:24:56Z",
@@ -976,15 +1002,6 @@
   }
  },
  "runs": [
-  {
-   "actions": [],
-   "at": "2026-09-27T18:12:46Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 1,
-   "quotaRemainH": 17.232,
-   "unknown": false
-  },
   {
    "actions": [],
    "at": "2026-09-27T18:27:51Z",
@@ -2083,6 +2100,22 @@
    "hiddenGpu": false,
    "quotaRemainH": 13.192,
    "unknown": false
+  },
+  {
+   "actions": [
+    "lab-maple-03 COMPLETE",
+    "lab-maple-04 COMPLETE",
+    "pushed lab-quartz-06",
+    "fetched lab-maple-03 4 files",
+    "fetched lab-maple-04 4 files"
+   ],
+   "at": "2026-09-29T02:07:53Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 1,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.766,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2127,5 +2160,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-29T01:47:39Z"
+ "updatedAt": "2026-09-29T02:07:53Z"
 }
