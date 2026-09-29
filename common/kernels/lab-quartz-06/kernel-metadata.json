@@ -1,0 +1,18 @@
+{
+ "id": "peightrilzer/lab-quartz-06",
+ "title": "Lab Quartz 06",
+ "code_file": "main.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "peightrilzer/lab-weights",
+  "peightrilzer/lab-refnets"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}
