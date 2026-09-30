@@ -7,10 +7,10 @@ Speaker mapping (placeholders; the order is decided by the team lead and the pin
 | Speaker 1 | 1–5 | Ou Zihao | 区梓灏 |
 | Speaker 2 | 6–10 | Pang Yinuo | 庞一诺 |
 | Speaker 3 | 11–15 | Yao Yanshui | 姚堰水 |
-| Speaker 4 | 16–20 | Chen Zihan | 陈梓涵 |
-| Speaker 5 | 21–23 | Wang Sihao | 王思皓 |
+| Speaker 4 | 16–21 | Chen Zihan | 陈梓涵 |
+| Speaker 5 | 22–24 | Wang Sihao | 王思皓 |
 
-Total: **1914 words ≈ 13:40 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 415 words ≈ 2:58 · Speaker 5 297 words ≈ 2:07.
+Total: **2007 words ≈ 14:20 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 508 words ≈ 3:38 · Speaker 5 297 words ≈ 2:07.
 
 How to read: each page has one section; the **EN** paragraph is what is said, the **中** paragraph is a sentence-by-sentence Chinese reading version. Stage cues are bilingual and inline: `[click] [点击]` = one fragment (`[click ×3]` = three), `[video plays] [视频起播]` = the clip starts by itself on entering the page, `[next] [下一页]` = turn the page. Speak the words in the slide text exactly as they appear (numbers, "not better", "post-hoc variant", "undecided"). The `N` overlay in the deck shows a two-line cue for each page; this file is the full text. Timing per page is at 140 wpm; the deck's `data-time` values are set from this file.
 
@@ -24,9 +24,9 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 ## 02 · Three questions (Speaker 1 · 0:27 · 63 words)
 
-**EN** Three questions. [click] [点击] First, is the paper reproducible? Official weights on three image sets at two resolutions — R1, slides 6 to 10. [click] [点击] Second, does the model transfer? Temporal consistency on video and speed against resolution — R3, slides 16 to 20. [click] [点击] Third, what matters inside the model? Five ablations and the effective receptive field — R2, slides 11 to 15. Backup tables: appendix A1 to A15. [next] [下一页]
+**EN** Three questions. [click] [点击] First, is the paper reproducible? Official weights on three image sets at two resolutions — R1, slides 6 to 10. [click] [点击] Second, does the model transfer? Temporal consistency on video and speed against resolution — R3, slides 16 to 21. [click] [点击] Third, what matters inside the model? Five ablations and the effective receptive field — R2, slides 11 to 15. Backup tables: appendix A1 to A16. [next] [下一页]
 
-**中** 三个问题。[click] [点击] 第一，论文可复现吗？官方权重跑在三个图像集、两种分辨率上——R1，第 6 到 10 页。[click] [点击] 第二，模型可迁移吗？视频时序一致性和速度随分辨率的变化——R3，第 16 到 20 页。[click] [点击] 第三，模型内部什么起作用？五个消融加有效感受野——R2，第 11 到 15 页。备用表格：附录 A1 到 A15。[next] [下一页]
+**中** 三个问题。[click] [点击] 第一，论文可复现吗？官方权重跑在三个图像集、两种分辨率上——R1，第 6 到 10 页。[click] [点击] 第二，模型可迁移吗？视频时序一致性和速度随分辨率的变化——R3，第 16 到 21 页。[click] [点击] 第三，模型内部什么起作用？五个消融加有效感受野——R2，第 11 到 15 页。备用表格：附录 A1 到 A16。[next] [下一页]
 
 <!-- src: paper/slides/src/m02.html -->
 
@@ -166,15 +166,23 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 -->
 
-## 20 · Demo · exception clip (Speaker 4 · 0:39 · 90 words)
+## 20 · Demo · exception clip (Speaker 4 · 0:38 · 89 words)
 
-**EN** [video plays] [视频起播] The one exception among fifteen cells: cows in Rococo, the only cell where StyTR-squared flickers more than AdaIN, 0.0025 against 0.0015. Look at SaMam's two tiles: the photo's structure is kept, only the tone changes — its style loss is the worst of the three, 1.21 against 1.05 and 1.13. Top-left, a face fragment from the style portrait sits still in all thirty frames. So SaMam's 0.0004, below the input's 0.0006, is partly bought with less stylisation: ranking only, read with the style loss. Speaker 5 closes with process and conclusions. [next] [下一页]
+**EN** [video plays] [视频起播] The one exception among fifteen cells: cows in Rococo, the only cell where StyTR-squared flickers more than AdaIN, 0.0025 against 0.0015. Look at SaMam's two tiles: the photo's structure is kept, only the tone changes — its style loss is the worst of the three, 1.21 against 1.05 and 1.13. Top-left, a face fragment from the style portrait sits still in all thirty frames. So SaMam's 0.0004, below the input's 0.0006, is partly bought with less stylisation: ranking only, read with the style loss. The next page follows that face. [next] [下一页]
 
-**中** [video plays] [视频起播] 十五个格子里唯一的例外：cows 片段、Rococo 风格，也是唯一一个 StyTR 平方比 AdaIN 抖得更厉害的格子，0.0025 对 0.0015。看 SaMam 的两块瓦片：照片的结构原样保留，只改了色调——它的 style loss 是三家里最差的，1.21 对 1.05 和 1.13。左上角有一块来自风格画的人脸碎片，三十帧里一动不动。所以 SaMam 的 0.0004 低于输入帧自身的 0.0006，有一部分是用更少的风格化换来的：我们只主张排序，并且要和 style loss 一起读。最后由第五位讲者讲流程与结论。[next] [下一页]
+**中** [video plays] [视频起播] 十五个格子里唯一的例外：cows 片段、Rococo 风格，也是唯一一个 StyTR 平方比 AdaIN 抖得更厉害的格子，0.0025 对 0.0015。看 SaMam 的两块瓦片：照片的结构原样保留，只改了色调——它的 style loss 是三家里最差的，1.21 对 1.05 和 1.13。左上角有一块来自风格画的人脸碎片，三十帧里一动不动。所以 SaMam 的 0.0004 低于输入帧自身的 0.0006，有一部分是用更少的风格化换来的：我们只主张排序，并且要和 style loss 一起读。下一页追踪这张脸。[next] [下一页]
 
 <!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 · results/r3/video_leakage.md §1 §3 §8 -->
 
-## 21 · Pre-registered criteria, audit trail, root causes (Speaker 5 · 0:42 · 98 words)
+## 21 · The static face follows the image boundary (Speaker 4 · 0:40 · 94 words)
+
+**EN** [click] [点击] Same clip, same style, now on CPU with the content flipped. Left–right flip: the face stays on the left edge of the raw output. Top–bottom flip: it moves to the bottom-left. Reflect-padding by 64 pixels pushes it into the border. So the fragment follows the image boundary, not a coordinate. A repair rule fixed before the held-out set edits only the outer 64 pixels: every interior is unchanged, the median style cost is 1.29 percent on 24 new styles, and the faces on s05 and s06 remain. Speaker 5 closes with process and conclusions. [next] [下一页]
+
+**中** [click] [点击] 同一段片段、同一种风格，这次在 CPU 上把内容翻转。左右翻转：人脸仍留在原始输出的左边缘。上下翻转：它移到左下角。用 64 像素反射填充，它被推进填充边框里。所以这块碎片跟着图像边界走，而不是跟着某个坐标。一条在留出集之前就定死的修复规则只改最外 64 像素：所有内部区域原样不变，24 种新风格上的风格代价中位数是 1.29%，s05 和 s06 上的人脸仍在。最后由第五位讲者讲流程与结论。[next] [下一页]
+
+<!-- src: paper/slides/src/m21.html · research/cpu_leakage/REPORT.md "Result in brief", §2, §4 @f37b0ec (flip / padding observations; rule locked at 60f8c71 before held-out 20adaf5; 28/28 interiors unchanged; newContentNewStyle median +1.29 %; s05 / s06 failures) -->
+
+## 22 · Pre-registered criteria, audit trail, root causes (Speaker 5 · 0:42 · 98 words)
 
 **EN** How we worked. [click] [点击] About forty GPU-hours on one T4, forty-four jobs. [click] [点击] Every criterion was committed before the results; when ablation (c) missed its seven-of-eight bar, we downgraded the claim instead of re-cutting the criterion. [click] [点击] A job scheduler with a single writer and idempotent write-back queued the jobs; every raw summary went into git. [click] [点击] Two jobs failed for one root cause: an upstream import sets CUDA_VISIBLE_DEVICES at import time, so the newer PyTorch saw zero GPUs; the fix is a hard GPU assertion before loading. Every number traces from slide to results file to raw summary to job log. [next] [下一页]
 
@@ -182,7 +190,7 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: orch/state.json · tools/gpu_hours.py · results/*/raw/ · Appendix A12–A13 -->
 
-## 22 · Limitations (Speaker 5 · 0:39 · 91 words)
+## 23 · Limitations (Speaker 5 · 0:39 · 91 words)
 
 **EN** Our limitations, honestly. [click] [点击] All ablations ran two thousand steps, one percent of the official schedule, three seeds for (c) and one for the rest. [click] [点击] The 256 variant was found post hoc, and candidate one stays undecided. [click] [点击] FID uses forty reference images, and every timing comes from one T4. The grid shows what one percent looks like: the official x8 output next to our 6675-step and 2000-step models at 512 squared, [click] [点击] at 256, [click] [点击] and at 1024. The short retraining shows the pipeline runs end to end; it is not a reproduction attempt. [next] [下一页]
 
@@ -190,7 +198,7 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r2/seed_pair3.md · results/r3/REPORT_LAB.md §3 · Appendix A14 -->
 
-## 23 · Three answers (Speaker 5 · 0:46 · 108 words)
+## 24 · Three answers (Speaker 5 · 0:46 · 108 words)
 
 **EN** Three answers. [click] [点击] Reproducible? Not at 512 squared: all three metrics fall outside tolerance with the official weights. At 256 squared they fit, as a post-hoc variant awaiting the authors' confirmation. Under the same protocol SaMam wins LPIPS only. [click] [点击] What matters inside? Partly. Plain instance norm is partly better than SAIN at one percent of training; the identity loss prevents the collapse we observed. [click] [点击] Does it transfer? Ranking only. SaMam has the lowest warping error on video while stylising least, and the speed ordering holds, but the latency ratio is 0.23 on our GPU, not 0.088. Thank you — questions are welcome; the appendix holds every table behind these numbers.
 

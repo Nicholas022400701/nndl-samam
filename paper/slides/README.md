@@ -1,7 +1,7 @@
 # Final-presentation deck · SaMam reproduction / attribution / ablation / video · efficiency (AI3003 NNDL)
 
 Brutalist HTML slides, **plain HTML/CSS/JS with zero external dependencies** (no CDN, no web fonts); plays from `file://`.
-**23 talk pages (planned 13:40, five speakers = placeholders Speaker 1–5) + 16 appendix pages (A1–A15, Q&A only)**. Everything visible is English.
+**24 talk pages (planned 14:20, five speakers = placeholders Speaker 1–5) + 17 appendix pages (A1–A16, Q&A only)**. Everything visible is English.
 
 ## 1. Playing
 
@@ -14,10 +14,10 @@ Brutalist HTML slides, **plain HTML/CSS/JS with zero external dependencies** (no
 
 | Key | Action |
 |---|---|
-| `→` `Space` `PageDown` `↓` `Enter` / click | next step (finishes the page's fragments first, then changes page); **stops on the conclusion (page 23)** |
+| `→` `Space` `PageDown` `↓` `Enter` / click | next step (finishes the page's fragments first, then changes page); **stops on the conclusion (page 24)** |
 | `←` `PageUp` `Backspace` `↑` / Shift+click | previous step |
 | `Home` / `End` | title page / conclusion |
-| digits (then `Enter`, or wait 0.9 s) | jump to page n — this is how the appendix (pages 24–39) is reached |
+| digits (then `Enter`, or wait 0.9 s) | jump to page n — this is how the appendix (pages 25–41) is reached |
 | `N` | speaker cues + timing + next title |
 | `P` / `Esc` | print view (one screen per page, no motion, all fragments shown); entered automatically when the browser prints (`@page` 1920×1080) |
 | `A` | autoplay (3.5 s per step, `?auto=2000` changes the interval) — for recording a backup video of the whole deck |
@@ -70,8 +70,8 @@ npx remotion render src/index.ts Chain ../media/06_chain.mp4 --codec=h264 --crf=
 | File | Content |
 |---|---|
 | `src/00-head.html` | `<head>`, all CSS, up to `<main id="deck">` |
-| `src/m01.html … m23.html` | the talk, one `<section class="slide">` per file, in file-name order |
-| `src/a01.html … a15.html` (+ `a08b.html`) | appendix pages; the build adds class `appx`, `data-time="0:00"`, `data-speaker="Appendix · Q&A"`, `data-alabel`/`data-anum` and the corner badge `Appendix A{n} · page {k}`; `a08b` is the continuation of A8 (same number, label "A8 (cont.)") |
+| `src/m01.html … m24.html` | the talk, one `<section class="slide">` per file, in file-name order |
+| `src/a01.html … a16.html` (+ `a08b.html`) | appendix pages; the build adds class `appx`, `data-time="0:00"`, `data-speaker="Appendix · Q&A"`, `data-alabel`/`data-anum` and the corner badge `Appendix A{n} · page {k}`; `a08b` is the continuation of A8 (same number, label "A8 (cont.)") |
 | `src/99-tail.html` | HUD, help and cue overlays, fallback-animation CSS, slide engine |
 | `tools/build.py` | assembles `index.html`, renumbers section ids, prints the page table and per-speaker time |
 | `tools/shot.js` | renders every page to PNG with the local Chromium (fragments expanded) and prints the self-check table (see §6) |
@@ -93,8 +93,10 @@ node tools/shot.js                # PAGES=1,2 NOSHOT=1 TEXT=1 are optional env s
 
 ## 6. Self-check
 
-`node tools/shot.js` opens `index.html` with the local Chromium, expands every fragment, renders each page to `sNN.png` (PNGs are not committed) and prints one row per talk page: visible words vs limit, title words, longest bullet, CJK count, smallest body / table / source font size, table size and a verdict; it exits with code 2 when any talk page fails a rule (appendix pages have no word limit). `window.DECK.stats(i)` returns the same measurements in the browser console. Latest run: 39 pages, 0 JavaScript errors; with `?novideo` the only missing resources are `video.css` / `video.js` when they are not present in the checkout.
+`node tools/shot.js` opens `index.html` with the local Chromium, expands every fragment, renders each page to `sNN.png` (PNGs are not committed) and prints one row per talk page: visible words vs limit, title words, longest bullet, CJK count, smallest body / table / source font size, table size and a verdict; it exits with code 2 when any talk page fails a rule (appendix pages have no word limit). `window.DECK.stats(i)` returns the same measurements in the browser console. Latest run: 41 pages, 0 JavaScript errors; with `?novideo` the only missing resources are `video.css` / `video.js` when they are not present in the checkout.
 
 ## 7. Speakers and timing
 
-Planned: Speaker 1 = pages 1–5 (2:25) · Speaker 2 = 6–10 (3:05) · Speaker 3 = 11–15 (3:05) · Speaker 4 = 16–20 (3:00) · Speaker 5 = 21–23 (2:05) = 13:40 (target 13:00, hard window 12–15 min, ≥ 2 min each). `data-time` per page is editable; the cue overlay recomputes the cumulative time. The script (`script/SCRIPT.md`, English with a Chinese reading version) is written against the final slide text: 1,914 words ≈ 13:40 at 140 words per minute; each page's `data-time` is that page's script time rounded to 5 s.
+Planned: Speaker 1 = pages 1–5 (2:25) · Speaker 2 = 6–10 (3:05) · Speaker 3 = 11–15 (3:05) · Speaker 4 = 16–21 (3:40) · Speaker 5 = 22–24 (2:05) = 14:20 (target 13:00, hard window 12–15 min, ≥ 2 min each). `data-time` per page is editable; the cue overlay recomputes the cumulative time. The script (`script/SCRIPT.md`, English with a Chinese reading version) is written against the final slide text: 2,007 words ≈ 14:20 at 140 words per minute; each page's `data-time` is that page's script time rounded to 5 s.
+
+2026-09-30: page 21 (`src/m21.html`, Speaker 4, R3, "The static face follows the image boundary") and appendix A16 (`src/a16.html`) were added after the CPU boundary-context study (`research/cpu_leakage/REPORT.md @f37b0ec`; paper paragraph merged in 2c258fe); the old pages 21–23 became 22–24. The figure `assets/boundary_transfer_failure.svg` is an SVG with embedded JPEG built from the study's review-bundle figures by `tools/add_boundary_slide_20260930.py` (repository root); the yellow boxes are hand-drawn around the visible fragment.

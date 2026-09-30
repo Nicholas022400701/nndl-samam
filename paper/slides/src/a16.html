@@ -1,0 +1,23 @@
+<!-- ============ A16 · boundary-context follow-up (CPU only): paired changes against the original output ============ -->
+<section class="slide" data-t="wipe-left">
+  <span class="tag">A16 · R3</span>
+  <header class="sh"><h2>Boundary follow-up (CPU, x8 weights): paired changes vs the original output</h2></header><!-- src: research/cpu_leakage/REPORT.md §4 table + §5; evidence.json costSummary / temporal.summary / independentChecks; group-summary.csv @f37b0ec -->
+  <div class="body">
+    <table class="t" style="font-size:26px">
+      <thead><tr><th>Method (per frame)</th><th>Forwards (time)</th><th>Style Δ, 24 new styles (mean / median)</th><th>Content Δ, 24 new styles</th><th>Style Δ, Rococo × 4 new contents</th><th>Warping error Δ, 5 clips × 8 frames</th></tr></thead>
+      <tbody style="white-space:nowrap">
+        <tr class="acc"><td>Locked local repair (outer 64 px)</td><td class="n">5 (5.47×)</td><td class="n">+4.85% / +1.29%</td><td class="n">−1.14%</td><td class="n">+32.75%</td><td class="n">−7.28%</td></tr><!-- src: group-summary.csv newContentNewStyle local64 (styleDeltaPctMean 4.847 / Median 1.292; contentDeltaPctMean -1.136), newContentSameStyle local64 32.749; costSummary fivePassOverOriginalMedian 5.467; temporal.summary local64 -7.276 @f37b0ec -->
+        <tr><td>Whole-image reflect-64</td><td class="n">1 (1.46×)</td><td class="n">+11.48% / +7.73%</td><td class="n">−2.75%</td><td class="n">+33.76%</td><td class="n">−5.20%</td></tr><!-- src: group-summary.csv reflect64 rows (11.480 / 7.731; -2.751; 33.764); costSummary reflectOverOriginalMedian 1.461; temporal.summary reflect64 -5.201 -->
+        <tr><td>Four-view mean (aligned)</td><td class="n">4</td><td class="n">+22.24% / +18.37%</td><td class="n">−19.38%</td><td class="n">+24.43%</td><td class="n">−35.83%</td></tr><!-- src: group-summary.csv mean4 rows (22.238 / 18.366; -19.385; 24.434); temporal.summary mean4 -35.834; no timing recorded for the four-view controls -->
+        <tr><td>Four-view median (aligned)</td><td class="n">4</td><td class="n">+20.01% / +17.06%</td><td class="n">−17.90%</td><td class="n">+25.13%</td><td class="n">−32.28%</td></tr><!-- src: group-summary.csv median4 rows (20.010 / 17.063; -17.904; 25.130); temporal.summary median4 -32.280 -->
+        <tr class="dim"><td>Flow blend (existing, α 0.5)</td><td class="n">1 + flow</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">−71.38%</td></tr><!-- src: temporal.summary flowBlend -71.382; REPORT.md §5: the obvious edge face remains in the inspected cows frame -->
+      </tbody>
+    </table>
+    <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
+      <div class="box"><b>Diagnosis</b> (cows frame 0 × Rococo; 8 development cases, 6 with the padding sweep): a horizontal content flip keeps the fragment on the raw output's left edge, a vertical flip moves it vertically; reflect-pad 64 pushes it into the added border and the crop removes it. Boundary-anchored, not a fixed coordinate; which layer produces it is untested.</div><!-- src: REPORT.md "Result in brief", §1, §2 @f37b0ec -->
+      <div class="box"><b>Scope</b>: CPU only, no GPU, no training, 413 full-image forwards; CPU scan parity 1.1e-6 (CPU-to-CPU, not CUDA). Rule locked at 60f8c71 before the held-out set (20adaf5); all 28 held-out interiors (≥ 64 px from the edge) bitwise unchanged; edited area median 2.43%; flip-and-average self-ensembling is prior art (EDSR §4.3).</div><!-- src: evidence.json executionScope, cpuReferenceCheck.maxAbs 1.13e-6, fullImageModelForwardCounts.total 413, costSummary.changedAreaPctMedian 2.426; REPORT.md §2 lock commits, §3 EDSR (arXiv 1707.02921) @f37b0ec -->
+    </div>
+  </div>
+  <p class="qual">Style / content distances: released VGG-19 (relu1_1–relu5_1 mean / std MSE; instance-normalised relu4_1, relu5_1 MSE) — proxies, not a perceptual verdict; percent changes are per case against the original output, then averaged (correlated cases, no confidence intervals). Failures: recognisable faces remain for s05 (rhino +31.99%, soccerball) and s06 (horsejump-high, lady-running); the flow-blended cows frame still shows the face.</p><!-- src: REPORT.md §4 metric definitions and rhino/s05 31.99 %, §5 cows frame; visual-review.json @f37b0ec -->
+  <aside class="notes"><ul><li>Q&A backup for slide 21; the paper carries one paragraph (Sec. 4.3) and no table.</li></ul></aside>
+</section>
