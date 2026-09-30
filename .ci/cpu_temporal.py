@@ -10,9 +10,10 @@ from torchvision.transforms import functional as tf
 from PIL import Image
 from cpu_local import localRepair
 from cpu_metrics import Vgg,stats,normal,ssim
+@torch.inference_mode()
 def runTemporal(root,common,out,slot):
     sys.path[:0]=[str(common/'upstream'),str(common/'code')]
-    from cpu_entry import cpuScan,checkScan
+    from __main__ import cpuScan,checkScan
     checks=checkScan()
     from ARCHI import selective_scan_torch as scan
     scan.selective_scan_fn=cpuScan
