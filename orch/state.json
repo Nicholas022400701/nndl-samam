@@ -1014,16 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [],
-   "at": "2026-09-28T19:44:36Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 23.348,
-   "unknown": false
-  },
-  {
    "actions": [
     "lab-heron-01 COMPLETE",
     "lab-quartz-02 COMPLETE",
@@ -2075,6 +2065,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-30T03:16:38Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2119,5 +2119,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-30T02:56:34Z"
+ "updatedAt": "2026-09-30T03:16:38Z"
 }
