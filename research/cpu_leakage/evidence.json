@@ -1,0 +1,1893 @@
+{
+  "schemaVersion": 1,
+  "question": "Does a fixed local boundary repair transfer to unseen content/styles without unreported quality or temporal costs?",
+  "measurementContract": {
+    "metricGrain": "one method on one sequence/frame/style case",
+    "heldoutSameStyleCases": 4,
+    "heldoutNewStyleCases": 24,
+    "heldoutNewStyles": 12,
+    "newSequences": 4,
+    "developmentCases": 8,
+    "localDevelopmentCases": 6,
+    "notes": [
+      "New-style cases comprise two contents per style; not 24 independent styles.",
+      "VGG distances and SSIM are proxies, not a leakage detector or human quality score.",
+      "Style deltas are paired relative changes, not percentage-point changes.",
+      "No semantic labels, p-values, population prevalence or SOTA claims.",
+      "All 28 heldout interiors at least 64 pixels from the image edge are bitwise unchanged."
+    ]
+  },
+  "sources": [
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-150-1/out/metrics.json",
+      "sha256": "62e10e8ccbfb8f45a76126d7d0ead0746eb396d3cefa872a669dece059d696e6"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-151-1/out/metrics.json",
+      "sha256": "de668cc7e78b2a7ffb0f012e19c67dec2249892218b2a0410dd853105210a6a4"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-152-1/out/metrics.json",
+      "sha256": "247b69ef01e9a14f599613ddb4d6a34a597ba246a0920de04f8d5fe5625d5df6"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-153-1/out/metrics.json",
+      "sha256": "8584ae4098d23e06dff26a162becb6483fb414f0ccae0ac2ed89bd7cfe910d2a"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-154-1/out/metrics.json",
+      "sha256": "30e3baf78f1079e948fbdd29666472a8990a2da5f0b8f2f7adfe2c4946d014c7"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-155-1/out/metrics.json",
+      "sha256": "044c203ab863c2d39cd10e73b25cbff4fba76660c22738152d112794f451c6f3"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-156-1/out/metrics.json",
+      "sha256": "fce2211d2145e45edb756d72927efaea1c4872d686f2ed8f266838cb243c99c8"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-157-1/out/metrics.json",
+      "sha256": "585bbcff37f070bc72b50c49355c1364339691daad71f3503617bf9fe6d1af70"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-158-1/out/metrics.json",
+      "sha256": "da6fb2f02085de3e7e60fc9904b90789dc0f73f5e5c8a087dab0341087fbf724"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-159-1/out/metrics.json",
+      "sha256": "06794eae7c54a3e2604b98f22ac860356fd0ccd7cdcbb3d85fefcc4a5b26aba2"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-160-1/out/metrics.json",
+      "sha256": "866b3d898f25b346be3cb62ce831462ae7e5ea4bcd8fbe5b1d1a05eed7206156"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-161-1/out/metrics.json",
+      "sha256": "3dcfe39e3cafc279c5edeea7f7d883867f7f990e193806c95551e8f528f412d5"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-162-1/out/metrics.json",
+      "sha256": "1e60ea806546b3d0086db4f1c89532ed338be4a9a98721de655a23c1dbb142e5"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-163-1/out/metrics.json",
+      "sha256": "c5e912b28f27cba6aadc3ce2e3b4904de1e3aa321c4b57a3bbe96b621f301cf1"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-164-1/out/metrics.json",
+      "sha256": "3056b36c10936db2eeb9d970c3e042502d4162457691c6482cd05a37ed65152c"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-165-1/out/metrics.json",
+      "sha256": "66cd00d4e411e0bf75620bfd2945272b210b8701e94118c244d0a52a1277a0e7"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-166-1/out/metrics.json",
+      "sha256": "b629a3a40e719093f387dc98c4db2c26e28ec267a6f7b1c2fe2e1f30d584c9ea"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-167-1/out/metrics.json",
+      "sha256": "e9bffd4b17e5abbf0a3e69f33d745e03a8947231de1357cfd91b1642bec2b1ad"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-168-1/out/metrics.json",
+      "sha256": "5def372ebfb78135cbabc5671ba6e21b7edbcdcb6e4b8e1308102e0594e3e6cd"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-169-1/out/metrics.json",
+      "sha256": "5a8c7ee16d5195882af9f37b59643495a70a76e2f49069a61bc7e5581006b71e"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-170-1/out/metrics.json",
+      "sha256": "42d308f9c1c5139d275aee284ae7c570a96633010874cd2fc3f1f1654f02ecc1"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-171-1/out/metrics.json",
+      "sha256": "4ad299302b5740bbc6ff1ab17069c005e92192b62a794a305d904c40e1854fb6"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-172-1/out/metrics.json",
+      "sha256": "e5528c5734013df3cf0bef54e32a9a174ab501fe561d929640f7d32eaa62adc2"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-173-1/out/metrics.json",
+      "sha256": "1f449538e3e541330cd132f496dad6e9dca743e09ef3d4db3fb0741b6dd7d8f9"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-174-1/out/metrics.json",
+      "sha256": "cf5b67b6d5060d129ce95d865cc0c066d6a35e63c7b469f30022f5e86ddc2c4d"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-175-1/out/metrics.json",
+      "sha256": "048b83eb086ff6d82504a6a99d1dbe85a25b1e6c88aba233a31c64b37d3ddaf1"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-176-1/out/metrics.json",
+      "sha256": "d74677255768849e6b2ac01d7c1e19c5d5da12d3937b3824d8648b6ad1d3a8a1"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-177-1/out/metrics.json",
+      "sha256": "9eb9ea194cac6b82f562cc29393097c8054b39ddf5b8727c683102373101ab2d"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-200-1/out/metrics.json",
+      "sha256": "f0f8a55be136a69e3450b5069bca7048cb052f6a258bad393f47d9ebb3e6e715"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-201-1/out/metrics.json",
+      "sha256": "56f2df17217ffa398f9e9942d7a65013c7421620a6274d13d35b1f4d624bc338"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-202-1/out/metrics.json",
+      "sha256": "2173eb42d02e0e6fc57d6dffb4aad009fd5607bdc99db681f97073ba12fb8679"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-203-1/out/metrics.json",
+      "sha256": "906ce851970a49c3c076d3b8b973a2d425569abcac84b56468670df90a3c399e"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-204-1/out/metrics.json",
+      "sha256": "0dd04245c9a3513b882b3f6d0445f2f60877e4a16e03ad8b020f3118e277185c"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-205-1/out/metrics.json",
+      "sha256": "b1c5c6315ca2dd72984ec2bc6c33fbfe31b1cb068279c45ba3501f3a70684423"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-206-1/out/metrics.json",
+      "sha256": "e51ae040c47a8c27cdeb7ec0a15f71228deadd26ee73a09d56702cdec9c040f2"
+    },
+    {
+      "path": "/data/raw/evaluation-36719530489/sealed-part-207-1/out/metrics.json",
+      "sha256": "b06d34ce415389897ed444a61340831306d54949cc45a1f42532ce7fbb81bc75"
+    }
+  ],
+  "summary": [
+    {
+      "subset": "development",
+      "method": "id",
+      "cases": 8,
+      "styles": 3,
+      "sequences": 5,
+      "contentVggMean": 1.0113973952829838,
+      "contentVggMedian": 1.0047768652439117,
+      "contentVggMin": 0.6788172721862793,
+      "contentVggMax": 1.3820878863334656,
+      "styleVggMean": 1.1481348569504917,
+      "styleVggMedian": 1.1229434236884117,
+      "styleVggMin": 0.9654621183872223,
+      "styleVggMax": 1.4318855926394463,
+      "ssimToContentMean": 0.6228943473594882,
+      "ssimToContentMedian": 0.6008600256501082,
+      "ssimToContentMin": 0.5508778517606591,
+      "ssimToContentMax": 0.8177088038127417,
+      "maeToOriginalMean": 0.0,
+      "maeToOriginalMedian": 0.0,
+      "maeToOriginalMin": 0.0,
+      "maeToOriginalMax": 0.0,
+      "styleDeltaPctMean": 0.0,
+      "styleDeltaPctMedian": 0.0,
+      "styleDeltaPctMin": 0.0,
+      "styleDeltaPctMax": 0.0,
+      "contentDeltaPctMean": 0.0,
+      "contentDeltaPctMedian": 0.0,
+      "contentDeltaPctMin": 0.0,
+      "contentDeltaPctMax": 0.0,
+      "ssimDeltaMean": 0.0,
+      "ssimDeltaMedian": 0.0,
+      "ssimDeltaMin": 0.0,
+      "ssimDeltaMax": 0.0,
+      "styleDistanceHigherCases": 0,
+      "contentDistanceLowerCases": 0,
+      "ssimHigherCases": 0,
+      "unchangedCases": 8
+    },
+    {
+      "subset": "development",
+      "method": "local64",
+      "cases": 6,
+      "styles": 3,
+      "sequences": 3,
+      "contentVggMean": 0.9822869698206583,
+      "contentVggMedian": 0.9609442502260208,
+      "contentVggMin": 0.5977336764335632,
+      "contentVggMax": 1.300078272819519,
+      "styleVggMean": 1.4398597950736682,
+      "styleVggMedian": 1.509811544790864,
+      "styleVggMin": 1.0180322378873825,
+      "styleVggMax": 1.6513800993561745,
+      "ssimToContentMean": 0.5798297166206802,
+      "ssimToContentMedian": 0.5856388790254682,
+      "ssimToContentMin": 0.5466386411573797,
+      "ssimToContentMax": 0.6090101966603361,
+      "maeToOriginalMean": 0.004946859165405233,
+      "maeToOriginalMedian": 0.005342632997781038,
+      "maeToOriginalMin": 0.001413110177963972,
+      "maeToOriginalMax": 0.00861844141036272,
+      "styleDeltaPctMean": 21.966630662892864,
+      "styleDeltaPctMedian": 25.498439455171727,
+      "styleDeltaPctMin": 1.2760832277527001,
+      "styleDeltaPctMax": 38.112829129510416,
+      "contentDeltaPctMean": -6.149872121181197,
+      "contentDeltaPctMedian": -7.171713566398591,
+      "contentDeltaPctMin": -11.944833915549713,
+      "contentDeltaPctMax": -0.22545648797737128,
+      "ssimDeltaMean": -0.0018139020323095039,
+      "ssimDeltaMedian": -0.0019452564089815216,
+      "ssimDeltaMin": -0.006280000838401856,
+      "ssimDeltaMax": 0.0023066233834729832,
+      "styleDistanceHigherCases": 6,
+      "contentDistanceLowerCases": 6,
+      "ssimHigherCases": 3,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "development",
+      "method": "mean4",
+      "cases": 8,
+      "styles": 3,
+      "sequences": 5,
+      "contentVggMean": 0.8644167724996805,
+      "contentVggMedian": 0.8802784532308578,
+      "contentVggMin": 0.5478610694408417,
+      "contentVggMax": 1.1638466715812683,
+      "styleVggMean": 1.4896410945802927,
+      "styleVggMedian": 1.4813839942216873,
+      "styleVggMin": 1.3051434457302094,
+      "styleVggMax": 1.8026095554232597,
+      "ssimToContentMean": 0.6411312277126437,
+      "ssimToContentMedian": 0.6154926884300098,
+      "ssimToContentMin": 0.5566811627915144,
+      "ssimToContentMax": 0.8337582991490043,
+      "maeToOriginalMean": 0.024045042460784316,
+      "maeToOriginalMedian": 0.02294321171939373,
+      "maeToOriginalMin": 0.01603573001921177,
+      "maeToOriginalMax": 0.03920768201351166,
+      "styleDeltaPctMean": 30.90705699070214,
+      "styleDeltaPctMedian": 27.601142981305458,
+      "styleDeltaPctMin": 10.988109440483228,
+      "styleDeltaPctMax": 52.906121347038805,
+      "contentDeltaPctMean": -14.50937118004703,
+      "contentDeltaPctMedian": -14.53307886483054,
+      "contentDeltaPctMin": -21.18888169269465,
+      "contentDeltaPctMax": -9.610033348086533,
+      "ssimDeltaMean": 0.018236880353155543,
+      "ssimDeltaMedian": 0.018659379536437704,
+      "ssimDeltaMin": 0.005803311030855296,
+      "ssimDeltaMax": 0.04562155686807978,
+      "styleDistanceHigherCases": 8,
+      "contentDistanceLowerCases": 8,
+      "ssimHigherCases": 8,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "development",
+      "method": "median4",
+      "cases": 8,
+      "styles": 3,
+      "sequences": 5,
+      "contentVggMean": 0.8755232617259026,
+      "contentVggMedian": 0.8890958279371262,
+      "contentVggMin": 0.5530921518802643,
+      "contentVggMax": 1.170036405324936,
+      "styleVggMean": 1.4533013948239386,
+      "styleVggMedian": 1.4804959241300821,
+      "styleVggMin": 1.215694174170494,
+      "styleVggMax": 1.787236787378788,
+      "ssimToContentMean": 0.6379586437808491,
+      "ssimToContentMedian": 0.6133884876899741,
+      "ssimToContentMin": 0.5547613388949831,
+      "ssimToContentMax": 0.8327772351382664,
+      "maeToOriginalMean": 0.023560770438052714,
+      "maeToOriginalMedian": 0.022908827289938927,
+      "maeToOriginalMin": 0.015520174987614155,
+      "maeToOriginalMax": 0.03760126605629921,
+      "styleDeltaPctMean": 27.701795844203097,
+      "styleDeltaPctMedian": 24.682128808212966,
+      "styleDeltaPctMin": 3.1613975116011828,
+      "styleDeltaPctMax": 54.176205404615494,
+      "contentDeltaPctMean": -13.202665921615644,
+      "contentDeltaPctMedian": -14.202903762655723,
+      "contentDeltaPctMin": -20.436378038019253,
+      "contentDeltaPctMax": -7.769755345115447,
+      "ssimDeltaMean": 0.015064296421360895,
+      "ssimDeltaMedian": 0.015818530399720254,
+      "ssimDeltaMin": 0.0038834871343240707,
+      "ssimDeltaMax": 0.037116670849432154,
+      "styleDistanceHigherCases": 8,
+      "contentDistanceLowerCases": 8,
+      "ssimHigherCases": 8,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "development",
+      "method": "reflect64",
+      "cases": 6,
+      "styles": 3,
+      "sequences": 3,
+      "contentVggMean": 0.9274490425984064,
+      "contentVggMedian": 0.8852345645427704,
+      "contentVggMin": 0.5803759396076202,
+      "contentVggMax": 1.2499698996543884,
+      "styleVggMean": 1.4958890868971746,
+      "styleVggMedian": 1.5160582289099693,
+      "styleVggMin": 1.2367712743580341,
+      "styleVggMax": 1.6697268709540367,
+      "ssimToContentMean": 0.6071654447179642,
+      "ssimToContentMedian": 0.6123929244123065,
+      "ssimToContentMin": 0.5814248527463697,
+      "ssimToContentMax": 0.6294472193919759,
+      "maeToOriginalMean": 0.028994920353094738,
+      "maeToOriginalMedian": 0.031002004630863667,
+      "maeToOriginalMin": 0.016935478895902634,
+      "maeToOriginalMax": 0.03525708615779877,
+      "styleDeltaPctMean": 27.22083455399314,
+      "styleDeltaPctMedian": 31.479077964100362,
+      "styleDeltaPctMin": 8.728816884702638,
+      "styleDeltaPctMax": 37.796181740668274,
+      "contentDeltaPctMean": -11.229009556061166,
+      "contentDeltaPctMedian": -11.831421802851954,
+      "contentDeltaPctMin": -14.501889773901489,
+      "contentDeltaPctMax": -5.958492896544765,
+      "ssimDeltaMean": 0.025521826064974478,
+      "ssimDeltaMedian": 0.024207772593433097,
+      "ssimDeltaMin": 0.02091141200405744,
+      "ssimDeltaMax": 0.032766311806801895,
+      "styleDistanceHigherCases": 6,
+      "contentDistanceLowerCases": 6,
+      "ssimHigherCases": 6,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentNewStyle",
+      "method": "id",
+      "cases": 24,
+      "styles": 12,
+      "sequences": 4,
+      "contentVggMean": 0.7036228946720561,
+      "contentVggMedian": 0.6954217553138733,
+      "contentVggMin": 0.298506923019886,
+      "contentVggMax": 1.0960004329681396,
+      "styleVggMean": 0.9026076630689204,
+      "styleVggMedian": 0.9055574368685484,
+      "styleVggMin": 0.525377556681633,
+      "styleVggMax": 1.6401183903217316,
+      "ssimToContentMean": 0.695968816538468,
+      "ssimToContentMedian": 0.7236811138160717,
+      "ssimToContentMin": 0.5538824408023492,
+      "ssimToContentMax": 0.8292647917797776,
+      "maeToOriginalMean": 0.0,
+      "maeToOriginalMedian": 0.0,
+      "maeToOriginalMin": 0.0,
+      "maeToOriginalMax": 0.0,
+      "styleDeltaPctMean": 0.0,
+      "styleDeltaPctMedian": 0.0,
+      "styleDeltaPctMin": 0.0,
+      "styleDeltaPctMax": 0.0,
+      "contentDeltaPctMean": 0.0,
+      "contentDeltaPctMedian": 0.0,
+      "contentDeltaPctMin": 0.0,
+      "contentDeltaPctMax": 0.0,
+      "ssimDeltaMean": 0.0,
+      "ssimDeltaMedian": 0.0,
+      "ssimDeltaMin": 0.0,
+      "ssimDeltaMax": 0.0,
+      "styleDistanceHigherCases": 0,
+      "contentDistanceLowerCases": 0,
+      "ssimHigherCases": 0,
+      "unchangedCases": 24
+    },
+    {
+      "subset": "newContentNewStyle",
+      "method": "local64",
+      "cases": 24,
+      "styles": 12,
+      "sequences": 4,
+      "contentVggMean": 0.6979177923252186,
+      "contentVggMedian": 0.6956378370523453,
+      "contentVggMin": 0.288003534078598,
+      "contentVggMax": 1.0995644629001617,
+      "styleVggMean": 0.9439179417677224,
+      "styleVggMedian": 0.9484385922551155,
+      "styleVggMin": 0.525377556681633,
+      "styleVggMax": 1.638822503387928,
+      "ssimToContentMean": 0.6960775202551502,
+      "ssimToContentMedian": 0.7235280660555259,
+      "ssimToContentMin": 0.554196811273569,
+      "ssimToContentMax": 0.827140325500744,
+      "maeToOriginalMean": 0.0008241670760374594,
+      "maeToOriginalMedian": 0.0007639419345650822,
+      "maeToOriginalMin": 0.0,
+      "maeToOriginalMax": 0.0020197960548102856,
+      "styleDeltaPctMean": 4.847162288974158,
+      "styleDeltaPctMedian": 1.2922220872069512,
+      "styleDeltaPctMin": -0.6358029530426523,
+      "styleDeltaPctMax": 31.991310291944064,
+      "contentDeltaPctMean": -1.136209222360992,
+      "contentDeltaPctMedian": -0.08700461660137715,
+      "contentDeltaPctMin": -8.414424677877264,
+      "contentDeltaPctMax": 2.038466276272999,
+      "ssimDeltaMean": 0.00010870371668219674,
+      "ssimDeltaMedian": 3.69288243275423e-05,
+      "ssimDeltaMin": -0.002124466279033621,
+      "ssimDeltaMax": 0.00210599108883891,
+      "styleDistanceHigherCases": 16,
+      "contentDistanceLowerCases": 13,
+      "ssimHigherCases": 12,
+      "unchangedCases": 2
+    },
+    {
+      "subset": "newContentNewStyle",
+      "method": "mean4",
+      "cases": 24,
+      "styles": 12,
+      "sequences": 4,
+      "contentVggMean": 0.5768560326347748,
+      "contentVggMedian": 0.5857238620519638,
+      "contentVggMin": 0.21395912766456604,
+      "contentVggMax": 0.9820757508277893,
+      "styleVggMean": 1.1049708093826969,
+      "styleVggMedian": 1.105687883682549,
+      "styleVggMin": 0.6206722408533096,
+      "styleVggMax": 1.859597533941269,
+      "ssimToContentMean": 0.7186028054890709,
+      "ssimToContentMedian": 0.7367818180523262,
+      "ssimToContentMin": 0.5796342404225284,
+      "ssimToContentMax": 0.8411559196868151,
+      "maeToOriginalMean": 0.02213090021784107,
+      "maeToOriginalMedian": 0.02063722163438797,
+      "maeToOriginalMin": 0.01032502856105566,
+      "maeToOriginalMax": 0.04129190742969513,
+      "styleDeltaPctMean": 22.23798669311235,
+      "styleDeltaPctMedian": 18.36580303508003,
+      "styleDeltaPctMin": -1.2224119731057081,
+      "styleDeltaPctMax": 55.58529124581069,
+      "contentDeltaPctMean": -19.38490594827861,
+      "contentDeltaPctMedian": -18.090271241257344,
+      "contentDeltaPctMin": -35.7023113264726,
+      "contentDeltaPctMax": -9.621995635851832,
+      "ssimDeltaMean": 0.02263398895060278,
+      "ssimDeltaMedian": 0.014539168744225561,
+      "ssimDeltaMin": 0.008327834900300979,
+      "ssimDeltaMax": 0.0673610873957502,
+      "styleDistanceHigherCases": 23,
+      "contentDistanceLowerCases": 24,
+      "ssimHigherCases": 24,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentNewStyle",
+      "method": "median4",
+      "cases": 24,
+      "styles": 12,
+      "sequences": 4,
+      "contentVggMean": 0.5873111104592681,
+      "contentVggMedian": 0.5975460112094879,
+      "contentVggMin": 0.21816471964120865,
+      "contentVggMax": 0.9923885762691498,
+      "styleVggMean": 1.0836598686097811,
+      "styleVggMedian": 1.0836043860763311,
+      "styleVggMin": 0.6167877241969109,
+      "styleVggMax": 1.828473836183548,
+      "ssimToContentMean": 0.715616192766373,
+      "ssimToContentMedian": 0.7353024725586408,
+      "ssimToContentMin": 0.5743911014211437,
+      "ssimToContentMax": 0.8398376572369822,
+      "maeToOriginalMean": 0.021552647774418194,
+      "maeToOriginalMedian": 0.01999102346599102,
+      "maeToOriginalMin": 0.009856261312961578,
+      "maeToOriginalMax": 0.03996780887246132,
+      "styleDeltaPctMean": 20.01017083332084,
+      "styleDeltaPctMedian": 17.062881468973846,
+      "styleDeltaPctMin": -2.037251110483773,
+      "styleDeltaPctMax": 54.08909756919957,
+      "contentDeltaPctMean": -17.90431334024448,
+      "contentDeltaPctMedian": -16.590261562093623,
+      "contentDeltaPctMin": -31.415427056644553,
+      "contentDeltaPctMax": -8.011899420125035,
+      "ssimDeltaMean": 0.019647376227905047,
+      "ssimDeltaMedian": 0.013051427882952105,
+      "ssimDeltaMin": 0.006834464535968032,
+      "ssimDeltaMax": 0.05855425693578764,
+      "styleDistanceHigherCases": 23,
+      "contentDistanceLowerCases": 24,
+      "ssimHigherCases": 24,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentNewStyle",
+      "method": "reflect64",
+      "cases": 24,
+      "styles": 12,
+      "sequences": 4,
+      "contentVggMean": 0.6850369762008389,
+      "contentVggMedian": 0.6854194849729538,
+      "contentVggMin": 0.31096143275499344,
+      "contentVggMax": 1.096126675605774,
+      "styleVggMean": 1.0086231669411063,
+      "styleVggMedian": 0.9738022778183222,
+      "styleVggMin": 0.5496080480515957,
+      "styleVggMax": 1.67341997474432,
+      "ssimToContentMean": 0.6971619481245503,
+      "ssimToContentMedian": 0.7283606597012693,
+      "ssimToContentMin": 0.5656015700873294,
+      "ssimToContentMax": 0.8262536172730606,
+      "maeToOriginalMean": 0.018465670097308855,
+      "maeToOriginalMedian": 0.01766450610011816,
+      "maeToOriginalMin": 0.009767590090632439,
+      "maeToOriginalMax": 0.031910791993141174,
+      "styleDeltaPctMean": 11.479992253227698,
+      "styleDeltaPctMedian": 7.730676602157683,
+      "styleDeltaPctMin": -2.6205919584054493,
+      "styleDeltaPctMax": 42.81726940700985,
+      "contentDeltaPctMean": -2.750856641072048,
+      "contentDeltaPctMedian": -1.0934228608645902,
+      "contentDeltaPctMin": -14.729155217812007,
+      "contentDeltaPctMax": 4.172268304235516,
+      "ssimDeltaMean": 0.00119313158608222,
+      "ssimDeltaMedian": -0.002497599549481422,
+      "ssimDeltaMin": -0.030761181321289466,
+      "ssimDeltaMax": 0.035261816399559276,
+      "styleDistanceHigherCases": 21,
+      "contentDistanceLowerCases": 16,
+      "ssimHigherCases": 11,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentSameStyle",
+      "method": "id",
+      "cases": 4,
+      "styles": 1,
+      "sequences": 4,
+      "contentVggMean": 0.6361255459487438,
+      "contentVggMedian": 0.5765508711338043,
+      "contentVggMin": 0.48030368983745575,
+      "contentVggMax": 0.9110967516899109,
+      "styleVggMean": 1.0624012937769294,
+      "styleVggMedian": 1.0394105799496174,
+      "styleVggMin": 0.9644386544823647,
+      "styleVggMax": 1.206345360726118,
+      "ssimToContentMean": 0.7122470300987435,
+      "ssimToContentMedian": 0.7192679211710642,
+      "ssimToContentMin": 0.5907922980470852,
+      "ssimToContentMax": 0.8196599800057602,
+      "maeToOriginalMean": 0.0,
+      "maeToOriginalMedian": 0.0,
+      "maeToOriginalMin": 0.0,
+      "maeToOriginalMax": 0.0,
+      "styleDeltaPctMean": 0.0,
+      "styleDeltaPctMedian": 0.0,
+      "styleDeltaPctMin": 0.0,
+      "styleDeltaPctMax": 0.0,
+      "contentDeltaPctMean": 0.0,
+      "contentDeltaPctMedian": 0.0,
+      "contentDeltaPctMin": 0.0,
+      "contentDeltaPctMax": 0.0,
+      "ssimDeltaMean": 0.0,
+      "ssimDeltaMedian": 0.0,
+      "ssimDeltaMin": 0.0,
+      "ssimDeltaMax": 0.0,
+      "styleDistanceHigherCases": 0,
+      "contentDistanceLowerCases": 0,
+      "ssimHigherCases": 0,
+      "unchangedCases": 4
+    },
+    {
+      "subset": "newContentSameStyle",
+      "method": "local64",
+      "cases": 4,
+      "styles": 1,
+      "sequences": 4,
+      "contentVggMean": 0.5559936985373497,
+      "contentVggMedian": 0.5128563717007637,
+      "contentVggMin": 0.39902184903621674,
+      "contentVggMax": 0.7992402017116547,
+      "styleVggMean": 1.4121014308184385,
+      "styleVggMedian": 1.390977954491973,
+      "styleVggMin": 1.2468010485172272,
+      "styleVggMax": 1.619648765772581,
+      "ssimToContentMean": 0.714761950780732,
+      "ssimToContentMedian": 0.7220826403050477,
+      "ssimToContentMin": 0.593192007453668,
+      "ssimToContentMax": 0.821690515059165,
+      "maeToOriginalMean": 0.0022655871289316565,
+      "maeToOriginalMedian": 0.0022219360107555985,
+      "maeToOriginalMin": 0.0008870529709383845,
+      "maeToOriginalMax": 0.0037314235232770443,
+      "styleDeltaPctMean": 32.74861980116797,
+      "styleDeltaPctMedian": 33.78643593754583,
+      "styleDeltaPctMin": 27.77089680087277,
+      "styleDeltaPctMax": 35.65071052870743,
+      "contentDeltaPctMean": -12.76130394356547,
+      "contentDeltaPctMedian": -12.036366087666966,
+      "contentDeltaPctMin": -16.923009862519777,
+      "contentDeltaPctMax": -10.049473736408165,
+      "ssimDeltaMean": 0.0025149206819886083,
+      "ssimDeltaMedian": 0.00221512222999376,
+      "ssimDeltaMin": 0.0018532521374365896,
+      "ssimDeltaMax": 0.0037761861305303235,
+      "styleDistanceHigherCases": 4,
+      "contentDistanceLowerCases": 4,
+      "ssimHigherCases": 4,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentSameStyle",
+      "method": "mean4",
+      "cases": 4,
+      "styles": 1,
+      "sequences": 4,
+      "contentVggMean": 0.5001484155654907,
+      "contentVggMedian": 0.45627282559871674,
+      "contentVggMin": 0.35403212904930115,
+      "contentVggMax": 0.7340158820152283,
+      "styleVggMean": 1.3170015616342425,
+      "styleVggMedian": 1.315387211740017,
+      "styleVggMin": 1.2438886873424053,
+      "styleVggMax": 1.393343135714531,
+      "ssimToContentMean": 0.7281254749241276,
+      "ssimToContentMedian": 0.7323575859627711,
+      "ssimToContentMin": 0.6031418985623017,
+      "ssimToContentMax": 0.8446448292086665,
+      "maeToOriginalMean": 0.015001497929915786,
+      "maeToOriginalMedian": 0.014589530881494284,
+      "maeToOriginalMin": 0.01280704140663147,
+      "maeToOriginalMax": 0.018019888550043106,
+      "styleDeltaPctMean": 24.433970198832085,
+      "styleDeltaPctMedian": 26.428521155610607,
+      "styleDeltaPctMin": 15.501180762684408,
+      "styleDeltaPctMax": 29.377657721422736,
+      "contentDeltaPctMean": -22.163853131913633,
+      "contentDeltaPctMedian": -22.556965496594884,
+      "contentDeltaPctMin": -26.28994185551383,
+      "contentDeltaPctMax": -17.251539678950934,
+      "ssimDeltaMean": 0.01587844482538414,
+      "ssimDeltaMedian": 0.015536715838228299,
+      "ssimDeltaMin": 0.007455498422173745,
+      "ssimDeltaMax": 0.024984849202906223,
+      "styleDistanceHigherCases": 4,
+      "contentDistanceLowerCases": 4,
+      "ssimHigherCases": 4,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentSameStyle",
+      "method": "median4",
+      "cases": 4,
+      "styles": 1,
+      "sequences": 4,
+      "contentVggMean": 0.5000810362398624,
+      "contentVggMedian": 0.46060724556446075,
+      "contentVggMin": 0.33295755088329315,
+      "contentVggMax": 0.7461521029472351,
+      "styleVggMean": 1.320335597731173,
+      "styleVggMedian": 1.3119318075478077,
+      "styleVggMin": 1.2901746481657028,
+      "styleVggMax": 1.367304127663374,
+      "ssimToContentMean": 0.7262111210654347,
+      "ssimToContentMedian": 0.7303406299574239,
+      "ssimToContentMin": 0.6024422374558135,
+      "ssimToContentMax": 0.8417209868910778,
+      "maeToOriginalMean": 0.014524273807182908,
+      "maeToOriginalMedian": 0.014108025468885899,
+      "maeToOriginalMin": 0.012332827784121037,
+      "maeToOriginalMax": 0.0175482165068388,
+      "styleDeltaPctMean": 25.13017147462424,
+      "styleDeltaPctMedian": 28.088404359300768,
+      "styleDeltaPctMin": 10.504093856097052,
+      "styleDeltaPctMax": 33.83978332379838,
+      "contentDeltaPctMean": -22.66655631814414,
+      "contentDeltaPctMedian": -22.430796346743254,
+      "contentDeltaPctMin": -30.677702893356372,
+      "contentDeltaPctMax": -15.12692968573367,
+      "ssimDeltaMean": 0.013964090966691295,
+      "ssimDeltaMedian": 0.013264301816073243,
+      "ssimDeltaMin": 0.007266753349301158,
+      "ssimDeltaMax": 0.022061006885317536,
+      "styleDistanceHigherCases": 4,
+      "contentDistanceLowerCases": 4,
+      "ssimHigherCases": 4,
+      "unchangedCases": 0
+    },
+    {
+      "subset": "newContentSameStyle",
+      "method": "reflect64",
+      "cases": 4,
+      "styles": 1,
+      "sequences": 4,
+      "contentVggMean": 0.5416197702288628,
+      "contentVggMedian": 0.48315080255270004,
+      "contentVggMin": 0.38464026153087616,
+      "contentVggMax": 0.8155372142791748,
+      "styleVggMean": 1.424047440290451,
+      "styleVggMedian": 1.3880631141364574,
+      "styleVggMin": 1.2547011710703373,
+      "styleVggMax": 1.665362361818552,
+      "ssimToContentMean": 0.7214923651353253,
+      "ssimToContentMedian": 0.7406224098379153,
+      "ssimToContentMin": 0.574475011344035,
+      "ssimToContentMax": 0.8302496295214358,
+      "maeToOriginalMean": 0.019827665062621236,
+      "maeToOriginalMedian": 0.018703806214034557,
+      "maeToOriginalMin": 0.01419126521795988,
+      "maeToOriginalMax": 0.027711782604455948,
+      "styleDeltaPctMean": 33.763991918235135,
+      "styleDeltaPctMedian": 33.45461414814695,
+      "styleDeltaPctMin": 30.096524567834003,
+      "styleDeltaPctMax": 38.050214808812655,
+      "contentDeltaPctMean": -15.478128916979452,
+      "contentDeltaPctMedian": -15.753414482967376,
+      "contentDeltaPctMin": -19.917279490181304,
+      "contentDeltaPctMax": -10.488407211801754,
+      "ssimDeltaMean": 0.009245335036581898,
+      "ssimDeltaMedian": 0.009616937154838412,
+      "ssimDeltaMin": -0.016317286703050216,
+      "ssimDeltaMax": 0.03406475253970098,
+      "styleDistanceHigherCases": 4,
+      "contentDistanceLowerCases": 4,
+      "ssimHigherCases": 3,
+      "unchangedCases": 0
+    }
+  ],
+  "costSummary": [
+    {
+      "subset": "newContentNewStyle",
+      "cases": 24,
+      "changedAreaPctMedian": 2.42601246105919,
+      "changedAreaPctMin": 0.0,
+      "changedAreaPctMax": 6.431561526479751,
+      "originalSecondsMedian": 8.672121789000002,
+      "originalSecondsMin": 5.5045752330000255,
+      "originalSecondsMax": 10.37276449099997,
+      "fivePassSecondsMedian": 47.49235712100002,
+      "fivePassSecondsMin": 30.16111224400001,
+      "fivePassSecondsMax": 57.20054633899994,
+      "fivePassOverOriginalMedian": 5.466808370127547,
+      "fivePassOverOriginalMin": 5.301205244553084,
+      "fivePassOverOriginalMax": 5.562903045924088,
+      "reflectOverOriginalMedian": 1.4605284211410305,
+      "reflectOverOriginalMin": 1.4056150834255159,
+      "reflectOverOriginalMax": 1.5548077780069305
+    },
+    {
+      "subset": "newContentSameStyle",
+      "cases": 4,
+      "changedAreaPctMedian": 3.4151090342679127,
+      "changedAreaPctMin": 1.7165595794392523,
+      "changedAreaPctMax": 6.3088979750778815,
+      "originalSecondsMedian": 8.847535231000002,
+      "originalSecondsMin": 7.008771965000022,
+      "originalSecondsMax": 9.019003644000009,
+      "fivePassSecondsMedian": 48.3426797715,
+      "fivePassSecondsMin": 38.43472043199998,
+      "fivePassSecondsMax": 48.77416003799999,
+      "fivePassOverOriginalMedian": 5.463963981877464,
+      "fivePassOverOriginalMin": 5.407932180008324,
+      "fivePassOverOriginalMax": 5.48380238705624,
+      "reflectOverOriginalMedian": 1.453726273431998,
+      "reflectOverOriginalMin": 1.42619820145623,
+      "reflectOverOriginalMax": 1.4619672069756025
+    }
+  ],
+  "independentChecks": [
+    {
+      "subset": "newContentSameStyle",
+      "n": 4,
+      "localStyleDeltaPctMean": 32.74861980116796,
+      "localStyleDeltaPctMedian": 33.78643593754583,
+      "passed": true
+    },
+    {
+      "subset": "newContentNewStyle",
+      "n": 24,
+      "localStyleDeltaPctMean": 4.847162288974159,
+      "localStyleDeltaPctMedian": 1.2922220872069512,
+      "passed": true
+    }
+  ],
+  "localPairedChanges": [
+    {
+      "subset": "newContentSameStyle",
+      "sequence": "rhino",
+      "style": "s00",
+      "styleDeltaPct": 33.312085660629066,
+      "contentDeltaPct": -16.923009862519777,
+      "ssimDelta": 0.0037761861305303235,
+      "maeToOriginal": 0.0014751213602721691,
+      "changedAreaPct": 2.481746495327103
+    },
+    {
+      "subset": "newContentSameStyle",
+      "sequence": "horsejump-high",
+      "style": "s00",
+      "styleDeltaPct": 34.2607862144626,
+      "contentDeltaPct": -11.79560027130907,
+      "ssimDelta": 0.0018532521374365896,
+      "maeToOriginal": 0.002968750661239028,
+      "changedAreaPct": 4.348471573208722
+    },
+    {
+      "subset": "newContentSameStyle",
+      "sequence": "soccerball",
+      "style": "s00",
+      "styleDeltaPct": 35.65071052870743,
+      "contentDeltaPct": -12.277131904024863,
+      "ssimDelta": 0.0023997094065827396,
+      "maeToOriginal": 0.0037314235232770443,
+      "changedAreaPct": 6.3088979750778815
+    },
+    {
+      "subset": "newContentSameStyle",
+      "sequence": "lady-running",
+      "style": "s00",
+      "styleDeltaPct": 27.77089680087277,
+      "contentDeltaPct": -10.049473736408165,
+      "ssimDelta": 0.0020305350534047806,
+      "maeToOriginal": 0.0008870529709383845,
+      "changedAreaPct": 1.7165595794392523
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s03",
+      "styleDeltaPct": 20.09655001350259,
+      "contentDeltaPct": -8.414424677877264,
+      "ssimDelta": 0.0015935837891402072,
+      "maeToOriginal": 0.00039654315332882106,
+      "changedAreaPct": 0.824084890965732
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s03",
+      "styleDeltaPct": 16.426741325584327,
+      "contentDeltaPct": -3.8254550843030755,
+      "ssimDelta": 0.0009482824605567819,
+      "maeToOriginal": 0.0009966965299099684,
+      "changedAreaPct": 3.9135514018691584
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s04",
+      "styleDeltaPct": 8.585996865028967,
+      "contentDeltaPct": -2.971775241783259,
+      "ssimDelta": 0.0009826684188837254,
+      "maeToOriginal": 0.00020685717754531652,
+      "changedAreaPct": 0.5974980529595015
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s04",
+      "styleDeltaPct": 1.9015985930727064,
+      "contentDeltaPct": 0.37272975043618484,
+      "ssimDelta": 0.0002891608071485807,
+      "maeToOriginal": 0.0008631159435026348,
+      "changedAreaPct": 3.015478971962617
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s05",
+      "styleDeltaPct": -0.030428719093378298,
+      "contentDeltaPct": 0.0730453646938356,
+      "ssimDelta": -0.0003967063984060548,
+      "maeToOriginal": 0.00042306503746658564,
+      "changedAreaPct": 1.842143691588785
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s05",
+      "styleDeltaPct": 31.991310291944064,
+      "contentDeltaPct": -8.017831113313711,
+      "ssimDelta": 0.0010027970161966548,
+      "maeToOriginal": 0.0009667568956501782,
+      "changedAreaPct": 2.274630062305296
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s06",
+      "styleDeltaPct": 1.9576805744688786,
+      "contentDeltaPct": -0.20852235932535823,
+      "ssimDelta": 9.476777734684916e-05,
+      "maeToOriginal": 0.0006647679256275296,
+      "changedAreaPct": 2.5773948598130842
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s06",
+      "styleDeltaPct": 3.234921276609115,
+      "contentDeltaPct": -0.6468466588235744,
+      "ssimDelta": 0.0009360746497892869,
+      "maeToOriginal": 0.0016696100356057286,
+      "changedAreaPct": 4.56021222741433
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s07",
+      "styleDeltaPct": 9.543475032734005,
+      "contentDeltaPct": -3.5186416566252543,
+      "ssimDelta": 0.00032698890645077583,
+      "maeToOriginal": 0.0005627094651572406,
+      "changedAreaPct": 2.231795171339564
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s07",
+      "styleDeltaPct": 0.5964918339688818,
+      "contentDeltaPct": -0.9841307723116755,
+      "ssimDelta": 7.38576486550846e-05,
+      "maeToOriginal": 0.0004059663915541023,
+      "changedAreaPct": 2.084793613707165
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s08",
+      "styleDeltaPct": 8.913932552907955,
+      "contentDeltaPct": -0.15908331226859307,
+      "ssimDelta": 0.0003143704712198492,
+      "maeToOriginal": 0.0012295320630073547,
+      "changedAreaPct": 2.050720404984424
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s08",
+      "styleDeltaPct": 9.98255247451565,
+      "contentDeltaPct": -3.414788540898517,
+      "ssimDelta": 0.0009090671452367527,
+      "maeToOriginal": 0.0011039224918931723,
+      "changedAreaPct": 2.6336156542056073
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s09",
+      "styleDeltaPct": -0.6358029530426523,
+      "contentDeltaPct": -0.188645444703206,
+      "ssimDelta": -0.0016889086824225519,
+      "maeToOriginal": 0.0017807530239224434,
+      "changedAreaPct": 5.234618380062305
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s09",
+      "styleDeltaPct": 0.10823143969520554,
+      "contentDeltaPct": -0.01492592093416123,
+      "ssimDelta": -0.00030843433916039054,
+      "maeToOriginal": 0.0003795635129790753,
+      "changedAreaPct": 1.7525798286604362
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s10",
+      "styleDeltaPct": 1.675919882807797,
+      "contentDeltaPct": 2.038466276272999,
+      "ssimDelta": -0.002124466279033621,
+      "maeToOriginal": 0.001760169630870223,
+      "changedAreaPct": 5.112928348909658
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s10",
+      "styleDeltaPct": -0.5448376206218297,
+      "contentDeltaPct": 1.3301372957200686,
+      "ssimDelta": -0.0006599636823657606,
+      "maeToOriginal": 0.0005102535942569375,
+      "changedAreaPct": 2.6861857476635516
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s11",
+      "styleDeltaPct": -0.22506327284634864,
+      "contentDeltaPct": 0.9878247279899277,
+      "ssimDelta": -9.210013888993895e-05,
+      "maeToOriginal": 0.0001701086584944278,
+      "changedAreaPct": 0.509881230529595
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s11",
+      "styleDeltaPct": -0.11869292623066796,
+      "contentDeltaPct": 0.19544659510248863,
+      "ssimDelta": -8.255332447459907e-05,
+      "maeToOriginal": 0.000309784896671772,
+      "changedAreaPct": 1.5999805295950156
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s12",
+      "styleDeltaPct": 1.7320280772360697,
+      "contentDeltaPct": -0.5677702035967735,
+      "ssimDelta": 0.00210599108883891,
+      "maeToOriginal": 0.0020197960548102856,
+      "changedAreaPct": 6.431561526479751
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s12",
+      "styleDeltaPct": 0.3097776936963115,
+      "contentDeltaPct": 0.19923444183687078,
+      "ssimDelta": -0.00034969473120805006,
+      "maeToOriginal": 0.0011076200753450394,
+      "changedAreaPct": 4.326080607476635
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "soccerball",
+      "style": "s13",
+      "styleDeltaPct": 0.0,
+      "contentDeltaPct": 0.0,
+      "ssimDelta": 0.0,
+      "maeToOriginal": 0.0,
+      "changedAreaPct": 0.0
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "rhino",
+      "style": "s13",
+      "styleDeltaPct": 0.0,
+      "contentDeltaPct": 0.0,
+      "ssimDelta": 0.0,
+      "maeToOriginal": 0.0,
+      "changedAreaPct": 0.0
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "lady-running",
+      "style": "s14",
+      "styleDeltaPct": -0.07901179216394105,
+      "contentDeltaPct": 0.3251850843133397,
+      "ssimDelta": -0.0006706370748895685,
+      "maeToOriginal": 0.0009708305587992072,
+      "changedAreaPct": 2.9105821651090342
+    },
+    {
+      "subset": "newContentNewStyle",
+      "sequence": "horsejump-high",
+      "style": "s14",
+      "styleDeltaPct": 0.9085242916061054,
+      "contentDeltaPct": 0.14175011373489532,
+      "ssimDelta": -0.0005952563282402012,
+      "maeToOriginal": 0.0012815867085009813,
+      "changedAreaPct": 4.452151479750778
+    }
+  ],
+  "comparisonPlan": [
+    {
+      "question": "Does local repair avoid the style-distance cost of whole-image padding and view averaging?",
+      "grain": "paired method change within each image/style case, then mean within each disjoint held-out subset",
+      "population": "four unseen contents with s00; 24 cases from twelve new styles, two unseen contents each",
+      "unit": "relative percent change in VGG style distance versus original output",
+      "finding": "Local repair has a smaller mean increase than whole-image padding on new styles, but all four method means remain positive in both subsets.",
+      "derivation": "mean(100 * (method.styleVgg / original.styleVgg - 1))",
+      "disposition": "chart",
+      "reason": "Shows the trade-off and the different result on the development style versus new styles."
+    },
+    {
+      "question": "How much image content changes?",
+      "grain": "one local output versus its original counterpart",
+      "population": "all 28 heldout cases",
+      "unit": "RGB mean absolute difference, edited-area percent, and maximum interior absolute change",
+      "finding": "All 28 interiors are exactly unchanged; boundary edits are limited but not semantically validated.",
+      "derivation": "direct comparison of saved float arrays; scope masks use alpha > 0.001",
+      "disposition": "prose",
+      "reason": "The exact-invariance result and compact medians need no additional chart."
+    },
+    {
+      "question": "Does performance reverse on any styles or cases?",
+      "grain": "paired case and per-style means",
+      "population": "all 24 new-style cases; 12 style means",
+      "unit": "relative percent change, VGG distance, RGB SSIM",
+      "finding": "Some cases retain visible artifacts and some incur large style-distance increases; averages are not universal improvement.",
+      "derivation": "paired change and grouping two cases per style",
+      "disposition": "table",
+      "reason": "Complete per-case CSV and named counterexamples preserve tails without an overcrowded chart."
+    },
+    {
+      "question": "What is the runtime cost?",
+      "grain": "same-run sequential model-forward time ratio per case",
+      "population": "all 28 heldout cases",
+      "unit": "seconds and ratio to original inference",
+      "finding": "The candidate needs five forwards, including a larger padded image.",
+      "derivation": "sum(id,h,v,hv,reflect64 seconds) / id seconds",
+      "disposition": "prose",
+      "reason": "A single cost comparison; postprocessing and style encoding excluded and stated."
+    },
+    {
+      "question": "Does local repair improve temporal consistency?",
+      "grain": "mean of seven transitions per sequence, then equal-weight sequence mean",
+      "population": "five eight-frame clips with s00",
+      "unit": "flow-warping error and paired relative percent change",
+      "finding": "The original, local and flow-blended variants are compared without treating transitions as independent trials.",
+      "derivation": "same masks and flow for all output streams, sequence-level aggregation",
+      "disposition": "table",
+      "reason": "Five short clips with one development style cannot support a general video claim; retain every sequence."
+    }
+  ],
+  "temporal": {
+    "sequenceCount": 5,
+    "frames": 40,
+    "transitions": 35,
+    "qualityFrameCount": 15,
+    "summary": [
+      {
+        "method": "flowBlend",
+        "sequences": 5,
+        "warpMean": 0.00015404690966243378,
+        "pairedWarpDeltaPctMean": -71.38186948962797,
+        "warpOverInputMean": 0.28577675825822907,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.6683546960353851,
+        "styleVggMean": 1.2913844431440036,
+        "ssimToContentMean": 0.672897180952593
+      },
+      {
+        "method": "id",
+        "sequences": 5,
+        "warpMean": 0.0005327135386749697,
+        "pairedWarpDeltaPctMean": 0.0,
+        "warpOverInputMean": 1.0011253106346198,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.688947343826294,
+        "styleVggMean": 1.1129921960333984,
+        "ssimToContentMean": 0.6774738119327202
+      },
+      {
+        "method": "local64",
+        "sequences": 5,
+        "warpMean": 0.0004916707433375788,
+        "pairedWarpDeltaPctMean": -7.2759021963214625,
+        "warpOverInputMean": 0.9182363997935001,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.6119343588749568,
+        "styleVggMean": 1.4454752127329509,
+        "ssimToContentMean": 0.6786663410693762
+      },
+      {
+        "method": "local64Flow",
+        "sequences": 5,
+        "warpMean": 0.00014125356571045045,
+        "pairedWarpDeltaPctMean": -73.8202496237819,
+        "warpOverInputMean": 0.25928129297354047,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.6078937431176504,
+        "styleVggMean": 1.541806409259637,
+        "ssimToContentMean": 0.6738477634254514
+      },
+      {
+        "method": "mean4",
+        "sequences": 5,
+        "warpMean": 0.00035060972568473256,
+        "pairedWarpDeltaPctMean": -35.83358095372775,
+        "warpOverInputMean": 0.6415479933265774,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.5589502453804015,
+        "styleVggMean": 1.3552852620681126,
+        "ssimToContentMean": 0.6919692763387076
+      },
+      {
+        "method": "median4",
+        "sequences": 5,
+        "warpMean": 0.00036815219075590083,
+        "pairedWarpDeltaPctMean": -32.27987346150684,
+        "warpOverInputMean": 0.6727981445655045,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.5656534969806671,
+        "styleVggMean": 1.335994010170301,
+        "ssimToContentMean": 0.6900591605239558
+      },
+      {
+        "method": "reflect64",
+        "sequences": 5,
+        "warpMean": 0.0005065786708915098,
+        "pairedWarpDeltaPctMean": -5.201051040244195,
+        "warpOverInputMean": 0.9448677629498615,
+        "higherThanOriginalSequences": 0,
+        "contentVggMean": 0.5914926310380301,
+        "styleVggMean": 1.4614631650348504,
+        "ssimToContentMean": 0.6903381723152068
+      }
+    ],
+    "sequenceResults": [
+      {
+        "sequence": "cows",
+        "method": "id",
+        "warpMean": 0.0004697139592547959,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.7785144538346036,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": 0.0
+      },
+      {
+        "sequence": "cows",
+        "method": "mean4",
+        "warpMean": 0.00022982699752424968,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.38092042173475427,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -51.07086068106818
+      },
+      {
+        "sequence": "cows",
+        "method": "median4",
+        "warpMean": 0.0002649437028891287,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.4391236370298303,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -43.59467125280596
+      },
+      {
+        "sequence": "cows",
+        "method": "reflect64",
+        "warpMean": 0.0004496710374410269,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.7452948655689038,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -4.26704836398033
+      },
+      {
+        "sequence": "cows",
+        "method": "local64",
+        "warpMean": 0.0004435468733101855,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.7351445385463057,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -5.570855502383754
+      },
+      {
+        "sequence": "cows",
+        "method": "flowBlend",
+        "warpMean": 0.0001136282653821362,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.18833003622990357,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -75.8090507758364
+      },
+      {
+        "sequence": "cows",
+        "method": "local64Flow",
+        "warpMean": 0.00010060308348411758,
+        "inputFloor": 0.0006033464850154051,
+        "warpOverInput": 0.16674180753957474,
+        "originalWarpMean": 0.0004697139592547959,
+        "warpDeltaPct": -78.58205371547292
+      },
+      {
+        "sequence": "rhino",
+        "method": "id",
+        "warpMean": 0.0003337725985170794,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 1.0426279994566088,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "method": "mean4",
+        "warpMean": 0.00017973048349373592,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.561436245153162,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -46.15181584939515
+      },
+      {
+        "sequence": "rhino",
+        "method": "median4",
+        "warpMean": 0.00019330539880366092,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.6038411245688572,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -42.0847008824275
+      },
+      {
+        "sequence": "rhino",
+        "method": "reflect64",
+        "warpMean": 0.0003054315251806827,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.9540970753290301,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -8.491132424385183
+      },
+      {
+        "sequence": "rhino",
+        "method": "local64",
+        "warpMean": 0.00031472091799027814,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.9831149787886501,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -5.707982204484763
+      },
+      {
+        "sequence": "rhino",
+        "method": "flowBlend",
+        "warpMean": 9.201972694413156e-05,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.2874482334396718,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -72.43041299586406
+      },
+      {
+        "sequence": "rhino",
+        "method": "local64Flow",
+        "warpMean": 8.222896839963759e-05,
+        "inputFloor": 0.000320126256623679,
+        "warpOverInput": 0.2568641799860265,
+        "originalWarpMean": 0.0003337725985170794,
+        "warpDeltaPct": -75.36377498782907
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "id",
+        "warpMean": 0.0006896142222887697,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.8860391587015345,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "mean4",
+        "warpMean": 0.00045484332736987136,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.5843977489127988,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -34.04380120521792
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "median4",
+        "warpMean": 0.00047324471913420135,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.6080404655953109,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -31.37544095834578
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "reflect64",
+        "warpMean": 0.0006608171299480992,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.8490397021272561,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -4.175826340282751
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "local64",
+        "warpMean": 0.0006108633218496753,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.784857397483702,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -11.419558630581461
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "flowBlend",
+        "warpMean": 0.00020166764043680194,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.25910925368810717,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -70.75645572281202
+      },
+      {
+        "sequence": "horsejump-high",
+        "method": "local64Flow",
+        "warpMean": 0.00018247484329828257,
+        "inputFloor": 0.0007783112241894365,
+        "warpOverInput": 0.23444971320864472,
+        "originalWarpMean": 0.0006896142222887697,
+        "warpDeltaPct": -73.53957656315956
+      },
+      {
+        "sequence": "soccerball",
+        "method": "id",
+        "warpMean": 0.000573572281604928,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.6229827548119415,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "method": "mean4",
+        "warpMean": 0.0004726919397147002,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.5134120602147557,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -17.58807828159893
+      },
+      {
+        "sequence": "soccerball",
+        "method": "median4",
+        "warpMean": 0.00048772997145419856,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.5297455455320866,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -14.966258465372807
+      },
+      {
+        "sequence": "soccerball",
+        "method": "reflect64",
+        "warpMean": 0.0005575241720448608,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.6055521783634428,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -2.797922785801743
+      },
+      {
+        "sequence": "soccerball",
+        "method": "local64",
+        "warpMean": 0.0005633038861319088,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.6118297868174277,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -1.7902530861998778
+      },
+      {
+        "sequence": "soccerball",
+        "method": "flowBlend",
+        "warpMean": 0.00018869167624699585,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.2049465499788658,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -67.10237187211825
+      },
+      {
+        "sequence": "soccerball",
+        "method": "local64Flow",
+        "warpMean": 0.00018521090578037418,
+        "inputFloor": 0.0009206872536593265,
+        "warpOverInput": 0.2011659280002437,
+        "originalWarpMean": 0.000573572281604928,
+        "warpDeltaPct": -67.70923007957592
+      },
+      {
+        "sequence": "lady-running",
+        "method": "id",
+        "warpMean": 0.0005968946317092759,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 1.6754621863684098,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "method": "mean4",
+        "warpMean": 0.0004159558803211057,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 1.1675734906174164,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -30.313348751358582
+      },
+      {
+        "sequence": "lady-running",
+        "method": "median4",
+        "warpMean": 0.00042153716149831454,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 1.1832399501014377,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -29.37829574858216
+      },
+      {
+        "sequence": "lady-running",
+        "method": "reflect64",
+        "warpMean": 0.0005594494898428794,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 1.5703549933606746,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -6.2733252867709695
+      },
+      {
+        "sequence": "lady-running",
+        "method": "local64",
+        "warpMean": 0.0005259187174058459,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 1.4762352973314152,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -11.890861557957455
+      },
+      {
+        "sequence": "lady-running",
+        "method": "flowBlend",
+        "warpMean": 0.00017422723930210347,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 0.489049717954597,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -70.81105608150908
+      },
+      {
+        "sequence": "lady-running",
+        "method": "local64Flow",
+        "warpMean": 0.00015575002758984037,
+        "inputFloor": 0.00035625670132433975,
+        "warpOverInput": 0.4371848361332127,
+        "originalWarpMean": 0.0005968946317092759,
+        "warpDeltaPct": -73.9066127728721
+      }
+    ],
+    "interiorChecks": [
+      {
+        "sequence": "cows",
+        "frame": 0,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 1,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 2,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 3,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 4,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 5,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 6,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "cows",
+        "frame": 7,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 0,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 1,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 2,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 3,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 4,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 5,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 6,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "rhino",
+        "frame": 7,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 0,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 1,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 2,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 3,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 4,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 5,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 6,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "horsejump-high",
+        "frame": 7,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 0,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 1,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 2,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 3,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 4,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 5,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 6,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "soccerball",
+        "frame": 7,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 0,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 1,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 2,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 3,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 4,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 5,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 6,
+        "interiorMaxAbsChange": 0.0
+      },
+      {
+        "sequence": "lady-running",
+        "frame": 7,
+        "interiorMaxAbsChange": 0.0
+      }
+    ],
+    "inputReferenceNote": "The original code names this inputFloor, but the unstylized input error is a reference, not a mathematical lower bound. Smoothing and blending can score below it.",
+    "statisticalUnit": "Five sequence means, not 35 independent transitions; one development style only."
+  },
+  "cpuReferenceCheck": {
+    "unit": "RGB in [0,1]",
+    "shape": [
+      3,
+      480,
+      856
+    ],
+    "maxAbs": 1.1324882507324219e-06,
+    "meanAbs": 1.4317653608604634e-07,
+    "p999Abs": 6.854534149169922e-07,
+    "preregisteredMaxAbsLimit": 0.001,
+    "accepted": true,
+    "scope": "CPU implementation parity, not CPU/CUDA parity",
+    "inputManifestSha256": "f6e551850ed3b3f9012660e05733cfbd4586e14df8114780dd86be61573c285e",
+    "sources": {
+      "upstream-sequential": {
+        "path": "/data/raw/probe-36716844207/sealed-part-1-1/out/id_aligned.npy",
+        "sha256": "e855239178c2fd2432eb8f1ec1469377cd942577fa9768a843421cdb5ace82f8"
+      },
+      "memory-bounded-sequential": {
+        "path": "/data/raw/probe-36716844207/sealed-part-0-1/out/id_aligned.npy",
+        "sha256": "b3aeb5e7d7011ecb2e70cd8fbda59505ea6f5073b1cdad20d96d761a19260ce4"
+      }
+    },
+    "timing": {
+      "upstream-sequential": [
+        {
+          "transform": "id",
+          "seconds": 17.30884270599998,
+          "min": 0.0,
+          "max": 0.8358309864997864,
+          "mean": 0.27471569180488586
+        }
+      ],
+      "memory-bounded-sequential": [
+        {
+          "transform": "id",
+          "seconds": 8.499596228000001,
+          "min": 0.0,
+          "max": 0.8358304500579834,
+          "mean": 0.2747156023979187
+        },
+        {
+          "transform": "h",
+          "seconds": 8.568350331000005,
+          "min": 0.0,
+          "max": 0.860770583152771,
+          "mean": 0.27270039916038513
+        },
+        {
+          "transform": "v",
+          "seconds": 8.545222991999992,
+          "min": 0.0,
+          "max": 0.9014549851417542,
+          "mean": 0.27405163645744324
+        },
+        {
+          "transform": "hv",
+          "seconds": 8.396642710999998,
+          "min": 0.0,
+          "max": 0.866737425327301,
+          "mean": 0.27493762969970703
+        }
+      ]
+    }
+  },
+  "qualitativeReview": {
+    "reviewScope": "Six complete contact sheets covering all 24 new-style/new-content cases; four new-content s00 examples reviewed separately. Qualitative, unblinded assistant review, not a scored human evaluation.",
+    "layoutReview": {
+      "heldout-gallery-1.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "heldout-gallery-2.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "heldout-gallery-3.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "heldout-gallery-4.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "heldout-gallery-5.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "heldout-gallery-6.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+      "transfer-and-failure.png": "Pass: both styles, unchanged scene, original/repaired outputs and explicit failure label are readable; no overlap."
+    },
+    "observations": [
+      {
+        "cases": [
+          "s03/rhino",
+          "s03/soccerball"
+        ],
+        "finding": "Left-edge face fragments are visually reduced, with possible residual edge coloration."
+      },
+      {
+        "cases": [
+          "s05/rhino",
+          "s05/soccerball"
+        ],
+        "finding": "Recognizable left-edge face fragments remain after the locked local repair; clear transfer failures."
+      },
+      {
+        "cases": [
+          "s06/horsejump-high",
+          "s06/lady-running"
+        ],
+        "finding": "Face-like structures remain near the right/bottom regions; local boundary rule is not a general object-removal method."
+      },
+      {
+        "cases": [
+          "s08/horsejump-high"
+        ],
+        "finding": "A recognizable left-edge face fragment remains."
+      },
+      {
+        "cases": [
+          "s04/horsejump-high",
+          "s04/lady-running"
+        ],
+        "finding": "No obvious copied face identified at the reviewed sheet resolution; this is not a ground-truth negative label."
+      }
+    ],
+    "styleCategoryCorrection": "The filename-selected general group is not a face-free control: s09 contains people and s10 is a portrait; s11 flowers, s12 abstract, s13 still life, s14 stylized landscape. No prevalence or semantic detection accuracy is computed.",
+    "temporalSpotCheck": {
+      "sequence": "cows",
+      "frame": 7,
+      "observations": [
+        "Original flow blend retains the obvious left-edge face fragment.",
+        "Local repair followed by flow blend removes the obvious face fragment in this inspected frame; some edge coloration remains."
+      ],
+      "scope": "Two inspected output frames, not a blinded video rating or a statement about all frames/styles."
+    }
+  },
+  "fullImageModelForwardCounts": {
+    "probe": 5,
+    "development": 68,
+    "heldout": 140,
+    "temporal": 200,
+    "total": 413
+  },
+  "executionScope": {
+    "gpuUse": 0,
+    "trainingRuns": 0,
+    "runtime": "torch 2.10.0+cpu",
+    "publicWorkflowMaxParallel": 12,
+    "unchangedDeliverables": [
+      "paper/final",
+      "paper/progress",
+      "slides",
+      "existing scheduling workflow"
+    ],
+    "privateExperimentBranch": "research/cpu-leakage-20260930"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "reviewScope": "Six complete contact sheets covering all 24 new-style/new-content cases; four new-content s00 examples reviewed separately. Qualitative, unblinded assistant review, not a scored human evaluation.",
+  "layoutReview": {
+    "heldout-gallery-1.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "heldout-gallery-2.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "heldout-gallery-3.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "heldout-gallery-4.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "heldout-gallery-5.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "heldout-gallery-6.png": "Pass: labels readable, three columns separated, all four case rows visible, no overlap or clipping.",
+    "transfer-and-failure.png": "Pass: both styles, unchanged scene, original/repaired outputs and explicit failure label are readable; no overlap."
+  },
+  "observations": [
+    {
+      "cases": [
+        "s03/rhino",
+        "s03/soccerball"
+      ],
+      "finding": "Left-edge face fragments are visually reduced, with possible residual edge coloration."
+    },
+    {
+      "cases": [
+        "s05/rhino",
+        "s05/soccerball"
+      ],
+      "finding": "Recognizable left-edge face fragments remain after the locked local repair; clear transfer failures."
+    },
+    {
+      "cases": [
+        "s06/horsejump-high",
+        "s06/lady-running"
+      ],
+      "finding": "Face-like structures remain near the right/bottom regions; local boundary rule is not a general object-removal method."
+    },
+    {
+      "cases": [
+        "s08/horsejump-high"
+      ],
+      "finding": "A recognizable left-edge face fragment remains."
+    },
+    {
+      "cases": [
+        "s04/horsejump-high",
+        "s04/lady-running"
+      ],
+      "finding": "No obvious copied face identified at the reviewed sheet resolution; this is not a ground-truth negative label."
+    }
+  ],
+  "styleCategoryCorrection": "The filename-selected general group is not a face-free control: s09 contains people and s10 is a portrait; s11 flowers, s12 abstract, s13 still life, s14 stylized landscape. No prevalence or semantic detection accuracy is computed.",
+  "temporalSpotCheck": {
+    "sequence": "cows",
+    "frame": 7,
+    "observations": [
+      "Original flow blend retains the obvious left-edge face fragment.",
+      "Local repair followed by flow blend removes the obvious face fragment in this inspected frame; some edge coloration remains."
+    ],
+    "scope": "Two inspected output frames, not a blinded video rating or a statement about all frames/styles."
+  }
+}
