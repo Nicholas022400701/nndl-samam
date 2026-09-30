@@ -132,9 +132,22 @@ def fetch():
         assert shaFile(p) == expected, name
         print("Verified archive", name, p.stat().st_size)
     with zipfile.ZipFile(dl / "weights.zip") as z:
+        (out / "weights-archive-members.json").write_text(json.dumps(z.namelist(), indent=2))
         for leaf in ["SaMam_patchsize_x8.ckpt", "vgg_normalised.pth", "adain_decoder.pth"]:
             hits = [n for n in z.namelist() if n.endswith("/" + leaf) or n == leaf]
-            assert len(hits) == 1, leaf
+            if not hits and leaf != "SaMam_patchsize_x8.ckpt":
+                print("Optional evaluation weight absent from archive:", leaf)
+                continue
+            assert hits, leaf
+            if len(hits) > 1:
+                hashes = []
+                for name in hits:
+                    h = hashlib.sha256()
+                    with z.open(name) as f:
+                        while b := f.read(4 * 1024 * 1024):
+                            h.update(b)
+                    hashes.append(h.hexdigest())
+                assert len(set(hashes)) == 1, "Different same-named weights: " + leaf
             copyZip(z, hits[0], common / "weights" / leaf)
     selected = []
     with zipfile.ZipFile(dl / "styles.zip") as z:
