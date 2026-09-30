@@ -1015,18 +1015,6 @@
  "runs": [
   {
    "actions": [
-    "pushed lab-lynx-02"
-   ],
-   "at": "2026-09-29T00:07:13Z",
-   "cpuBusy": 1,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 16.126,
-   "unknown": false
-  },
-  {
-   "actions": [
     "lab-lynx-02 COMPLETE",
     "fetched lab-lynx-02 1 files"
    ],
@@ -2033,6 +2021,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-30T07:37:52Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2077,5 +2075,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-30T07:17:47Z"
+ "updatedAt": "2026-09-30T07:37:52Z"
 }
