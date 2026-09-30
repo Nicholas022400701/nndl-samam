@@ -1014,16 +1014,6 @@
  },
  "runs": [
   {
-   "actions": [],
-   "at": "2026-09-28T17:43:32Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 26.349,
-   "unknown": false
-  },
-  {
    "actions": [
     "lab-otter-02 COMPLETE",
     "pushed lab-quartz-01",
@@ -2095,6 +2085,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-30T01:16:13Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2139,5 +2139,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-30T01:15:53Z"
+ "updatedAt": "2026-09-30T01:16:13Z"
 }
