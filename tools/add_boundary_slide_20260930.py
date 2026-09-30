@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add talk page 21 (boundary-context follow-up, Speaker 4) and appendix A16 to the final deck (2026-09-30, 天才).
 Starts from the main state after 2c258fe (paper/slides with 23 talk pages + 16 appendix pages) and applies:
-  1. assets/boundary_transfer_failure.svg  - 2x3 panel figure (SVG with embedded JPEG, English labels only) built from the
+  1. assets/boundary_transfer_failure.svg  - 2x3 panel figure, and assets/boundary_failures.svg - 2x4 strip of the four held-out failure cases (heldout-gallery-2.png) (SVG with embedded JPEG, English labels only) built from the
      CPU-study review-bundle figures views-raw.png and transfer-and-failure.png (--bundle DIR; skipped when absent, the
      committed SVG is then left untouched);
   2. src/m21.html (new) - old m21/m22/m23 become m22/m23/m24 (header comments renumbered);
@@ -57,9 +57,35 @@ def buildFigure(bundle, outPath):
            '<!-- src: CPU boundary-context study review bundle (research/cpu_leakage @f37b0ec; figures/views-raw.png = cows frame 0 x s00 [the Rococo portrait of slide 20] under four content orientations, raw output coordinates; figures/transfer-and-failure.png = soccerball frame 0 x s00 and x s05, original vs locked local repair). Full-resolution arrays: private Release assets listed in research/cpu_leakage/result-assets.csv. Yellow boxes are hand-drawn around the visible portrait fragment (dashed = the same area after repair). Built by tools/add_boundary_slide_20260930.py; JPEG quality 90. -->\n'
            f'<rect width="{W}" height="{H}" fill="#0a0a0a"/>\n' + '\n'.join(parts) + '\n</svg>\n')
     wr(outPath, svg); print('figure', outPath, len(svg.encode()), 'bytes')
+def buildFailures(bundle, outPath):
+    from PIL import Image
+    gal = Image.open(os.path.join(bundle, 'figures', 'heldout-gallery-2.png')).convert('RGB')
+    panelW, panelH, gap = 352, 198, 16
+    # heldout-gallery-2.png rows (non-white bounding boxes, 428x240 per panel): original x 248-676, repair x 716-1144; row tops 126 / 400 / 674 / 948
+    cases = [('s05 · rhino', 126, [(0, 0, 36, 90)]), ('s05 · soccerball', 400, [(0, 150, 36, 240)]), ('s06 · horsejump-high', 674, [(0, 160, 60, 240), (350, 150, 428, 240)]), ('s06 · lady-running', 948, [(300, 185, 428, 240)])]
+    # boxes: hand-drawn around the face-like structures that remain after repair (visual-review.json: s05 left edge; s06 right / bottom regions), source-panel pixels
+    parts = []
+    for col, (label, top, boxes) in enumerate(cases):
+        for row, x0src in enumerate((248, 716)):
+            x0, y0 = col * (panelW + gap), row * (panelH + gap)
+            panel = gal.crop((x0src, top, x0src + 428, top + 240)).resize((panelW, panelH), Image.LANCZOS)
+            buf = io.BytesIO(); panel.save(buf, 'JPEG', quality=90, optimize=True); b64 = base64.b64encode(buf.getvalue()).decode()
+            parts.append(f'<image x="{x0}" y="{y0}" width="{panelW}" height="{panelH}" href="data:image/jpeg;base64,{b64}"/>')
+            sx, sy = panelW / 428, panelH / 240
+            for bx0, by0, bx1, by1 in boxes:
+                parts.append(f'<rect x="{x0 + bx0 * sx + 3:.0f}" y="{y0 + by0 * sy + 3:.0f}" width="{max((bx1 - bx0) * sx - 6, 8):.0f}" height="{max((by1 - by0) * sy - 6, 8):.0f}" fill="none" stroke="#ffe600" stroke-width="5"/>')
+            chip = label if row == 0 else 'after repair'
+            tw = int(textWidth(chip, 26) * 1.08) + 28
+            parts.append(f'<rect x="{x0 + panelW - tw}" y="{y0}" width="{tw}" height="40" fill="#0a0a0a"/><text x="{x0 + panelW - 14}" y="{y0 + 28}" text-anchor="end" fill="#f3f0e7" font-size="26">{chip}</text>')
+    W, H = 4 * panelW + 3 * gap, 2 * panelH + gap
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">\n'
+           '<!-- src: CPU boundary-context study review bundle figures/heldout-gallery-2.png (research/cpu_leakage @f37b0ec): the four held-out cases where recognisable faces remain after the locked local repair (visual-review.json: s05/rhino, s05/soccerball left edge; s06/horsejump-high, s06/lady-running right / bottom regions). Top row original output, bottom row locked local repair; yellow boxes hand-drawn. Built by tools/add_boundary_slide_20260930.py; JPEG quality 90. -->\n'
+           f'<rect width="{W}" height="{H}" fill="#0a0a0a"/>\n' + '\n'.join(parts) + '\n</svg>\n')
+    wr(outPath, svg); print('figure', outPath, len(svg.encode()), 'bytes')
 assetPath = os.path.join(slides, 'assets', 'boundary_transfer_failure.svg')
+failPath = os.path.join(slides, 'assets', 'boundary_failures.svg')
 if args.bundle:
-    buildFigure(args.bundle, assetPath)
+    buildFigure(args.bundle, assetPath); buildFailures(args.bundle, failPath)
 elif not os.path.exists(assetPath):
     print('warning: no --bundle and no existing asset; the figure is missing', file=sys.stderr)
 # ---------- 2. talk page 21 (old 21-23 -> 22-24) ----------
@@ -95,9 +121,10 @@ a16 = '''<!-- ============ A16 · boundary-context follow-up (CPU only): paired 
         <tr class="dim"><td>Flow blend (existing)</td><td class="n">1 + flow</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">−71.38%</td></tr><!-- src: temporal.summary flowBlend -71.382; REPORT.md §5: the obvious edge face remains in the inspected cows frame -->
       </tbody>
     </table>
+    <div class="fig" style="width:1472px;margin:12px auto 0;background:#0a0a0a;border:var(--bw) solid var(--ink)"><img src="assets/boundary_failures.svg" alt="The four held-out cases where faces remain after the locked local repair: s05 rhino, s05 soccerball, s06 horsejump-high, s06 lady-running; top row original output, bottom row after repair; yellow boxes mark the remaining face-like structures" style="display:block;width:1456px;height:412px"></div><!-- src: assets/boundary_failures.svg = review-bundle figures/heldout-gallery-2.png (research/cpu_leakage @f37b0ec); visual-review.json failure list -->
   </div>
-  <p class="qual">Mean / median of per-case % changes against the original output; VGG distances are proxies, no confidence intervals. Faces remain on s05, s06 and in the flow-blended cows frame.</p><!-- src: REPORT.md §4 metric definitions and rhino/s05 31.99 %, §5 cows frame; visual-review.json @f37b0ec -->
-  <aside class="notes"><ul><li>Q&A backup for slide 21; the paper carries one paragraph (Sec. 4.3) and no table. Diagnosis: cows frame 0 × Rococo, 8 development cases (6 with the padding sweep) — a horizontal content flip keeps the fragment on the raw output's left edge, a vertical flip moves it vertically; reflect-pad 64 pushes it into the added border and the crop removes it; which layer produces it is untested.</li><li>Scope: CPU only, no GPU, no training, 413 full-image forwards; CPU scan parity 1.1e-6 (CPU-to-CPU, not CUDA); rule locked at 60f8c71 before the held-out set (20adaf5); all 28 held-out interiors (≥ 64 px from the edge) bitwise unchanged; edited area median 2.43%; flip-and-average self-ensembling is prior art (EDSR §4.3); four-view controls have no timing record.</li></ul></aside>
+  <p class="qual">Per-case % vs the original output, then averaged; VGG distances are proxies, no confidence intervals. Faces remain on s05, s06.</p><!-- src: REPORT.md §4 metric definitions; visual-review.json @f37b0ec -->
+  <aside class="notes"><ul><li>Q&A backup for slide 21; the paper carries one paragraph (Sec. 4.3) and no table. Diagnosis: cows frame 0 × Rococo, 8 development cases (6 with the padding sweep) — a horizontal content flip keeps the fragment on the raw output's left edge, a vertical flip moves it vertically; reflect-pad 64 pushes it into the added border and the crop removes it; which layer produces it is untested.</li><li>Scope: CPU only, no GPU, no training, 413 full-image forwards; CPU scan parity 1.1e-6 (CPU-to-CPU, not CUDA); rule locked at 60f8c71 before the held-out set (20adaf5); all 28 held-out interiors (≥ 64 px from the edge) bitwise unchanged; edited area median 2.43%; flip-and-average self-ensembling is prior art (EDSR §4.3); four-view controls have no timing record; the flow-blended cows frame still shows the face (rhino/s05 +31.99% is the largest new-style cost).</li></ul></aside>
 </section>
 '''
 wr(os.path.join(srcDir, 'a16.html'), a16); print('wrote src/a16.html')
@@ -179,7 +206,7 @@ pp = os.path.join(repo, 'paper', 'README.md'); pr = rd(pp)
 if '2026-09-30（天才' not in pr:
     pr = sub1(pr, 'final 12 页、第 12 页约 55%（≈11.5 页；Overfull 0、错误 0、缺图 0、孤行扫描 0；', 'final 12 页、第 12 页约 96%（AF3，2026-09-30 合并 2c258fe 后；Overfull 0、错误 0、缺图 0、孤行未复扫；', pp)
     bullet = ('- 2026-09-30（天才，区梓灏"合并"+"动"）：**PR #1 已合并到 main（merge 2c258fe）**——`final/main.tex` = AF3（一段式边界语境补记：摘要 / RQ3 / §3.5 / §4.3 / 结论 / future work / 贡献 todo；每个数字带 `% src: research/cpu_leakage/… @f37b0ec`），`refs.bib` 加 `lim2017edsr`（EDSR §4.3 几何自集成 = 先例），脚本 `tools/add_boundary_paragraph_20260930.py`；本机 Tectonic：12 页、第 12 页 96.4%、Overfull 0、错误 0（PDF sha256 e35050d1…，仍不进仓，`paper/build/` 复核包未重做）。'
-              '**答辩 deck 加第 21 页**（`slides/src/m21.html`，Speaker 4，R3，"The static face follows the image boundary"：2×3 面板图 `slides/assets/boundary_transfer_failure.svg`，取自 CPU 研究复核包的 views-raw / transfer-and-failure 两图，黄框手绘；NOTE 行 = 预注册规则 · 风格代价中位数 +1.29%（24 新风格）· s05/s06 失败；页面文字压到 25 词）+ 附录 A16（只留配对变化表 + 一行 NOTE，诊断 / 范围说明进 notes）；旧 21–23 顺延为 22–24，页码引用（m02、m20 备注、99-tail、a12–a15、README）已改；`script/SCRIPT.md` 加 §21（{0} 词），全稿 {1} 词 ≈ {2}（140 wpm），deck 计划时长 14:20（Speaker 4 = 16–21 = 3:40），仍在 12–15 分钟窗内；脚本 `tools/add_boundary_slide_20260930.py`（可从 2c258fe 状态复现；`--bundle` 指向复核包时重建 SVG）；本机 build.py / check_cjk.py（0 CJK）/ shot.js（第 21 页 25 词、A16 表 6×5）通过。研究记录仍在分支 `research/cpu-leakage-20260930`（`research/cpu_leakage/REPORT.md @f37b0ec`，未并入 main）。未做：贡献表填写、幻灯片演练、`paper/build/` 复核包。\n')
+              '**答辩 deck 加第 21 页**（`slides/src/m21.html`，Speaker 4，R3，"The static face follows the image boundary"：2×3 面板图 `slides/assets/boundary_transfer_failure.svg`，取自 CPU 研究复核包的 views-raw / transfer-and-failure 两图，黄框手绘；NOTE 行 = 预注册规则 · 风格代价中位数 +1.29%（24 新风格）· s05/s06 失败；页面文字压到 25 词）+ 附录 A16（配对变化表 + 4 个失败样例的 2×4 条带 `slides/assets/boundary_failures.svg`（复核包 heldout-gallery-2：s05 rhino / soccerball、s06 horsejump-high / lady-running，上排原输出、下排修补后，黄框手绘）+ 一行 NOTE，诊断 / 范围说明进 notes）；旧 21–23 顺延为 22–24，页码引用（m02、m20 备注、99-tail、a12–a15、README）已改；`script/SCRIPT.md` 加 §21（{0} 词），全稿 {1} 词 ≈ {2}（140 wpm），deck 计划时长 14:20（Speaker 4 = 16–21 = 3:40），仍在 12–15 分钟窗内；脚本 `tools/add_boundary_slide_20260930.py`（可从 2c258fe 状态复现；`--bundle` 指向复核包时重建 SVG）；本机 build.py / check_cjk.py（0 CJK）/ shot.js（第 21 页 25 词、A16 表 6×5）通过。研究记录仍在分支 `research/cpu-leakage-20260930`（`research/cpu_leakage/REPORT.md @f37b0ec`，未并入 main）。未做：贡献表填写、幻灯片演练、`paper/build/` 复核包。\n')
     m21n = wc(re.search(r'## 21 · The static face.*?\*\*EN\*\*(.*?)\n', sc, re.S).group(1))
     bullet = bullet.replace('{0}', str(m21n)).replace('{1}', str(scriptTotal)).replace('{2}', scriptTime)
     pr = sub1(pr, '\n- 2026-09-29（区梓灏经协调者 02:1xZ）', '\n' + bullet + '- 2026-09-29（区梓灏经协调者 02:1xZ）', pp)
