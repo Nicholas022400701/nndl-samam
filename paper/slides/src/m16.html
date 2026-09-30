@@ -10,9 +10,9 @@
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
     </div>
-    <div class="kpi" style="grid-column:2;grid-row:1">
-      <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
-      <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
+    <div class="kpi" style="grid-column:2;grid-row:1;gap:24px">
+      <div class="k acc frag" style="padding:24px 36px"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
+      <div class="k frag" style="padding:24px 36px"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
     </div>
     <div class="frag" style="grid-column:1;grid-row:1;align-self:end;font-size:40px;line-height:1.2;padding-bottom:18px">Style loss ↓ · SaMam <b class="n">1.12</b> · StyTR² <b class="n">0.83</b> · AdaIN <b class="n">0.93</b><br><b>→ SaMam also stylises least</b></div><!-- src: results/r3/video_leakage.md §8 @386cc25 (15-cell means style_upstream samam 1.1152 / stytr2 0.8253 / adain 0.9309, 4 dp; A10 table 1.115 / 0.825 / 0.931) -- sits in the bars grid cell but comes after the KPI column in the DOM so it is the last fragment -->
   </div>

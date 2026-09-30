@@ -512,9 +512,9 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
       <div class="row frag"><span class="lab">StyTR²</span><span class="bar"><i style="--w:79.0%"></i></span><span class="val n">0.00671</span></div>
       <div class="row frag"><span class="lab">AdaIN</span><span class="bar"><i style="--w:100%"></i></span><span class="val n">0.00849</span></div>
     </div>
-    <div class="kpi" style="grid-column:2;grid-row:1">
-      <div class="k acc frag"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
-      <div class="k frag"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
+    <div class="kpi" style="grid-column:2;grid-row:1;gap:24px">
+      <div class="k acc frag" style="padding:24px 36px"><div class="v">15/15</div><div class="l">clips: SaMam lowest</div></div><!-- src: REPORT_LAB.md §1 per cell: SaMam lowest 15/15; StyTR² < AdaIN 14/15 -->
+      <div class="k frag" style="padding:24px 36px"><div class="v">≈4×</div><div class="l">lower with flow blend · 4.3–4.7× on clip means</div></div><!-- src: REPORT_LAB.md §1 +blend: 0.00451→0.00105 (4.3×) / 0.00671→0.00143 (4.7×) / 0.00849→0.00180 (4.7×), +0.7–1.0 ms per frame; single cells 3.9–4.5× (the two demo cells) -->
     </div>
     <div class="frag" style="grid-column:1;grid-row:1;align-self:end;font-size:40px;line-height:1.2;padding-bottom:18px">Style loss ↓ · SaMam <b class="n">1.12</b> · StyTR² <b class="n">0.83</b> · AdaIN <b class="n">0.93</b><br><b>→ SaMam also stylises least</b></div><!-- src: results/r3/video_leakage.md §8 @386cc25 (15-cell means style_upstream samam 1.1152 / stytr2 0.8253 / adain 0.9309, 4 dp; A10 table 1.115 / 0.825 / 0.931) -- sits in the bars grid cell but comes after the KPI column in the DOM so it is the last fragment -->
   </div>
@@ -643,7 +643,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
         <img src="assets/tern02_overview_1024.svg" alt="the same grid at 1024²" style="height:100%;width:100%;object-fit:cover;object-position:left top">
       </div><!-- src: results/r3/REPORT_LAB.md §3 lab-tern-02: overview_512/256/1024 embedded by C -->
       <span class="frag" data-frames="#f22" data-frame="1"> </span><span class="frag" data-frames="#f22" data-frame="2"> </span>
-      <div style="margin-top:22px"><span class="sticker">What 1% looks like</span>&nbsp;&nbsp;<span style="font-size:40px">official x8 vs our 6675 / 2000 steps</span></div><!-- src: REPORT_LAB.md §3: @512² content/style_upstream step 6675 = official ×1.58 / ×1.80, step 2000 ×2.11 / ×2.85 -->
+      <div style="margin-top:22px"><span class="sticker">What 1% looks like</span><div style="font-size:40px;margin-top:14px">official x8 vs our 6675 / 2000 steps</div></div><!-- src: REPORT_LAB.md §3: @512² content/style_upstream step 6675 = official ×1.58 / ×1.80, step 2000 ×2.11 / ×2.85 -->
     </div>
   </div>
   <p class="src">src: results/r2/seed_pair3.md · results/r3/REPORT_LAB.md · Appendix A14</p>
@@ -948,7 +948,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
   <header class="sh"><h2>Efficiency @512², T4, batch 1 — and the content branch across resolutions</h2></header><!-- src: results/r3/REPORT_LAB.md §2 (lab-lynx-01); results/r3/REPORT.md (st-r3-bench-01) -->
   <div class="body cols" style="grid-template-columns:1fr 1fr;gap:28px">
     <div>
-      <table class="t" style="font-size:24px">
+      <table class="t" style="font-size:24px;line-height:1.12">
         <thead><tr><th>Network</th><th>Params M<br>numel / thop</th><th>MACs G<br>thop / counter</th><th>Full ms</th><th>Peak MiB</th></tr></thead>
         <tbody>
           <tr class="acc"><td>SaMam x8</td><td class="n">19.772 / 18.568</td><td class="n">30.65 / 34.98</td><td class="n">110.8</td><td class="n">251</td></tr>
@@ -958,10 +958,10 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr class="dim"><td>Paper · SaMam / StyTR²</td><td class="n">18.50 / 35.39</td><td class="n">77.1 / 1283.5</td><td class="n">34 / 385</td><td class="n">—</td></tr><!-- src: paper_facts.md §7 Table 1 (RTX 3090) -->
         </tbody>
       </table>
-      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>Ratio</b> SaMam / StyTR² full latency: 0.229 here (108.4 / 472.9 ms, bench medians) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div><!-- src: results/r3/raw/st-r3-bench-01/out/bench.json full 512² medians 108.42 / 472.92 ms = 0.229 (0.233 in REPORT.md = content-branch 84.67 / 363.47 ms); REPORT_LAB.md §2 -->
+      <div class="box" style="margin-top:12px;font-size:24px;line-height:1.3"><b>Ratio</b> SaMam / StyTR² full latency: 0.229 here (108.4 / 472.9 ms, bench medians) vs 0.088 in the paper (0.034 / 0.385 s). 1024²: x8 428.7 ms, x4 1733.0 ms. Without the Mamba CUDA kernel (pure torch path) 3791 vs 110.8 ms = 34×.</div><!-- src: results/r3/raw/st-r3-bench-01/out/bench.json full 512² medians 108.42 / 472.92 ms = 0.229 (0.233 in REPORT.md = content-branch 84.67 / 363.47 ms); REPORT_LAB.md §2 -->
     </div>
     <div>
-      <table class="t" style="font-size:24px">
+      <table class="t" style="font-size:24px;line-height:1.12">
         <thead><tr><th>Content branch, ms</th><th>256²</th><th>512²</th><th>1024²</th><th>2048²</th><th>log–log slope</th></tr></thead>
         <tbody>
           <tr class="acc"><td>SaMam (Mamba kernel)</td><td class="n">35.4</td><td class="n">84.7</td><td class="n">322.8</td><td class="n">1370.5</td><td class="n">0.89 / 0.73</td></tr>
@@ -970,7 +970,7 @@ ul.l.ml{margin-left:32px} /* lists in the left column: bullet squares ≥ 24 px 
           <tr><td>StyTR²</td><td class="n">71.8</td><td class="n">363.5</td><td class="n">OOM</td><td class="n">OOM</td><td class="n">1.17 (2 points)</td></tr>
         </tbody>
       </table>
-      <div class="box" style="margin-top:16px;font-size:24px;line-height:1.35"><b>High resolution</b> 4032×3024: SaMam 4.66 s / 7.4 GB · AdaIN 3.15 s / 6.7 GB · StyTR² out of memory already at 2048×1536. Slopes are ms vs pixel count.</div>
+      <div class="box" style="margin-top:12px;font-size:24px;line-height:1.3"><b>High resolution</b> 4032×3024: SaMam 4.66 s / 7.4 GB · AdaIN 3.15 s / 6.7 GB · StyTR² out of memory already at 2048×1536. Slopes are ms vs pixel count.</div>
     </div>
   </div>
   <p class="qual">The paper's 77.1 G MACs matches none of our four counting conventions (±5%); the paper measured on an RTX 3090 — absolute latency is not comparable across hardware, only same-GPU ratios and slopes are claimed.</p>
@@ -1091,7 +1091,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "2, 3"
       <p style="margin-top:14px">Appendix pages A1–A16 (17 pages) sit after the conclusion: <span class="kbd">→</span> stops on slide 24; type a page number (25…41) to jump, <span class="kbd">Home</span> returns to the title.</p>
     </div>
   </div>
-  <p class="qual">Planned times = the script (script/SCRIPT.md, 1914 words at 140 words per minute = 13:40) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
+  <p class="qual">Planned times = the script (script/SCRIPT.md, 2007 words at 140 words per minute = 14:20) rounded to 5 s per page; adjust data-time in src/m??.html if a section is trimmed.</p>
   <aside class="notes"><ul><li>Plan table; replace Speaker 1–5 once the order is fixed.</li></ul></aside>
 </section>
 
