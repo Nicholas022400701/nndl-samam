@@ -40,12 +40,12 @@ def ssim(x,y):
     return float(np.mean(vals))
 def png(p):
     return np.asarray(Image.open(p).convert('RGB'),dtype='float32').transpose(2,0,1)/255
-def runMetrics(root,common,out):
-    flip=root/'eval'/'flip';pad=root/'eval'/'pad'
+def runMetrics(root,common,out,new=False):
+    flip=out if new else root/'eval'/'flip';pad=root/'eval'/'pad'
     meta=json.loads((flip/'result.json').read_text())
     arrays={p.name.replace('_aligned.npy',''):np.load(p,allow_pickle=False) for p in flip.glob('*_aligned.npy')}
     stack=np.stack([arrays[k] for k in ['id','h','v','hv']]);arrays['mean4']=stack.mean(0);arrays['median4']=np.median(stack,axis=0)
-    if pad.exists():
+    if not new and pad.exists():
         orig=np.load(pad/'id_aligned.npy',allow_pickle=False)
         assert np.max(np.abs(orig-arrays['id']))<.001
         for p in pad.glob('*_aligned.npy'):

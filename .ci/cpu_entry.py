@@ -143,8 +143,9 @@ def fetch():
                         if not item.is_dir():
                             copyZip(z, item.filename, root / "eval" / kind / item.filename)
                 sources.append({"name": name, "sha256": shaFile(p)})
-            getFile(".ci/cpu_metrics.py", root / "src" / "cpu_metrics.py", srcRef=ref)
             (out / "evaluation-sources.json").write_text(json.dumps(sources, indent=2))
+        if phase == "infer":
+            getFile(".ci/cpu_metrics.py", root / "src" / "cpu_metrics.py", srcRef=ref)
         print("Input manifest verified.")
         return
     dl = root / "downloads"
@@ -310,8 +311,18 @@ def run():
                  ("cows", 0, "s01"), ("cows", 0, "s02"), ("blackswan", 20, "s00"), ("kite-surf", 5, "s00")]
         padCases = [("cows", 0, "s00"), ("cows", 15, "s00"), ("dog", 29, "s00"), ("camel", 0, "s00"),
                     ("cows", 0, "s01"), ("cows", 0, "s02")]
-        seq, frame, styleId = cases[slot] if slot < 8 else padCases[slot - 8]
-        transforms = ["id", "h", "v", "hv"] if slot < 8 else ["id", "reflect32", "reflect64", "reflect128", "replicate64", "constant64"]
+        if slot < 14:
+            seq, frame, styleId = cases[slot] if slot < 8 else padCases[slot - 8]
+            transforms = ["id", "h", "v", "hv"] if slot < 8 else ["id", "reflect32", "reflect64", "reflect128", "replicate64", "constant64"]
+        else:
+            manifest = json.loads((common / "manifest.json").read_text())
+            seqs = list(dict.fromkeys(f["sequence"] for f in manifest["frames"] if f["split"] == "heldout-content"))
+            held = [(seq, 0, "s00") for seq in seqs]
+            held += [(seqs[(i - 3 + offset) % 4], 0, f"s{i:02d}") for i in range(3, 15) for offset in [0, 2]]
+            assert len(held) == 28 and 14 <= slot < 42
+            seq, frame, styleId = held[slot - 14]
+            transforms = ["id", "h", "v", "hv", "reflect64"]
+            (out / "heldout-assignment.json").write_text(json.dumps(held, indent=2))
     img = Image.open(common / "frames" / seq / f"{frame:05d}.jpg").convert("RGB")
     width = max(8, int(round(img.width * 480 / img.height / 8)) * 8)
     c = tf.to_tensor(tf.resize(img, [480, width], antialias=True))[None]
@@ -352,6 +363,9 @@ def run():
               "styleSeconds": styleSec, "totalSeconds": time.perf_counter() - t0, "rows": rows,
               "inputManifestSha256": shaFile(common / "manifest.json")}
     (out / "result.json").write_text(json.dumps(result, indent=2))
+    if phase == "infer" and 14 <= slot < 42:
+        from cpu_metrics import runMetrics
+        runMetrics(root, common, out, new=True)
 
 def publish():
     privateRepo()
