@@ -32,12 +32,12 @@ def buildFigure(bundle, outPath):
     transfer = Image.open(os.path.join(bundle, 'figures', 'transfer-and-failure.png')).convert('RGB')
     panelW, panelH, gap = 560, 315, 18
     # panel rectangles measured on the bundle PNGs (non-white bounding boxes): views-raw 720x404 per panel, transfer-and-failure 428x240 per panel
-    src = [(viewsRaw, (24, 129, 744, 533), 'cows × Rococo · original output', [(0, 0, 56, 130, 0)]),
-           (viewsRaw, (768, 129, 1488, 533), 'content flipped left–right · raw', [(0, 0, 56, 125, 0)]),
-           (viewsRaw, (24, 591, 744, 995), 'content flipped top–bottom · raw', [(0, 278, 58, 404, 0)]),
-           (transfer, (248, 126, 676, 366), 'soccerball × Rococo · original', [(0, 150, 30, 240, 0)]),
-           (transfer, (716, 126, 1144, 366), 'local repair · outer 64 px only', [(0, 150, 30, 240, 1)]),
-           (transfer, (716, 400, 1144, 640), 's05 · after repair, face remains', [(0, 150, 36, 240, 0)])]
+    src = [(viewsRaw, (24, 129, 744, 533), 'cows × Rococo', [(0, 0, 56, 130, 0)]),
+           (viewsRaw, (768, 129, 1488, 533), 'content flipped ←→', [(0, 0, 56, 125, 0)]),
+           (viewsRaw, (24, 591, 744, 995), 'content flipped ↑↓', [(0, 278, 58, 404, 0)]),
+           (transfer, (248, 126, 676, 366), 'soccerball × Rococo', [(0, 150, 30, 240, 0)]),
+           (transfer, (716, 126, 1144, 366), 'local repair', [(0, 150, 30, 240, 1)]),
+           (transfer, (716, 400, 1144, 640), 's05 · local repair', [(0, 150, 36, 240, 0)])]
     # face boxes are hand-drawn around the visible fragment in source-panel pixels (x0, y0, x1, y1, dashed); the measured extent of the
     # original cows fragment is x 0-50 / y 12-140 of 856x480 (results/r3/video_leakage.md §1); boxes are annotations, not measurements
     parts = []
@@ -71,10 +71,10 @@ if 'boundary_transfer_failure' not in rd(m21Path):
 <section class="slide v2" data-t="wipe-left" data-time="0:40" data-speaker="Speaker 4">
   <span class="tag">R3</span>
   <header class="sh"><h2>The static face follows the image boundary</h2></header><!-- src: research/cpu_leakage/REPORT.md "Result in brief" @f37b0ec: horizontal content flip keeps the fragment on the raw output's left edge, vertical flip moves it vertically, reflect-64 pushes it into the added border (boundary sensitivity, not a proven mechanism; layer untested) -->
-  <span class="sticker abs" style="right:72px;top:52px">CPU only</span><span class="sticker abs r" style="right:72px;top:126px">no training</span><!-- src: research/cpu_leakage/evidence.json executionScope gpuUse 0 / trainingRuns 0; 413 full-image forwards; PyTorch 2.10.0+cpu @f37b0ec -->
+  <span class="sticker abs" style="right:72px;top:64px">CPU only</span><!-- src: research/cpu_leakage/evidence.json executionScope gpuUse 0 / trainingRuns 0; 413 full-image forwards; PyTorch 2.10.0+cpu @f37b0ec -->
   <div class="body"><div class="fig frag" style="width:1732px;margin:0 auto;background:#0a0a0a"><img src="assets/boundary_transfer_failure.svg" alt="Top row, cows frame 0 with the Rococo portrait, raw output coordinates: original output, content flipped left-right, content flipped top-bottom; the yellow box marks the portrait fragment, which stays on the left edge. Bottom row, soccerball frame 0: original output with the fragment, the locked local repair with the fragment removed (dashed box), and the unseen style s05 after repair where a face remains." style="width:1716px;height:648px"></div></div><!-- src: assets/boundary_transfer_failure.svg = review-bundle figures views-raw.png (cows frame 0 x s00 under four content orientations) and transfer-and-failure.png (soccerball x s00 / x s05, original vs locked local repair), research/cpu_leakage @f37b0ec; PROTOCOL.md: s00 = the recorded Rococo portrait (the style of slide 20) -->
-  <div class="lim">Rule fixed before held-out · median style cost +1.29% (24 new styles) · s05, s06 fail</div><!-- src: REPORT.md §2 (rule locked at 60f8c71 before held-out generation at 20adaf5); evidence.json independentChecks newContentNewStyle n=24 median 1.292 % (mean 4.847 %, 16/24 higher); REPORT.md §4 + visual-review.json: recognisable fragments remain for s05 (rhino +31.99 %, soccerball) and s06 (horsejump-high, lady-running) @f37b0ec -->
-  <p class="src">src: research/cpu_leakage/REPORT.md · paper/final/main.tex §4.3 · Appendix A16</p>
+  <div class="lim">Pre-registered rule · median style cost +1.29% · fails on s05, s06</div><!-- src: REPORT.md §2 (rule locked at 60f8c71 before held-out generation at 20adaf5); evidence.json independentChecks newContentNewStyle n=24 median 1.292 % (mean 4.847 %, 16/24 higher); REPORT.md §4 + visual-review.json: recognisable fragments remain for s05 (rhino +31.99 %, soccerball) and s06 (horsejump-high, lady-running) @f37b0ec -->
+  <p class="src">src: research/cpu_leakage/REPORT.md · Appendix A16</p>
   <aside class="notes"><ul><li>Cue: same clip and style as the last page, CPU, content flipped: left–right flip keeps the face on the left edge of the raw output, top–bottom flip moves it to the bottom-left; reflect-padding by 64 px pushes it into the border and the crop removes it — anchored to the boundary, not to a coordinate; the responsible layer is untested.</li><li>Repair: rule fixed before any held-out output, edits only the outer 64 px; 28/28 interiors bitwise unchanged; median style cost +1.29% on 24 new styles (+32.75% with the Rococo style); five forwards = 5.47×; faces remain on s05 / s06. Hand over to Speaker 5.</li></ul></aside>
 </section>
 '''
@@ -83,25 +83,21 @@ if 'boundary_transfer_failure' not in rd(m21Path):
 a16 = '''<!-- ============ A16 · boundary-context follow-up (CPU only): paired changes against the original output ============ -->
 <section class="slide" data-t="wipe-left">
   <span class="tag">A16 · R3</span>
-  <header class="sh"><h2>Boundary follow-up (CPU, x8 weights): paired changes vs the original output</h2></header><!-- src: research/cpu_leakage/REPORT.md §4 table + §5; evidence.json costSummary / temporal.summary / independentChecks; group-summary.csv @f37b0ec -->
+  <header class="sh"><h2>Boundary follow-up on CPU: paired changes</h2></header><!-- src: research/cpu_leakage/REPORT.md §4 table + §5; evidence.json costSummary / temporal.summary / independentChecks; group-summary.csv @f37b0ec -->
   <div class="body">
-    <table class="t" style="font-size:26px">
-      <thead><tr><th>Method (per frame)</th><th>Forwards (time)</th><th>Style Δ, 24 new styles (mean / median)</th><th>Content Δ, 24 new styles</th><th>Style Δ, Rococo × 4 new contents</th><th>Warping error Δ, 5 clips × 8 frames</th></tr></thead>
+    <table class="t" style="font-size:28px">
+      <thead><tr><th>Method (per frame)</th><th>Forwards</th><th>Style Δ, 24 new styles</th><th>Content Δ</th><th>Style Δ, Rococo × 4</th><th>Warping Δ, 5 clips</th></tr></thead>
       <tbody style="white-space:nowrap">
         <tr class="acc"><td>Locked local repair (outer 64 px)</td><td class="n">5 (5.47×)</td><td class="n">+4.85% / +1.29%</td><td class="n">−1.14%</td><td class="n">+32.75%</td><td class="n">−7.28%</td></tr><!-- src: group-summary.csv newContentNewStyle local64 (styleDeltaPctMean 4.847 / Median 1.292; contentDeltaPctMean -1.136), newContentSameStyle local64 32.749; costSummary fivePassOverOriginalMedian 5.467; temporal.summary local64 -7.276 @f37b0ec -->
         <tr><td>Whole-image reflect-64</td><td class="n">1 (1.46×)</td><td class="n">+11.48% / +7.73%</td><td class="n">−2.75%</td><td class="n">+33.76%</td><td class="n">−5.20%</td></tr><!-- src: group-summary.csv reflect64 rows (11.480 / 7.731; -2.751; 33.764); costSummary reflectOverOriginalMedian 1.461; temporal.summary reflect64 -5.201 -->
-        <tr><td>Four-view mean (aligned)</td><td class="n">4</td><td class="n">+22.24% / +18.37%</td><td class="n">−19.38%</td><td class="n">+24.43%</td><td class="n">−35.83%</td></tr><!-- src: group-summary.csv mean4 rows (22.238 / 18.366; -19.385; 24.434); temporal.summary mean4 -35.834; no timing recorded for the four-view controls -->
-        <tr><td>Four-view median (aligned)</td><td class="n">4</td><td class="n">+20.01% / +17.06%</td><td class="n">−17.90%</td><td class="n">+25.13%</td><td class="n">−32.28%</td></tr><!-- src: group-summary.csv median4 rows (20.010 / 17.063; -17.904; 25.130); temporal.summary median4 -32.280 -->
-        <tr class="dim"><td>Flow blend (existing, α 0.5)</td><td class="n">1 + flow</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">−71.38%</td></tr><!-- src: temporal.summary flowBlend -71.382; REPORT.md §5: the obvious edge face remains in the inspected cows frame -->
+        <tr><td>Four-view mean</td><td class="n">4</td><td class="n">+22.24% / +18.37%</td><td class="n">−19.38%</td><td class="n">+24.43%</td><td class="n">−35.83%</td></tr><!-- src: group-summary.csv mean4 rows (22.238 / 18.366; -19.385; 24.434); temporal.summary mean4 -35.834; no timing recorded for the four-view controls -->
+        <tr><td>Four-view median</td><td class="n">4</td><td class="n">+20.01% / +17.06%</td><td class="n">−17.90%</td><td class="n">+25.13%</td><td class="n">−32.28%</td></tr><!-- src: group-summary.csv median4 rows (20.010 / 17.063; -17.904; 25.130); temporal.summary median4 -32.280 -->
+        <tr class="dim"><td>Flow blend (existing)</td><td class="n">1 + flow</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">−71.38%</td></tr><!-- src: temporal.summary flowBlend -71.382; REPORT.md §5: the obvious edge face remains in the inspected cows frame -->
       </tbody>
     </table>
-    <div class="cols c2" style="margin-top:22px;font-size:25px;line-height:1.3">
-      <div class="box"><b>Diagnosis</b> (cows frame 0 × Rococo; 8 development cases, 6 with the padding sweep): a horizontal content flip keeps the fragment on the raw output's left edge, a vertical flip moves it vertically; reflect-pad 64 pushes it into the added border and the crop removes it. Boundary-anchored, not a fixed coordinate; which layer produces it is untested.</div><!-- src: REPORT.md "Result in brief", §1, §2 @f37b0ec -->
-      <div class="box"><b>Scope</b>: CPU only, no GPU, no training, 413 full-image forwards; CPU scan parity 1.1e-6 (CPU-to-CPU, not CUDA). Rule locked at 60f8c71 before the held-out set (20adaf5); all 28 held-out interiors (≥ 64 px from the edge) bitwise unchanged; edited area median 2.43%; flip-and-average self-ensembling is prior art (EDSR §4.3).</div><!-- src: evidence.json executionScope, cpuReferenceCheck.maxAbs 1.13e-6, fullImageModelForwardCounts.total 413, costSummary.changedAreaPctMedian 2.426; REPORT.md §2 lock commits, §3 EDSR (arXiv 1707.02921) @f37b0ec -->
-    </div>
   </div>
-  <p class="qual">Style / content distances: released VGG-19 (relu1_1–relu5_1 mean / std MSE; instance-normalised relu4_1, relu5_1 MSE) — proxies, not a perceptual verdict; percent changes are per case against the original output, then averaged (correlated cases, no confidence intervals). Failures: recognisable faces remain for s05 (rhino +31.99%, soccerball) and s06 (horsejump-high, lady-running); the flow-blended cows frame still shows the face.</p><!-- src: REPORT.md §4 metric definitions and rhino/s05 31.99 %, §5 cows frame; visual-review.json @f37b0ec -->
-  <aside class="notes"><ul><li>Q&A backup for slide 21; the paper carries one paragraph (Sec. 4.3) and no table.</li></ul></aside>
+  <p class="qual">Mean / median of per-case % changes against the original output; VGG distances are proxies, no confidence intervals. Faces remain on s05, s06 and in the flow-blended cows frame.</p><!-- src: REPORT.md §4 metric definitions and rhino/s05 31.99 %, §5 cows frame; visual-review.json @f37b0ec -->
+  <aside class="notes"><ul><li>Q&A backup for slide 21; the paper carries one paragraph (Sec. 4.3) and no table. Diagnosis: cows frame 0 × Rococo, 8 development cases (6 with the padding sweep) — a horizontal content flip keeps the fragment on the raw output's left edge, a vertical flip moves it vertically; reflect-pad 64 pushes it into the added border and the crop removes it; which layer produces it is untested.</li><li>Scope: CPU only, no GPU, no training, 413 full-image forwards; CPU scan parity 1.1e-6 (CPU-to-CPU, not CUDA); rule locked at 60f8c71 before the held-out set (20adaf5); all 28 held-out interiors (≥ 64 px from the edge) bitwise unchanged; edited area median 2.43%; flip-and-average self-ensembling is prior art (EDSR §4.3); four-view controls have no timing record.</li></ul></aside>
 </section>
 '''
 wr(os.path.join(srcDir, 'a16.html'), a16); print('wrote src/a16.html')
@@ -183,7 +179,7 @@ pp = os.path.join(repo, 'paper', 'README.md'); pr = rd(pp)
 if '2026-09-30（天才' not in pr:
     pr = sub1(pr, 'final 12 页、第 12 页约 55%（≈11.5 页；Overfull 0、错误 0、缺图 0、孤行扫描 0；', 'final 12 页、第 12 页约 96%（AF3，2026-09-30 合并 2c258fe 后；Overfull 0、错误 0、缺图 0、孤行未复扫；', pp)
     bullet = ('- 2026-09-30（天才，区梓灏"合并"+"动"）：**PR #1 已合并到 main（merge 2c258fe）**——`final/main.tex` = AF3（一段式边界语境补记：摘要 / RQ3 / §3.5 / §4.3 / 结论 / future work / 贡献 todo；每个数字带 `% src: research/cpu_leakage/… @f37b0ec`），`refs.bib` 加 `lim2017edsr`（EDSR §4.3 几何自集成 = 先例），脚本 `tools/add_boundary_paragraph_20260930.py`；本机 Tectonic：12 页、第 12 页 96.4%、Overfull 0、错误 0（PDF sha256 e35050d1…，仍不进仓，`paper/build/` 复核包未重做）。'
-              '**答辩 deck 加第 21 页**（`slides/src/m21.html`，Speaker 4，R3，"The static face follows the image boundary"：2×3 面板图 `slides/assets/boundary_transfer_failure.svg`，取自 CPU 研究复核包的 views-raw / transfer-and-failure 两图，黄框手绘；NOTE 行 = 规则先于留出集锁定 · 24 新风格风格代价中位数 +1.29% · s05/s06 失败）+ 附录 A16（配对变化表 + 诊断 / 范围框）；旧 21–23 顺延为 22–24，页码引用（m02、m20 备注、99-tail、a12–a15、README）已改；`script/SCRIPT.md` 加 §21（{0} 词），全稿 {1} 词 ≈ {2}（140 wpm），deck 计划时长 14:20（Speaker 4 = 16–21 = 3:40），仍在 12–15 分钟窗内；脚本 `tools/add_boundary_slide_20260930.py`（可从 2c258fe 状态复现；`--bundle` 指向复核包时重建 SVG）；本机 build.py / check_cjk.py（0 CJK）/ shot.js（第 21 页 33 词、A16 表 6×5）通过。研究记录仍在分支 `research/cpu-leakage-20260930`（`research/cpu_leakage/REPORT.md @f37b0ec`，未并入 main）。未做：贡献表填写、幻灯片演练、`paper/build/` 复核包。\n')
+              '**答辩 deck 加第 21 页**（`slides/src/m21.html`，Speaker 4，R3，"The static face follows the image boundary"：2×3 面板图 `slides/assets/boundary_transfer_failure.svg`，取自 CPU 研究复核包的 views-raw / transfer-and-failure 两图，黄框手绘；NOTE 行 = 预注册规则 · 风格代价中位数 +1.29%（24 新风格）· s05/s06 失败；页面文字压到 25 词）+ 附录 A16（只留配对变化表 + 一行 NOTE，诊断 / 范围说明进 notes）；旧 21–23 顺延为 22–24，页码引用（m02、m20 备注、99-tail、a12–a15、README）已改；`script/SCRIPT.md` 加 §21（{0} 词），全稿 {1} 词 ≈ {2}（140 wpm），deck 计划时长 14:20（Speaker 4 = 16–21 = 3:40），仍在 12–15 分钟窗内；脚本 `tools/add_boundary_slide_20260930.py`（可从 2c258fe 状态复现；`--bundle` 指向复核包时重建 SVG）；本机 build.py / check_cjk.py（0 CJK）/ shot.js（第 21 页 25 词、A16 表 6×5）通过。研究记录仍在分支 `research/cpu-leakage-20260930`（`research/cpu_leakage/REPORT.md @f37b0ec`，未并入 main）。未做：贡献表填写、幻灯片演练、`paper/build/` 复核包。\n')
     m21n = wc(re.search(r'## 21 · The static face.*?\*\*EN\*\*(.*?)\n', sc, re.S).group(1))
     bullet = bullet.replace('{0}', str(m21n)).replace('{1}', str(scriptTotal)).replace('{2}', scriptTime)
     pr = sub1(pr, '\n- 2026-09-29（区梓灏经协调者 02:1xZ）', '\n' + bullet + '- 2026-09-29（区梓灏经协调者 02:1xZ）', pp)
