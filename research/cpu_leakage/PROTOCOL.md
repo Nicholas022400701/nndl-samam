@@ -33,3 +33,10 @@
 - Evaluate recognisable spurious objects separately from style similarity, content fidelity, temporal stability and cost.
 - No FID claims from a tiny pilot. The previously used style-image NCC was non-discriminative and is not accepted as a universal leakage score.
 - If the coordinate hypothesis fails, or a proposed repair only weakens stylisation, report that outcome rather than labelling it a successful new method.
+
+## Amendment after the first development probe
+The original fixed-two-dimensional-coordinate hypothesis was too strong: on cows frame 0 with s00, horizontal content flipping leaves the portrait fragment on the raw output's left edge, whereas vertical flipping changes its vertical position. This supports testing edge attachment, not claiming a fixed point or a proven cause. The four-view aligned outputs also show two contaminated views near each side, so a one-outlier-of-four repair assumption is not established.
+
+The two CPU implementations passed the predetermined full-image tolerance: maximum RGB difference 0.00000113249, below 0.001. This is CPU-to-CPU parity only.
+
+Before inspecting other development or held-out outputs, add a boundary-context experiment: reflect-pad the content by 64 pixels on all four sides, stylise with the unchanged style embedding and weights, then crop back to the original content size. 64 is the primary exploratory setting; 32 and 128 are sensitivity checks, not a licence to select whichever held-out result looks best. Compare replicate/constant padding at 64, original inference, and the previously planned equal-view mean/median. Save the entire padded output as well as the central crop to distinguish moving a boundary artifact outside the crop from merely weakening style. This is an exploratory amendment, not a pre-registered successful method or a novelty claim. Keep all failures.

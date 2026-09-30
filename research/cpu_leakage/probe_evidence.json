@@ -1,0 +1,66 @@
+{
+  "unit": "RGB in [0,1]",
+  "shape": [
+    3,
+    480,
+    856
+  ],
+  "maxAbs": 1.1324882507324219e-06,
+  "meanAbs": 1.4317653608604634e-07,
+  "p999Abs": 6.854534149169922e-07,
+  "preregisteredMaxAbsLimit": 0.001,
+  "accepted": true,
+  "scope": "CPU implementation parity, not CPU/CUDA parity",
+  "inputManifestSha256": "f6e551850ed3b3f9012660e05733cfbd4586e14df8114780dd86be61573c285e",
+  "sources": {
+    "upstream-sequential": {
+      "path": "/data/raw/probe-36716844207/sealed-part-1-1/out/id_aligned.npy",
+      "sha256": "e855239178c2fd2432eb8f1ec1469377cd942577fa9768a843421cdb5ace82f8"
+    },
+    "memory-bounded-sequential": {
+      "path": "/data/raw/probe-36716844207/sealed-part-0-1/out/id_aligned.npy",
+      "sha256": "b3aeb5e7d7011ecb2e70cd8fbda59505ea6f5073b1cdad20d96d761a19260ce4"
+    }
+  },
+  "timing": {
+    "upstream-sequential": [
+      {
+        "transform": "id",
+        "seconds": 17.30884270599998,
+        "min": 0.0,
+        "max": 0.8358309864997864,
+        "mean": 0.27471569180488586
+      }
+    ],
+    "memory-bounded-sequential": [
+      {
+        "transform": "id",
+        "seconds": 8.499596228000001,
+        "min": 0.0,
+        "max": 0.8358304500579834,
+        "mean": 0.2747156023979187
+      },
+      {
+        "transform": "h",
+        "seconds": 8.568350331000005,
+        "min": 0.0,
+        "max": 0.860770583152771,
+        "mean": 0.27270039916038513
+      },
+      {
+        "transform": "v",
+        "seconds": 8.545222991999992,
+        "min": 0.0,
+        "max": 0.9014549851417542,
+        "mean": 0.27405163645744324
+      },
+      {
+        "transform": "hv",
+        "seconds": 8.396642710999998,
+        "min": 0.0,
+        "max": 0.866737425327301,
+        "mean": 0.27493762969970703
+      }
+    ]
+  }
+}

@@ -280,8 +280,10 @@ def run():
     else:
         cases = [("cows", 0, "s00"), ("cows", 15, "s00"), ("dog", 29, "s00"), ("camel", 0, "s00"),
                  ("cows", 0, "s01"), ("cows", 0, "s02"), ("blackswan", 20, "s00"), ("kite-surf", 5, "s00")]
-        seq, frame, styleId = cases[slot]
-        transforms = ["id", "h", "v", "hv"]
+        padCases = [("cows", 0, "s00"), ("cows", 15, "s00"), ("dog", 29, "s00"), ("camel", 0, "s00"),
+                    ("cows", 0, "s01"), ("cows", 0, "s02")]
+        seq, frame, styleId = cases[slot] if slot < 8 else padCases[slot - 8]
+        transforms = ["id", "h", "v", "hv"] if slot < 8 else ["id", "reflect32", "reflect64", "reflect128", "replicate64", "constant64"]
     img = Image.open(common / "frames" / seq / f"{frame:05d}.jpg").convert("RGB")
     width = max(8, int(round(img.width * 480 / img.height / 8)) * 8)
     c = tf.to_tensor(tf.resize(img, [480, width], antialias=True))[None]
@@ -297,17 +299,25 @@ def run():
     styleSec = time.perf_counter() - t1
     rows = []
     for key in transforms:
-        dims = [a for a, flag in [(-2, "v"), (-1, "h")] if flag in key]
-        x = torch.flip(c, dims) if dims else c
+        pad = re.fullmatch(r"(reflect|replicate|constant)(\d+)", key)
+        dims = [a for a, flag in [(-2, "v"), (-1, "h")] if flag in key] if not pad else []
+        if pad:
+            pixels = int(pad[2])
+            x = torch.nn.functional.pad(c, (pixels,) * 4, mode=pad[1])
+        else:
+            x = torch.flip(c, dims) if dims else c
         t1 = time.perf_counter()
         y = model.stylize(x)
         sec = time.perf_counter() - t1
         assert torch.isfinite(y).all()
         save(y, key + "_raw.png")
-        aligned = torch.flip(y, dims) if dims else y
+        if pad:
+            aligned = y[..., pixels:-pixels, pixels:-pixels]
+        else:
+            aligned = torch.flip(y, dims) if dims else y
         save(aligned, key + "_aligned.png")
         np.save(out / (key + "_aligned.npy"), aligned[0].numpy(), allow_pickle=False)
-        rows.append({"transform": key, "seconds": sec, "min": float(y.min()), "max": float(y.max()), "mean": float(y.mean())})
+        rows.append({"transform": key, "seconds": sec, "inferenceShape": list(x.shape), "min": float(y.min()), "max": float(y.max()), "mean": float(y.mean())})
         (out / "partial.json").write_text(json.dumps(rows, indent=2))
     result = {"environment": env, "scan": "upstream-sequential" if rawScan else "memory-bounded-sequential", "scanUnitParity": check,
               "load": model.load_report, "sequence": seq, "frame": frame, "style": styleId, "shape": list(c.shape),
