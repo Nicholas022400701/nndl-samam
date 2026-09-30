@@ -122,15 +122,16 @@ def fetch():
         manifest = json.loads((common / "manifest.json").read_text())
         for name, h in manifest["sha256"].items():
             assert shaFile(common / name) == h, name
-        if phase == "infer" and 200 <= slot < 208:
-            idx = slot - 200
+        if phase == "infer" and (200 <= slot < 208 or 150 <= slot < 178):
+            isHeld = slot < 200
+            idx = slot - 150 + 14 if isHeld else slot - 200
             rel = getJson("releases/tags/cpu-leakage-results-20260930-v1")
             picks = [("flip", idx)]
-            if idx < 6:
+            if not isHeld and idx < 6:
                 picks.append(("pad", idx + 8))
             sources = []
             for kind, case in picks:
-                name = f"infer-{case}-789c486-36717493668-1.zip"
+                name = f"infer-{case}-20adaf5-36718456914-1.zip" if isHeld else f"infer-{case}-789c486-36717493668-1.zip"
                 a = next(a for a in rel["assets"] if a["name"] == name)
                 p = root / (kind + ".zip")
                 getAsset(a["id"], p)
@@ -147,6 +148,30 @@ def fetch():
         if phase == "infer":
             getFile(".ci/cpu_metrics.py", root / "src" / "cpu_metrics.py", srcRef=ref)
             getFile(".ci/cpu_local.py", root / "src" / "cpu_local.py", srcRef=ref)
+        if phase == "infer" and 100 <= slot < 105:
+            v = root / "video"
+            v.mkdir(exist_ok=True)
+            seqs = list(dict.fromkeys(f["sequence"] for f in manifest["frames"] if f["split"] == "heldout-content"))
+            seq = (["cows"] + seqs)[slot - 100]
+            p = v / "davis.zip"
+            download("https://data.vision.ee.ethz.ch/csergi/share/davis/DAVIS-2017-trainval-480p.zip", p)
+            assert shaFile(p) == manifest["davisArchiveSha256"]
+            with zipfile.ZipFile(p) as z:
+                names = sorted(n for n in z.namelist() if "/JPEGImages/480p/" + seq + "/" in n and n.endswith(".jpg"))
+                assert len(names) >= 8
+                for i in range(8):
+                    copyZip(z, names[i], v / f"{i:05d}.jpg")
+            p.unlink()
+            raft = v / "raft.pth"
+            download("https://download.pytorch.org/models/raft_large_C_T_SKHT_V2-ff5fadd5.pth", raft)
+            assert shaFile(raft).startswith("ff5fadd5")
+            for i in range(3):
+                assert shaFile(v / f"{i:05d}.jpg") == shaFile(common / "frames" / seq / f"{i:05d}.jpg")
+            flowSha = getFile("app/lab/optical_flow.py", root / "src" / "optical_flow.py")
+            getFile(".ci/cpu_temporal.py", root / "src" / "cpu_temporal.py", srcRef=ref)
+            meta = {"sequence": seq, "frameCount": 8, "davisArchiveSha256": manifest["davisArchiveSha256"],
+                    "opticalFlowSourceBlob": flowSha, "sha256": {p.name: shaFile(p) for p in v.iterdir() if p.is_file()}}
+            (v / "manifest.json").write_text(json.dumps(meta, indent=2))
         print("Input manifest verified.")
         return
     dl = root / "downloads"
@@ -273,9 +298,14 @@ def run():
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     torch.set_num_interop_threads(1)
     env = {"torch": torch.__version__, "torchCuda": torch.version.cuda, "device": "cpu", "threads": torch.get_num_threads(), "source": ref}
-    if phase == "infer" and 200 <= slot < 208:
+    if phase == "infer" and (200 <= slot < 208 or 150 <= slot < 178):
         from cpu_metrics import runMetrics
         runMetrics(root, common, out)
+        (out / "environment.json").write_text(json.dumps(env, indent=2))
+        return
+    if phase == "infer" and 100 <= slot < 105:
+        from cpu_temporal import runTemporal
+        runTemporal(root, common, out, slot)
         (out / "environment.json").write_text(json.dumps(env, indent=2))
         return
     if phase == "prepare":
