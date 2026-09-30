@@ -1015,20 +1015,6 @@
  "runs": [
   {
    "actions": [
-    "lab-maple-02 COMPLETE",
-    "pushed lab-maple-01",
-    "fetched lab-maple-02 4 files"
-   ],
-   "at": "2026-09-28T23:26:54Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 2,
-   "hiddenGpu": false,
-   "quotaRemainH": 17.299,
-   "unknown": false
-  },
-  {
-   "actions": [
     "lab-quartz-05 COMPLETE",
     "pushed lab-cedar-01",
     "fetched lab-quartz-05 8 files"
@@ -2041,6 +2027,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-09-30T06:57:44Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.512,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2085,5 +2081,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-09-30T06:37:36Z"
+ "updatedAt": "2026-09-30T06:57:44Z"
 }
