@@ -122,6 +122,29 @@ def fetch():
         manifest = json.loads((common / "manifest.json").read_text())
         for name, h in manifest["sha256"].items():
             assert shaFile(common / name) == h, name
+        if phase == "infer" and 200 <= slot < 208:
+            idx = slot - 200
+            rel = getJson("releases/tags/cpu-leakage-results-20260930-v1")
+            picks = [("flip", idx)]
+            if idx < 6:
+                picks.append(("pad", idx + 8))
+            sources = []
+            for kind, case in picks:
+                name = f"infer-{case}-789c486-36717493668-1.zip"
+                a = next(a for a in rel["assets"] if a["name"] == name)
+                p = root / (kind + ".zip")
+                getAsset(a["id"], p)
+                if a.get("digest"):
+                    assert a["digest"] == "sha256:" + shaFile(p)
+                with zipfile.ZipFile(p) as z:
+                    for item in z.infolist():
+                        part = pathlib.PurePosixPath(item.filename)
+                        assert not part.is_absolute() and ".." not in part.parts
+                        if not item.is_dir():
+                            copyZip(z, item.filename, root / "eval" / kind / item.filename)
+                sources.append({"name": name, "sha256": shaFile(p)})
+            getFile(".ci/cpu_metrics.py", root / "src" / "cpu_metrics.py", srcRef=ref)
+            (out / "evaluation-sources.json").write_text(json.dumps(sources, indent=2))
         print("Input manifest verified.")
         return
     dl = root / "downloads"
@@ -248,6 +271,11 @@ def run():
     torch.set_num_threads(min(4, os.cpu_count() or 1))
     torch.set_num_interop_threads(1)
     env = {"torch": torch.__version__, "torchCuda": torch.version.cuda, "device": "cpu", "threads": torch.get_num_threads(), "source": ref}
+    if phase == "infer" and 200 <= slot < 208:
+        from cpu_metrics import runMetrics
+        runMetrics(root, common, out)
+        (out / "environment.json").write_text(json.dumps(env, indent=2))
+        return
     if phase == "prepare":
         cp = common / "weights" / "SaMam_patchsize_x8.ckpt"
         ckpt = torch.load(cp, map_location="cpu", weights_only=False)
