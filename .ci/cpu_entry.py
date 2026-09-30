@@ -146,6 +146,7 @@ def fetch():
             (out / "evaluation-sources.json").write_text(json.dumps(sources, indent=2))
         if phase == "infer":
             getFile(".ci/cpu_metrics.py", root / "src" / "cpu_metrics.py", srcRef=ref)
+            getFile(".ci/cpu_local.py", root / "src" / "cpu_local.py", srcRef=ref)
         print("Input manifest verified.")
         return
     dl = root / "downloads"

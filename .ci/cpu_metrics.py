@@ -7,6 +7,7 @@ import torch
 from torch import nn
 from torch.nn import functional as f
 from PIL import Image
+from cpu_local import localRepair
 class Vgg(nn.Module):
     def __init__(self,path):
         super().__init__()
@@ -51,6 +52,10 @@ def runMetrics(root,common,out,new=False):
         for p in pad.glob('*_aligned.npy'):
             k=p.name.replace('_aligned.npy','')
             if k!='id': arrays[k]=np.load(p,allow_pickle=False)
+    if 'reflect64' in arrays:
+        arrays['local64'],mask=localRepair(stack,arrays['reflect64'])
+        Image.fromarray((mask*255).round().astype('uint8')).save(out/'local64-mask.png')
+        (out/'local64-scope.json').write_text(json.dumps({'changedAreaPct':float(np.mean(mask>.001)*100),'fixedBoundaryBandPixels':64,'gaussianSigma':4,'rgbDifferenceThreshold':.04,'agreementRatio':.6,'minimumAgreementViews':2,'minimumComponentPixels':64},indent=2))
     c=png(flip/'input.png');s=png(flip/'style.png')
     net=Vgg(common/'weights'/'vgg_normalised.pth')
     rows=[]
@@ -65,8 +70,9 @@ def runMetrics(root,common,out,new=False):
             for x,(ym,ys) in zip(af,sm):
                 xm,xs=stats(x);terms.append(float(f.mse_loss(xm,ym)+f.mse_loss(xs,ys)))
             rows.append({'method':name,'contentVgg':content,'styleVgg':sum(terms),'styleLayers':terms,'ssimToContent':ssim(a,c),'maeToOriginal':float(np.abs(a-arrays['id']).mean())})
-            if name in {'mean4','median4'}:
+            if name in {'mean4','median4','local64'}:
                 Image.fromarray((a.transpose(1,2,0).clip(0,1)*255).round().astype('uint8')).save(out/(name+'.png'))
+                np.save(out/(name+'.npy'),a,allow_pickle=False)
         selfContent=sum(float(f.mse_loss(normal(cf[i]),normal(cf[i]))) for i in [3,4])
         selfStyle=sum(float(f.mse_loss(m,m)+f.mse_loss(v,v)) for m,v in sm)
         assert selfContent==0 and selfStyle==0 and abs(ssim(c,c)-1)<1e-10
