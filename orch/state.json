@@ -1015,16 +1015,6 @@
  "runs": [
   {
    "actions": [],
-   "at": "2026-09-30T21:22:04Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 0,
-   "hiddenGpu": false,
-   "quotaRemainH": 12.512,
-   "unknown": false
-  },
-  {
-   "actions": [],
    "at": "2026-09-30T21:42:09Z",
    "cpuBusy": 0,
    "dryRun": false,
@@ -2012,9 +2002,24 @@
    "hiddenGpu": false,
    "quotaRemainH": 12.512,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-10-02T04:52:35Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 12.497,
+   "unknown": false
   }
  ],
  "seen": {
+  "lab-birch-01": {
+   "lastRunTime": "2026-10-02T04:49:24Z",
+   "status": "COMPLETE",
+   "statusAt": "2026-10-02T04:52:35Z"
+  },
   "st-r1-conc-01": {
    "lastRunTime": "2026-09-27T08:25:13Z",
    "status": "COMPLETE",
@@ -2056,5 +2061,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-10-02T04:32:31Z"
+ "updatedAt": "2026-10-02T04:52:35Z"
 }
