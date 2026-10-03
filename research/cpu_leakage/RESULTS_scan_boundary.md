@@ -6,7 +6,8 @@ Pre-registration: `PROTOCOL_scan_boundary.md`, locked at commit `7fb77bbe2878ae9
 ## Headline
 1. The portrait fragment is tied to the **left boundary of the tensor the network processes**. Reflect-padding only the left side by 64 px moves it into the pad strip in every one of the 9 face cases; padding only the right side leaves the left band untouched (d_L/d_R 3.5–26). Flipping the *style image* leaves the fragment where it was, with the same shape, in all 9 cases; flipping the *content* horizontally keeps it on the raw left edge, flipping vertically moves it up or down with the content. H-style (a mirrored leak of the style layout) is falsified; H-scan is supported under the pre-registered rule.
 2. AdaIN on the same 29 cases has no boundary preference at all: flip-disagreement band/interior median 0.95 (0.39–1.16) against SaMam's 1.90 (1.19–2.61); the two ranges do not overlap.
-3. Two pre-registered statistics were mis-specified by 天才 and are reported as such below (P1's rho threshold; P2's ratio is necessary but not sufficient). The visual readings and the magnitudes carry the result, not those two thresholds.
+3. Addendum (post-hoc, same afternoon): moving the start of SSM scan branch 4 away from the left column moves the face to the right edge in 6 of 9 cases; the control branch does not. The face is a start-of-scan artefact of one scan direction.
+4. Two pre-registered statistics were mis-specified by 天才 and are reported as such below (P1's rho threshold; P2's ratio is necessary but not sufficient). The visual readings and the magnitudes carry the result, not those two thresholds.
 <!-- src: data_scan/metrics_samam.csv, data_scan/metrics_adain.csv via code_scan/make_tables.py -->
 
 ## P2 — one-sided padding (the discriminating test)
@@ -33,7 +34,7 @@ In the 09-30 "failure" cases (s05, s06; both are portraits too) face-like textur
 
 ## Decision
 Pre-registered rule met: P2 in 9 of 9, P1 visually in all cases with a visible fragment. **H-scan supported; H-style falsified.** The weight of the evidence is the pad-L panels plus P3 plus P4, not the two thresholds that were mis-set.
-What this does not show: which module produces the face, and whether the SSM scan start is the cause (REPORT.md line 96 still stands). The next discriminating step is the scan-start swap or a layer localisation, not more cases.
+What the pre-registered part does not show: which module produces the face. The scan-start swap run right after it (addendum below) answers the "which branch" question; the layer is still open.
 
 ## Visual readings (天才; 区梓灏 to re-read)
 | case | fragment in original | style flips: stays, same shape | content ←→: stays raw-left | content ↑↓: moves with content | pad L: inside pad strip |
@@ -115,6 +116,32 @@ P2 count: d_L/d_R > 2 in **9 of 9** face cases.
 | soccerball × s09 | 1.39 | 1.07 | 1.93 | 0.99 |
 | soccerball × s11 | 1.95 | 1.08 | 1.39 | 1.06 |
 | soccerball × s13 | 1.90 | 1.11 | 2.14 | 0.95 |
+
+## Addendum (13:44–13:54 UTC, not pre-registered): moving the scan start moves the face
+
+Upstream `ARCHI/archi_utils.py::get_permute_order` feeds four snake orders to four learned SSM branches: o1 row-snake from the top-left corner, o2 its exact reverse (from the bottom-right), o3 column-snake from the top-right corner going down the right column, o4 column-snake from the bottom-left going UP the left column. So the first H tokens of branch 4's sequence are the whole left column, processed with an empty state. Three interventions in `code_scan/swap_scan.py` (weights, inputs and preprocessing unchanged; applied to the encoder and decoder SSMs):
+- `swap34`: branch 3 gets o4 and branch 4 gets o3 — branch 4 now starts at the top-right and runs down the right column.
+- `rev4`: branch 4 traverses o4 backwards — it now starts at the right column and the left column becomes its last column.
+- `rev3`: branch 3 traverses o3 backwards — its start moves to the left column; branch 4 untouched (control).
+
+Observed (`figures_scan/scan_start_swap_s00.svg`, `scan_start_swap_s05_s06.svg`; left 200 and right 200 raw columns per variant): in the five s00 cases and rhino × s05, `swap34` and `rev4` both clear the left edge and put a face on the **right** edge (top-right for cows, rhino, lady-running; bottom-right over the sand/grass for horsejump-high, soccerball); `rev3` leaves the left face in place and the right edge clean. soccerball × s05, horsejump-high × s06 keep their region-wide faces over grass/sand under every variant (scan start does not explain those); lady-running × s06 is faint in all versions.
+
+Change against the original output, mean |ΔRGB| on [0,1], bands 64 px (`data_scan/metrics_swap.csv`):
+| case | swap34 left / right / int | rev4 left / right / int | rev3 left / right / int |
+|---|---|---|---|
+| cows × s00 | 0.154 / 0.119 / 0.028 | 0.149 / 0.061 / 0.025 | 0.059 / 0.019 / 0.036 |
+| rhino × s00 | 0.067 / 0.066 / 0.015 | 0.053 / 0.039 / 0.016 | 0.027 / 0.025 / 0.013 |
+| horsejump-high × s00 | 0.114 / 0.132 / 0.023 | 0.094 / 0.143 / 0.022 | 0.023 / 0.024 / 0.022 |
+| soccerball × s00 | 0.089 / 0.055 / 0.017 | 0.074 / 0.031 / 0.017 | 0.037 / 0.012 / 0.012 |
+| lady-running × s00 | 0.048 / 0.084 / 0.021 | 0.028 / 0.080 / 0.020 | 0.017 / 0.025 / 0.010 |
+| rhino × s05 | 0.068 / 0.062 / 0.011 | 0.043 / 0.034 / 0.008 | 0.031 / 0.015 / 0.009 |
+| soccerball × s05 | 0.164 / 0.090 / 0.040 | 0.077 / 0.035 / 0.019 | 0.080 / 0.031 / 0.033 |
+| horsejump-high × s06 | 0.147 / 0.174 / 0.033 | 0.059 / 0.114 / 0.019 | 0.073 / 0.076 / 0.029 |
+| lady-running × s06 | 0.033 / 0.058 / 0.020 | 0.013 / 0.063 / 0.013 | 0.027 / 0.021 / 0.017 |
+
+Medians over the 9 cases: swap34 left 0.089 / right 0.084, rev4 0.059 / 0.061, rev3 0.031 / 0.024; interior 0.017–0.021 for all three.
+
+Reading: the static face is produced at the **start of scan branch 4** — the branch whose sequence begins with the left column. Move that start to the right column by either of two different edits and the face follows it; move the other column branch's start to the left and nothing new appears. Together with P2 (pad-L moves it into the pad), P3 (vertical position follows the content in that column) and P4 (AdaIN has no such edge) this is the mechanism the 09-30 report left open: a direction-specific start-of-scan artefact, with the style code filling in where the SSM has no history. "Empty state ⇒ style prior wins" is the interpretation; the moves are the observation. Not shown: which decoder layer, and why branch 4 and not branches 1–3 (learned, not structural — all four starts sit on an edge). `rev3`/`rev4`/`swap34` feed the branches orders they were not trained on, so their outputs are off-distribution; the control `rev3` bounds how much that alone changes the bands.
 
 ## Inputs, environment, deviations from the protocol
 - Official `SaMam_patchsize_x8.ckpt` (289,298,344 B, 0 missing / 0 unexpected keys, global_step 200000); upstream @b0911ac; bounded sequential scan copied from the 09-30 `cpu_entry.py` (`code_scan/bounded_scan_src.txt`), parity vs the reference scan maxAbs 0.0 at batch start.

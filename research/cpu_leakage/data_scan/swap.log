@@ -1,0 +1,35 @@
+13:44:48 start pilot
+13:45:05 cows s00 swap34_dec 12.9 s
+13:45:17 cows s00 swap34_enc 12.7 s
+13:45:30 cows s00 swap34_both 13.1 s
+13:45:43 cows s00 swap12_both 12.8 s
+13:45:56 cows s00 swapAll_both 12.8 s
+13:45:56 done pilot
+13:47:40 start swap34,rev4,rev3
+13:47:56 cows s00 rev4_both 12.5 s
+13:48:08 cows s00 rev3_both 12.3 s
+13:48:23 rhino s00 swap34_both 12.4 s
+13:48:36 rhino s00 rev4_both 12.3 s
+13:48:48 rhino s00 rev3_both 12.5 s
+13:49:03 horsejump-high s00 swap34_both 12.5 s
+13:49:16 horsejump-high s00 rev4_both 12.5 s
+13:49:28 horsejump-high s00 rev3_both 12.4 s
+13:49:43 soccerball s00 swap34_both 12.4 s
+13:49:55 soccerball s00 rev4_both 12.5 s
+13:50:08 soccerball s00 rev3_both 12.5 s
+13:50:23 lady-running s00 swap34_both 12.8 s
+13:50:36 lady-running s00 rev4_both 12.8 s
+13:50:49 lady-running s00 rev3_both 13.5 s
+13:51:05 rhino s05 swap34_both 13.0 s
+13:51:18 rhino s05 rev4_both 12.8 s
+13:51:31 rhino s05 rev3_both 12.9 s
+13:51:46 soccerball s05 swap34_both 12.9 s
+13:52:00 soccerball s05 rev4_both 13.1 s
+13:52:13 soccerball s05 rev3_both 13.1 s
+13:52:28 horsejump-high s06 swap34_both 13.1 s
+13:52:42 horsejump-high s06 rev4_both 13.3 s
+13:52:55 horsejump-high s06 rev3_both 13.0 s
+13:53:11 lady-running s06 swap34_both 13.3 s
+13:53:26 lady-running s06 rev4_both 15.1 s
+13:53:39 lady-running s06 rev3_both 13.4 s
+13:53:39 done swap34,rev4,rev3
