@@ -10,7 +10,7 @@ Speaker mapping (placeholders; the order is decided by the team lead and the pin
 | Speaker 4 | 16–21 | Chen Zihan | 陈梓涵 |
 | Speaker 5 | 22–24 | Wang Sihao | 王思皓 |
 
-Total: **2007 words ≈ 14:20 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 508 words ≈ 3:38 · Speaker 5 297 words ≈ 2:07.
+Total: **2006 words ≈ 14:20 at 140 words per minute** (target 13:00; hard window 12–15 min; each speaker ≥ 2 min). Per speaker: Speaker 1 338 words ≈ 2:25 · Speaker 2 429 words ≈ 3:04 · Speaker 3 435 words ≈ 3:06 · Speaker 4 507 words ≈ 3:37 · Speaker 5 297 words ≈ 2:07.
 
 How to read: each page has one section; the **EN** paragraph is what is said, the **中** paragraph is a sentence-by-sentence Chinese reading version. Stage cues are bilingual and inline: `[click] [点击]` = one fragment (`[click ×3]` = three), `[video plays] [视频起播]` = the clip starts by itself on entering the page, `[next] [下一页]` = turn the page. Speak the words in the slide text exactly as they appear (numbers, "not better", "post-hoc variant", "undecided"). The `N` overlay in the deck shows a two-line cue for each page; this file is the full text. Timing per page is at 140 wpm; the deck's `data-time` values are set from this file.
 
@@ -174,13 +174,13 @@ How to read: each page has one section; the **EN** paragraph is what is said, th
 
 <!-- src: results/r3/video_demo/README.md · results/r3/REPORT_LAB.md §1 · results/r3/video_leakage.md §1 §3 §8 -->
 
-## 21 · The static face follows the image boundary (Speaker 4 · 0:40 · 94 words)
+## 21 · The static face is a scan-start artefact (Speaker 4 · 0:40 · 93 words)
 
-**EN** [click] [点击] Same clip, same style, now on CPU with the content flipped. Left–right flip: the face stays on the left edge of the raw output. Top–bottom flip: it moves to the bottom-left. Reflect-padding by 64 pixels pushes it into the border. So the fragment follows the image boundary, not a coordinate. A repair rule fixed before the held-out set edits only the outer 64 pixels: every interior is unchanged, the median style cost is 1.29 percent on 24 new styles, and the faces on s05 and s06 remain. Speaker 5 closes with process and conclusions. [next] [下一页]
+**EN** [click] [点击] Same clip and style, on CPU. Where does the face come from? Not from the painting: the decoder sees only a 576-number style code. SaMam scans along four snake paths; one starts at the bottom-left and climbs the left column with no history. Pad the left side by 64 pixels and the face sits in the padding, nine of nine. Move that scan's start to the right column and the face moves to the right edge, six of nine. Faces over flat sand or grass remain. Speaker 5 closes with process and conclusions. [next] [下一页]
 
-**中** [click] [点击] 同一段片段、同一种风格，这次在 CPU 上把内容翻转。左右翻转：人脸仍留在原始输出的左边缘。上下翻转：它移到左下角。用 64 像素反射填充，它被推进填充边框里。所以这块碎片跟着图像边界走，而不是跟着某个坐标。一条在留出集之前就定死的修复规则只改最外 64 像素：所有内部区域原样不变，24 种新风格上的风格代价中位数是 1.29%，s05 和 s06 上的人脸仍在。最后由第五位讲者讲流程与结论。[next] [下一页]
+**中** [click] [点击] 同一段片段、同一种风格，在 CPU 上。这张脸从哪来？不是从画里：解码器只看到一个 576 个数的风格码。SaMam 沿四条蛇形路径扫描，其中一条从左下角出发、沿左列向上，起点没有任何历史。给左侧补 64 像素，人脸就落在补边里，九例全中。把这条扫描的起点挪到右列，人脸挪到右边缘，九例中六例。铺在平坦沙地或草地上的人脸仍在。最后由第五位讲者讲流程与结论。[next] [下一页]
 
-<!-- src: paper/slides/src/m21.html · research/cpu_leakage/REPORT.md "Result in brief", §2, §4 @f37b0ec (flip / padding observations; rule locked at 60f8c71 before held-out 20adaf5; 28/28 interiors unchanged; newContentNewStyle median +1.29 %; s05 / s06 failures) -->
+<!-- src: paper/slides/src/m21.html · research/cpu_leakage/RESULTS_scan_boundary.md @ce7ff99 (style code 64x3x3 = 576 from upstream GlobalStyleEncoder; o4 start bottom-left up the left column; P2 9/9; addendum 6/9 for swap34 / rev4; s05 / s06 region-wide faces) -->
 
 ## 22 · Pre-registered criteria, audit trail, root causes (Speaker 5 · 0:42 · 98 words)
 
