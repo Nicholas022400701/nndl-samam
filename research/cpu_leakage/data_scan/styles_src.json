@@ -1,0 +1,122 @@
+{
+ "s00": {
+  "size": [
+   374,
+   450
+  ],
+  "variant": ".jpg",
+  "stem": "Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777"
+ },
+ "s01": {
+  "size": [
+   450,
+   354
+  ],
+  "variant": ".jpg",
+  "stem": "Cubism__pyotr-konchalovsky_still-life-with-violin-1916"
+ },
+ "s02": {
+  "size": [
+   1427,
+   2036
+  ],
+  "variant": ".jpg",
+  "stem": "Naive_Art_Primitivism__henri-rousseau_the-wedding-party"
+ },
+ "s03": {
+  "size": [
+   801,
+   946
+  ],
+  "variant": ".jpg",
+  "stem": "Mannerism_Late_Renaissance__titian_portrait-of-count-antonio-porcia"
+ },
+ "s04": {
+  "size": [
+   569,
+   763
+  ],
+  "variant": ".jpg",
+  "stem": "Romanticism__alexander-orlowski_portrait-of-a-girl"
+ },
+ "s05": {
+  "size": [
+   773,
+   1000
+  ],
+  "variant": ".jpg",
+  "stem": "Expressionism__zinaida-serebriakova_portrait-of-n-geydenreyh-in-blue-1923"
+ },
+ "s06": {
+  "size": [
+   1234,
+   1600
+  ],
+  "variant": ".jpg",
+  "stem": "Impressionism__edouard-manet_portrait-of-emilie-ambre-in-role-of-carmen"
+ },
+ "s07": {
+  "size": [
+   695,
+   1000
+  ],
+  "variant": ".jpg",
+  "stem": "Symbolism__konstantin-somov_portrait-of-a-benois"
+ },
+ "s08": {
+  "size": [
+   579,
+   748
+  ],
+  "variant": ".jpg",
+  "stem": "Realism__alexey-venetsianov_portrait-of-the-merchant-s-wife-obraztsova"
+ },
+ "s09": {
+  "size": [
+   728,
+   1253
+  ],
+  "variant": ".jpg",
+  "stem": "Mannerism_Late_Renaissance__maerten-van-heemskerck_calvary-central-panel-of-a-triptych"
+ },
+ "s10": {
+  "size": [
+   354,
+   380
+  ],
+  "variant": ".jpg",
+  "stem": "High_Renaissance__lorenzo-lotto_a-nobleman-on-a-balcony-1525"
+ },
+ "s11": {
+  "size": [
+   428,
+   570
+  ],
+  "variant": ".jpg",
+  "stem": "Impressionism__gregoire-boonzaier_still-life-flowers-1938"
+ },
+ "s12": {
+  "size": [
+   570,
+   446
+  ],
+  "variant": ".jpg",
+  "stem": "Abstract_Expressionism__louis-schanker_circle-image"
+ },
+ "s13": {
+  "size": [
+   514,
+   600
+  ],
+  "variant": ".jpg!Large.jpg",
+  "stem": "Cubism__auguste-herbin_still-life-with-oranges-1911"
+ },
+ "s14": {
+  "size": [
+   570,
+   383
+  ],
+  "variant": ".jpg",
+  "stem": "Fauvism__charles-lapicque_ferme-en-bretagne"
+ }
+}

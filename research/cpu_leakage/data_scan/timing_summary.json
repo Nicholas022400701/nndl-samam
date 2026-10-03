@@ -1,0 +1,30 @@
+{
+ "samam": {
+  "cases": 29,
+  "forwards": 141,
+  "forward_s_median": 12.68,
+  "forward_s_min": 12.11,
+  "forward_s_max": 19.16,
+  "style_encode_s_median": 2.5
+ },
+ "adain": {
+  "cases": 29,
+  "forwards": 114,
+  "forward_s_median": 2.2,
+  "forward_s_min": 2.0,
+  "forward_s_max": 3.57,
+  "style_encode_s_median": 0.72
+ },
+ "env": {
+  "torch": "2.14.1+cu130 (CPU execution; pulled in by the timm install at 12:40 UTC, replacing the 2.10.0+cpu named in the protocol)",
+  "torchvision": "0.29.1",
+  "numpy": "2.5.3",
+  "python": "3.13.14",
+  "cpus": 2,
+  "ram_gb": 4
+ },
+ "batch_wallclock": {
+  "samam": "12:44:41-13:19:54 UTC",
+  "adain": "13:20:00-13:26 UTC"
+ }
+}
