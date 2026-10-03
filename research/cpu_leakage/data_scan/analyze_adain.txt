@@ -1,0 +1,29 @@
+cows_f0_s00 rho_h=0.587 dL_over_dR_leftband=1.424 Dh_band_over_interior=0.395 Dv_band_over_interior=0.477
+horsejump-high_f0_s00 rho_h=1.098 dL_over_dR_leftband=5.568 Dh_band_over_interior=0.642 Dv_band_over_interior=0.763
+horsejump-high_f0_s04 rho_h=1.046 Dh_band_over_interior=0.826
+horsejump-high_f0_s06 rho_h=1.092 dL_over_dR_leftband=7.174 Dh_band_over_interior=0.757 Dv_band_over_interior=0.810
+horsejump-high_f0_s08 rho_h=1.011 Dh_band_over_interior=0.754
+horsejump-high_f0_s10 rho_h=0.942 Dh_band_over_interior=0.750
+horsejump-high_f0_s12 rho_h=1.271 Dh_band_over_interior=0.780
+horsejump-high_f0_s14 rho_h=1.279 Dh_band_over_interior=0.862
+lady-running_f0_s00 rho_h=0.927 dL_over_dR_leftband=2.457 Dh_band_over_interior=0.836 Dv_band_over_interior=0.762
+lady-running_f0_s04 rho_h=0.902 Dh_band_over_interior=0.784
+lady-running_f0_s06 rho_h=0.858 dL_over_dR_leftband=3.972 Dh_band_over_interior=0.979 Dv_band_over_interior=0.772
+lady-running_f0_s08 rho_h=0.841 Dh_band_over_interior=0.996
+lady-running_f0_s10 rho_h=1.045 Dh_band_over_interior=0.950
+lady-running_f0_s12 rho_h=1.300 Dh_band_over_interior=0.881
+lady-running_f0_s14 rho_h=0.974 Dh_band_over_interior=0.780
+rhino_f0_s00 rho_h=0.725 dL_over_dR_leftband=2.292 Dh_band_over_interior=0.863 Dv_band_over_interior=0.870
+rhino_f0_s03 rho_h=0.754 Dh_band_over_interior=0.981
+rhino_f0_s05 rho_h=0.897 dL_over_dR_leftband=2.639 Dh_band_over_interior=0.997 Dv_band_over_interior=1.006
+rhino_f0_s07 rho_h=0.810 Dh_band_over_interior=0.905
+rhino_f0_s09 rho_h=0.765 Dh_band_over_interior=0.945
+rhino_f0_s11 rho_h=1.016 Dh_band_over_interior=1.071
+rhino_f0_s13 rho_h=0.977 Dh_band_over_interior=1.057
+soccerball_f0_s00 rho_h=0.839 dL_over_dR_leftband=4.659 Dh_band_over_interior=1.151 Dv_band_over_interior=1.155
+soccerball_f0_s03 rho_h=0.974 Dh_band_over_interior=1.161
+soccerball_f0_s05 rho_h=1.178 dL_over_dR_leftband=3.802 Dh_band_over_interior=1.139 Dv_band_over_interior=1.109
+soccerball_f0_s07 rho_h=0.970 Dh_band_over_interior=1.060
+soccerball_f0_s09 rho_h=0.990 Dh_band_over_interior=1.071
+soccerball_f0_s11 rho_h=1.055 Dh_band_over_interior=1.077
+soccerball_f0_s13 rho_h=0.952 Dh_band_over_interior=1.112

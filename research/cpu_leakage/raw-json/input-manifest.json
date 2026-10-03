@@ -1,0 +1,268 @@
+{
+  "source": "cc664db9543e8166646105a8a2aaa77b6f29f283",
+  "upstream": "b0911ac655c208e8bcedff8d5a5c4e335c0f6577",
+  "davisArchiveSha256": "e3d0b5b77c3d031b000a19e0e25e3e2cac65d183755601bc2cf066df1a2aa492",
+  "styles": [
+    {
+      "id": "s00",
+      "source": "data512/style/Rococo__jean-baptiste-simeon-chardin_portrait-of-a-young-girl-1777.jpg",
+      "split": "development"
+    },
+    {
+      "id": "s01",
+      "source": "data512/style/Cubism__pyotr-konchalovsky_still-life-with-violin-1916.jpg",
+      "split": "development"
+    },
+    {
+      "id": "s02",
+      "source": "data512/style/Naive_Art_Primitivism__henri-rousseau_the-wedding-party.jpg",
+      "split": "development"
+    },
+    {
+      "id": "s03",
+      "source": "data512/style/Mannerism_Late_Renaissance__titian_portrait-of-count-antonio-porcia.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s04",
+      "source": "data512/style/Romanticism__alexander-orlowski_portrait-of-a-girl.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s05",
+      "source": "data512/style/Expressionism__zinaida-serebriakova_portrait-of-n-geydenreyh-in-blue-1923.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s06",
+      "source": "data512/style/Impressionism__edouard-manet_portrait-of-emilie-ambre-in-role-of-carmen.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s07",
+      "source": "data512/style/Symbolism__konstantin-somov_portrait-of-a-benois.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s08",
+      "source": "data512/style/Realism__alexey-venetsianov_portrait-of-the-merchant-s-wife-obraztsova.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s09",
+      "source": "data512/style/Mannerism_Late_Renaissance__maerten-van-heemskerck_calvary-central-panel-of-a-triptych.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s10",
+      "source": "data512/style/High_Renaissance__lorenzo-lotto_a-nobleman-on-a-balcony-1525.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s11",
+      "source": "data512/style/Impressionism__gregoire-boonzaier_still-life-flowers-1938.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s12",
+      "source": "data512/style/Abstract_Expressionism__louis-schanker_circle-image.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s13",
+      "source": "data512/style/Cubism__auguste-herbin_still-life-with-oranges-1911.jpg",
+      "split": "heldout-style"
+    },
+    {
+      "id": "s14",
+      "source": "data512/style/Fauvism__charles-lapicque_ferme-en-bretagne.jpg",
+      "split": "heldout-style"
+    }
+  ],
+  "frames": [
+    {
+      "sequence": "cows",
+      "frame": 0,
+      "path": "frames/cows/00000.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "cows",
+      "frame": 1,
+      "path": "frames/cows/00001.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "cows",
+      "frame": 2,
+      "path": "frames/cows/00002.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "cows",
+      "frame": 15,
+      "path": "frames/cows/00015.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "dog",
+      "frame": 29,
+      "path": "frames/dog/00029.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "camel",
+      "frame": 0,
+      "path": "frames/camel/00000.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "blackswan",
+      "frame": 20,
+      "path": "frames/blackswan/00020.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "kite-surf",
+      "frame": 5,
+      "path": "frames/kite-surf/00005.jpg",
+      "split": "development"
+    },
+    {
+      "sequence": "rhino",
+      "frame": 0,
+      "path": "frames/rhino/00000.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "rhino",
+      "frame": 1,
+      "path": "frames/rhino/00001.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "rhino",
+      "frame": 2,
+      "path": "frames/rhino/00002.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "horsejump-high",
+      "frame": 0,
+      "path": "frames/horsejump-high/00000.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "horsejump-high",
+      "frame": 1,
+      "path": "frames/horsejump-high/00001.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "horsejump-high",
+      "frame": 2,
+      "path": "frames/horsejump-high/00002.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "soccerball",
+      "frame": 0,
+      "path": "frames/soccerball/00000.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "soccerball",
+      "frame": 1,
+      "path": "frames/soccerball/00001.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "soccerball",
+      "frame": 2,
+      "path": "frames/soccerball/00002.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "lady-running",
+      "frame": 0,
+      "path": "frames/lady-running/00000.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "lady-running",
+      "frame": 1,
+      "path": "frames/lady-running/00001.jpg",
+      "split": "heldout-content"
+    },
+    {
+      "sequence": "lady-running",
+      "frame": 2,
+      "path": "frames/lady-running/00002.jpg",
+      "split": "heldout-content"
+    }
+  ],
+  "sha256": {
+    "code/style_models.py": "d3f2e88e7155ecf338ffb80f589e0c459f3b662d4a94808dfd9d6c8c23acde4c",
+    "frames/blackswan/00020.jpg": "58227d78be7958d8f41bbddf83cbe05efcc6287a7a07201916544c987bd49176",
+    "frames/camel/00000.jpg": "caf4f65c214e0b937e047c44af7f39d0aef2b970a3b48134db8920ad3b3e3ec5",
+    "frames/cows/00000.jpg": "a9354bbee4c9eb396c1a86222406e8f279dc755355d13b9bb93b8c95b15e2c4d",
+    "frames/cows/00001.jpg": "d2000d13aafbf10af85cc9e77cb196d38cd5edeb592096a8042c2e20ec5c5647",
+    "frames/cows/00002.jpg": "eea3e565aa536499e910b4d07d48a9cb7f0fb2cca055b035bafa0bfe00348036",
+    "frames/cows/00015.jpg": "f781ad8d4a41fb8a2964849a4c8bf8304e5be2fcfe15b70aba48ac35b17090f7",
+    "frames/dog/00029.jpg": "8e22d83fee77abdc71351ca17ee7d222a4b530b74f550ff00753eddfbc0c978d",
+    "frames/horsejump-high/00000.jpg": "e7e358cd7239446ea45db423acfb1bc59bcd658d72c424370caf1b1b9bc91ef0",
+    "frames/horsejump-high/00001.jpg": "919230284819acf87532c1df8245ed042401576c12f73813c4349cb5e55250c7",
+    "frames/horsejump-high/00002.jpg": "717a71e6f029732b1f71a1f05f94fd68f04b33d16d97f28736e853b68fccf0f6",
+    "frames/kite-surf/00005.jpg": "61a56b16fa330575e3566b29f60784d3ae839df9f89248271043fb4386f4f00d",
+    "frames/lady-running/00000.jpg": "2d3024021ce1c512ec4ffb1732fe885b7b648fd1c67941053569af7960b6b77f",
+    "frames/lady-running/00001.jpg": "0682012ee578d537cf6dfabc207727df45a01171ea24664784ad25f7c3cb9a45",
+    "frames/lady-running/00002.jpg": "b31c581bcd6a565f018db419bfd90a7a36dc2c25fee9dad8fb6d34df27a7e161",
+    "frames/rhino/00000.jpg": "ce7ced7a655a4b1c4fab220498f40eb3bd6762d5fcd826d617b1a6b1d3fe46e5",
+    "frames/rhino/00001.jpg": "9822170ca501b8592d00be76d49dc5926e52d8d689989507c7697a822cbe9589",
+    "frames/rhino/00002.jpg": "043ed412e3fb610d6cdf440c2e32353216112b5beb7cd0548c8d42d05b3a30b8",
+    "frames/soccerball/00000.jpg": "0b3197d5061e77d19a1caa64fddd806b8bdaea7b89fdc64dec1b4d2612925043",
+    "frames/soccerball/00001.jpg": "3fd2d277431b11d74c7ff2d7326b0c6f3cc101c45688744eab1aeccc6340ffb4",
+    "frames/soccerball/00002.jpg": "03b5ff19793cf6d4c5d1092c874cc089b7fa85ac4c0592b1ab93c9cf231ab574",
+    "styles/s00.jpg": "932125d003840ddabc50c511822755ce2b647f488802e9a23258544662bf063c",
+    "styles/s01.jpg": "e2f9bf4a1911c7a63b988bbf91b9c5fe7efd1878ce796b2e0bc5fdf915ea7504",
+    "styles/s02.jpg": "cd63751284e573106f9c931051a6b4b52369090cef2a41b1bd5425d3b5925568",
+    "styles/s03.jpg": "1ef7a5b3a86f07020513810c0c6d0b1f8b6ee9dd6c26b9f8e9b92a01e97580f6",
+    "styles/s04.jpg": "67cc4b5fbb31eadef9aa37e7c219a68f033f9b4b6574623dee7caea9f2eee281",
+    "styles/s05.jpg": "8709df28da25d06871b6dcd8412d4a57339f029de5a227baf5b894e391d28be9",
+    "styles/s06.jpg": "a026312cae245ea48a76177ad0decfb06f7abfbeb7465b889207dcec72da9ccc",
+    "styles/s07.jpg": "71310c198003afb943693f0f45a23db5bc5a4994a959033087f9df1bffcb2b52",
+    "styles/s08.jpg": "ccb03272c05bb62a96cd1396fab6fb8d005f5541c70fc32b13434aee5314a0df",
+    "styles/s09.jpg": "92f4e6395b33e469532352c5f058fb1fed7455d633bb56210f5a41a9b6f4a525",
+    "styles/s10.jpg": "91d3f7af230faf0a8cb12603ea17fc1295d7d40a75d6b01092b06d668213eece",
+    "styles/s11.jpg": "8d20010c1f7b44529107164e21aef08db4a6fd7f3322d1fc55092bb504863a86",
+    "styles/s12.jpg": "f95a7f38d7040bcfd56c6d30ab3c49787b4a569bd419d23bc2a592694d4bcb4b",
+    "styles/s13.jpg": "1a465e80e9b30b34576f8f46bd4ad27096750caf1d5b40fdf6b682f95716b101",
+    "styles/s14.jpg": "d456984e7d2d7b549ec29bc8243b0f593fe9b3fb8b690f498ca4433b576daa6f",
+    "upstream/ARCHI/Decoder.py": "dbadf3ab7183e11de7e663795ccf23f9692ac50c11661f280ff99a4346b159c6",
+    "upstream/ARCHI/LoE.py": "86f86c63e12469f664c76698d67313d34d4c3919c31cb6b36d1472e1fefa86c6",
+    "upstream/ARCHI/Patch_EmbedNN.py": "78f6f6e2af51f98dad7d1f4e727e072aa3dc8060d39458756726cdc9046ffb72",
+    "upstream/ARCHI/SAVSSG.py": "4899957855e73b8512b2267e736cc289066cc34f3a895dd523879686fe87d01c",
+    "upstream/ARCHI/SAVSSM/SAVSSM.py": "64bcb76280ff005b87993abb106fc8a2d7aec88216cd632d40906dfd6767af43",
+    "upstream/ARCHI/SAVSSM/SS2D_Decoder.py": "5620c3a7e0fb4fcf75bdee9112eab521585873e34703fc342a257b5eba365a6e",
+    "upstream/ARCHI/SAVSSM/common/SAIN.py": "de889b24ff1ae5aeb857ac4bf7501283b8a609d13e92b19cdbe61920782a945a",
+    "upstream/ARCHI/SAVSSM/common/SCM.py": "26daabb8a12515f9e25dc13b1e2c4f0bc25d0e2098e2578c9fe90ee8db7f7f80",
+    "upstream/ARCHI/SAVSSM/common/SConv.py": "1f0b29e011df7b6339a0edd7589606a35052282a2a756aad44b80958db9e70a1",
+    "upstream/ARCHI/SS2D_Encoder.py": "152446322c58d638e44dfebe7666d2acde96429d5f7e1e4f73c6fa8a9c954021",
+    "upstream/ARCHI/StyleEmbedder.py": "869a085f60af5468f965c9e438c39112a015a3eb3187ce06e57ad89b47e5194e",
+    "upstream/ARCHI/VSSM.py": "8fb3289878f7a4c824fa7859cd3b84208f63ed2d074a96f613758ec84cf52ebe",
+    "upstream/ARCHI/archi_utils.py": "87efb072e362830c5769778acbc8c071ddc71f04647d0ccbab5a7975b175a582",
+    "upstream/ARCHI/selective_scan_torch.py": "30a56c589eb2aef9c83dd9df31b8a57029736f72fa9f3bd3527b328e2be81ad9",
+    "upstream/LICENSE": "5ba01ac076028e5ebe1531a45d2421c3f0b19d54126f98a2125e5ae797d20a48",
+    "upstream/MODEL/SaMam_model.py": "5be8a506da343d073ab224bd71f62a6a7b568dc6cf0ddce65cb4ff276f087d5b",
+    "weights/SaMam_patchsize_x8.ckpt": "b02960e56d38bb11f63a4cd7741566b05c9062a4b422bd4c011acd076a7a70e8",
+    "weights/adain_decoder.pth": "379ca41d59f3a37eed3599bbbc2560c19da5c458870a5ffd3a9dd41aa88f9472",
+    "weights/vgg_normalised.pth": "804ca2835ecf7539f0cd2a7ac3c18ce81e6f8468969ae7117ac0c148d286bb4a"
+  },
+  "preparedBy": {
+    "torch": "2.10.0+cpu",
+    "torchCuda": null,
+    "device": "cpu",
+    "threads": 4,
+    "source": "8701f34e77bc631e84f0fe012b9aa3e896833fce"
+  }
+}

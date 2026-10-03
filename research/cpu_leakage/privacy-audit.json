@@ -1,0 +1,75 @@
+{
+  "scope": "New CPU workflow source, synthetic encryption tests, locally retrieved public artifacts and one complete successful public job log; not an audit of every historical public repository file/log.",
+  "publicWorkflowCommit": "797faff52fb38887f84bda67e0d46a60ed152a53",
+  "checks": {
+    "aesGcmRoundTrip": true,
+    "randomizedEncryption": true,
+    "tamperRejected": true,
+    "syntheticCredentialRedacted": true,
+    "privateSourceExcluded": true
+  },
+  "sampledLog": {
+    "jobId": 109893925507,
+    "lines": 252,
+    "privateMarkerHits": {
+      "nndl-samam": 0,
+      "SaMam": 0,
+      "cows": 0,
+      "rhino": 0,
+      "styleVgg": 0,
+      "kaggle_token": 0,
+      "render_key": 0,
+      "PRIVATE KEY": 0
+    },
+    "credentialPatternHits": 0,
+    "maskedCredentialPresent": true
+  },
+  "publicArtifactHeaders": [
+    {
+      "archive": "development-36717493668.zip",
+      "encryptedParts": 14,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "evaluation-36719530489.zip",
+      "encryptedParts": 41,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "heldout-36718456914.zip",
+      "encryptedParts": 28,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "metrics-36718021756.zip",
+      "encryptedParts": 8,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "prepare-36716205082.zip",
+      "encryptedParts": 1,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "prepare-36716512637.zip",
+      "encryptedParts": 1,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "probe-36716844207.zip",
+      "encryptedParts": 2,
+      "headerCheck": "passed"
+    },
+    {
+      "archive": "temporal-36721195777.zip",
+      "encryptedParts": 5,
+      "headerCheck": "passed"
+    }
+  ],
+  "limits": [
+    "Public workflow timing, account/repository identity, source commit SHA and artifact byte sizes remain visible.",
+    "Private source/output protection relies on GitHub private repository access control and the local RSA private key.",
+    "The first attempt to download an all-job log archive returned HTTP 403; only the named complete job log was inspected.",
+    "Known plaintext artifacts were not found in the listed new CPU artifacts; this is not proof about all earlier repository activity."
+  ]
+}

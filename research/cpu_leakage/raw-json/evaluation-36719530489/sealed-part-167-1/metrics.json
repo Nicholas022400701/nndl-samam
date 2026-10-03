@@ -1,0 +1,132 @@
+{
+  "sequence": "rhino",
+  "frame": 0,
+  "style": "s09",
+  "inputManifestSha256": "f6e551850ed3b3f9012660e05733cfbd4586e14df8114780dd86be61573c285e",
+  "rows": [
+    {
+      "method": "hv",
+      "contentVgg": 0.5220600068569183,
+      "styleVgg": 0.7140166070312262,
+      "styleLayers": [
+        0.02499183639883995,
+        0.02833184413611889,
+        0.054128412157297134,
+        0.06168138235807419,
+        0.544883131980896
+      ],
+      "ssimToContent": 0.8130764344076824,
+      "maeToOriginal": 0.026174182072281837
+    },
+    {
+      "method": "v",
+      "contentVgg": 0.5268062353134155,
+      "styleVgg": 0.7138942796736956,
+      "styleLayers": [
+        0.023574965074658394,
+        0.02691619098186493,
+        0.056135453283786774,
+        0.06532549113035202,
+        0.5419421792030334
+      ],
+      "ssimToContent": 0.8099016117450192,
+      "maeToOriginal": 0.022904468700289726
+    },
+    {
+      "method": "reflect64",
+      "contentVgg": 0.5114738792181015,
+      "styleVgg": 0.7031755708158016,
+      "styleLayers": [
+        0.028342295438051224,
+        0.02704121172428131,
+        0.04782453179359436,
+        0.059174709022045135,
+        0.5407928228378296
+      ],
+      "ssimToContent": 0.8082013420360933,
+      "maeToOriginal": 0.012226060032844543
+    },
+    {
+      "method": "h",
+      "contentVgg": 0.5018533766269684,
+      "styleVgg": 0.7242055162787437,
+      "styleLayers": [
+        0.024387408047914505,
+        0.02786969020962715,
+        0.05429765582084656,
+        0.06361587345600128,
+        0.5540348887443542
+      ],
+      "ssimToContent": 0.8147327461871017,
+      "maeToOriginal": 0.021804459393024445
+    },
+    {
+      "method": "id",
+      "contentVgg": 0.49288102984428406,
+      "styleVgg": 0.7220988348126411,
+      "styleLayers": [
+        0.022491227835416794,
+        0.02661425620317459,
+        0.05208646133542061,
+        0.06286501884460449,
+        0.5580418705940247
+      ],
+      "ssimToContent": 0.8169627128579074,
+      "maeToOriginal": 0.0
+    },
+    {
+      "method": "mean4",
+      "contentVgg": 0.40530556440353394,
+      "styleVgg": 0.7242704071104527,
+      "styleLayers": [
+        0.026733599603176117,
+        0.026699811220169067,
+        0.055087845772504807,
+        0.06397762894630432,
+        0.5517715215682983
+      ],
+      "ssimToContent": 0.8372412934716406,
+      "maeToOriginal": 0.014211826957762241
+    },
+    {
+      "method": "median4",
+      "contentVgg": 0.41100838780403137,
+      "styleVgg": 0.7270858138799667,
+      "styleLayers": [
+        0.026319187134504318,
+        0.02674683928489685,
+        0.0547557957470417,
+        0.06350038945674896,
+        0.5557636022567749
+      ],
+      "ssimToContent": 0.83413076455485,
+      "maeToOriginal": 0.01343678217381239
+    },
+    {
+      "method": "local64",
+      "contentVgg": 0.49280746281147003,
+      "styleVgg": 0.7228803727775812,
+      "styleLayers": [
+        0.02253151126205921,
+        0.026684358716011047,
+        0.05240870267152786,
+        0.06272934377193451,
+        0.5585264563560486
+      ],
+      "ssimToContent": 0.8166542785187471,
+      "maeToOriginal": 0.0003795635129790753
+    }
+  ],
+  "checks": {
+    "selfContent": 0.0,
+    "selfStyle": 0.0,
+    "selfSsim": 1.0
+  },
+  "definitions": {
+    "contentVgg": "MSE of per-instance normalised relu4_1 plus relu5_1 features",
+    "styleVgg": "Sum of mean and unbiased standard-deviation MSE at relu1_1 through relu5_1; epsilon 1e-5",
+    "ssimToContent": "RGB SSIM; Gaussian 11x11 sigma1.5, valid windows, C1=.01^2,C2=.03^2",
+    "maeToOriginal": "Mean absolute RGB change, not perceptual quality",
+    "note": "VGG distances are the training-objective family, not perceptual ground truth or a leakage detector. No LPIPS or FID is inferred."
+  }
+}

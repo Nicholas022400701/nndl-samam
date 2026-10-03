@@ -1,0 +1,44 @@
+def cpuScan(u, delta, A, B, C, D=None, delta_bias=None, delta_softplus=True, oflex=True, *args, **kwargs):
+    import torch
+    b, k, n, length = B.shape
+    channels = u.shape[1] // k
+    dtype = u.dtype
+    if delta_bias is not None:
+        delta = delta + delta_bias[..., None]
+    if delta_softplus:
+        delta = torch.nn.functional.softplus(delta)
+    u = u.float().reshape(b, k, channels, length)
+    delta = delta.float().reshape(b, k, channels, length)
+    A = A.float().reshape(k, channels, n)
+    B, C = B.float(), C.float()
+    x = torch.zeros((b, k, channels, n), dtype=torch.float32, device=u.device)
+    ys = []
+    for t in range(length):
+        d = delta[..., t, None]
+        x = torch.exp(d * A[None]) * x + d * B[:, :, None, :, t] * u[..., t, None]
+        ys.append((x * C[:, :, None, :, t]).sum(-1))
+    y = torch.stack(ys, -1).reshape(b, k * channels, length)
+    if D is not None:
+        y = y + u.reshape(b, k * channels, length) * D[None, :, None]
+    return y if oflex else y.to(dtype)
+
+def checkScan():
+    import torch
+    from ARCHI import selective_scan_torch as scan
+    torch.manual_seed(741)
+    rows = []
+    for length in [7, 97]:
+        u = torch.randn(2, 12, length)
+        d = torch.randn_like(u)
+        A = -torch.rand(12, 5) * 2
+        B = torch.randn(2, 4, 5, length)
+        C = torch.randn_like(B)
+        D = torch.randn(12)
+        bias = torch.randn(12)
+        y = scan.selective_scan_fn(u, d, A, B, C, D=D, delta_bias=bias)
+        z = cpuScan(u, d, A, B, C, D=D, delta_bias=bias)
+        err = float((y - z).abs().max())
+        torch.testing.assert_close(y, z, atol=2e-5, rtol=2e-5)
+        rows.append({"length": length, "maxAbs": err})
+    return rows
+

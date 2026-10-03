@@ -1,0 +1,29 @@
+cows_f0_s00 rho_h=3.526 rho_v=3.420 dL_over_dR_leftband=26.036 dT_over_dB_topband=5.026 Dh_band_over_interior=2.085 Dv_band_over_interior=1.270
+horsejump-high_f0_s00 rho_h=2.612 rho_v=1.856 dL_over_dR_leftband=14.515 dT_over_dB_topband=1.819 Dh_band_over_interior=2.426 Dv_band_over_interior=1.363
+horsejump-high_f0_s04 rho_h=4.545 Dh_band_over_interior=1.722
+horsejump-high_f0_s06 rho_h=2.094 rho_v=1.697 dL_over_dR_leftband=7.529 dT_over_dB_topband=2.123 Dh_band_over_interior=2.131 Dv_band_over_interior=1.159
+horsejump-high_f0_s08 rho_h=2.117 Dh_band_over_interior=2.273
+horsejump-high_f0_s10 rho_h=2.117 Dh_band_over_interior=1.335
+horsejump-high_f0_s12 rho_h=1.258 Dh_band_over_interior=2.176
+horsejump-high_f0_s14 rho_h=1.917 Dh_band_over_interior=2.412
+lady-running_f0_s00 rho_h=1.520 rho_v=1.293 dL_over_dR_leftband=9.493 dT_over_dB_topband=1.116 Dh_band_over_interior=1.891 Dv_band_over_interior=1.624
+lady-running_f0_s04 rho_h=2.441 Dh_band_over_interior=1.387
+lady-running_f0_s06 rho_h=1.246 rho_v=0.917 dL_over_dR_leftband=3.489 dT_over_dB_topband=1.353 Dh_band_over_interior=1.323 Dv_band_over_interior=1.018
+lady-running_f0_s08 rho_h=1.767 Dh_band_over_interior=2.008
+lady-running_f0_s10 rho_h=1.981 Dh_band_over_interior=1.890
+lady-running_f0_s12 rho_h=0.885 Dh_band_over_interior=1.395
+lady-running_f0_s14 rho_h=1.650 Dh_band_over_interior=2.014
+rhino_f0_s00 rho_h=2.548 rho_v=2.167 dL_over_dR_leftband=9.765 dT_over_dB_topband=2.723 Dh_band_over_interior=2.078 Dv_band_over_interior=1.359
+rhino_f0_s03 rho_h=2.976 Dh_band_over_interior=1.272
+rhino_f0_s05 rho_h=2.133 rho_v=3.045 dL_over_dR_leftband=6.052 dT_over_dB_topband=2.721 Dh_band_over_interior=2.366 Dv_band_over_interior=1.731
+rhino_f0_s07 rho_h=3.913 Dh_band_over_interior=1.434
+rhino_f0_s09 rho_h=1.256 Dh_band_over_interior=1.190
+rhino_f0_s11 rho_h=1.429 Dh_band_over_interior=2.482
+rhino_f0_s13 rho_h=1.606 Dh_band_over_interior=2.606
+soccerball_f0_s00 rho_h=2.722 rho_v=3.458 dL_over_dR_leftband=13.384 dT_over_dB_topband=2.069 Dh_band_over_interior=2.013 Dv_band_over_interior=1.512
+soccerball_f0_s03 rho_h=6.573 Dh_band_over_interior=1.242
+soccerball_f0_s05 rho_h=3.030 rho_v=2.327 dL_over_dR_leftband=6.760 dT_over_dB_topband=2.593 Dh_band_over_interior=1.787 Dv_band_over_interior=2.030
+soccerball_f0_s07 rho_h=3.711 Dh_band_over_interior=1.194
+soccerball_f0_s09 rho_h=1.935 Dh_band_over_interior=1.387
+soccerball_f0_s11 rho_h=1.395 Dh_band_over_interior=1.952
+soccerball_f0_s13 rho_h=2.140 Dh_band_over_interior=1.898

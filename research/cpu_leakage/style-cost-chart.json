@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "form": "categorical-bars",
+  "title": "局部修复仍有风格指标代价",
+  "aside": "相对原输出的 VGG 风格距离增幅，逐样例计算后取均值",
+  "derived": true,
+  "derivationReason": "Paired relative changes averaged within each explicitly named held-out subset",
+  "mode": "grouped",
+  "axis": {
+    "zero": true
+  },
+  "labels": [
+    "原问题风格／4个新场景",
+    "12种新风格／24组样例"
+  ],
+  "series": [
+    {
+      "label": "4视图均值",
+      "valueKind": "percent",
+      "role": "base",
+      "color": {
+        "hue": "blue",
+        "strength": 1
+      },
+      "derived": true,
+      "derivationReason": "Mean across cases of 100 * (method VGG style distance / original VGG style distance - 1)",
+      "data": [
+        24.433970198832085,
+        22.23798669311235
+      ]
+    },
+    {
+      "label": "4视图中位数",
+      "valueKind": "percent",
+      "role": "base",
+      "color": {
+        "hue": "purple",
+        "strength": 1
+      },
+      "derived": true,
+      "derivationReason": "Mean across cases of 100 * (method VGG style distance / original VGG style distance - 1)",
+      "data": [
+        25.13017147462424,
+        20.01017083332084
+      ]
+    },
+    {
+      "label": "整图补边",
+      "valueKind": "percent",
+      "role": "base",
+      "color": {
+        "hue": "yellow",
+        "strength": 1
+      },
+      "derived": true,
+      "derivationReason": "Mean across cases of 100 * (method VGG style distance / original VGG style distance - 1)",
+      "data": [
+        33.763991918235135,
+        11.479992253227698
+      ]
+    },
+    {
+      "label": "局部修复",
+      "valueKind": "percent",
+      "role": "subject",
+      "color": {
+        "hue": "orange",
+        "strength": 1
+      },
+      "derived": true,
+      "derivationReason": "Mean across cases of 100 * (method VGG style distance / original VGG style distance - 1)",
+      "data": [
+        32.74861980116797,
+        4.847162288974158
+      ]
+    }
+  ]
+}
