@@ -1,11 +1,11 @@
 # Paper build report
 
-Built 2026-10-03 14:25 UTC from source commit `d4fed37` (run 37129409288) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-10-03 16:21 UTC from source commit `310de04` (run 37136404737) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
 | progress | 11 | 12 | 0 | 2 | 0 | 10 | 0 | 0 |
-| final | 12 | 12 | 0 | 6 | 0 | 6 | 0 | 0 |
+| final | 12 | 12 | 0 | 5 | 0 | 6 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
 
@@ -17,7 +17,7 @@ Static checks (paper/verify/check_tex.py):
   cite keys used: 33; missing in refs.bib: none
   labels: 11; refs: 11; undefined refs: none; unused labels: none
   \todo count: 11; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
-[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2145
+[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2146
   environments: all paired
   cite keys used: 34; missing in refs.bib: none
   labels: 17; refs: 14; undefined refs: none; unused labels: ['sec:eff', 'sec:eff-protocol', 'sec:r2']
