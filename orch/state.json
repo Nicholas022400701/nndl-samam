@@ -1015,16 +1015,6 @@
  "runs": [
   {
    "actions": [],
-   "at": "2026-10-02T15:35:41Z",
-   "cpuBusy": 0,
-   "dryRun": false,
-   "gpuBusy": 0,
-   "hiddenGpu": false,
-   "quotaRemainH": 12.497,
-   "unknown": false
-  },
-  {
-   "actions": [],
    "at": "2026-10-02T15:55:46Z",
    "cpuBusy": 0,
    "dryRun": false,
@@ -2012,6 +2002,16 @@
    "hiddenGpu": false,
    "quotaRemainH": 30.0,
    "unknown": false
+  },
+  {
+   "actions": [],
+   "at": "2026-10-03T23:04:29Z",
+   "cpuBusy": 0,
+   "dryRun": false,
+   "gpuBusy": 0,
+   "hiddenGpu": false,
+   "quotaRemainH": 30.0,
+   "unknown": false
   }
  ],
  "seen": {
@@ -2061,5 +2061,5 @@
    "statusAt": "2026-09-27T13:07:01Z"
   }
  },
- "updatedAt": "2026-10-03T22:44:24Z"
+ "updatedAt": "2026-10-03T23:04:29Z"
 }
