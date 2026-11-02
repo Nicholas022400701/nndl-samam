@@ -1,6 +1,6 @@
-% =====================================================================
+% !TeX program = xelatex
 % nndl-samam · AI3003 NNDL course project · PROGRESS REPORT (Week 9, 5%) · RUNNING TEXT WRITTEN, NUMBERS FILLED
-% ---------------------------------------------------------------------
+% !BIB program = bibtex
 % WRITING RULE (changed 2026-09-29, 区梓灏 via the coordinator 02:1xZ): the
 % course's AI-content requirement no longer binds this file; the running text
 % of the six sections (a Abstract, b Introduction, c Related works,
@@ -46,7 +46,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=2cm]{geometry}
 \usepackage{xeCJK}
-\setCJKmainfont{Noto Serif CJK SC}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{\IfFontExistsTF{Source Han Serif SC}{\setCJKmainfont{Source Han Serif SC}}{\IfFontExistsTF{Songti SC}{\setCJKmainfont[AutoFakeBold=2]{Songti SC}}{\IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}}}}} % CJK font: Noto Serif CJK SC (as in the GitHub build) when installed, otherwise the first available fallback (macOS Songti SC, Windows SimSun, TeX Live FandolSong); only the Chinese names in the title block are affected
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
@@ -74,11 +74,11 @@
 \newcommand{\samam}{SaMam}
 \newcommand{\stytr}{StyTr$^2$}
 
-\title{\todo{working title, edit freely:} Reproducing \samam{}: Component Contributions, Video Application and Linear-time Claims of a Mamba Style Transfer Model\\[4pt]
+\title{Re-examining \samam{}, a Mamba Style Transfer Model: Reproduction, Component Ablations, Video Transfer and the Linear-time Claim\\[4pt] % title settled 2026-11-02 by 区梓灏 (chat), \todo prefix removed; working title until then: \"Reproducing SaMam: Component Contributions, Video Application and Linear-time Claims of a Mamba Style Transfer Model\"
 \normalsize Progress Report --- AI3003 Neural Networks and Deep Learning}
-\author{Ou Zihao (区梓灏)\thanks{Corresponding author; team leader. E-mail: \texttt{u430034051@mail.bnbu.edu.cn}.} \and Pang Yinuo (庞一诺) \and Yao Yanshui (姚堰水) \and Chen Zihan (陈梓涵) \and Wang Sihao (王思皓)}
+\author{Ou Zihao (区梓灏)\thanks{Corresponding author; team leader. E-mail: \texttt{u430034051@mail.bnbu.edu.cn}.}\\{\normalsize 2430034051} \and Pang Yinuo (庞一诺)\\{\normalsize 2430034053} \and Yao Yanshui (姚堰水)\\{\normalsize 2430034090} \and Chen Zihan (陈梓涵)\\{\normalsize 2430034006} \and Wang Sihao (王思皓)\\{\normalsize 2430034070}}
 % TODO 区梓灏确认：(i) 拼音拼写与姓名顺序格式（Ou Zihao / Zihao Ou，是否保留括号中文）；(ii) 王思皓 = Wang Sihao（区梓灏截图；皓 = U+7693，白+告，hào。协调者先前清单误为 U+768A，已按协调者更正在两份 tex / README 全部替换并用 python ord() 核对；区梓灏 的 灏 = U+704F）；(iii) 通讯作者 = 区梓灏（协调者 00:5xZ 转达），脚注写法可改星号；邮箱由区梓灏经协调者给出（01:0xZ），只进 paper/，不进任何公开平台（含禁词 bnbu）；不要从邮箱推学号。名单来源：协调者 2026-09-29 00:4xZ（区梓灏定），顺序 = 组长第一，其余按名单。学号 / 单位与贡献表分工：区梓灏说“再说”——维持占位 todo，不再问、不代填。姓名只进 paper/ 与 Notion，不进任何公开平台。
-\date{\todo{submission date, Week 9}\\[3pt]\normalsize\parbox{0.9\textwidth}{\centering\todo{student IDs and affiliation --- not supplied yet, 区梓灏 to fill (do not guess); Latin spelling and name order of the five authors (Ou Zihao / Zihao Ou; Pang Yinuo, Yao Yanshui, Chen Zihan, Wang Sihao) proposed by the coordinator, 区梓灏 to confirm}}}
+\date{2 November 2026\\[3pt]\normalsize\parbox{0.9\textwidth}{\centering\todo{affiliation --- 区梓灏 to fill}}} % 2026-11-02 (区梓灏, chat): submission date set to 2026-11-02; student IDs copied into \author from paper/final/main.tex l.127 (the only place they appear); Latin spelling and name order kept as in final; affiliation still not supplied --- do not guess
 
 \begin{document}
 \maketitle
@@ -381,17 +381,17 @@ The experimental programme is complete except for the budget-dependent items; wh
 \begin{table}[H]
 \centering\footnotesize
 \caption{Plan to Week 14. Owners are team members (decided by the team). Week-10 items ran through the job scheduler (job ids in brackets; all landed 09-29).}
-\label{tab:plan}
+\label{tab:plan} % Owner column filled 2026-11-02 by 区梓灏 (chat): the lead scheduled and ran every Week-10 job; members read out / fill tables / draw panels; all write their own sections
 \begin{tabular}{@{}llp{9.2cm}@{}}
 \toprule
 Week & Owner & Deliverable \\
 \midrule
-10 & \todo{} & remaining ablations at 2000 steps: (a) raster scan [lab-maple-01/-04], (b) no LoE [lab-maple-02/-03], (e$''$) warm start, identity off [lab-cedar-01], (e$'$) seed 1 / switch 1000 [lab-heron-01/02], third paired seed for (c) [lab-otter-01..04], FID sample-size sensitivity [lab-quartz-01] --- all done \\
-10 & \todo{} & x4 efficiency counterpart [lab-lynx-01], checkpoint counters [lab-lynx-02], video frame metrics [lab-tern-03], demonstration grids [lab-tern-02], \stytr{}/AdaIN on the 800-pair set [lab-quartz-02], FID vs.\ reference-pool size [lab-quartz-03], StyleID's public set [lab-quartz-04], upstream protocol and $256^2$ variant [lab-quartz-05/-06] --- all done; files under \texttt{results/} \\
-11 & \todo{} & \stytr{}/AdaIN rows of Table~\ref{tab:repro} filled from lab-quartz-02 (done); ablation qualitative panels; decide on longer (c) runs if budget remains \\
-12 & \todo{} & final tables/figures frozen; report text (method figure and ablation-overview figure already landed 09-29) \\
-13 & \todo{} & presentation rehearsal, demo recording; similarity and AI-content self-check \\
-14 & \todo{} & final report, code ZIP, submission \\
+10 & Ou Zihao / Yao Yanshui & remaining ablations at 2000 steps: (a) raster scan [lab-maple-01/-04], (b) no LoE [lab-maple-02/-03], (e$''$) warm start, identity off [lab-cedar-01], (e$'$) seed 1 / switch 1000 [lab-heron-01/02], third paired seed for (c) [lab-otter-01..04], FID sample-size sensitivity [lab-quartz-01] --- all done \\
+10 & Ou Zihao / Pang Yinuo / Chen Zihan & x4 efficiency counterpart [lab-lynx-01], checkpoint counters [lab-lynx-02], video frame metrics [lab-tern-03], demonstration grids [lab-tern-02], \stytr{}/AdaIN on the 800-pair set [lab-quartz-02], FID vs.\ reference-pool size [lab-quartz-03], StyleID's public set [lab-quartz-04], upstream protocol and $256^2$ variant [lab-quartz-05/-06] --- all done; files under \texttt{results/} \\
+11 & Pang Yinuo / Yao Yanshui & \stytr{}/AdaIN rows of Table~\ref{tab:repro} filled from lab-quartz-02 (done); ablation qualitative panels; decide on longer (c) runs if budget remains \\
+12 & Ou Zihao / Wang Sihao; sections: all & final tables/figures frozen; report text (method figure and ablation-overview figure already landed 09-29) \\
+13 & all; demo: Chen Zihan & presentation rehearsal, demo recording; similarity and AI-content self-check \\
+14 & Ou Zihao & final report, code ZIP, submission \\
 \bottomrule
 \end{tabular}
 \end{table}

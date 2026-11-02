@@ -122,8 +122,8 @@
 \newcommand{\Ic}{I_c}\newcommand{\Is}{I_s}\newcommand{\Ics}{I_{cs}}
 \newcommand{\Ec}{E_c}\newcommand{\Es}{E_s}
 
-\title{\todo{working title, edit freely:} Reproducing \samam{}: What Each Style-aware Component Contributes, and Whether Linear-time Style Transfer Holds Up on Video and at High Resolution\\[4pt]
-\normalsize Final Report --- AI3003 Neural Networks and Deep Learning}
+\title{Re-examining \samam{}, a Mamba Style Transfer Model: Reproduction, Component Contributions, Video Transfer, Linear-time Claim and Boundary Artifacts\\[4pt]
+\normalsize Final Report --- AI3003 Neural Networks and Deep Learning} % title settled 2026-11-02 by 区梓灏 (chat), \todo prefix removed; working title until then: "Reproducing SaMam: What Each Style-aware Component Contributes, and Whether Linear-time Style Transfer Holds Up on Video and at High Resolution"
 \author{Ou Zihao (区梓灏)\thanks{Corresponding author; team leader. E-mail: \texttt{u430034051@mail.bnbu.edu.cn}.}\\{\normalsize 2430034051} \and Pang Yinuo (庞一诺)\\{\normalsize 2430034053} \and Yao Yanshui (姚堰水)\\{\normalsize 2430034090} \and Chen Zihan (陈梓涵)\\{\normalsize 2430034006} \and Wang Sihao (王思皓)\\{\normalsize 2430034070}}
 % TODO 区梓灏确认：(i) 拼音拼写与姓名顺序格式（Ou Zihao / Zihao Ou，是否保留括号中文）；(ii) 王思皓 = Wang Sihao（区梓灏截图；皓 = U+7693，白+告，hào。协调者先前清单误为 U+768A，已按协调者更正在两份 tex / README 全部替换并用 python ord() 核对；区梓灏 的 灏 = U+704F）；(iii) 通讯作者 = 区梓灏（协调者 00:5xZ 转达），脚注写法可改星号；邮箱由区梓灏经协调者给出（01:0xZ），只进 paper/，不进任何 run 输出（含禁词 bnbu）；不要从邮箱推学号。名单来源：协调者 2026-09-29 00:4xZ（区梓灏定），顺序 = 组长第一，其余按名单。学号已由区梓灏于 2026-09-30 提供并逐人填入作者栏；单位与贡献表分工维持占位 todo，不代填。姓名只进 paper/ 与 Notion，不进任何 run 输出。
 % title-block TODO shortened in print 2026-09-30 (天才, page budget); full text: affiliation --- not supplied yet, 区梓灏 to fill (do not guess); Latin spelling and name order of the five authors (Ou Zihao / Zihao Ou; Pang Yinuo, Yao Yanshui, Chen Zihan, Wang Sihao) proposed by the coordinator, 区梓灏 to confirm
@@ -486,17 +486,17 @@ Code, the pinned upstream commit, the evaluation list, the per-run JSON logs and
 % =====================================================================
 % (h) Contribution of each team member
 \section*{Contribution of each team member}
-% Filled 2026-10-04 (天才, tools/fill_contrib_20261004.py) on 区梓灏's instruction: the five work streams (1)-(5) in the comment below the table are the team's real work; the team lead distributes them across the members (speaker order of script/SCRIPT.md, which matches the report sections) and keeps lead / protocol / review / repository / final report + the CPU boundary study. Shares 40/15/15/15/15 are 天才's proposal, 区梓灏 to confirm or change.
+% Filled 2026-10-04 (天才, tools/fill_contrib_20261004.py) on 区梓灏's instruction: the five work streams (1)-(5) in the comment below the table are the team's real work; the team lead distributes them across the members (speaker order of script/SCRIPT.md, which matches the report sections) and keeps lead / protocol / review / repository / final report + the CPU boundary study. Shares 40/15/15/15/15 are 天才's proposal, 区梓灏 to confirm or change. 2026-11-02 (天才, on 区梓灏's instruction, chat): Work-done column aligned with the progress report's Table 7 owners --- every GPU run (training, ablations, evaluation) was scheduled and run by the lead; members analysed / read out the runs and wrote their sections. Shares unchanged, 区梓灏 to confirm.
 \begin{table}[h]
 \centering\footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.0cm}c@{}}
 \toprule
 Member & Work done\newline (experiments, code, analysis) & Sections written & Presentation part & Share (\%) \\
 \midrule
-Ou Zihao (区梓灏), team leader & Project lead: plan, pre-registered protocols, review of every run, repository, final report; CPU boundary / scan-start study & Abstract, 1, 3.1, 5; boundary paragraphs & Slides 1--5 & 40 \\
-Pang Yinuo (庞一诺) & R1 reproduction: official-weight metrics, same-protocol baselines, protocol variants & 3.2, 4.1 & Slides 6--10 & 15 \\
-Yao Yanshui (姚堰水) & R2: short-schedule training, ablations (a)--(e$''$), three-seed paired test, ERF & 3.3, 3.4, 4.2 & Slides 11--15 & 15 \\
-Chen Zihan (陈梓涵) & R3 / R4: DAVIS temporal consistency, blend variants, resolution scaling, demo grid & 3.5, 3.6, 4.3, 4.4 & Slides 16--21 & 15 \\
+Ou Zihao (区梓灏), team leader & Lead: plan, pre-registered protocols, all GPU runs, result review, repository, final report; CPU boundary / scan-start study & Abstract, 1, 3.1, 5; boundary paragraphs & Slides 1--5 & 40 \\
+Pang Yinuo (庞一诺) & R1 analysis: official-weight metrics, baselines, protocol variants, gap attribution & 3.2, 4.1 & Slides 6--10 & 15 \\
+Yao Yanshui (姚堰水) & R2 analysis: ablations (a)--(e$''$), three-seed paired test, training curves, ERF & 3.3, 3.4, 4.2 & Slides 11--15 & 15 \\
+Chen Zihan (陈梓涵) & R3 / R4 analysis: DAVIS consistency, blend variants, resolution scaling, demo grid & 3.5, 3.6, 4.3, 4.4 & Slides 16--21 & 15 \\
 Wang Sihao (王思皓) & Paper fact-check, literature review and references, report skeletons, talk outline & 2, Datasets and code, references & Slides 22--24 & 15 \\
 \bottomrule
 \end{tabular}
