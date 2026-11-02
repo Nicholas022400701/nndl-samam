@@ -1,11 +1,11 @@
 # Paper build report
 
-Built 2026-11-02 10:33 UTC from source commit `c44db93` (run 41429450282) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-02 10:54 UTC from source commit `cbacdbf` (run 41432174944) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
-| progress | 11 | 12 | 0 | 0 | 0 | 2 | 0 | 0 |
-| final | 12 | 12 | 0 | 3 | 0 | 4 | 0 | 0 |
+| progress | 11 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
+| final | 12 | 12 | 0 | 3 | 0 | 3 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
 
@@ -16,12 +16,12 @@ Static checks (paper/verify/check_tex.py):
   environments: all paired
   cite keys used: 33; missing in refs.bib: none
   labels: 11; refs: 11; undefined refs: none; unused labels: none
-  \todo count: 3; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
+  \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
 [final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2136
   environments: all paired
   cite keys used: 34; missing in refs.bib: none
   labels: 17; refs: 14; undefined refs: none; unused labels: ['sec:eff', 'sec:eff-protocol', 'sec:r2']
-  \todo count: 5; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
+  \todo count: 4; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
 [refs.bib] entries: 34; keys unique: True; unused keys: []
 PROBLEMS FOUND
 ```
