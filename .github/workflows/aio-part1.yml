@@ -1,0 +1,61 @@
+# Rebuild part 1 of the all-in-one archive (code · slides · paper) from the current commit and attach it to a release.
+# Manual only. Needs nothing but GITHUB_TOKEN: the five slide mp4s come from release slides-videos-20261004 of this repo,
+# the PDFs from paper/build, the speaker-script DOCX is rendered from SCRIPT.md, the single-file deck from paper/slides.
+# Outputs: zip (~0.5 GB) + git bundle, as release assets (allinone-part1-<sha7>) and as 2-day artifacts.
+name: aio-part1
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Attach zip + bundle to release allinone-part1-<sha7>
+        type: boolean
+        default: true
+      expectHtmlSha:
+        description: sha256 the single-file deck should reproduce (optional; a mismatch only warns)
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aio-part1
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet python-docx
+      - name: Pack part 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUT_DIR: ${{ runner.temp }}/out
+          PUBLISH: ${{ inputs.publish && '1' || '0' }}
+          EXPECT_HTML_SHA: ${{ inputs.expectHtmlSha }}
+        run: bash deliverables/aio/pack_part1.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aio-part1-zip
+          path: |
+            ${{ runner.temp }}/out/*.zip
+            ${{ runner.temp }}/out/SHA256SUMS.txt
+            ${{ runner.temp }}/out/README.md
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aio-part1-bundle
+          path: ${{ runner.temp }}/out/*.bundle
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
