@@ -40,6 +40,7 @@ missing = [k for k, v in L.items() if v is None]; print('missing:', missing)
 LS3 = ['-', '--', ':']; COL = {'base': 'black', 'a': 'tab:blue', 'b': 'tab:orange', 'c': 'tab:green', 'd': 'tab:purple', 'e': 'tab:red', 'e2': 'tab:brown', 'e4': '0.45'}
 
 # ---------- fig 1: abl_overview.svg ----------
+# 2026-11-03: legend '(e) no identity (collapses)' -> '(constant)' to match the hand-edited results/r2/abl_overview.svg (report round 6, R6-10: the run never leaves the near-constant output of the initialisation).
 fig, axs = plt.subplots(2, 2, figsize=(7.4, 5.6), sharex=True)
 for ax, (k, name) in zip(axs.flat, LOSS):
     idpanel = k.startswith('id_')
@@ -61,7 +62,7 @@ for ax in axs[1]: ax.set_xlabel('training step (100-step running mean)')
 handles = [Line2D([], [], color=COL['base'], ls=LS3[s], lw=0.9, label=f'baseline s{s}') for s in (0, 1, 2)] + \
           [Line2D([], [], color=COL['a'], lw=1.1, label='(a) zigzag→raster scan'), Line2D([], [], color=COL['b'], lw=1.1, label='(b) no LoE')] + \
           [Line2D([], [], color=COL['c'], ls=LS3[s], lw=0.9, label=f'(c) SAIN→IN s{s}') for s in (0, 1, 2)] + \
-          [Line2D([], [], color=COL['d'], lw=1.0, label='(d) patch 4, batch 2'), Line2D([], [], color=COL['e'], lw=1.1, label='(e) no identity (collapses)')] + \
+          [Line2D([], [], color=COL['d'], lw=1.0, label='(d) patch 4, batch 2'), Line2D([], [], color=COL['e'], lw=1.1, label='(e) no identity (constant)')] + \
           [Line2D([], [], color=COL['e2'], ls=LS3[i], lw=0.9, label=lab) for i, (_, _, lab) in enumerate(E2)] + \
           [Line2D([], [], color=COL['e4'], ls='--', lw=1.1, label='(e″) official ckpt warm start, identity off')]
 fig.legend(handles=handles, loc='lower center', ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.01))
