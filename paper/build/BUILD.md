@@ -1,19 +1,13 @@
 # Paper build report
 
-Built 2026-11-03 14:49 UTC from source commit `eb787cf` (run 41657019169) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 14:55 UTC from source commit `c310114` (run 41658088482) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
-| progress | 12 | 12 | 0 | 0 | 0 | 1 | 0 | 1 |
+| progress | 12 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
 | final | 12 | 12 | 0 | 3 | 0 | 2 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
-
-
-Possible widow lines in progress.pdf (heuristic, check by eye):
-```
-p9: about stylisation quality.
-```
 
 
 Static checks (paper/verify/check_tex.py):
