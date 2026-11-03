@@ -1,13 +1,19 @@
 # Paper build report
 
-Built 2026-11-03 12:08 UTC from source commit `5566ac7` (run 41632818343) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 14:49 UTC from source commit `eb787cf` (run 41657019169) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
-| progress | 12 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
+| progress | 12 | 12 | 0 | 0 | 0 | 1 | 0 | 1 |
 | final | 12 | 12 | 0 | 3 | 0 | 2 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
+
+
+Possible widow lines in progress.pdf (heuristic, check by eye):
+```
+p9: about stylisation quality.
+```
 
 
 Static checks (paper/verify/check_tex.py):
@@ -17,11 +23,11 @@ Static checks (paper/verify/check_tex.py):
   cite keys used: 32; missing in refs.bib: none
   labels: 18; refs: 17; undefined refs: none; unused labels: ['sec:abl']
   \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
-[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2137
+[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2138
   environments: all paired
   cite keys used: 33; missing in refs.bib: none
   labels: 17; refs: 14; undefined refs: none; unused labels: ['sec:eff', 'sec:eff-protocol', 'sec:r2']
-  \todo count: 3; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
+  \todo count: 3; \pv count: 47; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
 [refs.bib] entries: 33; keys unique: True; unused keys: []
 PROBLEMS FOUND
 ```
