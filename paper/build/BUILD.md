@@ -1,10 +1,10 @@
 # Paper build report
 
-Built 2026-11-03 08:56 UTC from source commit `2dfb298` (run 41606668666) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 12:08 UTC from source commit `5566ac7` (run 41632818343) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
-| progress | 11 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
+| progress | 12 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
 | final | 12 | 12 | 0 | 3 | 0 | 2 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
@@ -15,7 +15,7 @@ Static checks (paper/verify/check_tex.py):
 [progress/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2240
   environments: all paired
   cite keys used: 32; missing in refs.bib: none
-  labels: 16; refs: 16; undefined refs: none; unused labels: none
+  labels: 18; refs: 17; undefined refs: none; unused labels: ['sec:abl']
   \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
 [final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2137
   environments: all paired
