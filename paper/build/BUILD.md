@@ -1,28 +1,34 @@
 # Paper build report
 
-Built 2026-11-03 02:35 UTC from source commit `69754ca` (run 41566773560) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 04:05 UTC from source commit `c3672c9` (run 41575750390) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
-| progress | 11 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
+| progress | 11 | 12 | 0 | 0 | 0 | 1 | 0 | 1 |
 | final | 12 | 12 | 0 | 3 | 0 | 2 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
 
 
+Possible widow lines in progress.pdf (heuristic, check by eye):
+```
+p9: FID in Table 1.
+```
+
+
 Static checks (paper/verify/check_tex.py):
 ```
-[progress/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2242
+[progress/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2240
+  environments: all paired
+  cite keys used: 32; missing in refs.bib: none
+  labels: 14; refs: 14; undefined refs: none; unused labels: none
+  \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
+[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2137
   environments: all paired
   cite keys used: 33; missing in refs.bib: none
-  labels: 12; refs: 12; undefined refs: none; unused labels: none
-  \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
-[final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2136
-  environments: all paired
-  cite keys used: 34; missing in refs.bib: none
   labels: 17; refs: 14; undefined refs: none; unused labels: ['sec:eff', 'sec:eff-protocol', 'sec:r2']
   \todo count: 3; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
-[refs.bib] entries: 34; keys unique: True; unused keys: []
+[refs.bib] entries: 33; keys unique: True; unused keys: []
 PROBLEMS FOUND
 ```
 
