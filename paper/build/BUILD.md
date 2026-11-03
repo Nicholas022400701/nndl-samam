@@ -1,6 +1,6 @@
 # Paper build report
 
-Built 2026-11-03 04:12 UTC from source commit `f847b51` (run 41576458100) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 08:11 UTC from source commit `9f74a3c` (run 41601184867) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
