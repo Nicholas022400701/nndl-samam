@@ -1,11 +1,11 @@
 # Paper build report
 
-Built 2026-11-02 12:52 UTC from source commit `b8d3512` (run 41447802095) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 02:07 UTC from source commit `077b2fb` (run 41563894132) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
 | progress | 11 | 12 | 0 | 0 | 0 | 1 | 0 | 0 |
-| final | 12 | 12 | 0 | 3 | 0 | 3 | 0 | 0 |
+| final | 12 | 12 | 0 | 3 | 0 | 2 | 0 | 0 |
 
 Status: FAILED - figure sources contain CJK text (see check_fig_cjk output); check_tex.py reported problems
 
@@ -21,7 +21,7 @@ Static checks (paper/verify/check_tex.py):
   environments: all paired
   cite keys used: 34; missing in refs.bib: none
   labels: 17; refs: 14; undefined refs: none; unused labels: ['sec:eff', 'sec:eff-protocol', 'sec:r2']
-  \todo count: 4; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
+  \todo count: 3; \pv count: 48; figfiles: ['../figs/method_overview.pdf', '../figs/r1_attribution_chain_compact.pdf', '../figs/r1_erf.pdf', '../figs/r3_video_frames.pdf']
 [refs.bib] entries: 34; keys unique: True; unused keys: []
 PROBLEMS FOUND
 ```
