@@ -36,6 +36,6 @@ open(p, 'w', encoding='utf-8').write(t)
 print('swap_attrib_compact applied')
 
 # --- 2026-09-29 06:2xZ follow-up (same push): after the swap the build report's widow scan flagged one line on p. 12 ---
-# "arXiv:1409.1556, 2014. URL ..." = the second line of reference [27] split off from its first line on p. 11.  Fix in the
+# the second line of reference [27] (VGG) split off from its first line on p. 11.  Fix in the
 # preamble (not applied by this script; recorded here): \renewcommand{\bibpreamble}{\interlinepenalty=10000} right after the (natbib does not run \@openbib@code, so that hook did nothing)
 # \bibfont / \bibsep line, so a reference entry is never broken across pages.  Result: still 12 pages, Overfull 0, widow 0.

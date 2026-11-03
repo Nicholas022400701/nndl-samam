@@ -195,7 +195,7 @@ The clips do not replace Table~\ref{tab:video}, the changes are means over corre
 %% =====================================================================
 %% 7. Test-time self-ensembling (added 2026-09-30 for the boundary-context follow-up)
 %% =====================================================================
-% verified 2026-09-30 (天才): Crossref 10.1109/CVPRW.2017.151 (CVPRW 2017, IEEE pp. 1132-1140, authors Lim, Son, Kim, Nah, Lee) + arXiv export API 1707.02921 (same title, 5 authors, 2017-07-10). CVF open-access page numbers not checked from here, so the IEEE numbers are printed. Cited for the geometric self-ensemble (Sec. 4.3 of the paper), which the boundary follow-up does not claim as new.
+% verified 2026-09-30 (天才): Crossref 10.1109/CVPRW.2017.151 (CVPRW 2017, IEEE pp. 1132-1140, authors Lim, Son, Kim, Nah, Lee). CVF open-access page numbers not checked from here, so the IEEE numbers are printed. Cited for the geometric self-ensemble (Sec. 4.3 of the paper), which the boundary follow-up does not claim as new.
 @inproceedings{lim2017edsr,
   author    = {Bee Lim and Sanghyun Son and Heewon Kim and Seungjun Nah and Kyoung Mu Lee},
   title     = {Enhanced Deep Residual Networks for Single Image Super-Resolution},

@@ -7,7 +7,7 @@
 - 只写 PDF/代码里能逐字对上的内容。论文没写的一律写"论文未给"。所有数字均由 pdftotext 文本复核，Table 1 十五列逐列对齐核过。
 - 论文与代码不一致处集中在第 9 节，是 A/B/C 对齐协议时必须先看的部分。
 - 转文本：`pdftotext -layout`（poppler）。2026-09-27 由 agent D 核实。
-- StyleID 原文（§11 用）：CVF Open Access PDF `paper/upstream/styleid_cvf.pdf`（openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf；11 页，论文集 8795–8805，PDF 第 k 页 = 8794+k），下文写 **SID p.k**；arXiv 2312.09008v2（2024-03-20）`paper/upstream/styleid_arxiv.pdf` 的 Table 1 数字与 CVF 版逐位相同。§11 于 2026-09-28 由 agent D 补。
+- StyleID 原文（§11 用）：CVF Open Access PDF `paper/upstream/styleid_cvf.pdf`（openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf；11 页，论文集 8795–8805，PDF 第 k 页 = 8794+k），下文写 **SID p.k**。§11 于 2026-09-28 由 agent D 补。（2026-11-03：按引用纪律删去对该文预印本版本的比对记录；§11 的数字全部以 CVF 版为准。）
 
 ## 1. 出版信息（p.1, p.9–11）
 - 题目：SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer。作者 Hongda Liu, Longguang Wang, Ye Zhang, Ziru Yu, Yulan Guo（通讯）。单位：中山大学深圳校区；空军航空大学。（p.1）
@@ -90,7 +90,7 @@
 | VCT [5] | Diffusion | 0.5429 | 37.485 | 59.379 | 0.4671 | – | 680.972 | 1066.24 |
 | **SaMam** | Mamba | **0.3884** | **17.946** | **26.305** | **0.2703** | 77.1 | 0.034 | 18.50 |
 - 效率结论（p.7）：MACs 与时间仅次于 EFDM。
-- 补充 Table I（S.2）：Mamba-ST [S3]（Botti et al., arXiv 2409.10385）LPIPS 0.5058 / FID 22.663 / ArtFID 35.632 / CFSD 0.4120 / MACs 859.9 G / Time 0.138 s / Params 40.03 M；SaMam 同上。
+- 补充 Table I（S.2）：Mamba-ST [S3]（Botti et al., WACV 2025, DOI 10.1109/WACV61041.2025.00757）LPIPS 0.5058 / FID 22.663 / ArtFID 35.632 / CFSD 0.4120 / MACs 859.9 G / Time 0.138 s / Params 40.03 M；SaMam 同上。
 - **AdaIN 不在 Table 1 中**，论文没有 AdaIN 的任何定量数字（只在 S.6 Fig.III ERF 里出现）。我们与 AdaIN 的对比数字必须自测。
 
 ## 8. 消融（Table 2, p.7；Table III, S.6）

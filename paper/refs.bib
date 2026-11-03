@@ -1,10 +1,13 @@
 % refs.bib — nndl-samam (AI3003 NNDL course project: SaMam reproduction + component analysis + video/efficiency study)
 % Verification rule: every entry was checked on 2026-09-27 by agent D against a
-% primary record — arXiv abstract-page meta tags (+ export API journal_ref/doi),
-% the Crossref record behind the DOI (api.crossref.org), a PMLR / NeurIPS
-% proceedings page, the CVF open-access page, or the official Kaggle page.
+% primary record — the Crossref record behind the DOI (api.crossref.org), a
+% PMLR / NeurIPS proceedings page, the CVF open-access page, or the official
+% Kaggle page; six entries were re-verified on 2026-11-03 (天才) against their
+% proceedings pages. Citation rule (区梓灏, 2026-10-22): no preprint-server
+% records anywhere in this file — only published versions with a DOI or a
+% proceedings page; software / data cite the official release page.
 % The check used is written in the comment above each entry. Raw records are
-% archived in paper/verify/{arxiv_meta.json,crossref_meta.json,fetch_meta.log}.
+% archived in paper/verify/{crossref_meta.json,fetch_meta.log}.
 % Nothing is cited from memory alone. Items considered but not included are
 % listed at the end of lit_notes.md.
 % Page-number note: for CVPR/ICCV papers the CVF open-access page and the IEEE
@@ -17,7 +20,7 @@
 %% 1. The paper under study and its direct protocol sources
 %% =====================================================================
 
-% verified 2026-09-27: Crossref 10.1109/CVPR52734.2025.02651 (pp. 28468-28478, CVPR 2025) + arXiv abs 2503.15934 meta (5 authors) + PDF footer pages 28468-28478
+% verified 2026-09-27: Crossref 10.1109/CVPR52734.2025.02651 (pp. 28468-28478, CVPR 2025) + PDF footer pages 28468-28478
 @inproceedings{liu2025samam,
   author    = {Hongda Liu and Longguang Wang and Ye Zhang and Ziru Yu and Yulan Guo},
   title     = {{SaMam}: Style-aware State Space Model for Arbitrary Image Style Transfer},
@@ -28,7 +31,7 @@
   note      = {Code: \url{https://github.com/Chernobyllight/SaMam}}
 }
 
-% verified 2026-09-27: Crossref 10.1109/CVPR52733.2024.00840 (pp. 8795-8805) + arXiv abs 2312.09008 (3 authors). Source of the LPIPS/FID/ArtFID/CFSD evaluation protocol that SaMam follows.
+% verified 2026-09-27: Crossref 10.1109/CVPR52733.2024.00840 (pp. 8795-8805) (3 authors). Source of the LPIPS/FID/ArtFID/CFSD evaluation protocol that SaMam follows.
 @inproceedings{chung2024styleid,
   author    = {Jiwoo Chung and Sangeek Hyun and Jae-Pil Heo},
   title     = {Style Injection in Diffusion: A Training-free Approach for Adapting Large-scale Diffusion Models for Style Transfer},
@@ -38,7 +41,7 @@
   doi       = {10.1109/CVPR52733.2024.00840}
 }
 
-% verified 2026-09-27: arXiv abs 2409.10385 meta (7 authors) + export API doi 10.1109/WACV61041.2025.00757 + Crossref (WACV 2025, pp. 7797-7806). The concurrent Mamba style-transfer method compared in SaMam's supplementary Table I.
+% verified 2026-09-27: Crossref 10.1109/WACV61041.2025.00757 (WACV 2025, pp. 7797-7806). The concurrent Mamba style-transfer method compared in SaMam's supplementary Table I.
 @inproceedings{botti2025mambast,
   author    = {Filippo Botti and Alex Ergasti and Leonardo Rossi and Tomaso Fontanini and Claudio Ferrari and Massimo Bertozzi and Andrea Prati},
   title     = {{Mamba-ST}: State Space Model for Efficient Style Transfer},
@@ -52,25 +55,23 @@
 %% 2. State space models and Mamba
 %% =====================================================================
 
-% verified 2026-09-27: arXiv abs 2111.00396 meta (Gu, Goel, Re; 2021-10-31). Conference version (ICLR 2022) could not be verified from here (OpenReview blocked), so cited as the arXiv record, as the SaMam paper does.
-@article{gu2021s4,
-  author  = {Albert Gu and Karan Goel and Christopher R{\'e}},
-  title   = {Efficiently Modeling Long Sequences with Structured State Spaces},
-  journal = {arXiv preprint arXiv:2111.00396},
-  year    = {2021},
-  url     = {https://arxiv.org/abs/2111.00396}
+% verified 2026-11-03 (天才): OpenReview forum uYLFoz1vlAC = ICLR 2022 conference paper, decision Accept (Oral), published 28 Jan 2022 (Gu, Goel, Re). ICLR has no DOI / page numbers; the forum page is the proceedings record.
+@inproceedings{gu2021s4,
+  author    = {Albert Gu and Karan Goel and Christopher R{\'e}},
+  title     = {Efficiently Modeling Long Sequences with Structured State Spaces},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
 }
 
-% verified 2026-09-27: arXiv abs 2312.00752 meta (Gu, Dao; 2023-12-01). Conference version not verified from here; cited as arXiv, as the SaMam paper does.
-@article{gu2023mamba,
-  author  = {Albert Gu and Tri Dao},
-  title   = {Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
-  journal = {arXiv preprint arXiv:2312.00752},
-  year    = {2023},
-  url     = {https://arxiv.org/abs/2312.00752}
+% verified 2026-11-03 (天才): OpenReview forum tEYskw1VY2 = First Conference on Language Modeling (COLM 2024), decision Accept, published 10 Jul 2024 (Gu, Dao). COLM has no DOI / page numbers; the forum page is the proceedings record.
+@inproceedings{gu2023mamba,
+  author    = {Albert Gu and Tri Dao},
+  title     = {Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  booktitle = {First Conference on Language Modeling (COLM)},
+  year      = {2024}
 }
 
-% verified 2026-09-27: arXiv abs 2405.21060 meta (Dao, Gu) + PMLR v235/dao24a (ICML 2024, pp. 10041-10071)
+% verified 2026-09-27: PMLR v235/dao24a (ICML 2024, pp. 10041-10071)
 @inproceedings{dao2024mamba2,
   author    = {Tri Dao and Albert Gu},
   title     = {Transformers are {SSMs}: Generalized Models and Efficient Algorithms Through Structured State Space Duality},
@@ -82,7 +83,7 @@
   url       = {https://proceedings.mlr.press/v235/dao24a.html}
 }
 
-% verified 2026-09-27: arXiv abs 2401.10166 meta (9 authors) + NeurIPS 2024 proceedings page (pp. 103031-103063). Source of the SS2D block / cross scan used by SaMam's encoder.
+% verified 2026-09-27: NeurIPS 2024 proceedings page (pp. 103031-103063). Source of the SS2D block / cross scan used by SaMam's encoder.
 % cut 2026-10-04 (天才, page budget; pre-approved next-tier cut, 区梓灏 "削"): url       = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/baa2da9ae4bfed26520bb61d259a3653-Abstract-Conference.html}  -- move back into the entry to restore
 @inproceedings{liu2024vmamba,
   author    = {Yue Liu and Yunjie Tian and Yuzhong Zhao and Hongtian Yu and Lingxi Xie and Yaowei Wang and Qixiang Ye and Jianbin Jiao and Yunfan Liu},
@@ -92,7 +93,7 @@
   year      = {2024}
 }
 
-% verified 2026-09-27: arXiv abs 2401.09417 meta (6 authors) + PMLR v235/zhu24f (ICML 2024, pp. 62429-62442)
+% verified 2026-09-27: PMLR v235/zhu24f (ICML 2024, pp. 62429-62442)
 @inproceedings{zhu2024vim,
   author    = {Lianghui Zhu and Bencheng Liao and Qian Zhang and Xinlong Wang and Wenyu Liu and Xinggang Wang},
   title     = {Vision Mamba: Efficient Visual Representation Learning with Bidirectional State Space Model},
@@ -104,7 +105,7 @@
   url       = {https://proceedings.mlr.press/v235/zhu24f.html}
 }
 
-% verified 2026-09-27: arXiv abs 2402.15648 meta (6 authors) + Crossref 10.1007/978-3-031-72649-1_13 (ECCV 2024, LNCS, pp. 222-241). Source of the "local pixel forgetting / channel redundancy" argument behind SaMam's LoE.
+% verified 2026-09-27: Crossref 10.1007/978-3-031-72649-1_13 (ECCV 2024, LNCS, pp. 222-241). Source of the "local pixel forgetting / channel redundancy" argument behind SaMam's LoE.
 @inproceedings{guo2024mambair,
   author    = {Hang Guo and Jinmin Li and Tao Dai and Zhihao Ouyang and Xudong Ren and Shu-Tao Xia},
   title     = {{MambaIR}: A Simple Baseline for Image Restoration with State-Space Model},
@@ -120,14 +121,7 @@
 %% 3. Neural style transfer
 %% =====================================================================
 
-% verified 2026-09-27: arXiv abs 1508.06576 meta (Gatys, Ecker, Bethge; 2015-08-26)
-@article{gatys2015neural,
-  author  = {Leon A. Gatys and Alexander S. Ecker and Matthias Bethge},
-  title   = {A Neural Algorithm of Artistic Style},
-  journal = {arXiv preprint arXiv:1508.06576},
-  year    = {2015},
-  url     = {https://arxiv.org/abs/1508.06576}
-}
+% removed 2026-11-03 (天才): the 2015 preprint "A Neural Algorithm of Artistic Style" has no published version and is dropped under the 2026-10-22 rule; gatys2016image (CVPR 2016) carries the citation.
 
 % verified 2026-09-27: Crossref 10.1109/CVPR.2016.265 (CVPR 2016, pp. 2414-2423)
 @inproceedings{gatys2016image,
@@ -139,7 +133,7 @@
   doi       = {10.1109/CVPR.2016.265}
 }
 
-% verified 2026-09-27: arXiv abs 1703.06868 meta (Huang, Belongie) + CVF open-access page (pp. 1501-1510) + Crossref 10.1109/ICCV.2017.167 (ICCV 2017, IEEE pp. 1510-1519)
+% verified 2026-09-27: CVF open-access page (pp. 1501-1510) + Crossref 10.1109/ICCV.2017.167 (ICCV 2017, IEEE pp. 1510-1519)
 @inproceedings{huang2017adain,
   author    = {Xun Huang and Serge Belongie},
   title     = {Arbitrary Style Transfer in Real-time with Adaptive Instance Normalization},
@@ -149,7 +143,7 @@
   doi       = {10.1109/ICCV.2017.167}
 }
 
-% verified 2026-09-27: arXiv abs 1705.08086 meta (6 authors) + papers.nips.cc 2017 page (same title and authors)
+% verified 2026-09-27: papers.nips.cc 2017 page (same title and authors)
 % cut 2026-10-04 (天才, page budget; pre-approved next-tier cut, 区梓灏 "削"): url       = {https://papers.nips.cc/paper_files/paper/2017/hash/49182f81e6a13cf5eaa496d51fea6406-Abstract.html}  -- move back into the entry to restore
 @inproceedings{li2017wct,
   author    = {Yijun Li and Chen Fang and Jimei Yang and Zhaowen Wang and Xin Lu and Ming-Hsuan Yang},
@@ -158,7 +152,7 @@
   year      = {2017}
 }
 
-% verified 2026-09-27: arXiv abs 1812.02342 meta (Park, Lee) + Crossref 10.1109/CVPR.2019.00603 (CVPR 2019, pp. 5873-5881)
+% verified 2026-09-27: Crossref 10.1109/CVPR.2019.00603 (CVPR 2019, pp. 5873-5881)
 @inproceedings{park2019sanet,
   author    = {Dae Young Park and Kwang Hee Lee},
   title     = {Arbitrary Style Transfer with Style-Attentional Networks},
@@ -168,7 +162,7 @@
   doi       = {10.1109/CVPR.2019.00603}
 }
 
-% verified 2026-09-27: arXiv abs 2108.03647 meta (9 authors) + Crossref 10.1109/ICCV48922.2021.00658 (ICCV 2021, pp. 6629-6638)
+% verified 2026-09-27: Crossref 10.1109/ICCV48922.2021.00658 (ICCV 2021, pp. 6629-6638)
 @inproceedings{liu2021adaattn,
   author    = {Songhua Liu and Tianwei Lin and Dongliang He and Fu Li and Meiling Wang and Xin Li and Zhengxing Sun and Qian Li and Errui Ding},
   title     = {{AdaAttN}: Revisit Attention Mechanism in Arbitrary Neural Style Transfer},
@@ -178,7 +172,7 @@
   doi       = {10.1109/ICCV48922.2021.00658}
 }
 
-% verified 2026-09-27: arXiv abs 2105.14576 meta (7 authors) + CVF open-access page (pp. 11326-11336) + Crossref 10.1109/CVPR52688.2022.01104 (IEEE pp. 11316-11326)
+% verified 2026-09-27: CVF open-access page (pp. 11326-11336) + Crossref 10.1109/CVPR52688.2022.01104 (IEEE pp. 11316-11326)
 @inproceedings{deng2022stytr2,
   author    = {Yingying Deng and Fan Tang and Weiming Dong and Chongyang Ma and Xingjia Pan and Lei Wang and Changsheng Xu},
   title     = {{StyTr}$^2$: Image Style Transfer with Transformers},
@@ -189,7 +183,7 @@
   note      = {Code: \url{https://github.com/diyiiyiii/StyTR-2}}
 }
 
-% verified 2026-09-27: CVF open-access page (5 authors, pp. 7972-7981) + Crossref 10.1109/CVPR46437.2021.00788 (IEEE pp. 7968-7977). No arXiv version. Source of the style-predicted depthwise kernels that SaMam's SConv follows.
+% verified 2026-09-27: CVF open-access page (5 authors, pp. 7972-7981) + Crossref 10.1109/CVPR46437.2021.00788 (IEEE pp. 7968-7977). Source of the style-predicted depthwise kernels that SaMam's SConv follows.
 @inproceedings{chandran2021adaconv,
   author    = {Prashanth Chandran and Gaspard Zoss and Paulo Gotardo and Markus Gross and Derek Bradley},
   title     = {Adaptive Convolutions for Structure-Aware Style Transfer},
@@ -200,7 +194,7 @@
   note      = {Unofficial PyTorch implementation used by the SaMam authors: \url{https://github.com/RElbers/ada-conv-pytorch}}
 }
 
-% verified 2026-09-27: arXiv abs 2103.16877 meta (6 authors) + Crossref 10.1109/CVPR46437.2021.00092 (CVPR 2021, pp. 862-871)
+% verified 2026-09-27: Crossref 10.1109/CVPR46437.2021.00092 (CVPR 2021, pp. 862-871)
 @inproceedings{an2021artflow,
   author    = {Jie An and Siyu Huang and Yibing Song and Dejing Dou and Wei Liu and Jiebo Luo},
   title     = {{ArtFlow}: Unbiased Image Style Transfer via Reversible Neural Flows},
@@ -210,7 +204,7 @@
   doi       = {10.1109/CVPR46437.2021.00092}
 }
 
-% verified 2026-09-27: arXiv abs 2205.09542 meta (7 authors) + Crossref 10.1145/3528233.3530736 (SIGGRAPH '22 Conference Proceedings, pp. 1-8, ACM)
+% verified 2026-09-27: Crossref 10.1145/3528233.3530736 (SIGGRAPH '22 Conference Proceedings, pp. 1-8, ACM)
 @inproceedings{zhang2022cast,
   author    = {Yuxin Zhang and Fan Tang and Weiming Dong and Haibin Huang and Chongyang Ma and Tong-Yee Lee and Changsheng Xu},
   title     = {Domain Enhanced Arbitrary Image Style Transfer via Contrastive Learning},
@@ -225,7 +219,7 @@
 %% 4. Metrics
 %% =====================================================================
 
-% verified 2026-09-27: arXiv abs 1801.03924 meta (5 authors) + Crossref 10.1109/CVPR.2018.00068 (CVPR 2018, pp. 586-595)
+% verified 2026-09-27: Crossref 10.1109/CVPR.2018.00068 (CVPR 2018, pp. 586-595)
 @inproceedings{zhang2018lpips,
   author    = {Richard Zhang and Phillip Isola and Alexei A. Efros and Eli Shechtman and Oliver Wang},
   title     = {The Unreasonable Effectiveness of Deep Features as a Perceptual Metric},
@@ -235,7 +229,7 @@
   doi       = {10.1109/CVPR.2018.00068}
 }
 
-% verified 2026-09-27: arXiv abs 1706.08500 meta (5 authors; journal_ref "Advances in Neural Information Processing Systems 30 (NIPS 2017)") + papers.nips.cc 2017 page
+% verified 2026-09-27: papers.nips.cc 2017 page
 % cut 2026-10-04 (天才, page budget; pre-approved next-tier cut, 区梓灏 "削"): url       = {https://papers.nips.cc/paper_files/paper/2017/hash/8a1d694707eb0fefe65871369074926d-Abstract.html}  -- move back into the entry to restore
 @inproceedings{heusel2017fid,
   author    = {Martin Heusel and Hubert Ramsauer and Thomas Unterthiner and Bernhard Nessler and Sepp Hochreiter},
@@ -244,7 +238,7 @@
   year      = {2017}
 }
 
-% verified 2026-09-27: arXiv abs 2207.12280 meta (Wright, Ommer) + Crossref 10.1007/978-3-031-16788-1_34 (GCPR 2022, LNCS, pp. 560-576)
+% verified 2026-09-27: Crossref 10.1007/978-3-031-16788-1_34 (GCPR 2022, LNCS, pp. 560-576)
 @inproceedings{wright2022artfid,
   author    = {Matthias Wright and Bj{\"o}rn Ommer},
   title     = {{ArtFID}: Quantitative Evaluation of Neural Style Transfer},
@@ -260,7 +254,7 @@
 %% 5. Video style transfer, temporal consistency, optical flow
 %% =====================================================================
 
-% verified 2026-09-27: arXiv abs 1604.08610 meta (Ruder, Dosovitskiy, Brox; journal_ref "GCPR, LNCS 9796, pp. 26-36 (2016)") + Crossref 10.1007/978-3-319-45886-1_3 (pp. 26-36). Origin of the flow-warped temporal-consistency loss / error.
+% verified 2026-09-27: Crossref 10.1007/978-3-319-45886-1_3 (pp. 26-36). Origin of the flow-warped temporal-consistency loss / error.
 @inproceedings{ruder2016video,
   author    = {Manuel Ruder and Alexey Dosovitskiy and Thomas Brox},
   title     = {Artistic Style Transfer for Videos},
@@ -273,7 +267,7 @@
   doi       = {10.1007/978-3-319-45886-1_3}
 }
 
-% verified 2026-09-27: arXiv abs 1703.09211 meta (5 authors) + Crossref 10.1109/ICCV.2017.126 (ICCV 2017, pp. 1114-1123)
+% verified 2026-09-27: Crossref 10.1109/ICCV.2017.126 (ICCV 2017, pp. 1114-1123)
 @inproceedings{chen2017coherent,
   author    = {Dongdong Chen and Jing Liao and Lu Yuan and Nenghai Yu and Gang Hua},
   title     = {Coherent Online Video Style Transfer},
@@ -283,13 +277,16 @@
   doi       = {10.1109/ICCV.2017.126}
 }
 
-% verified 2026-09-27: arXiv abs 1807.01197 meta (Gao, Gu, Zhang, Yu; 2018-07-03). Conference version not verified from here (a guessed WACV DOI resolved to a different paper and was discarded), so cited as arXiv.
-@article{gao2018reconet,
-  author  = {Chang Gao and Derun Gu and Fangjun Zhang and Yizhou Yu},
-  title   = {{ReCoNet}: Real-time Coherent Video Style Transfer Network},
-  journal = {arXiv preprint arXiv:1807.01197},
-  year    = {2018},
-  url     = {https://arxiv.org/abs/1807.01197}
+% verified 2026-11-03 (天才): Crossref 10.1007/978-3-030-20876-9_40 = Computer Vision -- ACCV 2018, LNCS (vol. 11366), pp. 637-653, Springer, Cham, published 2019 (Gao, Gu, Zhang, Yu); conference held Perth, 2-6 Dec 2018.
+@inproceedings{gao2018reconet,
+  author    = {Chang Gao and Derun Gu and Fangjun Zhang and Yizhou Yu},
+  title     = {{ReCoNet}: Real-Time Coherent Video Style Transfer Network},
+  booktitle = {Computer Vision -- ACCV 2018},
+  series    = {Lecture Notes in Computer Science},
+  pages     = {637--653},
+  year      = {2019},
+  publisher = {Springer},
+  doi       = {10.1007/978-3-030-20876-9_40}
 }
 
 % verified 2026-09-27: Crossref 10.1109/TIP.2020.3024018 (IEEE TIP vol. 29, pp. 9125-9139, 2020; authors Wenjing Wang, Shuai Yang, Jizheng Xu, Jiaying Liu). "ReReVST" is the authors' code name for this method.
@@ -303,7 +300,7 @@
   doi     = {10.1109/TIP.2020.3024018}
 }
 
-% verified 2026-09-27: arXiv abs 2009.08003 meta (6 authors) + Crossref 10.1609/aaai.v35i2.16208 (AAAI 2021, vol. 35 no. 2, pp. 1210-1217). Cited by SaMam as [7] for the content/style loss definition.
+% verified 2026-09-27: Crossref 10.1609/aaai.v35i2.16208 (AAAI 2021, vol. 35 no. 2, pp. 1210-1217). Cited by SaMam as [7] for the content/style loss definition.
 @inproceedings{deng2021mccnet,
   author    = {Yingying Deng and Fan Tang and Weiming Dong and Haibin Huang and Chongyang Ma and Changsheng Xu},
   title     = {Arbitrary Video Style Transfer via Multi-Channel Correlation},
@@ -315,7 +312,7 @@
   doi       = {10.1609/aaai.v35i2.16208}
 }
 
-% verified 2026-09-27: arXiv abs 2003.12039 meta (Teed, Deng) + Crossref 10.1007/978-3-030-58536-5_24 (ECCV 2020, LNCS, pp. 402-419). torchvision ships pretrained RAFT weights (raft_large).
+% verified 2026-09-27: Crossref 10.1007/978-3-030-58536-5_24 (ECCV 2020, LNCS, pp. 402-419). torchvision ships pretrained RAFT weights (raft_large).
 @inproceedings{teed2020raft,
   author    = {Zachary Teed and Jia Deng},
   title     = {{RAFT}: Recurrent All-Pairs Field Transforms for Optical Flow},
@@ -331,7 +328,7 @@
 %% 6. Analysis tools, backbones, datasets
 %% =====================================================================
 
-% verified 2026-09-27: arXiv abs 1701.04128 meta (Luo, Li, Urtasun, Zemel) + papers.nips.cc 2016 page (same title/authors). Definition of the effective receptive field used in SaMam Fig. 6 / Supp. Fig. III.
+% verified 2026-09-27: papers.nips.cc 2016 page (same title/authors). Definition of the effective receptive field used in SaMam Fig. 6 / Supp. Fig. III.
 % cut 2026-10-04 (天才, page budget; pre-approved next-tier cut, 区梓灏 "削"): url       = {https://papers.nips.cc/paper_files/paper/2016/hash/c8067ad1937f728f51288b3eb986afaa-Abstract.html}  -- move back into the entry to restore
 @inproceedings{luo2016erf,
   author    = {Wenjie Luo and Yujia Li and Raquel Urtasun and Richard Zemel},
@@ -340,16 +337,15 @@
   year      = {2016}
 }
 
-% verified 2026-09-27: arXiv abs 1409.1556 meta (Simonyan, Zisserman). Cited as arXiv, as the SaMam paper does; the loss network is VGG-19.
-@article{simonyan2015vgg,
-  author  = {Karen Simonyan and Andrew Zisserman},
-  title   = {Very Deep Convolutional Networks for Large-Scale Image Recognition},
-  journal = {arXiv preprint arXiv:1409.1556},
-  year    = {2014},
-  url     = {https://arxiv.org/abs/1409.1556}
+% verified 2026-11-03 (天才): ICLR 2015 accepted-papers list (iclr.cc/archive/www/doku.php?id=iclr2015:accepted-main.html) lists the paper as a conference-track oral (Simonyan, Zisserman). ICLR 2015 has no DOI / page numbers. The loss network is VGG-19.
+@inproceedings{simonyan2015vgg,
+  author    = {Karen Simonyan and Andrew Zisserman},
+  title     = {Very Deep Convolutional Networks for Large-Scale Image Recognition},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015}
 }
 
-% verified 2026-09-27: arXiv abs 1405.0312 meta (10 authors on arXiv) + Crossref 10.1007/978-3-319-10602-1_48 (ECCV 2014, LNCS, pp. 740-755; 8 authors on the published version, printed here)
+% verified 2026-09-27: Crossref 10.1007/978-3-319-10602-1_48 (ECCV 2014, LNCS, pp. 740-755; 8 authors on the published version, printed here)
 @inproceedings{lin2014coco,
   author    = {Tsung-Yi Lin and Michael Maire and Serge Belongie and James Hays and Pietro Perona and Deva Ramanan and Piotr Doll{\'a}r and C. Lawrence Zitnick},
   title     = {Microsoft {COCO}: Common Objects in Context},
@@ -361,13 +357,12 @@
   doi       = {10.1007/978-3-319-10602-1_48}
 }
 
-% verified 2026-09-27: arXiv abs 1704.00675 meta (6 authors; 2017-04-03). arXiv-only technical report.
-@article{ponttuset2017davis,
-  author  = {Jordi Pont-Tuset and Federico Perazzi and Sergi Caelles and Pablo Arbel{\'a}ez and Alex Sorkine-Hornung and Luc {Van Gool}},
-  title   = {The 2017 {DAVIS} Challenge on Video Object Segmentation},
-  journal = {arXiv preprint arXiv:1704.00675},
-  year    = {2017},
-  url     = {https://arxiv.org/abs/1704.00675}
+% verified 2026-11-03 (天才): official DAVIS 2017 download page (davischallenge.org/davis2017/code.html; TrainVal images + annotations, 480p). The 2017 challenge report exists only as a preprint and is not cited under the 2026-10-22 rule; the data set is cited by its release page.
+@misc{davis2017,
+  author       = {{DAVIS Challenge}},
+  title        = {{DAVIS} 2017: Densely Annotated VIdeo Segmentation, {TrainVal} 480p},
+  howpublished = {\url{https://davischallenge.org/davis2017/code.html}},
+  year         = {2017}
 }
 
 % verified 2026-09-27: Kaggle competition page loads with title "Painter by Numbers | Kaggle" (WikiArt-derived images). The fetched page does not expose the competition date, so no year field is given. The SaMam paper cites WikiArt via an unrelated accounting-education article instead, which we do not reuse.
@@ -381,7 +376,7 @@
 %% =====================================================================
 %% 7. Test-time self-ensembling (added 2026-09-30 for the boundary-context follow-up)
 %% =====================================================================
-% verified 2026-09-30 (天才): Crossref 10.1109/CVPRW.2017.151 (CVPRW 2017, IEEE pp. 1132-1140, authors Lim, Son, Kim, Nah, Lee) + arXiv export API 1707.02921 (same title, 5 authors, 2017-07-10). CVF open-access page numbers not checked from here, so the IEEE numbers are printed. Cited for the geometric self-ensemble (Sec. 4.3 of the paper), which the boundary follow-up does not claim as new.
+% verified 2026-09-30 (天才): Crossref 10.1109/CVPRW.2017.151 (CVPRW 2017, IEEE pp. 1132-1140, authors Lim, Son, Kim, Nah, Lee). CVF open-access page numbers not checked from here, so the IEEE numbers are printed. Cited for the geometric self-ensemble (Sec. 4.3 of the paper), which the boundary follow-up does not claim as new.
 @inproceedings{lim2017edsr,
   author    = {Bee Lim and Sanghyun Son and Heewon Kim and Seungjun Nah and Kyoung Mu Lee},
   title     = {Enhanced Deep Residual Networks for Single Image Super-Resolution},

@@ -34,7 +34,7 @@ The local rule was locked at `60f8c714e08c19db2a796b7ba89020447914b592`, before 
 
 Generate the original output, three flipped-content outputs mapped back to the original orientation, and the cropped reflect-64 output. Smooth these outputs with Gaussian sigma 4. Within the outer 64 pixels, allow replacement only where the original differs from the padded candidate by mean absolute RGB greater than 0.04 and at least two of the other three aligned views lie within 0.6 times that distance of the padded candidate. Keep connected regions of at least 64 pixels, dilate by 5 by 5, feather with sigma 3, and fade the final eight pixels of the boundary band. Blend only there.
 
-This is an exploratory disagreement heuristic, not a semantic detector. It can miss an unwanted object, retain a fragment, or modify an intentional edge texture. Four-view mean/median and padding are existing operations; this study does not claim their invention. Geometric test-time self-ensemble was already used in [EDSR, section 4.3](https://arxiv.org/abs/1707.02921). No exhaustive novelty search has established that this particular heuristic is globally new.
+This is an exploratory disagreement heuristic, not a semantic detector. It can miss an unwanted object, retain a fragment, or modify an intentional edge texture. Four-view mean/median and padding are existing operations; this study does not claim their invention. Geometric test-time self-ensemble was already used in [EDSR, section 4.3](https://doi.org/10.1109/CVPRW.2017.151). No exhaustive novelty search has established that this particular heuristic is globally new.
 
 ## 4. Appearance and content trade-offs
 

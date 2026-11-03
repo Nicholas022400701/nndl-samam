@@ -1,4 +1,118 @@
 {
+ "samam": {
+  "doi": "10.1109/CVPR52734.2025.02651",
+  "title": [
+   "SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer"
+  ],
+  "container": [
+   "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  ],
+  "page": "28468-28478",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2025,
+    6,
+    10
+   ]
+  ],
+  "authors": [
+   "Hongda Liu",
+   "Longguang Wang",
+   "Ye Zhang",
+   "Ziru Yu",
+   "Yulan Guo"
+  ],
+  "publisher": "IEEE",
+  "event": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+ },
+ "styleid": {
+  "doi": "10.1109/CVPR52733.2024.00840",
+  "title": [
+   "Style Injection in Diffusion: A Training-Free Approach for Adapting Large-Scale Diffusion Models for Style Transfer"
+  ],
+  "container": [
+   "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  ],
+  "page": "8795-8805",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2024,
+    6,
+    16
+   ]
+  ],
+  "authors": [
+   "Jiwoo Chung",
+   "Sangeek Hyun",
+   "Jae-Pil Heo"
+  ],
+  "publisher": "IEEE",
+  "event": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+ },
+ "mambast": {
+  "doi": "10.1109/WACV61041.2025.00757",
+  "title": [
+   "Mamba-ST: State Space Model for Efficient Style Transfer"
+  ],
+  "container": [
+   "2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  ],
+  "page": "7797-7806",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2025,
+    2,
+    26
+   ]
+  ],
+  "authors": [
+   "Filippo Botti",
+   "Alex Ergasti",
+   "Leonardo Rossi",
+   "Tomaso Fontanini",
+   "Claudio Ferrari",
+   "Massimo Bertozzi",
+   "Andrea Prati"
+  ],
+  "publisher": "IEEE",
+  "event": "2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+ },
+ "mambair": {
+  "doi": "10.1007/978-3-031-72649-1_13",
+  "title": [
+   "MambaIR: A Simple Baseline for Image Restoration with State-Space Model"
+  ],
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Computer Vision – ECCV 2024"
+  ],
+  "page": "222-241",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2024,
+    9,
+    30
+   ]
+  ],
+  "authors": [
+   "Hang Guo",
+   "Jinmin Li",
+   "Tao Dai",
+   "Zhihao Ouyang",
+   "Xudong Ren",
+   "Shu-Tao Xia"
+  ],
+  "publisher": "Springer Nature Switzerland",
+  "event": null
+ },
  "gatys2016": {
   "doi": "10.1109/CVPR.2016.265",
   "title": [
@@ -47,6 +161,90 @@
   ],
   "publisher": "IEEE",
   "event": "2017 IEEE International Conference on Computer Vision (ICCV)"
+ },
+ "sanet": {
+  "doi": "10.1109/CVPR.2019.00603",
+  "title": [
+   "Arbitrary Style Transfer With Style-Attentional Networks"
+  ],
+  "container": [
+   "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  ],
+  "page": "5873-5881",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2019,
+    6
+   ]
+  ],
+  "authors": [
+   "Dae Young Park",
+   "Kwang Hee Lee"
+  ],
+  "publisher": "IEEE",
+  "event": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+ },
+ "adaattn": {
+  "doi": "10.1109/ICCV48922.2021.00658",
+  "title": [
+   "AdaAttN: Revisit Attention Mechanism in Arbitrary Neural Style Transfer"
+  ],
+  "container": [
+   "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
+  ],
+  "page": "6629-6638",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2021,
+    10
+   ]
+  ],
+  "authors": [
+   "Songhua Liu",
+   "Tianwei Lin",
+   "Dongliang He",
+   "Fu Li",
+   "Meiling Wang",
+   "Xin Li",
+   "Zhengxing Sun",
+   "Qian Li",
+   "Errui Ding"
+  ],
+  "publisher": "IEEE",
+  "event": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
+ },
+ "stytr2": {
+  "doi": "10.1109/CVPR52688.2022.01104",
+  "title": [
+   "StyTr\n                    <sup>2</sup>\n                    : Image Style Transfer with Transformers"
+  ],
+  "container": [
+   "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  ],
+  "page": "11316-11326",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2022,
+    6
+   ]
+  ],
+  "authors": [
+   "Yingying Deng",
+   "Fan Tang",
+   "Weiming Dong",
+   "Chongyang Ma",
+   "Xingjia Pan",
+   "Lei Wang",
+   "Changsheng Xu"
+  ],
+  "publisher": "IEEE",
+  "event": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
  },
  "adaconv": {
   "doi": "10.1109/CVPR46437.2021.00788",
@@ -103,89 +301,35 @@
   "publisher": "IEEE",
   "event": "2021 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
  },
- "stytr2": {
-  "doi": "10.1109/CVPR52688.2022.01104",
+ "cast": {
+  "doi": "10.1145/3528233.3530736",
   "title": [
-   "StyTr\n                    <sup>2</sup>\n                    : Image Style Transfer with Transformers"
+   "Domain Enhanced Arbitrary Image Style Transfer via Contrastive Learning"
   ],
   "container": [
-   "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+   "Special Interest Group on Computer Graphics and Interactive Techniques Conference Proceedings"
   ],
-  "page": "11316-11326",
+  "page": "1-8",
   "volume": null,
   "issue": null,
   "issued": [
    [
     2022,
-    6
+    8,
+    7
    ]
   ],
   "authors": [
-   "Yingying Deng",
+   "Yuxin Zhang",
    "Fan Tang",
    "Weiming Dong",
+   "Haibin Huang",
    "Chongyang Ma",
-   "Xingjia Pan",
-   "Lei Wang",
+   "Tong-Yee Lee",
    "Changsheng Xu"
   ],
-  "publisher": "IEEE",
-  "event": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
- },
- "adaattn": {
-  "doi": "10.1109/ICCV48922.2021.00658",
-  "title": [
-   "AdaAttN: Revisit Attention Mechanism in Arbitrary Neural Style Transfer"
-  ],
-  "container": [
-   "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
-  ],
-  "page": "6629-6638",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2021,
-    10
-   ]
-  ],
-  "authors": [
-   "Songhua Liu",
-   "Tianwei Lin",
-   "Dongliang He",
-   "Fu Li",
-   "Meiling Wang",
-   "Xin Li",
-   "Zhengxing Sun",
-   "Qian Li",
-   "Errui Ding"
-  ],
-  "publisher": "IEEE",
-  "event": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)"
- },
- "sanet": {
-  "doi": "10.1109/CVPR.2019.00603",
-  "title": [
-   "Arbitrary Style Transfer With Style-Attentional Networks"
-  ],
-  "container": [
-   "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
-  ],
-  "page": "5873-5881",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2019,
-    6
-   ]
-  ],
-  "authors": [
-   "Dae Young Park",
-   "Kwang Hee Lee"
-  ],
-  "publisher": "IEEE",
-  "event": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  "publisher": "ACM",
+  "event": "SIGGRAPH '22: Special Interest Group on Computer Graphics and Interactive Techniques Conference"
  },
  "lpips": {
   "doi": "10.1109/CVPR.2018.00068",
@@ -263,6 +407,113 @@
   "publisher": "Springer International Publishing",
   "event": null
  },
+ "chen2017coherent": {
+  "doi": "10.1109/ICCV.2017.126",
+  "title": [
+   "Coherent Online Video Style Transfer"
+  ],
+  "container": [
+   "2017 IEEE International Conference on Computer Vision (ICCV)"
+  ],
+  "page": "1114-1123",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2017,
+    10
+   ]
+  ],
+  "authors": [
+   "Dongdong Chen",
+   "Jing Liao",
+   "Lu Yuan",
+   "Nenghai Yu",
+   "Gang Hua"
+  ],
+  "publisher": "IEEE",
+  "event": "2017 IEEE International Conference on Computer Vision (ICCV)"
+ },
+ "reconet": {
+  "doi": "10.1007/978-3-030-20876-9_40",
+  "title": [
+   "ReCoNet: Real-Time Coherent Video Style Transfer Network"
+  ],
+  "container": [
+   "Lecture Notes in Computer Science",
+   "Computer Vision – ACCV 2018"
+  ],
+  "page": "637-653",
+  "volume": null,
+  "issue": null,
+  "issued": [
+   [
+    2019
+   ]
+  ],
+  "authors": [
+   "Chang Gao",
+   "Derun Gu",
+   "Fangjun Zhang",
+   "Yizhou Yu"
+  ],
+  "publisher": "Springer International Publishing",
+  "event": null
+ },
+ "rerevst": {
+  "doi": "10.1109/TIP.2020.3024018",
+  "title": [
+   "Consistent Video Style Transfer via Relaxation and Regularization"
+  ],
+  "container": [
+   "IEEE Transactions on Image Processing"
+  ],
+  "page": "9125-9139",
+  "volume": "29",
+  "issue": null,
+  "issued": [
+   [
+    2020
+   ]
+  ],
+  "authors": [
+   "Wenjing Wang",
+   "Shuai Yang",
+   "Jizheng Xu",
+   "Jiaying Liu"
+  ],
+  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+  "event": null
+ },
+ "mccnet": {
+  "doi": "10.1609/aaai.v35i2.16208",
+  "title": [
+   "Arbitrary Video Style Transfer via Multi-Channel Correlation"
+  ],
+  "container": [
+   "Proceedings of the AAAI Conference on Artificial Intelligence"
+  ],
+  "page": "1210-1217",
+  "volume": "35",
+  "issue": "2",
+  "issued": [
+   [
+    2021,
+    5,
+    18
+   ]
+  ],
+  "authors": [
+   "Yingying Deng",
+   "Fan Tang",
+   "Weiming Dong",
+   "Haibin Huang",
+   "Chongyang Ma",
+   "Changsheng Xu"
+  ],
+  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
+  "event": null
+ },
  "raft": {
   "doi": "10.1007/978-3-030-58536-5_24",
   "title": [
@@ -317,225 +568,31 @@
   "publisher": "Springer International Publishing",
   "event": null
  },
- "cast": {
-  "doi": "10.1145/3528233.3530736",
+ "edsr": {
+  "doi": "10.1109/CVPRW.2017.151",
   "title": [
-   "Domain Enhanced Arbitrary Image Style Transfer via Contrastive Learning"
+   "Enhanced Deep Residual Networks for Single Image Super-Resolution"
   ],
   "container": [
-   "Special Interest Group on Computer Graphics and Interactive Techniques Conference Proceedings"
+   "2017 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)"
   ],
-  "page": "1-8",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2022,
-    8,
-    7
-   ]
-  ],
-  "authors": [
-   "Yuxin Zhang",
-   "Fan Tang",
-   "Weiming Dong",
-   "Haibin Huang",
-   "Chongyang Ma",
-   "Tong-Yee Lee",
-   "Changsheng Xu"
-  ],
-  "publisher": "ACM",
-  "event": "SIGGRAPH '22: Special Interest Group on Computer Graphics and Interactive Techniques Conference"
- },
- "rerevst": {
-  "doi": "10.1109/TIP.2020.3024018",
-  "title": [
-   "Consistent Video Style Transfer via Relaxation and Regularization"
-  ],
-  "container": [
-   "IEEE Transactions on Image Processing"
-  ],
-  "page": "9125-9139",
-  "volume": "29",
-  "issue": null,
-  "issued": [
-   [
-    2020
-   ]
-  ],
-  "authors": [
-   "Wenjing Wang",
-   "Shuai Yang",
-   "Jizheng Xu",
-   "Jiaying Liu"
-  ],
-  "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
-  "event": null
- },
- "mambair": {
-  "doi": "10.1007/978-3-031-72649-1_13",
-  "title": [
-   "MambaIR: A Simple Baseline for Image Restoration with State-Space Model"
-  ],
-  "container": [
-   "Lecture Notes in Computer Science",
-   "Computer Vision – ECCV 2024"
-  ],
-  "page": "222-241",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2024,
-    9,
-    30
-   ]
-  ],
-  "authors": [
-   "Hang Guo",
-   "Jinmin Li",
-   "Tao Dai",
-   "Zhihao Ouyang",
-   "Xudong Ren",
-   "Shu-Tao Xia"
-  ],
-  "publisher": "Springer Nature Switzerland",
-  "event": null
- },
- "styleid": {
-  "doi": "10.1109/CVPR52733.2024.00840",
-  "title": [
-   "Style Injection in Diffusion: A Training-Free Approach for Adapting Large-Scale Diffusion Models for Style Transfer"
-  ],
-  "container": [
-   "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
-  ],
-  "page": "8795-8805",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2024,
-    6,
-    16
-   ]
-  ],
-  "authors": [
-   "Jiwoo Chung",
-   "Sangeek Hyun",
-   "Jae-Pil Heo"
-  ],
-  "publisher": "IEEE",
-  "event": "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
- },
- "samam": {
-  "doi": "10.1109/CVPR52734.2025.02651",
-  "title": [
-   "SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer"
-  ],
-  "container": [
-   "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
-  ],
-  "page": "28468-28478",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2025,
-    6,
-    10
-   ]
-  ],
-  "authors": [
-   "Hongda Liu",
-   "Longguang Wang",
-   "Ye Zhang",
-   "Ziru Yu",
-   "Yulan Guo"
-  ],
-  "publisher": "IEEE",
-  "event": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
- },
- "mccnet": {
-  "doi": "10.1609/aaai.v35i2.16208",
-  "title": [
-   "Arbitrary Video Style Transfer via Multi-Channel Correlation"
-  ],
-  "container": [
-   "Proceedings of the AAAI Conference on Artificial Intelligence"
-  ],
-  "page": "1210-1217",
-  "volume": "35",
-  "issue": "2",
-  "issued": [
-   [
-    2021,
-    5,
-    18
-   ]
-  ],
-  "authors": [
-   "Yingying Deng",
-   "Fan Tang",
-   "Weiming Dong",
-   "Haibin Huang",
-   "Chongyang Ma",
-   "Changsheng Xu"
-  ],
-  "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)",
-  "event": null
- },
- "chen2017coherent": {
-  "doi": "10.1109/ICCV.2017.126",
-  "title": [
-   "Coherent Online Video Style Transfer"
-  ],
-  "container": [
-   "2017 IEEE International Conference on Computer Vision (ICCV)"
-  ],
-  "page": "1114-1123",
+  "page": "1132-1140",
   "volume": null,
   "issue": null,
   "issued": [
    [
     2017,
-    10
+    7
    ]
   ],
   "authors": [
-   "Dongdong Chen",
-   "Jing Liao",
-   "Lu Yuan",
-   "Nenghai Yu",
-   "Gang Hua"
+   "Bee Lim",
+   "Sanghyun Son",
+   "Heewon Kim",
+   "Seungjun Nah",
+   "Kyoung Mu Lee"
   ],
   "publisher": "IEEE",
-  "event": "2017 IEEE International Conference on Computer Vision (ICCV)"
- },
- "reconet": {
-  "doi": "10.1109/WACV45572.2020.9093466",
-  "title": [
-   "Self-Orthogonality Module: A Network Architecture Plug-in for Learning Orthogonal Filters"
-  ],
-  "container": [
-   "2020 IEEE Winter Conference on Applications of Computer Vision (WACV)"
-  ],
-  "page": "1044-1048",
-  "volume": null,
-  "issue": null,
-  "issued": [
-   [
-    2020,
-    3
-   ]
-  ],
-  "authors": [
-   "Ziming Zhang",
-   "Wenchi Ma",
-   "Yuanwei Wu",
-   "Guanghui Wang"
-  ],
-  "publisher": "IEEE",
-  "event": "2020 IEEE Winter Conference on Applications of Computer Vision (WACV)"
+  "event": "2017 IEEE Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)"
  }
 }

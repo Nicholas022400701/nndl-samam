@@ -5,7 +5,7 @@
 复现 CVPR 2025 论文 SaMam（Mamba 骨干任意风格迁移，作者 README 自称 Highlight，PDF 无此词），做两类创新：组件贡献分析（消融 + ERF/风格注入分析）；另一应用（视频风格迁移时序一致性）+ 线性复杂度主张的分辨率扩展基准。
 
 ## 1. 已核实事实（上游 github.com/Chernobyllight/SaMam @ b0911ac655c208e8bcedff8d5a5c4e335c0f6577）
-- 论文：CVPR 2025 pp. 28468–28478，DOI 10.1109/CVPR52734.2025.02651，arXiv 2503.15934。协议/数字见 paper/paper_facts.md（GitHub 有）。Table 1：SaMam LPIPS 0.3884 / FID 17.946 / ArtFID 26.305 / CFSD 0.2703 / 77.1 GMACs / 0.034 s / 18.50 M（512²，RTX 3090）；StyTr² 0.4992 / 25.204 / 39.285 / 0.4226 / 1283.5 G / 0.385 s / 35.39 M；AdaIN 不在任何定量表。
+- 论文：CVPR 2025 pp. 28468–28478，DOI 10.1109/CVPR52734.2025.02651。协议/数字见 paper/paper_facts.md（GitHub 有）。Table 1：SaMam LPIPS 0.3884 / FID 17.946 / ArtFID 26.305 / CFSD 0.2703 / 77.1 GMACs / 0.034 s / 18.50 M（512²，RTX 3090）；StyTr² 0.4992 / 25.204 / 39.285 / 0.4226 / 1283.5 G / 0.385 s / 35.39 M；AdaIN 不在任何定量表。
 - 代码：torch 2.3.0/lightning 2.3.0；训练默认 200k iters、batch 8、lr 1e-4、content/style 7、λ1 70、λ2 1、embed 256、patch 8、d_state 16；`--if-identity-loss` 从未被读取；`--checkpoint` 不恢复优化器。论文 vs 代码 5 处不一致（损失权重、迭代数、裁剪、patch 记号、硬件）→ 短程训练按代码默认，报告单开"协议差异"节。
 - Kaggle 镜像 torch 2.10.0+cu128 / py3.12 / T4×2（15 GB each）。**mamba-ssm 2.3.2.post1 + causal-conv1d 1.7.0 官方 wheel（cu12torch2.10cxx11abiTRUE-cp312）32 s 装好**；selective_scan CUDA vs 纯 torch maxAbs 4.6e-5、80× 快；x4 纯 torch 640² OOM → 全队默认 mamba 路径。
 - 资产 dataset：oppenheimersith/st-assets（x8/x4 权重、vgg_normalised、art_inception.pth；x4 ckpt 是 style_weight 10 / batch 4 / 400k / 2 GPU 训的）；oppenheimersith/st-baselines（AdaIN、StyTR²、RAFT-Large）。数据：steubk/wikiart、awsaf49/coco-2017-dataset、lennelenne/davis2017；B 的子集 st-r2-data-01 输出 data512.tar 2.18 GB（10k+10k，512²）。
