@@ -1,6 +1,6 @@
 # Paper build report
 
-Built 2026-11-03 08:11 UTC from source commit `9f74a3c` (run 41601184867) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
+Built 2026-11-03 08:56 UTC from source commit `2dfb298` (run 41606668666) with XeLaTeX; PDFs in this directory are overwritten by every build and are not hand-edited.
 
 | document | pages | limit | Overfull | Underfull | LaTeX errors | \todo | missing figures | widow lines? |
 |---|---|---|---|---|---|---|---|---|
@@ -15,7 +15,7 @@ Static checks (paper/verify/check_tex.py):
 [progress/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2240
   environments: all paired
   cite keys used: 32; missing in refs.bib: none
-  labels: 14; refs: 14; undefined refs: none; unused labels: none
+  labels: 16; refs: 16; undefined refs: none; unused labels: none
   \todo count: 2; \pv count: 32; figfiles: ['../figs/method_overview.pdf', '../figs/r2_loss_curves.pdf']
 [final/main.tex] brace depth at end = -1 FIRST NEGATIVE at char 2137
   environments: all paired
