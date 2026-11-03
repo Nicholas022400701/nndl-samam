@@ -18752,7 +18752,7 @@ L 250.494688 376.869773
 " style="fill: none; stroke: #d62728; stroke-width: 1.1; stroke-linecap: square"/>
    </g>
    <g id="text_50">
-    <!-- (e) no identity (collapses) -->
+    <!-- (e) no identity (constant) -->
     <g transform="translate(256.094688 379.319773) scale(0.07 -0.07)">
      <use xlink:href="#ArialMT-b"/>
      <use xlink:href="#ArialMT-48" transform="translate(33.296875 0)"/>
@@ -18773,14 +18773,13 @@ L 250.494688 376.869773
      <use xlink:href="#ArialMT-b" transform="translate(633.59375 0)"/>
      <use xlink:href="#ArialMT-46" transform="translate(666.890625 0)"/>
      <use xlink:href="#ArialMT-52" transform="translate(716.890625 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(772.5 0)"/>
-     <use xlink:href="#ArialMT-4f" transform="translate(794.71875 0)"/>
-     <use xlink:href="#ArialMT-44" transform="translate(816.9375 0)"/>
-     <use xlink:href="#ArialMT-53" transform="translate(872.546875 0)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(928.15625 0)"/>
-     <use xlink:href="#ArialMT-48" transform="translate(978.15625 0)"/>
-     <use xlink:href="#ArialMT-56" transform="translate(1033.765625 0)"/>
-     <use xlink:href="#ArialMT-c" transform="translate(1083.765625 0)"/>
+     <use xlink:href="#ArialMT-51" transform="translate(772.5 0)"/>
+     <use xlink:href="#ArialMT-56" transform="translate(828.109 0)"/>
+     <use xlink:href="#ArialMT-57" transform="translate(878.109 0)"/>
+     <use xlink:href="#ArialMT-44" transform="translate(905.891 0)"/>
+     <use xlink:href="#ArialMT-51" transform="translate(961.5 0)"/>
+     <use xlink:href="#ArialMT-57" transform="translate(1017.11 0)"/>
+     <use xlink:href="#ArialMT-c" transform="translate(1044.89 0)"/>
     </g>
    </g>
    <g id="line2d_196">
