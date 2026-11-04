@@ -25,11 +25,11 @@ ablation markers (B, train/lab/variants.py @ this repo): (a) raster_order replac
   (e) identity terms off / (e') identity terms off after N steps (train_job -​-identity, -​-identity-off-step)
 -->
 <rect x="0" y="0" width="1600" height="770" fill="#fff"/>
-<rect x="20.0" y="86.0" width="105.0" height="70.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<rect x="20.0" y="86.0" width="105.0" height="70.0" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
 <text x="63.9" y="113.5" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:normal;font-style:italic;">I</text>
 <text x="71.4" y="121.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:19.44px;font-weight:normal;font-style:italic;">c</text>
 <text x="72.5" y="144.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">content</text>
-<rect x="20.0" y="236.0" width="105.0" height="70.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<rect x="20.0" y="236.0" width="105.0" height="70.0" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
 <text x="63.9" y="263.5" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:normal;font-style:italic;">I</text>
 <text x="71.4" y="271.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:19.44px;font-weight:normal;font-style:italic;">s</text>
 <text x="72.5" y="294.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">style</text>
@@ -37,46 +37,46 @@ ablation markers (B, train/lab/variants.py @ this repo): (a) raster_order replac
 <polygon points="150.0,121.0 136.0,114.7 136.0,127.3" fill="#000"/>
 <polyline points="125.0,271.0 150.0,271.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="150.0,271.0 136.0,264.7 136.0,277.3" fill="#000"/>
-<rect x="150.0" y="50.0" width="500.0" height="110.0" rx="12" fill="#fff" stroke="#000" stroke-width="2.2" stroke-dasharray="12,7"/>
-<text x="162.0" y="80.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Content Mamba Encoder</text>
-<rect x="165.0" y="92.0" width="190.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="260.0" y="115.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Patch Embed</text>
-<text x="260.0" y="146.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">p×p, stride p</text>
-<circle cx="355.0" cy="154.0" r="17.5" fill="#000"/>
+<rect x="150.0" y="50.0" width="500.0" height="116.0" rx="12" fill="#fff" stroke="#1D4ED8" stroke-width="2.2" stroke-dasharray="12,7"/>
+<text x="162.0" y="80.0" text-anchor="start" fill="#1D4ED8" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Content Mamba Encoder</text>
+<rect x="165.0" y="88.0" width="190.0" height="72.0" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="260.0" y="114.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Patch Embed</text>
+<text x="260.0" y="150.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">p×p, stride p</text>
+<circle cx="355.0" cy="160.0" r="17.5" fill="#000"/>
 <text x="355.0" y="163.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">d</text>
 <polyline points="355.0,123.0 385.0,123.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="385.0,123.0 371.0,116.7 371.0,129.3" fill="#000"/>
-<rect x="385.0" y="92.0" width="130.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="450.0" y="115.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">VSSM ×2</text>
-<text x="450.0" y="146.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">SS2D</text>
-<circle cx="515.0" cy="154.0" r="17.5" fill="#000"/>
+<rect x="385.0" y="88.0" width="130.0" height="72.0" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="450.0" y="114.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">VSSM ×2</text>
+<text x="450.0" y="150.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">SS2D</text>
+<circle cx="515.0" cy="160.0" r="17.5" fill="#000"/>
 <text x="515.0" y="163.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">a</text>
 <polyline points="515.0,123.0 545.0,123.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="545.0,123.0 531.0,116.7 531.0,129.3" fill="#000"/>
-<rect x="545.0" y="92.0" width="90.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="590.0" y="131.1" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
-<circle cx="635.0" cy="154.0" r="17.5" fill="#000"/>
+<rect x="545.0" y="88.0" width="90.0" height="72.0" rx="8" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5"/>
+<text x="590.0" y="133.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
+<circle cx="635.0" cy="160.0" r="17.5" fill="#000"/>
 <text x="635.0" y="163.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">b</text>
-<rect x="150.0" y="200.0" width="500.0" height="110.0" rx="12" fill="#fff" stroke="#000" stroke-width="2.2" stroke-dasharray="12,7"/>
-<text x="162.0" y="230.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Style Mamba Encoder</text>
+<rect x="150.0" y="200.0" width="500.0" height="116.0" rx="12" fill="#fff" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="12,7"/>
+<text x="162.0" y="230.0" text-anchor="start" fill="#EA580C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Style Mamba Encoder</text>
 <text x="638.0" y="230.0" text-anchor="end" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">(same layout)</text>
-<rect x="165.0" y="242.0" width="190.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="260.0" y="265.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Patch Embed</text>
-<text x="260.0" y="296.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">p×p, stride p</text>
-<circle cx="355.0" cy="304.0" r="17.5" fill="#000"/>
+<rect x="165.0" y="238.0" width="190.0" height="72.0" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+<text x="260.0" y="264.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Patch Embed</text>
+<text x="260.0" y="300.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">p×p, stride p</text>
+<circle cx="355.0" cy="310.0" r="17.5" fill="#000"/>
 <text x="355.0" y="313.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">d</text>
 <polyline points="355.0,273.0 385.0,273.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="385.0,273.0 371.0,266.7 371.0,279.3" fill="#000"/>
-<rect x="385.0" y="242.0" width="130.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="450.0" y="265.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">VSSM ×2</text>
-<text x="450.0" y="296.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">SS2D</text>
-<circle cx="515.0" cy="304.0" r="17.5" fill="#000"/>
+<rect x="385.0" y="238.0" width="130.0" height="72.0" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+<text x="450.0" y="264.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">VSSM ×2</text>
+<text x="450.0" y="300.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">SS2D</text>
+<circle cx="515.0" cy="310.0" r="17.5" fill="#000"/>
 <text x="515.0" y="313.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">a</text>
 <polyline points="515.0,273.0 545.0,273.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="545.0,273.0 531.0,266.7 531.0,279.3" fill="#000"/>
-<rect x="545.0" y="242.0" width="90.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="590.0" y="281.1" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
-<circle cx="635.0" cy="304.0" r="17.5" fill="#000"/>
+<rect x="545.0" y="238.0" width="90.0" height="72.0" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+<text x="590.0" y="283.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
+<circle cx="635.0" cy="310.0" r="17.5" fill="#000"/>
 <text x="635.0" y="313.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">b</text>
 <polyline points="650.0,123.0 690.0,123.0 690.0,153.0 750.0,153.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="750.0,153.0 736.0,146.7 736.0,159.3" fill="#000"/>
@@ -86,276 +86,276 @@ ablation markers (B, train/lab/variants.py @ this repo): (a) raster_order replac
 <polygon points="750.0,271.0 736.0,264.7 736.0,277.3" fill="#000"/>
 <text x="677.2" y="258.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
 <text x="693.8" y="265.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
-<rect x="720.0" y="50.0" width="400.0" height="265.0" rx="12" fill="#fff" stroke="#000" stroke-width="2.2" stroke-dasharray="12,7"/>
-<text x="732.0" y="80.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Style-aware Mamba Decoder</text>
-<rect x="735.0" y="90.0" width="370.0" height="117.0" rx="10" fill="#f3f3f3" stroke="#000" stroke-width="1.8"/>
-<text x="747.0" y="116.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSG ×2</text>
-<rect x="750.0" y="122.0" width="200.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="850.0" y="145.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSM ×2</text>
-<text x="850.0" y="176.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">see below</text>
-<circle cx="750.0" cy="184.0" r="17.5" fill="#000"/>
+<rect x="720.0" y="50.0" width="400.0" height="270.0" rx="12" fill="#fff" stroke="#4B5563" stroke-width="2.2" stroke-dasharray="12,7"/>
+<text x="732.0" y="80.0" text-anchor="start" fill="#374151" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Style-aware Mamba Decoder</text>
+<rect x="735.0" y="90.0" width="370.0" height="110.0" rx="10" fill="#FAFAFA" stroke="#9CA3AF" stroke-width="1.8"/>
+<text x="747.0" y="116.0" text-anchor="start" fill="#374151" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSG ×2</text>
+<rect x="750.0" y="118.0" width="200.0" height="72.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
+<text x="850.0" y="144.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSM ×2</text>
+<text x="850.0" y="180.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">see below</text>
+<circle cx="750.0" cy="190.0" r="17.5" fill="#000"/>
 <text x="750.0" y="193.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">c</text>
-<circle cx="950.0" cy="184.0" r="17.5" fill="#000"/>
+<circle cx="950.0" cy="190.0" r="17.5" fill="#000"/>
 <text x="950.0" y="193.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">a</text>
 <polyline points="950.0,153.0 1000.0,153.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1000.0,153.0 986.0,146.7 986.0,159.3" fill="#000"/>
-<rect x="1000.0" y="122.0" width="90.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="1045.0" y="161.1" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
-<circle cx="1090.0" cy="184.0" r="17.5" fill="#000"/>
+<rect x="1000.0" y="118.0" width="90.0" height="72.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
+<text x="1045.0" y="163.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">LoE</text>
+<circle cx="1090.0" cy="190.0" r="17.5" fill="#000"/>
 <text x="1090.0" y="193.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">b</text>
-<rect x="750.0" y="240.0" width="200.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="850.0" y="263.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Embedder</text>
-<text x="811.5" y="294.7" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
-<text x="828.1" y="301.7" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
-<text x="837.1" y="294.7" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;"> → </text>
-<text x="876.0" y="294.7" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
-<polyline points="850.0,240.0 850.0,186.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="850.0,186.0 843.7,200.0 856.3,200.0" fill="#c0392b"/>
-<text x="862.0" y="229.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
-<text x="874.5" y="229.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">: 4 injection points</text>
+<rect x="750.0" y="238.0" width="200.0" height="72.0" rx="8" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+<text x="850.0" y="264.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Embedder</text>
+<text x="811.5" y="300.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
+<text x="828.1" y="307.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
+<text x="837.1" y="300.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;"> → </text>
+<text x="876.0" y="300.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
+<polyline points="850.0,238.0 850.0,192.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="850.0,192.0 843.7,206.0 856.3,206.0" fill="#C2410C"/>
+<text x="862.0" y="226.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
+<text x="874.5" y="226.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">: 4 injection points</text>
 <polyline points="1105.0,153.0 1150.0,153.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1150.0,153.0 1136.0,146.7 1136.0,159.3" fill="#000"/>
-<rect x="1150.0" y="122.0" width="160.0" height="62.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="1230.0" y="145.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Decoder</text>
-<text x="1230.0" y="176.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">↑p, conv</text>
-<circle cx="1310.0" cy="184.0" r="17.5" fill="#000"/>
+<rect x="1150.0" y="118.0" width="160.0" height="72.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
+<text x="1230.0" y="144.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Decoder</text>
+<text x="1230.0" y="180.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">↑p, conv</text>
+<circle cx="1310.0" cy="190.0" r="17.5" fill="#000"/>
 <text x="1310.0" y="193.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">d</text>
 <polyline points="1310.0,153.0 1335.0,153.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1335.0,153.0 1321.0,146.7 1321.0,159.3" fill="#000"/>
-<rect x="1335.0" y="118.0" width="95.0" height="70.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<rect x="1335.0" y="118.0" width="95.0" height="70.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
 <text x="1369.0" y="145.5" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:normal;font-style:italic;">I</text>
 <text x="1376.5" y="153.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:19.44px;font-weight:normal;font-style:italic;">cs</text>
 <text x="1382.5" y="176.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">output</text>
 <text x="1520.0" y="62.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">Scan order</text>
-<text x="1520.0" y="94.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">zigzag</text>
-<rect x="1470.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<polyline points="1476.0,110.0 1488.0,110.0 1500.0,110.0 1512.0,110.0 1512.0,122.0 1500.0,122.0 1488.0,122.0 1476.0,122.0 1476.0,134.0 1488.0,134.0 1500.0,134.0 1512.0,134.0 1512.0,146.0 1500.0,146.0 1488.0,146.0 1476.0,146.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="1476.0,146.0 1485.0,150.1 1485.0,141.9" fill="#000"/>
-<rect x="1530.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<polyline points="1572.0,146.0 1560.0,146.0 1548.0,146.0 1536.0,146.0 1536.0,134.0 1548.0,134.0 1560.0,134.0 1572.0,134.0 1572.0,122.0 1560.0,122.0 1548.0,122.0 1536.0,122.0 1536.0,110.0 1548.0,110.0 1560.0,110.0 1572.0,110.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="1572.0,110.0 1563.0,106.0 1563.0,114.0" fill="#000"/>
-<rect x="1470.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<polyline points="1512.0,170.0 1512.0,182.0 1512.0,194.0 1512.0,206.0 1500.0,206.0 1500.0,194.0 1500.0,182.0 1500.0,170.0 1488.0,170.0 1488.0,182.0 1488.0,194.0 1488.0,206.0 1476.0,206.0 1476.0,194.0 1476.0,182.0 1476.0,170.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="1476.0,170.0 1472.0,179.0 1480.0,179.0" fill="#000"/>
-<rect x="1530.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<polyline points="1536.0,206.0 1536.0,194.0 1536.0,182.0 1536.0,170.0 1548.0,170.0 1548.0,182.0 1548.0,194.0 1548.0,206.0 1560.0,206.0 1560.0,194.0 1560.0,182.0 1560.0,170.0 1572.0,170.0 1572.0,182.0 1572.0,194.0 1572.0,206.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
-<polygon points="1572.0,206.0 1576.0,197.0 1568.0,197.0" fill="#000"/>
-<text x="1520.0" y="245.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">raster (a)</text>
-<rect x="1470.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1470.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1482.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1494.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1506.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<line x1="1476.0" y1="261.0" x2="1488.0" y2="261.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1488.0" y1="261.0" x2="1500.0" y2="261.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1500.0" y1="261.0" x2="1512.0" y2="261.0" stroke="#000" stroke-width="2.2"/>
+<text x="1520.0" y="94.0" text-anchor="middle" fill="#1D4ED8" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">zigzag</text>
+<rect x="1470.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<polyline points="1476.0,110.0 1488.0,110.0 1500.0,110.0 1512.0,110.0 1512.0,122.0 1500.0,122.0 1488.0,122.0 1476.0,122.0 1476.0,134.0 1488.0,134.0 1500.0,134.0 1512.0,134.0 1512.0,146.0 1500.0,146.0 1488.0,146.0 1476.0,146.0" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1476.0,146.0 1485.0,150.1 1485.0,141.9" fill="#1D4ED8"/>
+<rect x="1530.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="104.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="116.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="128.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="140.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<polyline points="1572.0,146.0 1560.0,146.0 1548.0,146.0 1536.0,146.0 1536.0,134.0 1548.0,134.0 1560.0,134.0 1572.0,134.0 1572.0,122.0 1560.0,122.0 1548.0,122.0 1536.0,122.0 1536.0,110.0 1548.0,110.0 1560.0,110.0 1572.0,110.0" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1572.0,110.0 1563.0,106.0 1563.0,114.0" fill="#1D4ED8"/>
+<rect x="1470.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<polyline points="1512.0,170.0 1512.0,182.0 1512.0,194.0 1512.0,206.0 1500.0,206.0 1500.0,194.0 1500.0,182.0 1500.0,170.0 1488.0,170.0 1488.0,182.0 1488.0,194.0 1488.0,206.0 1476.0,206.0 1476.0,194.0 1476.0,182.0 1476.0,170.0" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1476.0,170.0 1472.0,179.0 1480.0,179.0" fill="#1D4ED8"/>
+<rect x="1530.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="164.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="176.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="188.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="200.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<polyline points="1536.0,206.0 1536.0,194.0 1536.0,182.0 1536.0,170.0 1548.0,170.0 1548.0,182.0 1548.0,194.0 1548.0,206.0 1560.0,206.0 1560.0,194.0 1560.0,182.0 1560.0,170.0 1572.0,170.0 1572.0,182.0 1572.0,194.0 1572.0,206.0" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+<polygon points="1572.0,206.0 1576.0,197.0 1568.0,197.0" fill="#1D4ED8"/>
+<text x="1520.0" y="245.0" text-anchor="middle" fill="#6B7280" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">raster (a)</text>
+<rect x="1470.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1470.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1482.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1494.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1506.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<line x1="1476.0" y1="261.0" x2="1488.0" y2="261.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1488.0" y1="261.0" x2="1500.0" y2="261.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1500.0" y1="261.0" x2="1512.0" y2="261.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1512.0" y1="261.0" x2="1476.0" y2="273.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1476.0" y1="273.0" x2="1488.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1488.0" y1="273.0" x2="1500.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1500.0" y1="273.0" x2="1512.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
+<line x1="1476.0" y1="273.0" x2="1488.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1488.0" y1="273.0" x2="1500.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1500.0" y1="273.0" x2="1512.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1512.0" y1="273.0" x2="1476.0" y2="285.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1476.0" y1="285.0" x2="1488.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1488.0" y1="285.0" x2="1500.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1500.0" y1="285.0" x2="1512.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
+<line x1="1476.0" y1="285.0" x2="1488.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1488.0" y1="285.0" x2="1500.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1500.0" y1="285.0" x2="1512.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1512.0" y1="285.0" x2="1476.0" y2="297.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1476.0" y1="297.0" x2="1488.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1488.0" y1="297.0" x2="1500.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1500.0" y1="297.0" x2="1512.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
-<polygon points="1512.0,297.0 1503.0,292.9 1503.0,301.1" fill="#000"/>
-<rect x="1530.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1530.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1542.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1554.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<rect x="1566.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#000" stroke-width="0.8"/>
-<line x1="1536.0" y1="261.0" x2="1536.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1536.0" y1="273.0" x2="1536.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1536.0" y1="285.0" x2="1536.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
+<line x1="1476.0" y1="297.0" x2="1488.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1488.0" y1="297.0" x2="1500.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1500.0" y1="297.0" x2="1512.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
+<polygon points="1512.0,297.0 1503.0,292.9 1503.0,301.1" fill="#6B7280"/>
+<rect x="1530.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="255.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="267.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="279.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1530.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1542.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1554.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<rect x="1566.0" y="291.0" width="12.0" height="12.0" rx="0" fill="#fff" stroke="#9CA3AF" stroke-width="0.8"/>
+<line x1="1536.0" y1="261.0" x2="1536.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1536.0" y1="273.0" x2="1536.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1536.0" y1="285.0" x2="1536.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1536.0" y1="297.0" x2="1548.0" y2="261.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1548.0" y1="261.0" x2="1548.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1548.0" y1="273.0" x2="1548.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1548.0" y1="285.0" x2="1548.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
+<line x1="1548.0" y1="261.0" x2="1548.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1548.0" y1="273.0" x2="1548.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1548.0" y1="285.0" x2="1548.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1548.0" y1="297.0" x2="1560.0" y2="261.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1560.0" y1="261.0" x2="1560.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1560.0" y1="273.0" x2="1560.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1560.0" y1="285.0" x2="1560.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
+<line x1="1560.0" y1="261.0" x2="1560.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1560.0" y1="273.0" x2="1560.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1560.0" y1="285.0" x2="1560.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
 <line x1="1560.0" y1="297.0" x2="1572.0" y2="261.0" stroke="#666" stroke-width="1.2" stroke-dasharray="3,3"/>
-<line x1="1572.0" y1="261.0" x2="1572.0" y2="273.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1572.0" y1="273.0" x2="1572.0" y2="285.0" stroke="#000" stroke-width="2.2"/>
-<line x1="1572.0" y1="285.0" x2="1572.0" y2="297.0" stroke="#000" stroke-width="2.2"/>
-<polygon points="1572.0,297.0 1576.0,288.0 1568.0,288.0" fill="#000"/>
-<rect x="30.0" y="375.0" width="1250.0" height="347.0" rx="12" fill="#fff" stroke="#000" stroke-width="2.2" stroke-dasharray="12,7"/>
-<text x="45.0" y="405.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSM (one block)</text>
-<line x1="55.0" y1="435.0" x2="1255.0" y2="435.0" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6"/>
-<text x="936.8" y="427.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">style code </text>
-<text x="1056.3" y="427.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
-<text x="1068.8" y="427.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;"> = Embedder(</text>
-<text x="1221.0" y="427.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
-<text x="1237.7" y="434.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
-<text x="1246.7" y="427.0" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">)</text>
+<line x1="1572.0" y1="261.0" x2="1572.0" y2="273.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1572.0" y1="273.0" x2="1572.0" y2="285.0" stroke="#6B7280" stroke-width="2.2"/>
+<line x1="1572.0" y1="285.0" x2="1572.0" y2="297.0" stroke="#6B7280" stroke-width="2.2"/>
+<polygon points="1572.0,297.0 1576.0,288.0 1568.0,288.0" fill="#6B7280"/>
+<rect x="30.0" y="375.0" width="1250.0" height="347.0" rx="12" fill="#fff" stroke="#4B5563" stroke-width="2.2" stroke-dasharray="12,7"/>
+<text x="45.0" y="405.0" text-anchor="start" fill="#374151" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAVSSM (one block)</text>
+<line x1="55.0" y1="435.0" x2="1255.0" y2="435.0" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6"/>
+<text x="936.8" y="427.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">style code </text>
+<text x="1056.3" y="427.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">z</text>
+<text x="1068.8" y="427.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;"> = Embedder(</text>
+<text x="1221.0" y="427.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
+<text x="1237.7" y="434.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
+<text x="1246.7" y="427.0" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">)</text>
 <text x="97.2" y="586.5" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">E</text>
 <text x="113.8" y="593.5" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">c</text>
 <polyline points="135.0,577.5 160.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="160.0,577.5 146.0,571.2 146.0,583.8" fill="#000"/>
-<rect x="160.0" y="545.0" width="100.0" height="65.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="210.0" y="585.6" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAIN</text>
-<circle cx="260.0" cy="610.0" r="17.5" fill="#000"/>
+<rect x="160.0" y="541.0" width="100.0" height="74.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+<text x="210.0" y="587.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAIN</text>
+<circle cx="260.0" cy="615.0" r="17.5" fill="#000"/>
 <text x="260.0" y="619.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">c</text>
 <polyline points="260.0,577.5 290.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="290.0,577.5 276.0,571.2 276.0,583.8" fill="#000"/>
-<rect x="290.0" y="545.0" width="120.0" height="65.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="350.0" y="570.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Linear</text>
-<text x="313.2" y="601.2" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">C → E</text>
+<rect x="290.0" y="541.0" width="120.0" height="74.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
+<text x="350.0" y="568.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Linear</text>
+<text x="313.2" y="605.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">C → E</text>
 <polyline points="410.0,577.5 440.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="440.0,577.5 426.0,571.2 426.0,583.8" fill="#000"/>
-<rect x="440.0" y="545.0" width="120.0" height="65.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="500.0" y="570.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SConv</text>
-<text x="500.0" y="601.2" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">+ SiLU</text>
+<rect x="440.0" y="541.0" width="120.0" height="74.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+<text x="500.0" y="568.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SConv</text>
+<text x="500.0" y="605.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">+ SiLU</text>
 <polyline points="560.0,577.5 590.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="590.0,577.5 576.0,571.2 576.0,583.8" fill="#000"/>
-<rect x="608.0" y="502.0" width="175.0" height="90.0" rx="8" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<rect x="602.0" y="508.0" width="175.0" height="90.0" rx="8" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<rect x="596.0" y="514.0" width="175.0" height="90.0" rx="8" fill="#fff" stroke="#000" stroke-width="1.8"/>
-<rect x="590.0" y="520.0" width="175.0" height="90.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="677.5" y="541.9" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">S7 block</text>
-<text x="677.5" y="573.1" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">4 scan paths</text>
-<text x="600.4" y="604.4" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">B, C, Δ from </text>
-<text x="742.1" y="604.4" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">x</text>
-<circle cx="763.0" cy="522.0" r="17.5" fill="#000"/>
+<rect x="608.0" y="498.0" width="175.0" height="98.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="1.8"/>
+<rect x="602.0" y="504.0" width="175.0" height="98.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="1.8"/>
+<rect x="596.0" y="510.0" width="175.0" height="98.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="1.8"/>
+<rect x="590.0" y="516.0" width="175.0" height="98.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+<text x="677.5" y="543.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">S7 block</text>
+<text x="677.5" y="576.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">4 scan paths</text>
+<text x="600.4" y="607.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">B, C, Δ from </text>
+<text x="742.1" y="607.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">x</text>
+<circle cx="763.0" cy="518.0" r="17.5" fill="#000"/>
 <text x="763.0" y="531.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">a</text>
 <polyline points="765.0,577.5 795.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="795.0,577.5 781.0,571.2 781.0,583.8" fill="#000"/>
-<circle cx="815" cy="577.5" r="20" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<circle cx="815" cy="577.5" r="20" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
 <text x="815.0" y="586.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Σ</text>
 <polyline points="835.0,577.5 865.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="865.0,577.5 851.0,571.2 851.0,583.8" fill="#000"/>
-<rect x="865.0" y="545.0" width="100.0" height="65.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="915.0" y="585.6" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAIN</text>
-<circle cx="965.0" cy="610.0" r="17.5" fill="#000"/>
+<rect x="865.0" y="541.0" width="100.0" height="74.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+<text x="915.0" y="587.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SAIN</text>
+<circle cx="965.0" cy="615.0" r="17.5" fill="#000"/>
 <text x="965.0" y="619.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">c</text>
 <polyline points="965.0,577.5 995.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="995.0,577.5 981.0,571.2 981.0,583.8" fill="#000"/>
-<rect x="995.0" y="545.0" width="120.0" height="65.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="1055.0" y="570.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Linear</text>
-<text x="1018.2" y="601.2" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">E → C</text>
+<rect x="995.0" y="541.0" width="120.0" height="74.0" rx="8" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
+<text x="1055.0" y="568.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Linear</text>
+<text x="1018.2" y="605.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">E → C</text>
 <polyline points="1115.0,577.5 1145.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1145.0,577.5 1131.0,571.2 1131.0,583.8" fill="#000"/>
-<circle cx="1165.0" cy="577.5" r="20.0" fill="#fff" stroke="#000" stroke-width="2.5"/>
+<circle cx="1165.0" cy="577.5" r="20.0" fill="#F3F4F6" stroke="#4B5563" stroke-width="2.5"/>
 <line x1="1154.0" y1="577.5" x2="1176.0" y2="577.5" stroke="#000" stroke-width="2.5"/>
 <line x1="1165.0" y1="566.5" x2="1165.0" y2="588.5" stroke="#000" stroke-width="2.5"/>
 <polyline points="1185.0,577.5 1225.0,577.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1225.0,577.5 1211.0,571.2 1211.0,583.8" fill="#000"/>
 <text x="1232.0" y="586.5" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">out</text>
-<polyline points="210.0,435.0 210.0,545.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="210.0,545.0 216.3,531.0 203.7,531.0" fill="#c0392b"/>
-<text x="218.0" y="500.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">γ, β</text>
-<polyline points="500.0,435.0 500.0,545.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="500.0,545.0 506.3,531.0 493.7,531.0" fill="#c0392b"/>
-<text x="508.0" y="500.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">dw kernel</text>
-<polyline points="695.0,435.0 695.0,502.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="695.0,502.0 701.3,488.0 688.7,488.0" fill="#c0392b"/>
-<text x="703.0" y="480.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">A, D</text>
-<polyline points="915.0,435.0 915.0,545.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="915.0,545.0 921.3,531.0 908.7,531.0" fill="#c0392b"/>
-<text x="923.0" y="500.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">γ, β</text>
+<polyline points="210.0,435.0 210.0,541.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="210.0,541.0 216.3,527.0 203.7,527.0" fill="#C2410C"/>
+<text x="218.0" y="500.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">γ, β</text>
+<polyline points="500.0,435.0 500.0,541.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="500.0,541.0 506.3,527.0 493.7,527.0" fill="#C2410C"/>
+<text x="508.0" y="492.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">dw kernel</text>
+<polyline points="695.0,435.0 695.0,498.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="695.0,498.0 701.3,484.0 688.7,484.0" fill="#C2410C"/>
+<text x="703.0" y="476.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">A, D</text>
+<polyline points="915.0,435.0 915.0,541.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="915.0,541.0 921.3,527.0 908.7,527.0" fill="#C2410C"/>
+<text x="923.0" y="500.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">γ, β</text>
 <circle cx="147" cy="577.5" r="4.5" fill="#000"/>
-<polyline points="147.0,577.5 147.0,634.0 350.0,634.0 350.0,648.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-<polygon points="350.0,648.0 356.3,634.0 343.7,634.0" fill="#000"/>
-<rect x="270.0" y="648.0" width="160.0" height="60.0" rx="8" fill="#fff" stroke="#000" stroke-width="2.5"/>
-<text x="350.0" y="670.5" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SCM</text>
-<text x="350.0" y="701.7" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">channel gate</text>
-<polyline points="55.0,435.0 55.0,678.0 270.0,678.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="270.0,678.0 256.0,671.7 256.0,684.3" fill="#c0392b"/>
-<text x="63.0" y="668.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">coefficients</text>
+<polyline points="147.0,577.5 147.0,634.0 350.0,634.0 350.0,645.0" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+<polygon points="350.0,645.0 356.3,631.0 343.7,631.0" fill="#000"/>
+<rect x="270.0" y="645.0" width="160.0" height="68.0" rx="8" fill="#FED7AA" stroke="#C2410C" stroke-width="2.5"/>
+<text x="350.0" y="670.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">SCM</text>
+<text x="350.0" y="704.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">channel gate</text>
+<polyline points="55.0,435.0 55.0,678.0 270.0,678.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="270.0,678.0 256.0,671.7 256.0,684.3" fill="#C2410C"/>
+<text x="63.0" y="668.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">coefficients</text>
 <polyline points="430.0,678.0 1165.0,678.0 1165.0,597.5" fill="none" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
 <polygon points="1165.0,597.5 1158.7,611.5 1171.3,611.5" fill="#000"/>
 <polyline points="1382.0,188.0 1382.0,373.0" fill="none" stroke="#000" stroke-width="2.5" stroke-dasharray="5,5" stroke-linejoin="round"/>
 <polygon points="1382.0,373.0 1388.3,359.0 1375.7,359.0" fill="#000"/>
-<rect x="1300.0" y="375.0" width="275.0" height="347.0" rx="12" fill="#fff" stroke="#000" stroke-width="2.2" stroke-dasharray="12,7"/>
+<rect x="1300.0" y="375.0" width="275.0" height="347.0" rx="12" fill="#fff" stroke="#374151" stroke-width="2.2" stroke-dasharray="12,7"/>
 <circle cx="1573.0" cy="377.0" r="17.5" fill="#000"/>
 <text x="1573.0" y="386.0" text-anchor="middle" fill="#fff" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:bold;">e</text>
-<text x="1437.5" y="415.0" text-anchor="middle" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Loss (VGG-19)</text>
+<text x="1437.5" y="415.0" text-anchor="middle" fill="#374151" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:27px;font-weight:bold;">Loss (VGG-19)</text>
 <text x="1316.0" y="467.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">L</text>
 <text x="1329.9" y="467.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;"> = </text>
 <text x="1358.4" y="467.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;font-style:italic;">L</text>
@@ -395,7 +395,7 @@ ablation markers (B, train/lab/variants.py @ this repo): (a) raster_order replac
 <text x="1434.0" y="664.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:18px;font-weight:normal;font-style:italic;">s</text>
 <text x="1443.0" y="657.0" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">)</text>
 <text x="30.0" y="752.0" text-anchor="start" fill="#000" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">Ablations:  (a) zigzag → raster   (b) LoE removed   (c) SAIN → IN   (d) patch 8 → 4   (e)(e′) identity loss</text>
-<polyline points="1330.0,743.0 1400.0,743.0" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
-<polygon points="1400.0,743.0 1386.0,736.7 1386.0,749.3" fill="#c0392b"/>
-<text x="1410.0" y="752.0" text-anchor="start" fill="#c0392b" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">style injection</text>
+<polyline points="1330.0,743.0 1400.0,743.0" fill="none" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="9,6" stroke-linejoin="round"/>
+<polygon points="1400.0,743.0 1386.0,736.7 1386.0,749.3" fill="#C2410C"/>
+<text x="1410.0" y="752.0" text-anchor="start" fill="#C2410C" xml:space="preserve" style="font-family:Arial, 'Liberation Sans', Helvetica, sans-serif;font-size:25px;font-weight:normal;">style injection</text>
 </svg>
