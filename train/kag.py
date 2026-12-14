@@ -6,7 +6,7 @@
   wait <slug> [--every 60]   轮询到 COMPLETE/ERROR/CANCEL 后自动 fetch
   fetch <slug>               下载输出到 results/r2/raw/<slug>/，把 results/*.json 复制到 results/r2/runs/，记录配额差 = 本 kernel 消耗
   list                       列出所有 state
-  busy                       列出账号上 RUNNING/QUEUED 的 kernel（含别的 agent 的），空则打印 none；用于"同时只跑 1 个"检查
+  busy                       列出账号上 RUNNING/QUEUED 的 kernel（含其他作业），空则打印 none；用于"同时只跑 1 个"检查
   myhours                    我（runner/state）已消耗的 GPU 小时合计
 """
 import re, argparse
@@ -191,7 +191,7 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
-    """账号上 RUNNING/QUEUED 的 GPU kernel → (list[(ref, status)], unknown)。铁律（BRIEF §5，协调者 08:32Z）：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel（optbugs-* 一律不查）；
+    """账号上 RUNNING/QUEUED 的 GPU kernel → (list[(ref, status)], unknown)。状态查询限流：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel（optbugs-* 一律不查）；
     已记为终态的 (ref@lastRunTime) 缓存在 state/status_cache.json 不再查；任何一次 429 立即结束本轮并返回 unknown=True（调用方等 3 min 再查，绝不当空闲）。"""
     import datetime
     out, unknown = [], False
@@ -235,7 +235,7 @@ def cmdBusy(_):
     b, unknown = busyKernels(api())
     print((' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none') + (' UNKNOWN' if unknown else ''))
 def cmdSlots(_):
-    """打印一行：<占用槽位数 或 -1(有 429/未知)> <明细>。autopilot 用第一个字段：<2 才 push。"""
+    """打印一行：<占用槽位数 或 -1(有 429/未知)> <明细>。"""
     b, unknown = busyKernels(api())
     n = sum(1 for _, st in b if st in ('RUNNING', 'QUEUED'))
     print(-1 if unknown else n, ' '.join(f'{ref}:{st}' for ref, st in b) if b else 'none')

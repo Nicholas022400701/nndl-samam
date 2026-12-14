@@ -1,4 +1,4 @@
-"""SaMam 短程训练（agent B）。基于上游 LightningModel 子类，不改 upstream。
+"""SaMam 短程训练。基于上游 LightningModel 子类，不改 upstream。
 python train_short.py --upstream <SaMam根> --vgg <vgg_normalised.pth> --data-tar <data512.tar> --out <dir> --iterations N --batch-size 4 [--variant base|raster|noloe|plainin] [--patch-size 8] [--identity 1] [--checkpoint last.ckpt] [--max-seconds S]
 输出: <out>/ckpt/last.ckpt(每 ckpt-every 步覆盖) + step_XXXXXX.ckpt(每 milestone-every 步) ; <out>/results/losses.json(每步 4 项损失) ; <out>/results/run.json ; <out>/samples/step_XXXXXX.jpg(固定 5 对)。"""
 import argparse, glob, json, os, sys, tarfile, time
