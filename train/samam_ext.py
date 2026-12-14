@@ -1,4 +1,4 @@
-"""SaMam 训练扩展（agent B）。不改 upstream：批量化 SS2D 解码器扫描 + per-batch A/D 的纯 torch selective scan + 可选梯度检查点。
+"""SaMam 训练扩展。不改 upstream：批量化 SS2D 解码器扫描 + per-batch A/D 的纯 torch selective scan + 可选梯度检查点。
 用法：先 sys.path 加上 upstream/SaMam 根目录，再 `import samam_ext; samam_ext.install(checkpoint=True)`，之后再构造 SaMam/LightningModel。
 数学上与上游逐样本(batch=1)前向完全等价（无 BatchNorm；IN/池化/SConv/SCM 都逐样本），`selfTest()` 在 CPU 上核对。"""
 import torch

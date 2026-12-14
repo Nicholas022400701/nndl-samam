@@ -1,4 +1,4 @@
-# results/r3/slides_audit · 幻灯片视频页审核结果（agent C）
+# results/r3/slides_audit · 幻灯片视频页审核结果
 
 目录名 = `<kind>_<deck sha>_<viewport>_vs<n>`：`deck_*` = 五个视频页（1/4/8/19/20）在真实 deck 里的自动审核（`audit.json` 原始记录、`checks.json` 六项判据、`contact_sheet.png` 拼图）；`harness_*` = video.js 独立测试台；`load_*` = 页面加载期 CDP screencast（海报 → 首帧 → 回退层）；`endframe_*` = 片尾定格；`shots_<sha>/` = 39 页整页截图（tools/shot.js，含 console / pageerror / requestfailed 计数）。工具在 `app/lab/slides_audit/`。PNG 只留本机，仓库里是 json/log。
 
