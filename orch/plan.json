@@ -58,7 +58,7 @@
   }
  },
  "jobsFiles": "orch/plan/<owner>.json, one JSON array per owner (A/B/C/E); this file keeps only limits and owners, see orch/README.md",
- "accountNote": "2026-09-28T14:00Z: second Kaggle account (prefix lab-, see BRIEF-2.md); budgetSince makes the owner budgets count only runs pushed after the switch; old st- outputs stay under results/*/raw/",
+ "accountNote": "2026-09-28T14:00Z: second Kaggle account (prefix lab-); budgetSince makes the owner budgets count only runs pushed after the switch; old st- outputs stay under results/*/raw/",
  "jobs": [],
  "laneNote": "2026-09-28T23:1xZ: all A/C jobs are pushed (lab-quartz-05 23:06:47Z was the last); A and C priorities back to 1, B.maxConcurrent 2 -> B's tail batch (maple-01, cedar-01, then maple-03/04 via deps) takes every free slot from here on"
 }
