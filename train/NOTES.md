@@ -73,7 +73,7 @@
 - 沙箱只有 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀（overfit_test 100 步 id1 段 04:37Z 被杀，04:47Z 单独重跑）。
 
 ## 12. 07:15Z 第三次沙箱重启 → 07:22Z 恢复；(c)(d) 出数（07:00–08:1xZ）
-- 重启把 `/data` 还原到旧快照（train/ 与 results/r2 回到几小时前）。恢复法：GitHub MCP `get_file_contents` 列目录（fields name/type/size/download_url）→ `save_tool_result_to_file` → `python3 train/gh_pull.py <saved.json> <dest>` 立刻 curl 全部文件（download_url 里的 token 短命，列完必须马上拉）。27 + 10 个文件 5 min 恢复，Kaggle 侧无影响（kernel 都在跑）。本机目录不是唯一副本：结果文件生成后立刻推 GitHub，本机只当缓存。
+- `/data` 恢复到较早快照。从仓库恢复 `train/` 与 `results/r2/`（27 + 10 个文件，约 5 min）；远端作业继续运行。恢复方法见 [`RECOVER.md`](RECOVER.md)。
 - Kaggle 状态滞后：abl-c-ev-01 日志 07:14Z END_OF_LOG，`kernels_status` 07:37Z 才 COMPLETE（≈20 min）；abl-d-ev-01 无滞后。等终态时以状态为准，但可用 `klog.py` 先看日志判断是否已结束。
 - 本机 4 GB 内存：两个真模型 CPU 测试并行会被 OOM 杀；一次只跑一个。
 - (d) 探针 vs 正式：探针 20 步 3.653 s/step，正式 2696 步均值 3.146（前几步含 cudnn/allocator 预热）；驱动用探针值预测步数偏保守 14%（2322 → 2696）。
@@ -149,4 +149,4 @@
 - 体积：滑动均值曲线每 4 步取一点绘制（与 abl_figs.py 同规；2000 步/面板 ≈310 px，仍 >1 点/像素），逐步 out_std 曲线不稀疏。abl_a/b 831→414/410 KB，e3 495→318，e4_warm 542→383，seed_pair3 370→176，seed_pair 263→133，e2 262→248。
 - `_en` 副本保留但去掉 “same-account”：abl_figs.py 该图例改为 “seed-0 reference run lab-heron-02 (identity on until step 1000)”，重生成 abl_a/abl_b_train_curves_en.svg；abl_overview / abl_eval_bars / seed_pair3_curves_en 重生成后只有随机 id / 日期不同，不推。
 - 自检（去掉 data URI 后）：18 张 svg 的 CJK（U+3000–U+9FFF）计数全 0；`老号|新号|旧号|account|kaggle|kernel`（忽略大小写）全 0。
-- 推送：MCP arguments 文件 ≤ 1 MiB，9 张改动 svg 共 ≈2.7 MB → 分 4 个提交：4f71695（abl_a/abl_b_train_curves.svg + abl_train_compare.py）、31123a2（abl_e3/abl_e4_warm_curves.svg + abl_e3.py/abl_e4_warm.py）、b2f2426（abl_e2/seed_pair/seed_pair3_curves.svg + abl_e2_plot.py/seed_pair.py/seed_pair3.py）、第四个 = 本条所在提交（_en 两张 + abl_figs.py + NOTES）。推前 HEAD e1d5abf（sched 04:29Z 轮）。
+- 图源更新记录：4f71695（abl_a/abl_b）、31123a2（abl_e3/abl_e4_warm）、b2f2426（abl_e2/seed_pair/seed_pair3）。

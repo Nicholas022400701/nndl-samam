@@ -1,4 +1,4 @@
-"""(d) patch 4 消融驱动（agent B）。同一 kernel 内：① 探针——按 --batches 顺序（8→4→2）各跑 --probe-steps 步，读 run.json 的 s/step 与峰值显存；
+"""(d) patch 4 消融驱动。同一 kernel 内：① 探针——按 --batches 顺序（8→4→2）各跑 --probe-steps 步，读 run.json 的 s/step 与峰值显存；
 OOM（进程崩、日志含 out of memory 等）或峰值 > --risk-gb 就降一档 batch（样本数守恒：iterations = target-samples / batch）；
 ② 正式训练——--iterations = target-samples/batch，--max-seconds = 时间盒剩余（哪个先到哪个停，步数不齐时由 run.json/决策文件如实记录）；
 正式训练 OOM 崩掉且剩余 ≥ --min-main-sec 再降一档从头跑；③ 若最终没有 model_only.pt 但有 ckpt/last.ckpt 就剥掉优化器另存（salvage）。
