@@ -1,8 +1,8 @@
-# 文献核查笔记 · nndl-samam（agent D，核查日 2026-09-27）
+# 文献核查笔记 · nndl-samam（核查日 2026-09-27）
 
 规矩：每条都在 2026-09-27 用一手记录核过（Crossref DOI 记录、PMLR / NeurIPS 论文集页、CVF 开放获取页、Kaggle 官方页），核法写在 `refs.bib` 每条上方的注释里，原始记录存 `verify/crossref_meta.json`、`verify/fetch_meta.log`（复跑：`cd paper/verify && python3 fetch_meta.py`）。凭记忆的一条都没写。
 
-2026-11-03（天才）按项目引用纪律（2026-10-22：只引正式出版版本，有 DOI 或论文集页；预印本一律不引、不列）改写本文件：S4 → ICLR 2022、Mamba → COLM 2024、ReCoNet → ACCV 2018（LNCS 11366）、DAVIS 2017 → 官方数据页（key 改为 davis2017）；gatys2015neural 只有预印本，删除，引用并入 gatys2016image；下面每条的链接一律改为 DOI / 论文集页，核法里不再列预印本记录。
+2026-11-03按项目引用纪律（2026-10-22：只引正式出版版本，有 DOI 或论文集页；预印本一律不引、不列）改写本文件：S4 → ICLR 2022、Mamba → COLM 2024、ReCoNet → ACCV 2018（LNCS 11366）、DAVIS 2017 → 官方数据页（key 改为 davis2017）；gatys2015neural 只有预印本，删除，引用并入 gatys2016image；下面每条的链接一律改为 DOI / 论文集页，核法里不再列预印本记录。
 
 每条格式：**bib key** — 它对本文有什么用。｜核法｜链接
 

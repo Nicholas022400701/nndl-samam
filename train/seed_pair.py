@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""seed_pair.py — (c) SAIN→IN 的成对 seed 复制分析（协调者 08:25Z）：
+"""seed_pair.py — (c) SAIN→IN 的成对 seed 复制分析（08:25Z 登记）：
   基线 s0 (st-r2-train-01 @2000 / eval st-r2-eval-03)  vs  (c) s0 (st-r2-abl-c-01 / st-r2-abl-c-ev-01)
   基线 s1 (st-r2-base-s1-01 / st-r2-base-s1-ev-01)      vs  (c) s1 (st-r2-abl-c-s1-01 / st-r2-abl-c-s1-ev-01)
 逐指标列：seed 差 = 基线 s1 − 基线 s0；效应 = (c) − 基线（同 seed）s0 / s1；一致 = 两 seed 上效应同向且都是“更好”方向；超过 seed 差 = min|效应| > |seed 差|。

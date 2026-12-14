@@ -1,4 +1,4 @@
-# R3 · 第二账号作业聚合（agent C，aggregate_lab.py 自动生成）
+# R3 · 第二账号作业聚合（aggregate_lab.py 自动生成）
 
 ## 1. 视频时序一致性 + 帧级/集合级质量（lab-tern-03，第二账号）
 

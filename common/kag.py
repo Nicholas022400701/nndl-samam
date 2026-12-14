@@ -131,7 +131,7 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
-    # 铁律（BRIEF §5，08:31Z）：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel；每链每 3 min 最多 1 轮；429 视为未知（不当空闲）
+    # 状态查询限流：只查 st- 前缀且 24 h 内有 lastRunTime 的 kernel；每链每 3 min 最多 1 轮；429 视为未知（不当空闲）
     import datetime
     out = []
     cutoff = datetime.datetime.utcnow() - datetime.timedelta(hours=24)

@@ -1,7 +1,7 @@
 # SaMam 视频输出左上角「人脸碎片」核实报告（Rococo 风格）
 
 - 范围：只核实、不改任何交付物、不下机制结论。全程 CPU（图像读取 / 模板匹配 / 拼图），GPU 墙钟不变。
-- 触发：协调者 08:3xZ 转达的发现：cows × Rococo 的 SaMam 与 SaMam+blend 输出左上角有一张人脸碎片（眼、鼻、嘴），input 同区域是纯草地，StyTR² / AdaIN 没有。
+- 初始观察（08:3xZ）：cows × Rococo 的 SaMam 与 SaMam+blend 输出左上角有一张人脸碎片（眼、鼻、嘴），input 同区域是纯草地，StyTR² / AdaIN 没有。
 - 数据来源：cows × Rococo 与 dog × Naive Art 五路 30 帧本地抽帧 `results/r3/frames_demo/frames/`（856×480 PNG）；其余 cell 的帧用本地 CLI 从视频作业 lab-tern-03 的输出目录按文件名拉取（`frames/<stream>/<seq>/<style>/<t>.png`，共 66 帧，0 GPU）；风格图取自 512 风格池 `data512/style/` 的同名 jpg（512×512，与作业所用同一文件）。
 - 脚本：`app/lab/leakage_check.py`（输出全部图与数字），数字：`results/r3/video_leakage/leakage_numbers.json`。
 - 总图（共享机）：**`/data/samam/results/r3/video_leakage/fig_leakage_summary.png`**（3162×3544；仓内文本版 `fig_leakage_summary.svg`，JPEG q70 内嵌，2141×2400）。分图：`panel_A_identity.png`（是否同一张脸 / 尺度）、`panel_B_rococo_cells.png`（五个 Rococo cell）、`panel_C_cows_controls.png`（同 cell 各路对照）、`panel_D_other_styles.png`（另两个风格）、`cows_allframes_contact.png`（cows 五路 × 30 帧左上角接触表）。

@@ -26,7 +26,7 @@ OLD_VIDEO = {  # first-account run (st-r3-video-01, 856x480, three other style i
     "adain": (0.00910, 96.3), "adain+blend": (0.00196, 0.9), "stytr2": (0.00738, 526.2), "stytr2+blend": (0.00159, 1.0),
 }
 PAPER = {"macs_g_full_512": 77.1, "params_m": 18.50, "seconds_full_512": 0.034}
-# What the paper states about training (paper/paper_facts.md §4 / §9, agent D, from the CVF PDF p.5–6): the loss is
+# What the paper states about training (paper/paper_facts.md §4 / §9, from the CVF PDF p.5–6): the loss is
 # L = Lc + λs·Ls + λid1·Lid1 + λid2·Lid2 with λs = 10, λid1 = 1 (pixel-level identity), λid2 = 50 (feature-level identity);
 # 1M iterations, batch 8, Adam lr 1e-4 halved every 0.25M iterations; inputs rescaled to 256×256; encoder notation 4× (4H×4W → H×W).
 # Code names: content_weight ↔ coefficient of Lc (1 in the paper), style_weight ↔ λs, lambda1 ↔ λid1, lambda2 ↔ λid2.
@@ -597,7 +597,7 @@ def figure_speed(speed: dict, path: Path) -> None:
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
-    report = ["# R3 · 第二账号作业聚合（agent C，aggregate_lab.py 自动生成）", ""]
+    report = ["# R3 · 第二账号作业聚合（aggregate_lab.py 自动生成）", ""]
     summary: dict = {}
     video = load("lab-tern-03", "lab-tern-01")
     if video:

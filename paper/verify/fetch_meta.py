@@ -1,6 +1,6 @@
 """Fetch primary bibliographic records for refs.bib from Crossref. Output: verify/crossref_meta.json (+ fetch_meta.log via stdout).
 Usage: cd paper/verify && python3 fetch_meta.py | tee fetch_meta.log   (needs internet).
-2026-11-03 (天才): preprint look-ups removed under the project's citation rule (2026-10-22: published versions only);
+2026-11-03: preprint look-ups removed under the project's citation rule (2026-10-22: published versions only);
 the ReCoNet DOI was corrected to the ACCV 2018 chapter, and the Mamba-ST (WACV 2025) and EDSR (CVPRW 2017) DOIs added.
 Entries without a DOI (ICLR 2022 / COLM 2024 / ICLR 2015 OpenReview or conference pages, NeurIPS / PMLR proceedings pages,
 the DAVIS 2017 and Painter by Numbers data pages) are verified by hand; the page used is named in the refs.bib comment."""

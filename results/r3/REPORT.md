@@ -1,4 +1,4 @@
-# R3 应用与效率 · 聚合结果（agent C，自动生成于 aggregate.py）
+# R3 应用与效率 · 聚合结果（自动生成于 aggregate.py）
 
 ## 1. 效率基准（Tesla T4, torch 2.10.0+cu128, mamba-ssm 2.3.2.post1）
 

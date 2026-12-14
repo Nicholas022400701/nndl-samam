@@ -33,7 +33,7 @@ os.makedirs(os.path.join(here, 'state'), exist_ok=True)
 json.dump(p, open(os.path.join(here, 'state', 'protocol.json'), 'w'), indent=1)
 rows = '\n'.join(f"| {r['mode']} | {r['batch']} | {r.get('patch')} | {r.get('secPerStep')} | {r.get('pairsPerSec')} | {r.get('peakMemGB')} | {r.get('stepsPer8h')} |" for r in runs)
 skipped = '; '.join(f"{r['mode']}:{r['batch']} {r.get('skipped') or r.get('error', '')[:80]}" for r in d['runs'] if 'secPerStep' not in r)
-md = f"""# train/PROTOCOL.md — 短程训练协议（agent B，{p['decidedAt']} 由 protocol.py 依据 st-r2-speed-01 实测生成）
+md = f"""# train/PROTOCOL.md — 短程训练协议（{p['decidedAt']} 由 protocol.py 依据 st-r2-speed-01 实测生成）
 
 ## 测速（Kaggle {d['env'].get('gpu')}，torch {d['env'].get('torch')}，256×256，默认模型 embed 256 / patch 8 / d_state 16，完整训练 step = Ics+Icc+Iss 前向 + VGG 损失 + 反向 + Adam）
 | 路径 | batch | patch | s/step | 图像对/s | 峰值显存 GB | 8 h 可跑步数 |
@@ -51,11 +51,11 @@ persample = 上游原始逐样本前向（3B 次 batch=1）+ 上游 selective_sc
 - 与官方 200k×8 的差异：步数 ≈ {p['iterations']/200000*100:.1f}%，见过的图像对 ≈ {p['iterations']*p['batch']/1.6e6*100:.2f}%；lr 衰减到 1e-4/(1+2e-5·{p['iterations']}) = {1e-4/(1+2e-5*p['iterations']):.2e}（官方末端 2e-5）。数据只用 10k+10k 子集（官方全量 118k+81k）。因此与官方权重的指标对比只能说明"短程训练能达到什么程度"，不是等价复现。
 - 预计 GPU 用量 ≤ {p['needH']} h（含 kernel 启动、解包、采样）。
 
-## 消融 pilot（st-r2-abl-e-01，(e) 去 identity loss；协调者 2026-09-27 改定：论文 Table 2 未做此项，属空白点）
+## 消融 pilot（st-r2-abl-e-01，(e) 去 identity loss；2026-09-27 核对：论文 Table 2 未做此项，属空白点）
 - 与基线同 iterations/batch/seed/数据/模型/lr，只把 lambda1=lambda2=0 且不再计算 Icc/Iss（上游 `--if-identity-loss` 参数实际从未被读取，开关是本方 ShortModel 实现）。每步前向量为基线 1/3（测速 {noid.get('mode', '?')}:4 ≈ {noid.get('secPerStep', '?')} s/step vs {per.get(f'{base}:4', {}).get('mode', '?')}:4 ≈ {per.get(f'{base}:4', {}).get('secPerStep', '?')} s/step），kernel 自限 {p['ablMaxSec']} s。对比口径：相同步数下的 loss_content/loss_style 曲线 + 同一评测集指标（A 的 metrics：LPIPS/FID/ArtFID 等）。注意去恒等项后 loss 总量不可与基线直接比，只比 content/style 两项。
 - 下周：(d) patch 4 vs 8（每步 ≈{p4.get('secPerStep', '?')} s（{p4.get('mode', '?')}），L=4096，论文空白点）；再选论文已有的大效应项 (c) SAIN→IN 验证短程协议能否复现论文排序。(a) zigzag→光栅、(b) 去 LoE 代码已就位（train/ablate/），全部变体已在 CPU 单步前向+反向冒烟通过。
 
-## 与论文的差异（来源 paper/paper_facts.md §9，D 核实；短程训练一律按代码默认）
+## 与论文的差异（来源 paper/paper_facts.md §9；短程训练一律按代码默认）
 | 项 | 论文 | 代码默认 = 本协议 |
 | --- | --- | --- |
 | 损失权重 | λs=10, λid1=1, λid2=50，内容项 1 | content 7 / style 7 / λ1 70（像素级） / λ2 1（特征级） |

@@ -1,7 +1,7 @@
-"""Kaggle 操作封装（agent C）。只走 token（/data/samam/secrets/kaggle_token 进环境变量，绝不打印）。用系统 python3（kaggle 包在系统 python）。
+"""Kaggle 操作封装。只走 token（/data/samam/secrets/kaggle_token 进环境变量，绝不打印）。用系统 python3（kaggle 包在系统 python）。
   quota | push <slug> [--timeout S --needH H --force] | status <slug> | wait <slug> [--every 60] | fetch <slug> | list | busy | myhours
   adopt <slug> --pushedAt ISO [--fetch]   # 沙箱重启后凭 Kaggle 重建 state（重启韧性）
-状态文件 app/state/kag/<slug>.json；输出下载到 results/r3/raw/<slug>/。busy 列出账号上 RUNNING/QUEUED 的 kernel（含别的 agent 的）。"""
+状态文件 app/state/kag/<slug>.json；输出下载到 results/r3/raw/<slug>/。busy 列出账号上 RUNNING/QUEUED 的 kernel（含其他作业）。"""
 import argparse
 import glob
 import json
@@ -121,7 +121,7 @@ def cmdWait(a):
         time.sleep(a.every)
     cmdFetch(a, k)
 def busyKernels(k):
-    """BRIEF §5 限流铁律（08:30Z）：1 次 kernels list，只对 st- 前缀且 last_run_time 在 24 h 内（或未知）的 kernel 逐个查 status，
+    """状态查询限流：1 次 kernels list，只对 st- 前缀且 last_run_time 在 24 h 内（或未知）的 kernel 逐个查 status，
     optbugs-* 一律不查；任何 429 / 异常 → 返回 (None, 原因) 表示“未知”，调用方绝不能当“空闲”。"""
     import datetime as dt
     try:
@@ -171,7 +171,7 @@ def cmdAdopt(a):
     if os.path.exists(statePath(a.slug)) and not a.force:
         sys.exit(f'{a.slug} state 已存在，确要覆盖加 --force')
     st = {'slug': a.slug, 'user': a.user, 'url': f'https://www.kaggle.com/code/{a.user}/{a.slug}', 'pushedAt': a.pushedAt, 'adopted': True,
-          'adoptedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'note': 'state rebuilt from Kaggle after sandbox reset; pushedAt from coordinator/kernel list'}
+          'adoptedAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'note': 'state rebuilt from Kaggle after sandbox reset; pushedAt from the recorded run time or kernel list'}
     k = api()
     s, msg = getStatus(k, st)
     print(a.slug, s, msg)

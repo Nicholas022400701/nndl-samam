@@ -1,4 +1,4 @@
-"""R3 聚合（agent C）：读 results/r3/raw/<slug>/out/*.json，写 results/r3/summary.json、REPORT.md 与小图。纯本机、无 torch。
+"""R3 聚合：读 results/r3/raw/<slug>/out/*.json，写 results/r3/summary.json、REPORT.md 与小图。纯本机、无 torch。
 用法：python3 aggregate.py [--raw /data/samam/results/r3/raw --out /data/samam/results/r3]"""
 import argparse
 import glob
@@ -107,7 +107,7 @@ def videoTables(v, out):
     fig.savefig(os.path.join(out, 'fig_video_stability.png'), dpi=130); fig.savefig(os.path.join(out, 'fig_video_stability.svg')); plt.close(fig)
     return summ, per
 def md(summary):
-    L = ['# R3 应用与效率 · 聚合结果（agent C，自动生成于 aggregate.py）', '']
+    L = ['# R3 应用与效率 · 聚合结果（自动生成于 aggregate.py）', '']
     b = summary['bench']
     L += [f"## 1. 效率基准（{b['env']['gpu']}, torch {b['env']['torch']}, mamba-ssm {b['mambaVersion']}）", '', '| 方法 | 参数 (M) | 256² ms | 512² ms | 512² full ms | 1024² ms | 2048² ms | 512² 峰值 MB | 2048² 峰值 MB | 延迟斜率 | 显存斜率 |', '|---|---|---|---|---|---|---|---|---|---|---|']
     for k, r in b['methods'].items():
