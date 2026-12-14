@@ -1,4 +1,4 @@
-# R3 应用与效率 · 技术笔记— 2026-09-27
+# R3 应用与效率 · 技术笔记 — 2026-09-27
 所有条目都是本机或 Kaggle 上实际验证过的事实，带来源链接；未验证的写"未验"。
 
 ## 1. 基线权重可得性（07:05 UTC 本机实测下载 + strict 加载）
@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | AdaIN（Huang & Belongie 2017，非官方 PyTorch 复现 naoto0804/pytorch-AdaIN @ 47950d0e） | https://github.com/naoto0804/pytorch-AdaIN/releases/tag/v0.0.0 | decoder.pth 14,023,458 B；vgg_normalised.pth 80,102,481 B | GitHub release 直链，`curl` 200 OK，无限流 | `net.vgg[:31]` + `net.decoder` strict 加载成功，推理用参数 7,010,959 |
 | StyTR²（Deng et al. CVPR 2022，官方 diyiiyiii/StyTR-2 @ c11ea329） | readme.md 里 4 个 Google Drive 链接：vgg 1BinnwM5AmIcVubr16tPTqxMjUCE8iu5M；vit_embedding 1C3xzTOWx8dUXXybxZwmjijZN8SrC3e4B；decoder 1fIIVMTA_tPuaAAFtqizr6sd1XV7CX6F9；Transformer_module 1dnobsaLeE889T_LncCkAA2RkqzwsfHYy | vgg 80,102,481 B（与 AdaIN 的 md5 相同 bb6e9a222ef3630ff734596f29ad8d20）；embedding 396,481 B；decoder 14,027,089 B；transformer 127,208,897 B | `gdown` 全部成功（127 MB 的那份走了 confirm 重定向），未遇限流 | `PatchEmbed` / `Transformer()` / `decoder` 三个 state_dict strict 加载成功；推理用参数 35,394,115 = 论文 Table 1 的 35.39 M |
-| SaMam x8（官方） | A 的私有 dataset oppenheimersith/st-assets | SaMam_patchsize_x8.ckpt 289,298,344 B | Kaggle 挂载 | 只取 `model.*` 键 strict 加载成功；参数 19,772,007（论文写 18.50 M，差 1.27 M，A 在 R1 核对口径） |
+| SaMam x8（官方） | 私有 dataset oppenheimersith/st-assets | SaMam_patchsize_x8.ckpt 289,298,344 B | Kaggle 挂载 | 只取 `model.*` 键 strict 加载成功；参数 19,772,007（论文写 18.50 M，差 1.27 M，A 在 R1 核对口径） |
 | RAFT-Large（torchvision，权重 C_T_SKHT_V2） | https://download.pytorch.org/models/raft_large_C_T_SKHT_V2-ff5fadd5.pth | 21,106,607 B | `curl` 200 OK | `raft_large(weights=None)` + load_state_dict 成功，参数 5,257,536；合成平移 4 px 的图对上估计中位数 dx=4.04 |
 
 以上公开权重已打成私有 dataset **oppenheimersith/st-baselines**（6 个文件：adain_decoder.pth、stytr2_{embedding,transformer,decoder}_iter_160000.pth、vgg_normalised.pth、raft_large_C_T_SKHT_V2-ff5fadd5.pth；07:33 UTC 状态 ready），kernel 里不再依赖 Drive。
