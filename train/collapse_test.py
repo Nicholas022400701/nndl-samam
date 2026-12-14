@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""collapse_test.py — H1/H2 判别（协调者 04:2xZ 方案）：{identity 0,1} × {本方 batched 路径, 上游逐样本路径}，同 seed、同固定 batch、lr 1e-4，
+"""collapse_test.py — H1/H2 判别（04:2xZ 方案）：{identity 0,1} × {本方 batched 路径, 上游逐样本路径}，同 seed、同固定 batch、lr 1e-4，
 每 --log-every 步记 content×7 / style×7 / id 项 / 输出图像素 std（塌缩 = std→0）/ 各分支梯度范数。install() 是全局 monkeypatch，所以 upstream 路径必须另起进程。
 用法: .venv-b/bin/python collapse_test.py --identity 0 --path batched|upstream --steps 150 --crop 64 --batch 2 [--tiny] --out state/collapse_i0_batched.json"""
 import argparse, json, os, sys, time
