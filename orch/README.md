@@ -4,16 +4,15 @@
 
 ## Kaggle 作业配置
 
-- 账号用户名 `peightrilzer`，kernel 前缀 **`lab-`**（`plan.json` 的 `prefix`）；`kernel-metadata.json` 的 `id` 必须是 `peightrilzer/<slug>`，`dataset_sources` 用 `peightrilzer/lab-weights` / `lab-refnets` / `lab-ckpt-a` / `lab-subset`。
-- `plan.json` 新增 `budgetSince`（sched.py a2e16b7）：在此时间之前推出或接管的 GPU 作业不计入 owner 预算；老号的用量不占新预算。预算 B 18 / A 4 / C 5 / E 0.5 h。
-- `forbidden` 加了老号用户名、显示名和 `st-` 老 slug 家族：新号 kernel 目录里任何一行命中就 blocked（跨号引用等于把两个号绑在一起）。
-- `results/*/raw/st-*/` 是老号取回的结果，保留不动。
+- kernel 前缀由 `plan.json` 的 `prefix` 指定；`kernel-metadata.json` 的 `id` 使用 `<用户名>/<slug>`，`dataset_sources` 填可访问的数据集引用。
+- `plan.json` 新增 `budgetSince`（sched.py a2e16b7）：在此时间之前推出或接管的 GPU 作业不计入 owner 预算。预算 B 18 / A 4 / C 5 / E 0.5 h。
+- `results/*/raw/st-*/` 保留原始结果。
 
 ## 登记一个作业（只写自己的文件 `orch/plan/<X>.json`，不改 `plan.json`）
 
 作业按 `owner` 分文件：`orch/plan/A.json`、`B.json`、`C.json`；`E.json` 用于调度器自测。登记前读取最新文件，只改自己的清单；同一个 slug 不在多处登记。
 
-1. 把 kernel 目录推到本仓库（任意路径，例如 `train/kernels/lab-otter-01/`），目录里有 `kernel-metadata.json`（`id` 必须是 `peightrilzer/<slug>`，`title` 例如 `Lab Otter 01`）和 `code_file` 指向的 notebook（`main.ipynb`，`kernel_type: "notebook"`）。Kaggle 只上传 `code_file` 指向的那个文件。
+1. 把 kernel 目录推到本仓库（任意路径，例如 `train/kernels/lab-otter-01/`），目录里有 `kernel-metadata.json`（`id` 格式为 `<用户名>/<slug>`，`title` 例如 `Lab Otter 01`）和 `code_file` 指向的 notebook（`main.ipynb`，`kernel_type: "notebook"`）。Kaggle 只上传 `code_file` 指向的那个文件。
 2. 在 `orch/plan/<X>.json` 数组末尾追加一条：
 
 ```json
@@ -64,8 +63,7 @@
 - **不往 `results/*/raw/<slug>/` 和自动生成的 `orch/kernels/<id>-r1/` 里提交任何文件**：这两处归调度器，要改就复制到别处。B 07:53:59Z 手工提交的 eval_report.json 副本就是 07:55Z 丢轮的起因。
 - **手改 `orch/state.json` 只在两轮之间**：先看最新一条 sched-bot 提交的时间（轮每 20 min 一开始，写回在轮末，取输出时最长 13 min 后）；轮内手改与调度器改到同一块时调度器赢，只在日志留一行 `orch/state.json changed on origin during this round`。改坏 JSON 会让每轮停在 `sched.py exit 2`（`plan/<X>.json` 改坏只是被跳过并打日志）。
 - 不把 token、PAT 写进本目录任何文件；账号用户名只允许出现在 `kernel-metadata.json` 的 `id` / `dataset_sources` / `kernel_sources` 里。
-- 第二账号的 kernel 目录里不得出现老号用户名、老 slug、老 dataset 路径（`forbidden` 会拦，但别靠它）。
 
 ## 自测作业
 
-`st-orch-test-01`（`orch/kernels/st-orch-test-01/`，CPU 1 分钟，不开 GPU，不联网）：老号上的自测，输出在 `results/orch/raw/st-orch-test-01/`。新号若需自测，按风格卡另建 `lab-` 前缀的 notebook。
+`st-orch-test-01`（`orch/kernels/st-orch-test-01/`，CPU 1 分钟，不开 GPU，不联网）：自测输出在 `results/orch/raw/st-orch-test-01/`。

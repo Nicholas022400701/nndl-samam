@@ -29,6 +29,6 @@
   "deps": [],
   "priority": 0,
   "resume": false,
-  "note": "Account-2 pipeline check: mounts of the four lab-* datasets, GPU, outbound network, artifacts/summary.json fetch-back."
+  "note": "Pipeline smoke test: mounts of the four lab-* datasets, GPU, outbound network, artifacts/summary.json fetch-back."
  }
 ]

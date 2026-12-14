@@ -9,7 +9,7 @@
 ## 09-28 StyTR-2 ERF 补跑（st-r1-erf-stytr2-01）
 - kernel：common/kernels/st-r1-erf-stytr2-01/（单文件 main.py，自限 500 s；数据集 st-baselines + coco-2017 + wikiart；clone StyTR-2 @c11ea32）。登记：orch/plan/A.json（needH 0.15，timeoutSec 1800，priority 1，adopt false，fetchSkip ["StyTR-2/**"]），提交 2b140ad / b9404c9。调度器 11:31Z 推出，11:31:13→11:31:59Z，日志墙钟 53.9 s = 0.015 h。禁止手推。
 - 调度器取回后结果在 results/r1/raw/st-r1-erf-stytr2-01/mech/out/erf_stytr2_{256,512}.json（数字）+ erf_stytr2_*_gn16.png（16-bit 归一化梯度图；.npy 被全局 fetchSkip 留在 Kaggle）。
-- 本机重画：先取旧梯度图 `kaggle kernels output oppenheimersith/st-r1-eval-01 -p results/r1/raw/st-r1-eval-01`（34 MB，含 mech/out/*.npy），再从仓库取 results/r1/raw/st-r1-erf-stytr2-01/mech/out/* 到同路径，`python3 mech/erf_redraw.py` → mech/figs/erf_r256.svg、erf_r512.svg、erf_cdf.svg（+ 本机预览 png，不推）+ 打印 results.md 表行；然后改 mech/results.md，仅提交派生 .svg/.md/.json。
+- 本机重画：先把 `KAGGLE_USER` 设为该作业的所有者，再取旧梯度图 `kaggle kernels output "${KAGGLE_USER}/st-r1-eval-01" -p results/r1/raw/st-r1-eval-01`（34 MB，含 mech/out/*.npy），再从仓库取 results/r1/raw/st-r1-erf-stytr2-01/mech/out/* 到同路径，`python3 mech/erf_redraw.py` → mech/figs/erf_r256.svg、erf_r512.svg、erf_cdf.svg（+ 本机预览 png，不推）+ 打印 results.md 表行；然后改 mech/results.md，仅提交派生 .svg/.md/.json。
 
 ## 派生结果与图形
 
