@@ -2,9 +2,9 @@
 
 沙箱随时会重启，"等 → 取 → 推下一个"的流程不再留在沙箱里，改由公开仓库 [kag-sched](https://github.com/Nicholas022400701/kag-sched) 的 GitHub Actions 每 20 分钟跑一轮（09-28 a2e16b7 起；此前 15 分钟）：一条 `workflow_dispatch` 自续链（每个 run 跑 330 min、每轮后排好一个后继 run），外加 `*/15` cron 看门狗（没有活着的链 run 就重新 dispatch 一条，02:25Z 起，953b7e4；04:34Z 首次触发 run 12，链活着所以只打印 `chain alive`，未 dispatch——cron 13:0xZ 放开后 15.5 h 只触发了 4 次，链不能靠它）。调度器读本目录的 `plan.json`（上限与 owners）和 `plan/<X>.json`（每人一份作业清单），把状态写回 `state.json`，把 kernel 输出取回 `results/<你的目录>/raw/<slug>/`。公开仓库里没有任何项目代码、Kaggle 用户名或 URL；Kaggle token、用户名、私有仓库 PAT 全在公开仓库的 Secrets 里，日志全程掩码。
 
-## 第二个 Kaggle 账号（09-28 14:00Z 起，详见根目录 BRIEF-2.md）
+## 第二个 Kaggle 账号（09-28 14:00Z 起，详见[历史简报](https://github.com/Nicholas022400701/nndl-samam/blob/7b9b86800328200da619da0406b516752dc51076/BRIEF-2.md)）
 
-- 账号用户名 `peightrilzer`，kernel 前缀 **`lab-`**（`plan.json` 的 `prefix`），命名/代码风格按 BRIEF-2.md §4 的风格卡；`kernel-metadata.json` 的 `id` 必须是 `peightrilzer/<slug>`，`dataset_sources` 用 `peightrilzer/lab-weights` / `lab-refnets` / `lab-ckpt-a` / `lab-subset`。
+- 账号用户名 `peightrilzer`，kernel 前缀 **`lab-`**（`plan.json` 的 `prefix`），命名/代码风格按[历史简报 §4 的风格卡](https://github.com/Nicholas022400701/nndl-samam/blob/7b9b86800328200da619da0406b516752dc51076/BRIEF-2.md)；`kernel-metadata.json` 的 `id` 必须是 `peightrilzer/<slug>`，`dataset_sources` 用 `peightrilzer/lab-weights` / `lab-refnets` / `lab-ckpt-a` / `lab-subset`。
 - `plan.json` 新增 `budgetSince`（sched.py a2e16b7）：在此时间之前推出或接管的 GPU 作业不计入 owner 预算；老号的用量不占新预算。预算 B 18 / A 4 / C 5 / E 0.5 h。
 - `forbidden` 加了老号用户名、显示名和 `st-` 老 slug 家族：新号 kernel 目录里任何一行命中就 blocked（跨号引用等于把两个号绑在一起）。
 - Secrets 换成新号之前，调度器仍连着老号：prefix 已是 `lab-`，老号上没有 `lab-` kernel，所以每轮只是空转；切换完成由协调者通知。切换后老号输出调度器取不到，补取由协调者在沙箱用老 token 手工做。
@@ -12,7 +12,7 @@
 
 ## 登记一个作业（只写自己的文件 `orch/plan/<X>.json`，不改 `plan.json`）
 
-**规则（协调者 13:25Z 定，BRIEF 已记）**：13:12–13:15Z A、B、C 先后用 `push_files` 整文件覆盖 `plan.json`，A 与 C 的登记被后来的版本冲掉，B 13:19Z 在 `1a8eab9` 重新合并成 10 条（调度器在此期间没有读到过残缺版本）。为杜绝再发生，作业清单按 owner 分文件：**`orch/plan/A.json` / `B.json` / `C.json`**（`E.json` 是 E 的自测作业），每个文件是一个 JSON 数组，元素格式同下，每人只碰自己的文件；`1a8eab9` 里的 10 条已按 owner 原样搬进这些文件，`plan.json` 只剩 `owners` / 上限 / `forbidden`，`jobs` 为空，不要再往里加条目。调度器每轮把 `plan.json.jobs`、`orch/plan/*.json`、`orch/jobs/*.json`（旧路径，兼容保留）合并，同一 id 以先读到的为准（按上述顺序、目录内按文件名排序）并在日志里告警——所以一个 slug 只写一处，别同时写 `plan/` 和 `jobs/`。**改自己的文件前先取 main 上的最新版再追加，推前 `list_commits` 校一下 HEAD。**
+**规则（协调者 13:25Z 定，见[历史简报](https://github.com/Nicholas022400701/nndl-samam/blob/7b9b86800328200da619da0406b516752dc51076/BRIEF.md)）**：13:12–13:15Z A、B、C 先后用 `push_files` 整文件覆盖 `plan.json`，A 与 C 的登记被后来的版本冲掉，B 13:19Z 在 `1a8eab9` 重新合并成 10 条（调度器在此期间没有读到过残缺版本）。为杜绝再发生，作业清单按 owner 分文件：**`orch/plan/A.json` / `B.json` / `C.json`**（`E.json` 是 E 的自测作业），每个文件是一个 JSON 数组，元素格式同下，每人只碰自己的文件；`1a8eab9` 里的 10 条已按 owner 原样搬进这些文件，`plan.json` 只剩 `owners` / 上限 / `forbidden`，`jobs` 为空，不要再往里加条目。调度器每轮把 `plan.json.jobs`、`orch/plan/*.json`、`orch/jobs/*.json`（旧路径，兼容保留）合并，同一 id 以先读到的为准（按上述顺序、目录内按文件名排序）并在日志里告警——所以一个 slug 只写一处，别同时写 `plan/` 和 `jobs/`。**改自己的文件前先取 main 上的最新版再追加，推前 `list_commits` 校一下 HEAD。**
 
 1. 把 kernel 目录推到本仓库（任意路径，例如 `train/kernels/lab-otter-01/`），目录里有 `kernel-metadata.json`（`id` 必须是 `peightrilzer/<slug>`，`title` 按风格卡如 "Lab Otter 01"）和 `code_file` 指向的 notebook（`main.ipynb`，`kernel_type: "notebook"`）。Kaggle 只上传 `code_file` 指向的那个文件。
 2. 在 `orch/plan/<X>.json` 数组末尾追加一条：
@@ -39,7 +39,7 @@
 
 3. 用 MCP `push_files` 推 `orch/plan/<X>.json` 与 kernel 目录到 main（推前先取 main 上的现版再改，不要用本机旧副本整文件覆盖）。下一轮（≤ 20 min）调度器读到就会按规则推。
 
-## 调度器每轮做什么（与 BRIEF §3/§5 一致）
+## 调度器每轮做什么
 
 - 一轮的顺序（kag-sched 84acd75 起）：查状态 → 生成续跑作业 → 推 → 取回输出 → 写回。取回放在推之后，因为取一份大输出要几分钟（08:10Z 轮 3 份 60 MB 用了 13 min），不能让空出的 GPU 槽等它；同一轮里预算检查对刚结束的作业先用"推出→首见终态"的墙钟，下一轮起用日志时长。
 - 只对 `prefix` 前缀、24 h 内活跃的 kernel 查 status；1 次 list + 每个活跃 kernel 1 次 status + 1 次 quota。任何 429 / 异常 → 本轮"未知"，不推任何东西。
@@ -52,7 +52,7 @@
 - **已经在 Kaggle 上存在的 slug 不会再推**（adopt）：调度器只接管查状态、取输出和记账；每次真推之前还会再探测一次该 slug 是否已在账号上，存在就 adopt。state.json 丢了也不会重推。
 - **铁律（协调者 02:04Z 原话）："plan 里的条目只由调度器推；要手推必须先把条目 adopt:true 提交 push 到 GitHub，再 kaggle push"**。反过来的顺序就是 02:04–02:08Z 的双推：st-r2-abl-e-01 登记后未标 `adopt`，调度器与 B 各推了一版，多烧一份配额。
 - **写回（kag-sched 3fff1fa 起 -X theirs；84acd75 起 state-only 重取）**：本轮提交 rebase 到 main 最新，`-X theirs`——同一处冲突调度器版本赢（你手工提交进 `raw/<slug>/` 的同名文件会被调度器取回的副本覆盖），其余人在轮中提交的改动都保留；合并后的 state.json 不是合法 JSON 时整份取本轮版本。rebase 仍失败 → **state-only 提交**：只写回 state.json（同样三方合并）和本轮新生成的 `orch/kernels/<id>-r1/`，本轮取回的输出丢弃并清掉取回记录（`runs[].refetch`），下轮重取。
-- 调度器不会取消任何 kernel。API 有 `cancel_kernel_session(kernel_session_id)`，但 session id 只出现在会话**结束后**的输出文件 URL（kf/<id>/）里；RUNNING 时输出列表为空、日志直播里也没有（E 03:58Z 实测，见 BRIEF §5），所以跑着的会话（含双推幽灵）API 停不了，只能在 Kaggle 网页上手动 stop。
+- 调度器不会取消任何 kernel。API 有 `cancel_kernel_session(kernel_session_id)`，但 session id 只出现在会话**结束后**的输出文件 URL（kf/<id>/）里；RUNNING 时输出列表为空、日志直播里也没有（E 03:58Z 实测，见[历史简报 §3](https://github.com/Nicholas022400701/nndl-samam/blob/7b9b86800328200da619da0406b516752dc51076/BRIEF.md)），所以跑着的会话（含双推幽灵）API 停不了，只能在 Kaggle 网页上手动 stop。
 
 ## 看状态
 
