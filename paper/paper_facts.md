@@ -6,12 +6,12 @@
 - 上游代码：github.com/Chernobyllight/SaMam @ b0911ac（快照在 `paper/upstream/repo_snapshot/`，只含 6 个文件），下文写 **code:文件:行**。
 - 只写 PDF/代码里能逐字对上的内容。论文没写的一律写"论文未给"。所有数字均由 pdftotext 文本复核，Table 1 十五列逐列对齐核过。
 - 论文与代码不一致处集中在第 9 节，是 A/B/C 对齐协议时必须先看的部分。
-- 转文本：`pdftotext -layout`（poppler）。2026-09-27 由 agent D 核实。
-- StyleID 原文（§11 用）：CVF Open Access PDF `paper/upstream/styleid_cvf.pdf`（openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf；11 页，论文集 8795–8805，PDF 第 k 页 = 8794+k），下文写 **SID p.k**。§11 于 2026-09-28 由 agent D 补。（2026-11-03：按引用纪律删去对该文预印本版本的比对记录；§11 的数字全部以 CVF 版为准。）
+- 转文本：`pdftotext -layout`（poppler）。2026-09-27 核实。
+- StyleID 原文（§11 用）：CVF Open Access PDF `paper/upstream/styleid_cvf.pdf`（openaccess.thecvf.com/content/CVPR2024/papers/Chung_Style_Injection_in_Diffusion_A_Training-free_Approach_for_Adapting_Large-scale_CVPR_2024_paper.pdf；11 页，论文集 8795–8805，PDF 第 k 页 = 8794+k），下文写 **SID p.k**。§11 于 2026-09-28 补录。（2026-11-03：按引用纪律删去对该文预印本版本的比对记录；§11 的数字全部以 CVF 版为准。）
 
 ## 1. 出版信息（p.1, p.9–11）
 - 题目：SaMam: Style-aware State Space Model for Arbitrary Image Style Transfer。作者 Hongda Liu, Longguang Wang, Ye Zhang, Ziru Yu, Yulan Guo（通讯）。单位：中山大学深圳校区；空军航空大学。（p.1）
-- CVPR 2025，论文集页 28468–28478（PDF 页脚；Crossref DOI 10.1109/CVPR52734.2025.02651 同）。BRIEF 所记 "Highlight" 在 PDF 正文与补充材料里都没有出现；我没有核过上游 README 或 CVPR 官方接收列表，此说法标**待核**，报告里不要写 Highlight，除非有人核到出处。
+- CVPR 2025，论文集页 28468–28478（PDF 页脚；Crossref DOI 10.1109/CVPR52734.2025.02651 同）。"Highlight" 标记 在 PDF 正文与补充材料里都没有出现；我没有核过上游 README 或 CVPR 官方接收列表，此说法标**待核**，报告里不要写 Highlight，除非有人核到出处。
 - 正文参考文献 65 条（p.9–11）。补充材料参考文献 13 条（S.6–S.9）。
 
 ## 2. 任务与结构定义（p.1–5）
@@ -52,7 +52,7 @@
 | 迭代数 | **1M** | **200_000**（train_SaMam.py:52；test_image.py:46 默认 ckpt 名 iteration_200000.ckpt）|
 | 训练硬件/时长 | 论文未给 | README 未给（待核）|
 | 验证 | 未给 | `--val-interval 1000`，val 内容 CenterCrop(256)，风格 Resize 256 + CenterCrop |
-| patch/下采样 | 记号写 4H×4W→H×W（4×）| `--patch-size 8` 默认；官方给 x8 与 x4 两个 ckpt（BRIEF §1）|
+| patch/下采样 | 记号写 4H×4W→H×W（4×）| `--patch-size 8` 默认；官方给 x8 与 x4 两个 ckpt|
 
 ## 5. 测试协议（p.6–7 §4.1–4.2, S.5）
 - 定量表（Table 1）：**20 张内容图 × 40 张风格图 = 800 张结果/方法**，报平均值（p.7 §4.2.2(1)）。内容/风格图具体来源与分辩率论文未给（合理推断来自 COCO/WikiArt，但论文没写，标"待核"）。
@@ -138,7 +138,7 @@ Table III（结构容量消融，S.6；C/E/N 未标者 = 256/512/16）：
 - B 的消融：论文 Table 2 已覆盖 zigzag/LoE/S7/SConv/SCM/SAIN；我们只能做短程训练，数字不可与 Table 2 直接比，只比同一短程协议下的相对变化。identity loss、patch 4/8 是论文没做的。
 - C 的视频应用：论文完全没有视频实验，也没有时序一致性指标；这是纯增量。
 
-## 11. Table 1 基线行 vs StyleID 原文的逐位对比（2026-09-28 补；协调者 20:4xZ 核对任务，A 的 gap_attribution.md §3 候选 4）
+## 11. Table 1 基线行 vs StyleID 原文的逐位对比（2026-09-28 补；参见 `results/r1/gap_attribution.md` §3 候选 4）
 
 只报逐位对比与页码，不解释差异来源。SaMam 页码 = 正文 CVF PDF（p.6 = 论文集 28473，p.7 = 28474）；StyleID 页码 = SID p.k（见文件头）。两份 StyleID PDF 均 `pdftotext -layout` 复核。
 
