@@ -52,7 +52,7 @@ infB = stage('st-r2-eval-02', 512); infC = stage('st-r2-abl-c-ev-01', 512); infD
 e3line = (f"基线 step 2000 评测 `st-r2-eval-03` COMPLETE（kernel 内 {rep['st-r2-eval-03']['elapsedSec']:.0f} s）" if rep.get('st-r2-eval-03') else
           "基线 step 2000 评测 `st-r2-eval-03` **尚未出数**（plan 已登记，等调度器排到；出数后重跑 `train/abl_cd_table.py` 与本脚本，总表相对差列自动补齐）")
 sec6 = f"""## 6. 消融 (c) SAIN→IN 与 (d) patch 4 vs 8（已完成训练与评测；本节由 `train/mkreport6.py` 于 {now} 从 `results/r2/*.json` 生成）
-协调者 04:3xZ 决定本周做完（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44:50/52Z 推出，04:46Z RUNNING），未手推。训练 `st-r2-abl-c-01` 07:00Z 前 COMPLETE（GPU 墙钟 1.978 h），`st-r2-abl-d-01` 07:15:35Z COMPLETE（2.474 h）；评测 `st-r2-abl-c-ev-01`（07:00:32Z 推，kernel 内 {rep['st-r2-abl-c-ev-01']['elapsedSec']:.0f} s，Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END）、`st-r2-abl-d-ev-01`（07:15:46Z 推，07:40:02Z COMPLETE，kernel 内 {rep['st-r2-abl-d-ev-01']['elapsedSec']:.0f} s）；{e3line}。
+04:3xZ 调度记录（B budgetH 12→18，账号周配额 10-03 00:00Z 作废）。全部经 `orch/plan/B.json` 登记由调度器推（commit 9904688，04:44:01Z；04:44:50/52Z 推出，04:46Z RUNNING），未手推。训练 `st-r2-abl-c-01` 07:00Z 前 COMPLETE（GPU 墙钟 1.978 h），`st-r2-abl-d-01` 07:15:35Z COMPLETE（2.474 h）；评测 `st-r2-abl-c-ev-01`（07:00:32Z 推，kernel 内 {rep['st-r2-abl-c-ev-01']['elapsedSec']:.0f} s，Kaggle 状态 07:37Z 才转 COMPLETE，日志 07:14Z 已 END）、`st-r2-abl-d-ev-01`（07:15:46Z 推，07:40:02Z COMPLETE，kernel 内 {rep['st-r2-abl-d-ev-01']['elapsedSec']:.0f} s）；{e3line}。
 
 ### 6.1 设置与对齐原则
 - 与基线 `st-r2-train-01` 同协议：seed 0（同数据顺序）、lr 1e-4/(1+2e-5·it)、Resize 512→RandomCrop 256、10k+10k 子集、mamba_ssm 预编译核（`--mamba 2`）、identity loss 开（λ1 70 / λ2 1）、content 7 / style 7。目标步数 2000 = 基线里程碑 `step_002000.ckpt`；基线 step 2000 权重另评一份（`st-r2-eval-03`：从 train-01 输出拉 `ckpt/step_002000.ckpt` 289 MB → 剥优化器 → `step_002000_model_only.pt` 79 MB → dataset `st-r2-train01-ckpt` v2）。所有评测同一 800 对（20 内容 × 40 风格）/ 512² 与 256² / A 的 `common/metrics.py` / 同 T4。
@@ -116,14 +116,14 @@ if sp:
     body = re.sub(r'\n\*\*([^\n*]+)\n', lambda m: '\n**' + m.group(1) + '**\n', body)
     sec6 += f"""
 
-### 6.7 (c) 的成对 seed 复制（协调者 08:25Z 决定；`train/seed_pair.py` 生成 `seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`；kernel `st-r2-base-s1-01` / `st-r2-abl-c-s1-01` + 评测 `st-r2-base-s1-ev-01` / `st-r2-abl-c-s1-ev-01`，plan commit a2c31f4）
+### 6.7 (c) 的成对 seed 复制（08:25Z 登记；`train/seed_pair.py` 生成 `seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`；kernel `st-r2-base-s1-01` / `st-r2-abl-c-s1-01` + 评测 `st-r2-base-s1-ev-01` / `st-r2-abl-c-s1-ev-01`，plan commit a2c31f4）
 动机：(c) 是本组唯一与论文 Table 2 方向相反的结论，单 seed 不成立。设计：seed 1 只改初始化与数据顺序（`pl.seed_everything`），基线与 (c) 用同一 seed 成对；时间盒 2000 步 × 实测 s/step × 1.05（8133 / 7352 s），评测预算 2400 s。判据（事先定）：两档各 ≥7/8 指标在两个 seed 上同向更好，且 min|效应| > |基线 s1 − s0|，才写“两 seed 一致”，否则如实降级。
 {body.strip()}"""
 e2md = T('abl_e2.md'); E2 = J('abl_e2_summary.json'); runE2 = J('raw/st-r2-abl-e2-01/results/run.json')
 if e2md and E2:
     sec6 += f"""
 
-### 6.8 (e′) identity 前 500 步开、之后关（协调者 11:46Z 决定；`train/abl_e2_plot.py` 生成 `abl_e2.md`/`abl_e2_table.md`/`abl_e2_summary.json`/`abl_e2_curves.svg`；kernel `st-r2-abl-e2-01`，plan commit f6a219f，判定 `{E2['verdict']}`）
+### 6.8 (e′) identity 前 500 步开、之后关（11:46Z 登记；`train/abl_e2_plot.py` 生成 `abl_e2.md`/`abl_e2_table.md`/`abl_e2_summary.json`/`abl_e2_curves.svg`；kernel `st-r2-abl-e2-01`，plan commit f6a219f，判定 `{E2['verdict']}`）
 {e2md.strip()}"""
 R = open(os.path.join(O, 'REPORT.md')).read()
 i = R.index('\n## 6. '); j = R.index('\n## 7. ')
@@ -167,7 +167,7 @@ bud = 24 if haveE2 else (23 if haveS1 else 18)
 R = re.sub(r'\n(\| 合计（B） \| .*? \|\n)?- 事故：', f"\n| 合计（B） | ≈{tot:.1f} h（budgetH {bud}{'' if rep.get('st-r2-eval-03') else '；不含待推的 eval-03'}{'；含 seed-1 成对复制 4 个 kernel ≈' + format(sum(v[0] for v in S1SPAN.values()), '.2f') + ' h' if haveS1 else ''}{'；含 (e′) st-r2-abl-e2-01 ≈' + format(e2span, '.2f') + ' h' if haveE2 else ''}） |\n- 事故：", R, count=1)
 if '④ 沙盒重启' not in R:
     R = R.replace("详见 `train/NOTES.md` §9、`train/PROTOCOL.md` 协议修订。",
-        "④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（`gh_pull.py`：GitHub MCP 列目录 → 立刻 curl 全部文件，token 短命），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。")
+        "④ 沙盒重启三次（≈00:30Z、≈02:05Z、≈07:15Z），最后一次 `/data` 被还原到旧快照：`train/` 与 `results/r2/` 从 GitHub main 重建（使用 `gh_pull.py`），Kaggle 侧不受影响，未丢 GPU 时间。⑤ Kaggle 状态比 kernel 日志 END 滞后 ≈20 min（abl-c-ev-01），只影响等待。详见 `train/NOTES.md` §9/§11、`train/PROTOCOL.md` 协议修订。")
 # §8 产出（整节重写）
 s1files = ("、`seed_pair.md`/`seed_pair.json`/`seed_pair_curves.svg`（成对 seed 复制总表，§6.7）、`st-r2-base-s1-ev-01_summary.json/_table.md`、`st-r2-abl-c-s1-ev-01_summary.json/_table.md`、`abl_c_s1_compare.json/_table.md/_curves.svg`、`base_s1_compare.json/_table.md/_curves.svg`" if haveS1 else '')
 s1kag = ("、st-r2-base-s1-01、st-r2-abl-c-s1-01、st-r2-base-s1-ev-01、st-r2-abl-c-s1-ev-01（seed-1 成对复制）" if haveS1 else '') + ("、st-r2-abl-e2-01（(e′) identity 500 步后关，只训）" if haveE2 else '')
