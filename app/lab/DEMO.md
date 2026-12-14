@@ -56,7 +56,7 @@ Cell by cell (15 cells = 5 sequences × 3 styles): SaMam lowest in 15/15; StyTR�
 
 **Numbers of the last run (`results/r3/raw/lab-tern-02/artifacts/summary.json`, means over 12 cells, style image fixed at 512²)**: official x8 latency 512² full 113.7–114.9 ms / content-only 85.0–85.8 ms, 1024² (style 512²) full 355 ms; VGG content / style distance 256² 0.910 / 1.181, 512² 0.923 / 0.877, 1024² 1.083 / 0.804; step 6675 = official × 1.58 (content) / × 1.80 (style) at 512², step 2000 = × 2.11 / × 2.85.
 
-The platform-side steps (pushing the notebook, checking its status, fetching the outputs) are in the section "demo notebook platform steps" of `app/NOTES.md`, not here.
+For the registered GPU job and output handling, see [`orch/README.md`](../../orch/README.md). Use the existing output when reproducing the demo offline.
 
 ## C · Local CPU inference, single image (≈60 s per 512² image)
 
