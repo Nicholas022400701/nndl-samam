@@ -1,4 +1,4 @@
-# ERF（有效感受野）结果 · A
+# ERF（有效感受野）结果
 
 来源：st-r1-eval-01（SaMam / VGG，Kaggle T4，mamba-ssm 路径，mech/erf.py）+ st-r1-erf-stytr2-01（StyTR-2，09-28，`common/kernels/st-r1-erf-stytr2-01/main.py`，与 erf.py 同一实现逐行同构；kernel 内 45 s，日志墙钟 54 s = 0.015 h）。对同一 20 张 COCO val2017 内容图（eval_list 前 20）取"中心位置输出"对输入图的梯度幅值（对通道求和），逐图归一化后平均。
 
@@ -25,7 +25,7 @@
 | 512 | stytr2_enc | 301 (0.588) | 509 (0.994) | 0.051 |
 | 512 | stytr2_full | 47 (0.092) | 507 (0.990) | 0.077 |
 
-图：`mech/figs/erf_r256.svg`、`erf_r512.svg`（log 幅值图，2 行 × 4 列：上排编码器口径 VGG / SaMam x8 / SaMam x4 / StyTR-2，下排整模型口径，第 1 列下排为 torchvision VGG）、`erf_cdf.svg`（中心正方形内累积梯度质量 vs 边长）。仓库里只放 SVG（GitHub MCP 只能推文本；早先推的 `mech/figs/*.png` 是 base64 文本、已删）。原始归一化梯度图：SaMam/VGG `.npy` 在 st-r1-eval-01 的 Kaggle 输出 `mech/out/`；StyTR-2 的 `.npy` + 16-bit PNG（`erf_stytr2_<res>_<tap>_gn16.png`）在 st-r1-erf-stytr2-01 输出，调度器取回到 `results/r1/raw/st-r1-erf-stytr2-01/`。数字：`mech/out/erf_{256,512}_full.json`（SaMam/VGG）、`mech/out/erf_stytr2_{256,512}.json`（StyTR-2，含 4 个阈值 0.2/0.3/0.5/0.99、峰值显存、耗时）。本机重画：`python3 mech/erf_redraw.py`。
+图：`mech/figs/erf_r256.svg`、`erf_r512.svg`（log 幅值图，2 行 × 4 列：上排编码器口径 VGG / SaMam x8 / SaMam x4 / StyTR-2，下排整模型口径，第 1 列下排为 torchvision VGG）、`erf_cdf.svg`（中心正方形内累积梯度质量 vs 边长）。仓库里只放 SVG（早期误存为 Base64 文本的 `mech/figs/*.png` 已移除）。原始归一化梯度图：SaMam/VGG `.npy` 在 st-r1-eval-01 的 Kaggle 输出 `mech/out/`；StyTR-2 的 `.npy` + 16-bit PNG（`erf_stytr2_<res>_<tap>_gn16.png`）在 st-r1-erf-stytr2-01 输出，调度器取回到 `results/r1/raw/st-r1-erf-stytr2-01/`。数字：`mech/out/erf_{256,512}_full.json`（SaMam/VGG）、`mech/out/erf_stytr2_{256,512}.json`（StyTR-2，含 4 个阈值 0.2/0.3/0.5/0.99、峰值显存、耗时）。本机重画：`python3 mech/erf_redraw.py`。
 
 ## 事实（只写数据里有的）
 - VGG-19 relu4_1 的 99% 梯度质量落在边长 ≈57–59 px 的窗内（256² 时占边长 22%，512² 时 11%），与分辨率无关——纯卷积的理论感受野是固定像素数。
@@ -36,5 +36,5 @@
 - **StyTR-2 内容编码器**（3 层全局自注意力 + CAPE）：中心块尖峰只占 ≈19% 质量（累积曲线在 15–60 px 间是平台），其余 ≈80% 几乎均匀铺满整图——side@50% = 153 / 301 px，占边长 0.60 / 0.59，与"剩余质量均匀分布"的预期 √((0.5−0.19)/0.81) ≈ 0.62 接近；side@99% ≈ 整图（0.99）。**它的 ERF 是"常数比例"的：分辨率翻倍，像素窗翻倍、比例不变**——与 VGG（固定像素）和 SaMam 编码器（50% 窗固定像素、99% 窗随图）都不同。梯度底噪各向同性，没有 SaMam 的十字形条纹（注意力无扫描方向，位置信息只来自 CAPE）。
 - **StyTR-2 整模型**（输出中心像素）比它的编码器局部得多：side@50% = 43 / 47 px（边长比 0.17 / 0.09，两档像素数近乎不变），介于 VGG（23–25）与 SaMam x8 full（67 / 117）之间；梯度图是中心 ≈5×5 个 8-px 块的方块状亮区 + 微弱均匀底噪；side@99% 仍 ≈ 整图（255 / 507）。中心 8×8 占比 0.069 / 0.077（SaMam x8 full 0.075 / 0.047）。
 - 三种结构三种 ERF 形状（512²）：VGG = 紧致固定尺寸的团（99% 在 57–59 px 内）；SaMam = 尖峰 + 十字形长程条纹（全局、各向异性；编码器 50% 在 23 px 内、99% 要 491 px）；StyTR-2 = 尖峰 + 近均匀全局底噪（全局、各向同性；编码器 50% 要 301 px）。
-- 成本（T4，单张前向 + 反传峰值显存）：StyTR-2 512² 编码器 3.43 GB、整模型 6.76 GB（4096 token 的显式注意力矩阵），256² 0.40 / 0.73 GB；参数 35.39 M（embedding 0.10 M + transformer 31.79 M + decoder 3.51 M，与 C 的计数一致）。20 张 × 3 tap × 2 档共 25 s GPU 计算。
+- 成本（T4，单张前向 + 反传峰值显存）：StyTR-2 512² 编码器 3.43 GB、整模型 6.76 GB（4096 token 的显式注意力矩阵），256² 0.40 / 0.73 GB；参数 35.39 M（embedding 0.10 M + transformer 31.79 M + decoder 3.51 M，与应用与效率实验的计数一致）。20 张 × 3 tap × 2 档共 25 s GPU 计算。
 - 局限：ERF 只看"中心输出对输入"的梯度幅值，20 张图均值，单一权重；不是对风格化质量的判断。StyTR-2 的 CAPE 用全图平均池化，编码器 tap 的全局质量里含位置编码这条通路的贡献（这是模型结构的一部分，未拆分）。
